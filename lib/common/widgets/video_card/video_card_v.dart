@@ -3,21 +3,20 @@ import 'package:PiliPlus/common/typography.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/stat/stat.dart';
 import 'package:PiliPlus/common/widgets/video_popup_menu.dart';
 import 'package:PiliPlus/http/search.dart';
 import 'package:PiliPlus/models/home/rcmd/result.dart';
 import 'package:PiliPlus/models/model_rec_video_item.dart';
 import 'package:PiliPlus/models_new/video/video_detail/dimension.dart';
 import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/extension/dimension_ext.dart';
 import 'package:PiliPlus/utils/id_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:intl/intl.dart';
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
+import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 // 视频卡片 - 垂直布局
@@ -118,16 +117,24 @@ class VideoCardV extends StatelessWidget {
                             height: maxHeight,
                             borderRadius: const .vertical(top: .circular(6)),
                           ),
-                          if (videoItem.duration > 0)
-                            PBadge(
-                              bottom: 6,
-                              right: 7,
-                              size: .small,
-                              type: .gray,
-                              text: DurationUtils.formatDuration(
-                                videoItem.duration,
+                          // 与官方一致：播放量、弹幕数、时长都压在封面上，
+                          // 底部一层由透明到 35% 黑的渐变保证白字可读。
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            child: Container(
+                              padding: const .fromLTRB(7, 16, 7, 5),
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: .topCenter,
+                                  end: .bottomCenter,
+                                  colors: [Color(0x00000000), Color(0x59000000)],
+                                ),
                               ),
+                              child: _coverMeta(),
                             ),
+                          ),
                         ],
                       );
                     },
@@ -174,7 +181,6 @@ class VideoCardV extends StatelessWidget {
                         .copyWith(color: theme.colorScheme.onSurface),
               ),
             ),
-            videoStat(theme),
             Row(
               spacing: 2,
               children: [
@@ -231,40 +237,33 @@ class VideoCardV extends StatelessWidget {
     );
   }
 
-  static final shortFormat = DateFormat('M-d');
-  static final longFormat = DateFormat('yy-M-d');
-
-  Widget videoStat(ThemeData theme) {
+  Widget _coverMeta() {
+    String fmt(num? v) => NumUtils.numFormat(v ?? 0);
     return Row(
       children: [
-        StatWidget(
-          type: .play,
-          value: videoItem.stat.view,
+        const BiliIconWidget(
+          BiliIcon.playCount,
+          size: 12,
+          color: Color(0xFFFFFFFF),
         ),
+        const SizedBox(width: 3),
+        Text(fmt(videoItem.stat.view), style: AppTypography.coverMeta),
         if (videoItem.goto != 'picture') ...[
-          const SizedBox(width: 4),
-          StatWidget(
-            type: .danmaku,
-            value: videoItem.stat.danmu,
+          const SizedBox(width: 9),
+          const BiliIconWidget(
+            BiliIcon.danmakuCount,
+            size: 12,
+            color: Color(0xFFFFFFFF),
           ),
+          const SizedBox(width: 3),
+          Text(fmt(videoItem.stat.danmu), style: AppTypography.coverMeta),
         ],
-        if (videoItem is RcmdVideoItemModel) ...[
-          const Spacer(),
-          Text.rich(
-            maxLines: 1,
-            TextSpan(
-              style: AppTypography.caption.copyWith(
-                color: theme.colorScheme.outline.withValues(alpha: 0.8),
-              ),
-              text: DateFormatUtils.dateFormat(
-                videoItem.pubdate,
-                short: shortFormat,
-                long: longFormat,
-              ),
-            ),
+        const Spacer(),
+        if (videoItem.duration > 0)
+          Text(
+            DurationUtils.formatDuration(videoItem.duration),
+            style: AppTypography.coverMeta,
           ),
-          const SizedBox(width: 2),
-        ],
       ],
     );
   }

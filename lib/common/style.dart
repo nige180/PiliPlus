@@ -9,6 +9,15 @@ abstract final class Style {
   static const brandBlue = Color(0xFF00AEEC);
 
   static const cardSpace = 8.0;
+
+  /// 栅格竖向间距（官方列表两行卡片之间）
+  static const gridGapY = 12.0;
+
+  /// 页面底色（官方浅灰 #F6F7F8）
+  static const pageBackground = Color(0xFFF6F7F8);
+
+  /// 列表 / 卡片底色（官方纯白）
+  static const cardSurface = Color(0xFFFFFFFF);
   static const safeSpace = 16.0;
   static const mdRadius = BorderRadius.all(imgRadius);
   static const imgRadius = Radius.circular(10);

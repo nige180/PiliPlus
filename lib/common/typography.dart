@@ -76,6 +76,15 @@ abstract final class AppTypography {
   /// 10px —— text_size_small / supplementary：角标下限，只给时长、集数、计数
   static const double microSize = 10;
 
+  /// 10.5 / 13 · 500 —— 封面上的播放量 / 弹幕数 / 时长（白字 + 投影）
+  static const coverMeta = TextStyle(
+    fontSize: 10.5,
+    height: 1.24,
+    fontWeight: FontWeight.w500,
+    color: Color(0xFFFFFFFF),
+    shadows: [Shadow(color: Color(0x73000000), blurRadius: 2)],
+  );
+
   /// 10 / 13 · 500 —— 角标：时长、集数、直播中
   static const micro = TextStyle(
     fontSize: 10,
