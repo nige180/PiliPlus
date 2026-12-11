@@ -30,7 +30,7 @@ class ActionRowLineItem extends StatelessWidget {
           onTap?.call(),
         },
         child: Container(
-          padding: const EdgeInsets.fromLTRB(13, 5.5, 13, 4.5),
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 4.5),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(30)),
             border: Border.all(
@@ -55,7 +55,7 @@ class ActionRowLineItem extends StatelessWidget {
               Text(
                 text!,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14,
                   color: selectStatus
                       ? colorScheme.onSecondaryContainer
                       : colorScheme.outline,

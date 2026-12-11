@@ -199,7 +199,7 @@ class _MemberHomeState extends State<MemberHome>
                   TextSpan(text: '$title '),
                   TextSpan(
                     text: count.toString(),
-                    style: TextStyle(fontSize: 13, color: outline),
+                    style: TextStyle(fontSize: 14, color: outline),
                   ),
                   if (visible != null)
                     WidgetSpan(

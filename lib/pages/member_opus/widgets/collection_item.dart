@@ -64,7 +64,7 @@ class CollectionSection extends StatelessWidget {
                     child: Center(
                       child: Text(
                         '${collection.expand ? '收起' : '展开'}全部文集',
-                        style: TextStyle(fontSize: 13, color: outline),
+                        style: TextStyle(fontSize: 14, color: outline),
                       ),
                     ),
                   ),
@@ -146,7 +146,7 @@ class OpusCollectionItem extends StatelessWidget {
                           child: Text(
                             item.coverBottomText.text,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 13,
                               color: Colors.white,
                             ),
                           ),
@@ -164,7 +164,7 @@ class OpusCollectionItem extends StatelessWidget {
                   item.collectionInfo.title.texts.map((e) => e.text).join(),
                   maxLines: 1,
                   overflow: .ellipsis,
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: 14),
                 ),
               ),
             ),
@@ -176,7 +176,7 @@ class OpusCollectionItem extends StatelessWidget {
                 overflow: .ellipsis,
                 style: TextStyle(
                   letterSpacing: 0.3,
-                  fontSize: 12,
+                  fontSize: 13,
                   color: ColorScheme.of(context).outline,
                 ),
               ),

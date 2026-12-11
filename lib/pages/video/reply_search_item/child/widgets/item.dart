@@ -61,7 +61,7 @@ class ReplySearchItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +112,7 @@ class ReplySearchItem extends StatelessWidget {
                       Text(
                         'UP: $upNickname',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 13,
                           color: Theme.of(context).colorScheme.outline,
                         ),
                       ),

@@ -49,7 +49,7 @@ class _HotPageState extends State<HotPage>
           ),
           Text(
             title,
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: 13),
           ),
         ],
       ),
@@ -110,7 +110,7 @@ class _HotPageState extends State<HotPage>
               ),
             ),
           SliverPadding(
-            padding: const EdgeInsets.only(top: 7, bottom: 100),
+            padding: const EdgeInsets.only(top: 8, bottom: 100),
             sliver: Obx(
               () => _buildBody(controller.loadingState.value),
             ),

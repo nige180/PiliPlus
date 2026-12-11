@@ -31,7 +31,7 @@ class SeasonSeriesCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,7 +92,7 @@ class SeasonSeriesCard extends StatelessWidget {
             DateFormatUtils.dateFormat(item.meta!.ptime),
             maxLines: 1,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               height: 1,
               color: theme.colorScheme.outline,
               overflow: TextOverflow.clip,

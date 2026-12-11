@@ -37,19 +37,19 @@ class _MediaPgcSkeletonState extends State<MediaPgcSkeleton> {
                       color: bgColor,
                       width: 200,
                       height: 20,
-                      margin: const EdgeInsets.only(bottom: 15),
+                      margin: const EdgeInsets.only(bottom: 16),
                     ),
                     Container(
                       color: bgColor,
                       width: 150,
                       height: 13,
-                      margin: const EdgeInsets.only(bottom: 5),
+                      margin: const EdgeInsets.only(bottom: 4),
                     ),
                     Container(
                       color: bgColor,
                       width: 150,
                       height: 13,
-                      margin: const EdgeInsets.only(bottom: 5),
+                      margin: const EdgeInsets.only(bottom: 4),
                     ),
                     Container(
                       color: bgColor,

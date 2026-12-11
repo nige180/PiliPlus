@@ -161,7 +161,7 @@ class _AtMePageState extends State<AtMePage> {
                     Text(
                       DateFormatUtils.dateFormat(item.atTime),
                       style: theme.textTheme.bodyMedium!.copyWith(
-                        fontSize: 13,
+                        fontSize: 14,
                         color: theme.colorScheme.outline,
                       ),
                     ),

@@ -95,7 +95,7 @@ class _SelectTopicPanelState
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: 16, right: 16, bottom: 5),
+          padding: const EdgeInsets.only(left: 16, right: 16, bottom: 4),
           child: TextField(
             focusNode: _controller.focusNode,
             controller: _controller.controller,
@@ -111,7 +111,7 @@ class _SelectTopicPanelState
               filled: true,
               fillColor: theme.colorScheme.onInverseSurface,
               hintText: '搜索话题',
-              hintStyle: const TextStyle(fontSize: 14),
+              hintStyle: const TextStyle(fontSize: 15),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
                 child: Icon(Icons.search, size: 20),
@@ -122,7 +122,7 @@ class _SelectTopicPanelState
               ),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 6,
+                vertical: 8,
               ),
               suffixIcon: Obx(
                 () => _controller.enableClear.value

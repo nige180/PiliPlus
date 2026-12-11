@@ -56,9 +56,9 @@ class MemberShopItem extends StatelessWidget {
                         type: PBadgeType.shop,
                         size: PBadgeSize.small,
                         isStack: false,
-                        fontSize: 10,
+                        fontSize: 11,
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 3,
+                          horizontal: 4,
                           vertical: 2,
                         ),
                       ),
@@ -74,7 +74,7 @@ class MemberShopItem extends StatelessWidget {
                               if (netPrice.pricePrefix?.isNotEmpty == true)
                                 TextSpan(
                                   text: '${netPrice.pricePrefix} ',
-                                  style: const TextStyle(fontSize: 11),
+                                  style: const TextStyle(fontSize: 12),
                                 ),
                               TextSpan(
                                 text:
@@ -95,7 +95,7 @@ class MemberShopItem extends StatelessWidget {
                               )
                               .join('|'),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: colorScheme.outline,
                           ),
                         ),
@@ -105,7 +105,7 @@ class MemberShopItem extends StatelessWidget {
                     Text(
                       '来自${item.itemSourceName}',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: colorScheme.freeColor,
                       ),
                     ),

@@ -81,7 +81,7 @@ class _EmotePanelState extends State<EmotePanel>
                             itemBuilder: (context, index) {
                               final item = emote[index];
                               Widget child = Padding(
-                                padding: const EdgeInsets.all(6),
+                                padding: const EdgeInsets.all(8),
                                 child: isTextEmote
                                     ? Center(
                                         child: Text(
@@ -140,7 +140,7 @@ class _EmotePanelState extends State<EmotePanel>
                   Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: iconButton(
                           iconSize: 20,
                           iconColor: theme.colorScheme.onSurfaceVariant

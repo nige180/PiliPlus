@@ -98,7 +98,7 @@ class _MemberGuardState extends State<MemberGuard> {
                       leading: _avatar(item.face, 32, item.guardLevel),
                       title: Text(
                         item.username,
-                        style: const TextStyle(fontSize: 14),
+                        style: const TextStyle(fontSize: 15),
                       ),
                     );
                   },

@@ -65,7 +65,7 @@ class DetailItem extends StatelessWidget {
               contentPadding: const .only(left: 16, right: 8),
               subtitle: Text(
                 '${DurationUtils.formatDuration(item.segment.first / 1000)} 至 ${DurationUtils.formatDuration(item.segment[1] / 1000)}',
-                style: const TextStyle(fontSize: 13),
+                style: const TextStyle(fontSize: 14),
               ),
             ),
           )
@@ -219,7 +219,7 @@ class DetailItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             spacing: 10,
@@ -368,7 +368,7 @@ class DetailItem extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -378,7 +378,7 @@ class DetailItem extends StatelessWidget {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 13,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -392,7 +392,7 @@ class DetailItem extends StatelessWidget {
                         child: Text(
                           '${entry.totalBytes.formatSize}${entry.ownerName != null ? '  ${entry.ownerName}' : ''}',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             height: 1.6,
                             color: outline,
                           ),
@@ -483,7 +483,7 @@ class DetailItem extends StatelessWidget {
             Text(
               statusMsg,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 height: 1,
                 color: color,
               ),
@@ -491,7 +491,7 @@ class DetailItem extends StatelessWidget {
             Text(
               progressStr,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 13,
                 height: 1,
                 color: color,
               ),

@@ -57,7 +57,7 @@ class MusicVideoCardH extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,7 +147,7 @@ class MusicVideoCardH extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: Theme.of(context).colorScheme.outline,
                   ),
                 ),

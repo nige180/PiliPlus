@@ -217,7 +217,7 @@ class _LikeMePageState extends State<LikeMePage> {
                   onConfirm: () => onRemove(item.id),
                 );
               },
-              child: const Text('删除', style: TextStyle(fontSize: 14)),
+              child: const Text('删除', style: TextStyle(fontSize: 15)),
             ),
             DialogOption(
               onPressed: () {
@@ -236,7 +236,7 @@ class _LikeMePageState extends State<LikeMePage> {
               },
               child: Text(
                 isNotice ? '不再通知' : '接收通知',
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(fontSize: 15),
               ),
             ),
           ],
@@ -282,7 +282,7 @@ class _LikeMePageState extends State<LikeMePage> {
               TextSpan(
                 text: ' 等${item.counts}人',
                 style: theme.textTheme.titleSmall!.copyWith(
-                  fontSize: 12,
+                  fontSize: 13,
                   height: 1.5,
                 ),
               ),
@@ -317,7 +317,7 @@ class _LikeMePageState extends State<LikeMePage> {
           Text(
             DateFormatUtils.dateFormat(item.likeTime),
             style: theme.textTheme.bodyMedium!.copyWith(
-              fontSize: 13,
+              fontSize: 14,
               color: theme.colorScheme.outline,
             ),
           ),

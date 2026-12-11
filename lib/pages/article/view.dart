@@ -282,7 +282,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                   onVisibilityChanged: controller.showTitle.call,
                   child: Text(
                     controller.summary.title!,
-                    style: const TextStyle(fontSize: 17, fontWeight: .bold),
+                    style: const TextStyle(fontSize: 18, fontWeight: .bold),
                   ),
                 ),
               SliverToBoxAdapter(child: _buildAuthor()),
@@ -340,7 +340,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                   Text(
                     '${tribee.dynCountText ?? ''} · ${tribee.latestTimeText ?? ''}',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),

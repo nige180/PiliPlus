@@ -42,7 +42,7 @@ class FollowItem extends StatelessWidget {
         ),
         child: Text(
           '${isFollow ? '已' : ''}关注',
-          style: const TextStyle(fontSize: 12),
+          style: const TextStyle(fontSize: 13),
         ),
       );
     }
@@ -84,7 +84,7 @@ class FollowItem extends StatelessWidget {
                       item.uname!,
                       maxLines: 1,
                       overflow: .ellipsis,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 15),
                     ),
                     if (item.sign != null)
                       Text(
@@ -92,7 +92,7 @@ class FollowItem extends StatelessWidget {
                         maxLines: 1,
                         overflow: .ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: colorScheme.outline,
                         ),
                       ),

@@ -99,7 +99,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                 Expanded(
                   child: Text(
                     widget.panelTitle ?? '稍后再看',
-                    style: const TextStyle(fontSize: 16),
+                    style: const TextStyle(fontSize: 17),
                   ),
                 ),
                 iconButton(
@@ -147,7 +147,7 @@ class _MediaListPanelState extends State<MediaListPanel>
       slivers: [
         SliverPadding(
           padding: EdgeInsets.only(
-            top: 7,
+            top: 8,
             bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
           ),
           sliver: Obx(
@@ -206,7 +206,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
-                    vertical: 5,
+                    vertical: 4,
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -263,7 +263,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   color: theme.colorScheme.outline,
                                 ),
                               ),
@@ -274,7 +274,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 13,
                                 color: theme.colorScheme.outline,
                               ),
                             ),
@@ -313,7 +313,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                       ),
                       onLongPress: () => widget.onDelete!(item, index),
                       child: Padding(
-                        padding: const EdgeInsets.all(9),
+                        padding: const EdgeInsets.all(8),
                         child: Icon(
                           Icons.clear,
                           size: 18,

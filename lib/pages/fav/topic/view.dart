@@ -109,14 +109,14 @@ class _FavTopicPageState extends State<FavTopicPage>
                         alignment: Alignment.centerLeft,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 11,
-                          vertical: 5,
+                          vertical: 4,
                         ),
                         child: Text(
                           '# ${item.name}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 15,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),

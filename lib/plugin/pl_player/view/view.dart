@@ -502,14 +502,14 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   .map(
                     (type) => PopupMenuItem<SuperResolutionType>(
                       height: 35,
-                      padding: const EdgeInsets.only(left: 30),
+                      padding: const EdgeInsets.only(left: 32),
                       value: type,
                       onTap: () => plPlayerController.setShader(type),
                       child: Text(
                         type.label,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -520,7 +520,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 type.label,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: const TextStyle(color: Colors.white, fontSize: 14),
               ),
             ),
           );
@@ -601,14 +601,14 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   .map(
                     (boxFit) => PopupMenuItem<VideoFitType>(
                       height: 35,
-                      padding: const EdgeInsets.only(left: 30),
+                      padding: const EdgeInsets.only(left: 32),
                       value: boxFit,
                       onTap: () => plPlayerController.toggleVideoFit(boxFit),
                       child: Text(
                         boxFit.desc,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     ),
@@ -619,7 +619,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 fit.desc,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: const TextStyle(color: Colors.white, fontSize: 14),
               ),
             ),
           );
@@ -642,7 +642,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   value: '',
                   child: Text(
                     "关闭翻译",
-                    style: TextStyle(color: Colors.white, fontSize: 13),
+                    style: TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
                 ...list.map(
@@ -651,7 +651,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     value: e.lang,
                     child: Text(
                       e.title!,
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                     ),
                   ),
                 ),
@@ -691,7 +691,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       "关闭字幕",
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 13,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -704,7 +704,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         e.lanDoc ?? e.lan,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const .new(color: Colors.white, fontSize: 13),
+                        style: const .new(color: Colors.white, fontSize: 14),
                       ),
                     );
                   }),
@@ -743,12 +743,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 .map(
                   (double speed) => PopupMenuItem<double>(
                     height: 35,
-                    padding: const EdgeInsets.only(left: 30),
+                    padding: const EdgeInsets.only(left: 32),
                     value: speed,
                     onTap: () => plPlayerController.setPlaybackSpeed(speed),
                     child: Text(
                       "${speed}X",
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                       semanticsLabel: "$speed倍速",
                     ),
                   ),
@@ -759,7 +759,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
               "${plPlayerController.playbackSpeed}X",
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
               semanticsLabel: "${plPlayerController.playbackSpeed}倍速",
             ),
           ),
@@ -793,7 +793,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   return PopupMenuItem<int>(
                     enabled: enabled,
                     height: 35,
-                    padding: const EdgeInsets.only(left: 15, right: 10),
+                    padding: const EdgeInsets.only(left: 16, right: 12),
                     value: item.quality,
                     onTap: () async {
                       if (currentVideoQa.code == item.quality) {
@@ -821,10 +821,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     child: Text(
                       item.newDesc ?? item.quality.toString(),
                       style: enabled
-                          ? const TextStyle(color: Colors.white, fontSize: 13)
+                          ? const TextStyle(color: Colors.white, fontSize: 14)
                           : const TextStyle(
                               color: Color(0x62FFFFFF),
-                              fontSize: 13,
+                              fontSize: 14,
                             ),
                     ),
                   );
@@ -835,7 +835,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 currentVideoQa.shortDesc,
-                style: const TextStyle(color: Colors.white, fontSize: 13),
+                style: const TextStyle(color: Colors.white, fontSize: 14),
               ),
             ),
           );
@@ -1328,7 +1328,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     late final bufferedBarColor = primary.withValues(alpha: 0.4);
     const TextStyle textStyle = TextStyle(
       color: Colors.white,
-      fontSize: 12,
+      fontSize: 13,
     );
     final isLive = plPlayerController.isLive;
 
@@ -1388,7 +1388,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         : 0.0,
                     duration: const Duration(milliseconds: 150),
                     child: Container(
-                      padding: const EdgeInsets.all(6),
+                      padding: const EdgeInsets.all(8),
                       decoration: const BoxDecoration(
                         color: Color(0x88000000),
                         borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -1398,7 +1398,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                           '${plPlayerController.enableAutoLongPressSpeed ? (plPlayerController.longPressStatus.value ? plPlayerController.lastPlaybackSpeed : plPlayerController.playbackSpeed) * 2 : plPlayerController.longPressSpeed}倍速中',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                       ),
@@ -1434,7 +1434,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         borderRadius: BorderRadius.all(Radius.circular(64)),
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
+                        horizontal: 12,
                         vertical: 8,
                       ),
                       child: Row(
@@ -1483,7 +1483,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
-                      vertical: 5,
+                      vertical: 4,
                     ),
                     decoration: const BoxDecoration(
                       color: Color(0x88000000),
@@ -1506,7 +1506,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         Text(
                           '${(volume * 100.0).round()}%',
                           style: const TextStyle(
-                            fontSize: 13.0,
+                            fontSize: 14,
                             color: Colors.white,
                           ),
                         ),
@@ -1532,7 +1532,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
-                    vertical: 5,
+                    vertical: 4,
                   ),
                   decoration: const BoxDecoration(
                     color: Color(0x88000000),
@@ -1555,7 +1555,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       Text(
                         '${(_brightnessValue.value * 100.0).round()}%',
                         style: const TextStyle(
-                          fontSize: 13.0,
+                          fontSize: 14,
                           color: Colors.white,
                         ),
                       ),
@@ -1643,7 +1643,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         backgroundColor: colorScheme.secondaryContainer
                             .withValues(alpha: 0.8),
                         visualDensity: VisualDensity.compact,
-                        padding: const EdgeInsets.all(15),
+                        padding: const EdgeInsets.all(16),
                         shape: const RoundedRectangleBorder(
                           borderRadius: BorderRadius.all(
                             Radius.circular(6),
@@ -1890,7 +1890,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                               '加载中...',
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 12,
+                                fontSize: 13,
                               ),
                             );
                           }
@@ -1898,7 +1898,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                             DurationUtils.formatDuration(buffered),
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 12,
+                              fontSize: 13,
                             ),
                           );
                         }),
@@ -2305,7 +2305,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       child: Text(
                         extra.like.toString(),
                         style: const TextStyle(
-                          fontSize: 10.5,
+                          fontSize: 11,
                           color: Colors.white,
                         ),
                       ),

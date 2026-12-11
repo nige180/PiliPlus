@@ -108,8 +108,8 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                   ),
                   child: const Padding(
                     padding: EdgeInsets.only(
-                      top: 14,
-                      bottom: 14,
+                      top: 16,
+                      bottom: 16,
                       right: 12,
                     ),
                     child: Text('全选'),
@@ -126,7 +126,7 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                     )
                     .map(
                       (item) => Padding(
-                        padding: const EdgeInsets.only(left: 25),
+                        padding: const EdgeInsets.only(left: 24),
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
@@ -138,8 +138,8 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
-                              vertical: 14,
-                              horizontal: 5,
+                              vertical: 16,
+                              horizontal: 4,
                             ),
                             child: Text(
                               '标记为${item.title}',

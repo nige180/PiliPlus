@@ -187,7 +187,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                   style: TextStyle(
                     fontFamily: _selectedFont ?? '',
                     fontWeight: .values[_selectedWeight],
-                    fontSize: 14 * _selectedScale,
+                    fontSize: 15 * _selectedScale,
                   ),
                 ),
               ),
@@ -213,7 +213,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                         children: [
                           const Text(
                             '字体：',
-                            style: TextStyle(fontWeight: .bold, fontSize: 15),
+                            style: TextStyle(fontWeight: .bold, fontSize: 16),
                           ),
                           Expanded(
                             child: Text(
@@ -221,7 +221,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                                   ? _selectedFont!.split('/').last
                                   : _selectedFont ?? '默认',
                               style: TextStyle(
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontFamily: _selectedFont ?? '',
                               ),
                             ),
@@ -347,7 +347,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                         const Text('字号：', style: TextStyle(fontWeight: .bold)),
                         const SizedBox(
                           width: 40,
-                          child: Text('小', style: TextStyle(fontSize: 11.9)),
+                          child: Text('小', style: TextStyle(fontSize: 12)),
                         ),
                         Expanded(
                           child: Slider(
@@ -369,7 +369,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                           width: 50,
                           child: Align(
                             alignment: .centerRight,
-                            child: Text('大', style: TextStyle(fontSize: 22.4)),
+                            child: Text('大', style: TextStyle(fontSize: 24)),
                           ),
                         ),
                       ],

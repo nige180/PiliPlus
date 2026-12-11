@@ -297,7 +297,7 @@ class RenderEditable extends RenderBox
     ui.BoxHeightStyle selectionHeightStyle = ui.BoxHeightStyle.max,
     ui.BoxWidthStyle selectionWidthStyle = ui.BoxWidthStyle.tight,
     bool? enableInteractiveSelection,
-    this.floatingCursorAddedMargin = const EdgeInsets.fromLTRB(4, 4, 4, 5),
+    this.floatingCursorAddedMargin = const EdgeInsets.fromLTRB(4, 4, 4, 4),
     TextRange? promptRectRange,
     Color? promptRectColor,
     Clip clipBehavior = Clip.hardEdge,

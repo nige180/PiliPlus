@@ -255,7 +255,7 @@ class _CdnSelectDialogState extends State<CdnSelectDialog> {
                 builder: (context, value, _) {
                   return Text(
                     value ?? '---',
-                    style: const TextStyle(fontSize: 13),
+                    style: const TextStyle(fontSize: 14),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   );

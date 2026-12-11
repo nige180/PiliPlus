@@ -32,7 +32,7 @@ class SubItem extends StatelessWidget {
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -75,7 +75,7 @@ class SubItem extends StatelessWidget {
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
     final style = TextStyle(
-      fontSize: 13,
+      fontSize: 14,
       color: theme.colorScheme.outline,
     );
     return Expanded(

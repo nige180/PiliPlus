@@ -115,8 +115,8 @@ Future<void> autoWrapReportDialog(
                               labelText: '为帮助审核人员更快处理，请补充问题类型和出现位置等详细信息',
                               border: OutlineInputBorder(),
                               contentPadding: .all(10),
-                              labelStyle: TextStyle(fontSize: 14),
-                              floatingLabelStyle: TextStyle(fontSize: 14),
+                              labelStyle: TextStyle(fontSize: 15),
+                              floatingLabelStyle: TextStyle(fontSize: 15),
                             ),
                             onChanged: (value) => reasonDesc = value,
                             validator: (value) =>
@@ -133,7 +133,7 @@ Future<void> autoWrapReportDialog(
           ),
           if (mid != null)
             Padding(
-              padding: const EdgeInsets.only(left: 14, top: 6),
+              padding: const EdgeInsets.only(left: 16, top: 8),
               child: CheckBoxText(
                 text: '拉黑该用户',
                 onChanged: (value) => banUid = value,

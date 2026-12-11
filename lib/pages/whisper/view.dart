@@ -166,7 +166,7 @@ class _WhisperPageState extends State<WhisperPage> {
             return GestureDetector(
               behavior: HitTestBehavior.opaque,
               child: Padding(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -198,7 +198,7 @@ class _WhisperPageState extends State<WhisperPage> {
                     const SizedBox(height: 6),
                     Text(
                       item.name,
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                     ),
                   ],
                 ),

@@ -9,7 +9,7 @@ Widget blockedItem(
   required ModuleBlocked blocked,
 }) {
   return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 1),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 1),
     child: moduleBlockedItem(context, theme.colorScheme, blocked),
   );
 }

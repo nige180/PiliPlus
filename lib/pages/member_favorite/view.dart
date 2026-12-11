@@ -70,7 +70,7 @@ class _MemberFavoriteState extends State<MemberFavorite>
   ) {
     return switch (loadingState) {
       Loading() => SliverPadding(
-        padding: const EdgeInsets.only(top: 7),
+        padding: const EdgeInsets.only(top: 8),
         sliver: SliverGrid(
           gridDelegate: gridDelegate,
           delegate: const SliverSingleChildDelegate(
@@ -143,12 +143,12 @@ class _MemberFavoriteState extends State<MemberFavorite>
                           ),
                           TextSpan(
                             text: ' ${data.value.name}',
-                            style: const TextStyle(fontSize: 14),
+                            style: const TextStyle(fontSize: 15),
                           ),
                           TextSpan(
                             text: ' ${data.value.mediaListResponse?.count}',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 14,
                               color: theme.colorScheme.outline,
                             ),
                           ),

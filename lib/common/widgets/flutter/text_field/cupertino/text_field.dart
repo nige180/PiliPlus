@@ -219,7 +219,7 @@ class CupertinoRichTextField extends StatefulWidget {
     required this.controller,
     this.focusNode,
     this.decoration = _kDefaultRoundedBorderDecoration,
-    this.padding = const EdgeInsets.all(7.0),
+    this.padding = const EdgeInsets.all(8),
     this.placeholder,
     this.placeholderStyle = const TextStyle(
       fontWeight: FontWeight.w400,
@@ -369,7 +369,7 @@ class CupertinoRichTextField extends StatefulWidget {
     required this.controller,
     this.focusNode,
     this.decoration,
-    this.padding = const EdgeInsets.all(7.0),
+    this.padding = const EdgeInsets.all(8),
     this.placeholder,
     this.placeholderStyle = _kDefaultPlaceholderStyle,
     this.prefix,
@@ -1396,7 +1396,7 @@ class _CupertinoRichTextFieldState extends State<CupertinoRichTextField>
         key: _clearGlobalKey,
         onTap: widget.enabled ? _onClearButtonTapped : null,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6.0),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Icon(
             CupertinoIcons.clear_thick_circled,
             size: 18.0,

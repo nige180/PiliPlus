@@ -175,7 +175,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
             item.name!,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: 13),
           ),
         ],
       ),

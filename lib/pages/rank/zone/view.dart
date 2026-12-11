@@ -46,7 +46,7 @@ class _ZonePageState extends State<ZonePage>
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.only(top: 7, bottom: 100),
+            padding: const EdgeInsets.only(top: 8, bottom: 100),
             sliver: Obx(() => _buildBody(controller.loadingState.value)),
           ),
         ],

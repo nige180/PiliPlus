@@ -67,7 +67,7 @@ class LiveCardVFollow extends StatelessWidget {
     final theme = Theme.of(context);
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(5, 8, 5, 4),
+        padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -100,7 +100,7 @@ class LiveCardVFollow extends StatelessWidget {
   Widget videoStat() {
     return Container(
       height: 50,
-      padding: const EdgeInsets.only(top: 26, left: 10, right: 10),
+      padding: const EdgeInsets.only(top: 24, left: 12, right: 12),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -117,12 +117,12 @@ class LiveCardVFollow extends StatelessWidget {
         children: [
           Text(
             liveItem.areaName.toString(),
-            style: const TextStyle(fontSize: 11, color: Colors.white),
+            style: const TextStyle(fontSize: 12, color: Colors.white),
           ),
           if (liveItem.textSmall case final textSmall?)
             Text(
               '$textSmall围观',
-              style: const TextStyle(fontSize: 11, color: Colors.white),
+              style: const TextStyle(fontSize: 12, color: Colors.white),
             ),
         ],
       ),

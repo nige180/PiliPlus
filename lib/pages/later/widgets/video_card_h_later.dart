@@ -48,7 +48,7 @@ class VideoCardHLater extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,7 +119,7 @@ class VideoCardHLater extends StatelessWidget {
                       videoItem.subtitle!,
                       textAlign: TextAlign.start,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         color: theme.colorScheme.outline,
                       ),
                       maxLines: 2,
@@ -145,7 +145,7 @@ class VideoCardHLater extends StatelessWidget {
                       videoItem.owner!.name!,
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         height: 1,
                         color: theme.colorScheme.outline,
                         overflow: TextOverflow.clip,

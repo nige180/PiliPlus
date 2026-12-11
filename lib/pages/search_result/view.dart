@@ -122,7 +122,7 @@ class _SearchResultPageState extends State<SearchResultPage>
               isScrollable: true,
               indicatorWeight: 0,
               indicatorPadding: const EdgeInsets.symmetric(
-                horizontal: 3,
+                horizontal: 4,
                 vertical: 8,
               ),
               indicator: BoxDecoration(
@@ -134,8 +134,8 @@ class _SearchResultPageState extends State<SearchResultPage>
               labelStyle:
                   TabBarTheme.of(
                     context,
-                  ).labelStyle?.copyWith(fontSize: 13) ??
-                  const TextStyle(fontSize: 13),
+                  ).labelStyle?.copyWith(fontSize: 14) ??
+                  const TextStyle(fontSize: 14),
               dividerColor: Colors.transparent,
               dividerHeight: 0,
               unselectedLabelColor: theme.colorScheme.outline,

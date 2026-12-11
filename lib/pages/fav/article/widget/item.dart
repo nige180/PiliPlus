@@ -33,7 +33,7 @@ class FavArticleItem extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: Style.safeSpace,
-                vertical: 5,
+                vertical: 4,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,7 +74,7 @@ class FavArticleItem extends StatelessWidget {
                           item.author!.name!,
                           maxLines: 1,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 14,
                             height: 1,
                             color: theme.colorScheme.outline,
                           ),
@@ -91,7 +91,7 @@ class FavArticleItem extends StatelessWidget {
                               '  ·  ${item.pubTime}',
                               maxLines: 1,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 14,
                                 height: 1,
                                 color: theme.colorScheme.outline,
                               ),

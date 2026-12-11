@@ -163,7 +163,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                             index - _controller.topCount,
                             theme.colorScheme.outline,
                           ),
-                          fontSize: 17,
+                          fontSize: 18,
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -175,7 +175,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                         maxLines: 1,
                         overflow: .ellipsis,
                         strutStyle: const StrutStyle(height: 1, leading: 0),
-                        style: const TextStyle(height: 1, fontSize: 15),
+                        style: const TextStyle(height: 1, fontSize: 16),
                       ),
                     ),
                     if (item.icon?.isNotEmpty == true) ...[

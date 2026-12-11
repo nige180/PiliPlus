@@ -183,10 +183,10 @@ class MineController extends GetxController with AccountMixin {
             color: theme.colorScheme.secondaryContainer,
             child: Padding(
               padding: EdgeInsets.only(
-                top: 15,
+                top: 16,
                 left: 20,
                 right: 20,
-                bottom: MediaQuery.viewPaddingOf(context).bottom + 15,
+                bottom: MediaQuery.viewPaddingOf(context).bottom + 16,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -257,10 +257,10 @@ class MineController extends GetxController with AccountMixin {
             color: theme.colorScheme.secondaryContainer,
             child: Padding(
               padding: EdgeInsets.only(
-                top: 15,
+                top: 16,
                 left: 20,
                 right: 20,
-                bottom: MediaQuery.viewPaddingOf(context).bottom + 15,
+                bottom: MediaQuery.viewPaddingOf(context).bottom + 16,
               ),
               child: Row(
                 children: [

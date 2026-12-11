@@ -151,7 +151,7 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
                 '$batteryLevel%',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 14,
                 ),
               );
             },
@@ -163,7 +163,7 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
             now.value,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13,
+              fontSize: 14,
             ),
           ),
         ),
@@ -326,8 +326,8 @@ class HeaderControlState extends State<HeaderControl>
   late final PlPlayerController plPlayerController = widget.controller;
   late final VideoDetailController videoDetailCtr = widget.videoDetailCtr;
   late final PlayUrlModel videoInfo = videoDetailCtr.data;
-  static const TextStyle subTitleStyle = TextStyle(fontSize: 12);
-  static const TextStyle titleStyle = TextStyle(fontSize: 14);
+  static const TextStyle subTitleStyle = TextStyle(fontSize: 13);
+  static const TextStyle titleStyle = TextStyle(fontSize: 15);
 
   String get heroTag => widget.heroTag;
   late final UgcIntroController ugcIntroController;
@@ -371,7 +371,7 @@ class HeaderControlState extends State<HeaderControl>
             color: theme.colorScheme.surface,
             borderRadius: const BorderRadius.all(Radius.circular(12)),
             child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(vertical: 16),
               children: [
                 ListTile(
                   dense: true,
@@ -1135,7 +1135,7 @@ class HeaderControlState extends State<HeaderControl>
           title: Row(
             children: [
               const Expanded(child: Text('保存字幕')),
-              const Text('格式: ', style: TextStyle(fontSize: 14)),
+              const Text('格式: ', style: TextStyle(fontSize: 15)),
               Builder(
                 builder: (context) => PopupMenuButton<SubtitleFormat>(
                   tooltip: '',
@@ -1156,7 +1156,7 @@ class HeaderControlState extends State<HeaderControl>
                   child: Padding(
                     padding: const .symmetric(horizontal: 2, vertical: 5),
                     child: Text.rich(
-                      style: .new(fontSize: 14, color: secondary),
+                      style: .new(fontSize: 15, color: secondary),
                       TextSpan(
                         children: [
                           TextSpan(text: format.label),
@@ -1315,7 +1315,7 @@ class HeaderControlState extends State<HeaderControl>
             color: theme.colorScheme.surface,
             borderRadius: const BorderRadius.all(Radius.circular(12)),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: SliderTheme(
                 data: sliderTheme,
                 child: ListView(
@@ -1484,7 +1484,7 @@ class HeaderControlState extends State<HeaderControl>
           children: [
             Container(
               height: 45,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
@@ -1538,11 +1538,11 @@ class HeaderControlState extends State<HeaderControl>
         final extra = item.content.extra! as VideoDanmaku;
         return ListTile(
           dense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           onLongPress: () => Utils.copyText(item.content.text),
           title: Text(
             item.content.text,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 15),
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1572,7 +1572,7 @@ class HeaderControlState extends State<HeaderControl>
                         child: Text(
                           extra.like.toString(),
                           style: const TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 11,
                             letterSpacing: 0,
                             // fontWeight: FontWeight.bold,
                           ),
@@ -1628,7 +1628,7 @@ class HeaderControlState extends State<HeaderControl>
         key: titleKey,
         padding: isPortrait
             ? EdgeInsets.zero
-            : const EdgeInsets.only(right: 10),
+            : const EdgeInsets.only(right: 12),
         child: Obx(
           () {
             final videoDetail = introController.videoDetail.value;
@@ -1648,8 +1648,8 @@ class HeaderControlState extends State<HeaderControl>
               title,
               spacing: 30,
               velocity: 30,
-              strutStyle: const StrutStyle(fontSize: 16, leading: 0),
-              style: const TextStyle(color: Colors.white, fontSize: 16),
+              strutStyle: const StrutStyle(fontSize: 17, leading: 0),
+              style: const TextStyle(color: Colors.white, fontSize: 17),
               provider: effectiveProvider,
             );
           },
@@ -1666,7 +1666,7 @@ class HeaderControlState extends State<HeaderControl>
                 '${introController.total.value}人正在看',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 11,
+                  fontSize: 12,
                 ),
               ),
             ),

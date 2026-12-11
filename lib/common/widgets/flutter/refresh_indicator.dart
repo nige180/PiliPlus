@@ -573,7 +573,7 @@ class RefreshIndicatorState extends State<RefreshIndicator>
   // late final _refreshKey = GlobalKey();
   // Widget _m3eRefreshProgressIndicator(bool showIndeterminateIndicator) {
   //   const indicatorMargin = EdgeInsets.all(4);
-  //   const indicatorPadding = EdgeInsets.all(6);
+  //   const indicatorPadding = EdgeInsets.all(8);
   //   const indicatorSize = 41.0;
 
   //   final progress = _value.value;

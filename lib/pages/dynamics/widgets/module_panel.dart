@@ -130,9 +130,9 @@ Widget module(
           child: Padding(
             padding: const EdgeInsets.only(
               left: 12,
-              top: 10,
+              top: 12,
               right: 12,
-              bottom: 10,
+              bottom: 12,
             ),
             child: Row(
               spacing: 10,
@@ -196,9 +196,9 @@ Widget module(
           child: Padding(
             padding: const EdgeInsets.only(
               left: 12,
-              top: 10,
+              top: 12,
               right: 12,
-              bottom: 10,
+              bottom: 12,
             ),
             child: Row(
               spacing: 10,

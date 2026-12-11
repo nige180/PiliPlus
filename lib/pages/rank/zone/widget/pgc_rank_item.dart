@@ -30,7 +30,7 @@ class PgcRankItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +63,7 @@ class PgcRankItem extends StatelessWidget {
                         item.newEp!.indexShow!,
                         maxLines: 1,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 13,
                           height: 1,
                           color: Theme.of(context).colorScheme.outline,
                           overflow: TextOverflow.clip,

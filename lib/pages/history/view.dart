@@ -69,7 +69,7 @@ class _HistoryPageState extends State<HistoryPage>
         slivers: [
           SliverPadding(
             padding: EdgeInsets.only(
-              top: 7,
+              top: 8,
               bottom: padding.bottom + 100,
             ),
             sliver: Obx(
@@ -241,7 +241,7 @@ class _HistoryPageState extends State<HistoryPage>
         child: Container(
           height: 38,
           color: theme.secondaryContainer.withValues(alpha: 0.8),
-          padding: const EdgeInsets.only(left: 16, right: 6),
+          padding: const EdgeInsets.only(left: 16, right: 8),
           child: Row(
             children: [
               Expanded(
@@ -271,8 +271,8 @@ class _HistoryPageState extends State<HistoryPage>
                 onTap: () => _historyController.baseCtr.onPauseHistory(context),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    vertical: 6,
-                    horizontal: 10,
+                    vertical: 8,
+                    horizontal: 12,
                   ),
                   child: Text(
                     '点击开启',

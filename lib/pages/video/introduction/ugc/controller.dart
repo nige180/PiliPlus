@@ -347,7 +347,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             dense: true,
             title: const Text(
               '复制链接',
-              style: TextStyle(fontSize: 14),
+              style: TextStyle(fontSize: 15),
             ),
             onTap: () {
               Get.back();
@@ -368,7 +368,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             dense: true,
             title: const Text(
               '其它app打开',
-              style: TextStyle(fontSize: 14),
+              style: TextStyle(fontSize: 15),
             ),
             onTap: () {
               Get.back();
@@ -380,7 +380,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               dense: true,
               title: const Text(
                 '分享视频',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 15),
               ),
               onTap: () {
                 Get.back();
@@ -396,7 +396,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               dense: true,
               title: const Text(
                 '分享至动态',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 15),
               ),
               onTap: () {
                 Get.back();
@@ -424,7 +424,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               dense: true,
               title: const Text(
                 '分享至消息',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 15),
               ),
               onTap: () {
                 Get.back();

@@ -449,7 +449,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       slivers: [
         SliverPadding(
           padding: EdgeInsets.only(
-            top: 7,
+            top: 8,
             bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
           ),
           sliver: child,
@@ -616,7 +616,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                               child: Text(
                                 (index + 1).toString(),
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: colorScheme.onSecondaryContainer,
                                 ),
                               ),
@@ -669,7 +669,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                             DateFormatUtils.format(pubdate),
                             maxLines: 1,
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 13,
                               height: 1,
                               color: colorScheme.outline,
                               overflow: .clip,
@@ -776,7 +776,7 @@ class _EpisodePanelState extends State<EpisodePanel>
         if (!_isSidePanel)
           Text(
             _type.title,
-            style: const TextStyle(fontSize: 16),
+            style: const TextStyle(fontSize: 17),
           ),
         if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
         iconButton(

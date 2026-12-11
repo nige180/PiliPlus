@@ -76,7 +76,7 @@ class PgcCardVPgcIndex extends StatelessWidget {
     final theme = Theme.of(context);
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 5, 0, 3),
+        padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

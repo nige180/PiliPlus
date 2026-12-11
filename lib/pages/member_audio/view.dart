@@ -77,15 +77,15 @@ class _MemberAudioState extends State<MemberAudio>
                   SliverFloatingHeaderWidget(
                     backgroundColor: colorScheme.surface,
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 2.5, 8, 2.5),
+                      padding: const EdgeInsets.fromLTRB(16, 2, 8, 2),
                       child: Row(
                         children: [
                           Text(
                             '共${_controller.totalSize ?? 0}首',
-                            style: const TextStyle(fontSize: 13),
+                            style: const TextStyle(fontSize: 14),
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 6),
+                            padding: const EdgeInsets.only(left: 8),
                             child: TextButton.icon(
                               style: Style.buttonStyle,
                               onPressed: _controller.toViewPlayAll,
@@ -97,7 +97,7 @@ class _MemberAudioState extends State<MemberAudio>
                               label: Text(
                                 '播放全部',
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   color: colorScheme.secondary,
                                 ),
                               ),

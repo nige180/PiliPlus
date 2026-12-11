@@ -134,7 +134,7 @@ class SeasonInfoItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             spacing: 10,
@@ -190,7 +190,7 @@ class SeasonInfoItem extends StatelessWidget {
                         Text(
                           seasonInfo.uname,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             height: 1.6,
                             color: colorScheme.outline,
                           ),

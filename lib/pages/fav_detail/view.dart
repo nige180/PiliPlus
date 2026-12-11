@@ -147,7 +147,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                   () {
                     return Text(
                       '已选: ${controller.checkedCount}',
-                      style: const TextStyle(fontSize: 15),
+                      style: const TextStyle(fontSize: 16),
                     );
                   },
                 ),
@@ -357,16 +357,16 @@ class _FavDetailPageState extends State<FavDetailPage>
   Widget _flexibleSpace(ThemeData theme) {
     final style = TextStyle(
       height: 1,
-      fontSize: 12.5,
+      fontSize: 13,
       color: theme.colorScheme.outline,
     );
     return FlexibleSpaceBar(
       background: Padding(
         padding: EdgeInsets.only(
-          top: kToolbarHeight + padding.top + 10,
+          top: kToolbarHeight + padding.top + 12,
           left: 12 + padding.left,
           right: 12,
-          bottom: 7,
+          bottom: 8,
         ),
         child: SizedBox(
           height: 110,
@@ -491,7 +491,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                         controller.isEnd ? '没有更多了' : '加载中...',
                         style: TextStyle(
                           color: theme.colorScheme.outline,
-                          fontSize: 13,
+                          fontSize: 14,
                         ),
                       ),
                     );

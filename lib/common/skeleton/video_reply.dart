@@ -36,7 +36,7 @@ class VideoReplySkeleton extends StatelessWidget {
                 Container(
                   width: 180,
                   height: 14,
-                  margin: const EdgeInsets.only(bottom: 10),
+                  margin: const EdgeInsets.only(bottom: 12),
                   color: bgColor,
                 ),
                 Row(

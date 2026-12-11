@@ -496,7 +496,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
   TextStyle get subTitleStyle => TextStyle(
     height: 1.5,
     fontSize:
-        16 * (isFullScreen.value ? subtitleFontScaleFS : subtitleFontScale),
+        17 * (isFullScreen.value ? subtitleFontScaleFS : subtitleFontScale),
     letterSpacing: 0.1,
     wordSpacing: 0.1,
     color: Colors.white,
@@ -1831,7 +1831,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
                         ),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.all(5),
+                        padding: const EdgeInsets.all(4),
                         child: RawImage(image: image),
                       ),
                     ),

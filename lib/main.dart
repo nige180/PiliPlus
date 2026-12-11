@@ -31,6 +31,7 @@ import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/utils/typography.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:catcher_2/catcher_2.dart';
@@ -349,6 +350,13 @@ class MyApp extends StatelessWidget {
         child: child!,
       );
     }
+    child = DefaultTextStyle.merge(
+      style: const TextStyle(
+        height: AppTypography.heightBodyTight,
+        letterSpacing: AppTypography.tracking,
+      ),
+      child: child!,
+    );
     if (PlatformUtils.isDesktop) {
       return BackDetector(
         onBack: _onBack,

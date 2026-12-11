@@ -101,7 +101,7 @@ class _MemberShopState extends State<MemberShop>
               sliver,
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 25),
+                  padding: const EdgeInsets.only(top: 24),
                   child: Center(
                     child: FilledButton.tonal(
                       onPressed: () {

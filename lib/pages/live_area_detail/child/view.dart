@@ -130,7 +130,7 @@ class _LiveAreaChildPageState extends State<LiveAreaChildPage>
                         final isCurr = index == tagIndex;
                         return SearchText(
                           height: 1,
-                          fontSize: 14,
+                          fontSize: 15,
                           padding: const .symmetric(horizontal: 8, vertical: 5),
                           text: item.name!,
                           bgColor: isCurr

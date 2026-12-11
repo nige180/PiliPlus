@@ -1327,8 +1327,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         indicator: flag ? const BoxDecoration() : null,
         labelColor: flag ? colorScheme.onSurface : null,
         labelStyle:
-            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13) ??
-            const TextStyle(fontSize: 13),
+            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 14) ??
+            const TextStyle(fontSize: 14),
         onTap: (value) {
           void animToTop() {
             if (onTap != null) {
@@ -1406,7 +1406,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 child: Text(
                   '发弹幕',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -1575,8 +1575,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                                     .secondaryContainer
                                     .withValues(alpha: 0.8),
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 15,
-                                  vertical: 10,
+                                  horizontal: 16,
+                                  vertical: 12,
                                 ),
                                 visualDensity: VisualDensity.compact,
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -1618,7 +1618,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       key: const PageStorageKey(CommonIntroController),
       slivers: [
         SliverPadding(
-          padding: EdgeInsets.only(top: 7, bottom: padding.bottom + 100),
+          padding: EdgeInsets.only(top: 8, bottom: padding.bottom + 100),
           sliver: LocalIntroPanel(
             key: videoRelatedKey,
             heroTag: heroTag,
@@ -1783,7 +1783,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           if (videoDetail.hasParts)
             if (videoDetail.ugcSeason != null)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: PagePanel(
                   showList: false,
                   showEpisodes: showEpisodes,

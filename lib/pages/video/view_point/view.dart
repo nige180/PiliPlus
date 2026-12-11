@@ -84,8 +84,8 @@ class _ViewPointsPageState extends State<ViewPointsPage>
         child: Row(
           children: [
             const SizedBox(width: 16),
-            const Expanded(child: Text('分段信息', style: TextStyle(fontSize: 16))),
-            const Text('分段进度条 ', style: TextStyle(fontSize: 16)),
+            const Expanded(child: Text('分段信息', style: TextStyle(fontSize: 17))),
+            const Text('分段进度条 ', style: TextStyle(fontSize: 17)),
             Obx(
               () => Transform.scale(
                 alignment: .centerLeft,
@@ -119,7 +119,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
       slivers: [
         SliverPadding(
           padding: EdgeInsets.only(
-            top: 7,
+            top: 8,
             bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
           ),
           sliver: SliverFixedExtentList.builder(

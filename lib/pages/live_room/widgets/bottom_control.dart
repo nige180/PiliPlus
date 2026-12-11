@@ -20,8 +20,8 @@ class BottomControl extends StatefulWidget {
     required this.plPlayerController,
     required this.liveRoomCtr,
     required this.onRefresh,
-    this.subTitleStyle = const TextStyle(fontSize: 12),
-    this.titleStyle = const TextStyle(fontSize: 14),
+    this.subTitleStyle = const TextStyle(fontSize: 13),
+    this.titleStyle = const TextStyle(fontSize: 15),
   });
 
   final PlPlayerController plPlayerController;
@@ -137,7 +137,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                       .map(
                         (boxFit) => PopupMenuItem<VideoFitType>(
                           height: 35,
-                          padding: const EdgeInsets.only(left: 30),
+                          padding: const EdgeInsets.only(left: 32),
                           value: boxFit,
                           onTap: () =>
                               plPlayerController.toggleVideoFit(boxFit),
@@ -145,7 +145,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                             boxFit.desc,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13,
+                              fontSize: 14,
                             ),
                           ),
                         ),
@@ -153,10 +153,10 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                       .toList();
                 },
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
                     plPlayerController.videoFit.value.desc,
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: const TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
               ),
@@ -178,13 +178,13 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                         .map(
                           (e) => PopupMenuItem<LiveQuality>(
                             height: 35,
-                            padding: const EdgeInsets.only(left: 30),
+                            padding: const EdgeInsets.only(left: 32),
                             value: e,
                             child: Text(
                               e.desc,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -192,10 +192,10 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                         .toList();
                   },
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Text(
                       quality.desc,
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                     ),
                   ),
                 );

@@ -86,7 +86,7 @@ class SpaceOpusItemGrpc extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 8,
-                  vertical: 10,
+                  vertical: 12,
                 ),
                 child: Text(
                   extend!.origDesc.map((e) => e.text).join(),

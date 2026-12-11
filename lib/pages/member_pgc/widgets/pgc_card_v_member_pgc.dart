@@ -39,7 +39,7 @@ class PgcCardVMemberPgc extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 5, 0, 3),
+              padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
               child: Text(
                 item.title,
                 textAlign: TextAlign.start,

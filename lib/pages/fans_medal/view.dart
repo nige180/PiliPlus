@@ -16,7 +16,7 @@ import 'package:material_ui/material_ui.dart';
 
 const _kMedalAlign = Alignment(-0.7, 0);
 const _kBtnBorderRadius = BorderRadius.all(.circular(4));
-const _kBtnPadding = EdgeInsets.symmetric(horizontal: 3, vertical: 2);
+const _kBtnPadding = EdgeInsets.symmetric(horizontal: 4, vertical: 2);
 
 class FansMedalPage extends StatefulWidget {
   const FansMedalPage({super.key});
@@ -111,7 +111,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
       medal: item.uinfoMedal,
       padding: const .symmetric(horizontal: 6, vertical: 4),
     );
-    const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: 12);
+    const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: 13);
     final child = Padding(
       padding: const .symmetric(horizontal: 12),
       child: Row(
@@ -133,7 +133,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                   item.anchorInfo.nickName,
                   maxLines: 1,
                   overflow: .ellipsis,
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: 14),
                 ),
               ),
             ),
@@ -142,14 +142,14 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             flex: 3,
             child: Text(
               '${medal.intimacy}/${NumUtils.numFormat(medal.nextIntimacy)}',
-              style: TextStyle(fontSize: 13, color: colorScheme.outline),
+              style: TextStyle(fontSize: 14, color: colorScheme.outline),
             ),
           ),
           Expanded(
             flex: 3,
             child: Text(
               '${medal.todayFeed}/${NumUtils.numFormat(medal.dayLimit)}',
-              style: TextStyle(fontSize: 13, color: colorScheme.outline),
+              style: TextStyle(fontSize: 14, color: colorScheme.outline),
             ),
           ),
           Expanded(
@@ -172,7 +172,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                           '取消佩戴',
                           style: TextStyle(
                             height: 1,
-                            fontSize: 12,
+                            fontSize: 13,
                             color: BiliColors.linkBlue,
                           ),
                           strutStyle: strutStyle,
@@ -201,7 +201,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                             '佩戴',
                             style: TextStyle(
                               height: 1,
-                              fontSize: 12,
+                              fontSize: 13,
                               color: BiliColors.linkPurple,
                             ),
                             strutStyle: strutStyle,
@@ -225,7 +225,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                             '删除',
                             style: TextStyle(
                               height: 1,
-                              fontSize: 12,
+                              fontSize: 13,
                               color: BiliColors.linkOrange,
                             ),
                             strutStyle: strutStyle,
@@ -251,7 +251,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
 
   Widget _header() {
     return DefaultTextStyle(
-      style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+      style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
       child: const Padding(
         padding: .fromLTRB(12, 0, 12, 10),
         child: Row(
@@ -277,7 +277,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
         final descStyle = TextStyle(
-          fontSize: 13,
+          fontSize: 14,
           color: colorScheme.onSurfaceVariant,
         );
         final color = checked ? colorScheme.primary : colorScheme.outline;

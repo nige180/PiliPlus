@@ -35,7 +35,7 @@ class MemberFavItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +60,7 @@ class MemberFavItem extends StatelessWidget {
                     Text(
                       '${item.count}个内容 · ${item.isPublic == 1 ? '私密' : '公开'}',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         color: Theme.of(context).colorScheme.outline,
                       ),
                     ),

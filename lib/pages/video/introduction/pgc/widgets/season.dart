@@ -86,12 +86,12 @@ class SeasonPanel extends StatelessWidget {
                       overflow: .ellipsis,
                       style: TextStyle(
                         height: 1,
-                        fontSize: 13,
+                        fontSize: 14,
                         color: isCurr
                             ? colorScheme.primary
                             : colorScheme.onSurface,
                       ),
-                      strutStyle: const .new(height: 1, fontSize: 13),
+                      strutStyle: const .new(height: 1, fontSize: 14),
                     ),
                   ),
                 ),

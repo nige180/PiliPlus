@@ -2,6 +2,7 @@ import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/font_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/utils/typography.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoThemeData;
 import 'package:flutter/foundation.dart' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
@@ -35,27 +36,11 @@ abstract final class ThemeUtils {
     final fontWeight = Pref.appFontWeight;
     final fontFamily = FontUtils.fontFamily;
 
-    TextTheme? textTheme;
-    if (fontWeight != .normal) {
-      final textStyle = TextStyle(fontWeight: fontWeight);
-      textTheme = TextTheme(
-        displayLarge: textStyle,
-        displayMedium: textStyle,
-        displaySmall: textStyle,
-        headlineLarge: textStyle,
-        headlineMedium: textStyle,
-        headlineSmall: textStyle,
-        titleLarge: textStyle,
-        titleMedium: textStyle,
-        titleSmall: textStyle,
-        bodyLarge: textStyle,
-        bodyMedium: textStyle,
-        bodySmall: textStyle,
-        labelLarge: textStyle,
-        labelMedium: textStyle,
-        labelSmall: textStyle,
-      );
-    }
+    final textTheme = AppTypography.textTheme(
+      colorScheme: colorScheme,
+      fontFamily: fontFamily,
+      globalWeight: fontWeight,
+    );
 
     final theme = ThemeData(
       useMaterial3: true,
@@ -69,8 +54,12 @@ abstract final class ThemeUtils {
         scrolledUnderElevation: 0,
         backgroundColor: colorScheme.surface,
         titleTextStyle: TextStyle(
-          fontSize: 16,
-          fontWeight: fontWeight,
+          fontSize: AppTypography.sizeTitle,
+          height: AppTypography.heightTitle,
+          letterSpacing: AppTypography.tracking,
+          fontWeight: fontWeight == FontWeight.w400
+              ? FontWeight.w600
+              : fontWeight,
           fontFamily: fontFamily,
           color: colorScheme.onSurface,
         ),
@@ -108,8 +97,12 @@ abstract final class ThemeUtils {
           : const ProgressIndicatorThemeData(year2023: false),
       dialogTheme: DialogThemeData(
         titleTextStyle: TextStyle(
-          fontSize: 18,
-          fontWeight: fontWeight,
+          fontSize: 22,
+          height: AppTypography.heightTitle,
+          letterSpacing: AppTypography.tracking,
+          fontWeight: fontWeight == FontWeight.w400
+              ? FontWeight.w600
+              : fontWeight,
           fontFamily: fontFamily,
           color: colorScheme.onSurface,
         ),
@@ -127,6 +120,8 @@ abstract final class ThemeUtils {
       tooltipTheme: TooltipThemeData(
         textStyle: TextStyle(
           fontSize: 14,
+          height: AppTypography.heightCaption,
+          letterSpacing: AppTypography.tracking,
           color: Colors.white,
           fontFamily: fontFamily,
           fontWeight: fontWeight,

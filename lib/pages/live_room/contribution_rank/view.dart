@@ -230,7 +230,7 @@ class _Item extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: ColourUtils.index2Color(index, colorScheme.outline),
-                    fontSize: 16,
+                    fontSize: 17,
                     fontStyle: FontStyle.italic,
                   ),
                 ),

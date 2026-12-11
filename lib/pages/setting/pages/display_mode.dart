@@ -70,7 +70,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
           Padding(
             padding:
                 MediaQuery.viewPaddingOf(context).copyWith(top: 0, bottom: 0) +
-                const EdgeInsets.only(left: 25, top: 10, bottom: 5),
+                const EdgeInsets.only(left: 24, top: 12, bottom: 4),
             child: Text(
               '没有生效？重启app试试',
               style: TextStyle(color: Theme.of(context).colorScheme.outline),

@@ -106,7 +106,7 @@ class WrapRadioOptionsGroup<T> extends StatelessWidget {
       children: [
         if (groupTitle.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(left: 22),
+            padding: const EdgeInsets.only(left: 24),
             child: Text(
               groupTitle,
               style: TextStyle(color: Theme.of(context).colorScheme.outline),
@@ -119,7 +119,7 @@ class WrapRadioOptionsGroup<T> extends StatelessWidget {
               return RadioWidget<T>(
                 value: entry.key,
                 title: entry.value,
-                padding: itemPadding ?? const EdgeInsets.only(right: 10),
+                padding: itemPadding ?? const EdgeInsets.only(right: 12),
               );
             }).toList(),
           ),

@@ -58,9 +58,9 @@ class _PgcReviewPageState extends State<PgcReviewPage>
             indicatorWeight: 0,
             overlayColor: const WidgetStatePropertyAll(Colors.transparent),
             splashFactory: NoSplash.splashFactory,
-            padding: const EdgeInsets.only(left: 6),
+            padding: const EdgeInsets.only(left: 8),
             indicatorPadding: const EdgeInsets.symmetric(
-              horizontal: 3,
+              horizontal: 4,
               vertical: 8,
             ),
             indicator: BoxDecoration(
@@ -73,8 +73,8 @@ class _PgcReviewPageState extends State<PgcReviewPage>
             labelStyle:
                 TabBarTheme.of(
                   context,
-                ).labelStyle?.copyWith(fontSize: 13) ??
-                const TextStyle(fontSize: 13),
+                ).labelStyle?.copyWith(fontSize: 14) ??
+                const TextStyle(fontSize: 14),
             dividerColor: Colors.transparent,
             tabs: PgcReviewType.values.map((e) => Tab(text: e.label)).toList(),
             onTap: (index) {
@@ -120,7 +120,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               children: [
                 DialogOption(
-                  child: const Text('写短评', style: TextStyle(fontSize: 14)),
+                  child: const Text('写短评', style: TextStyle(fontSize: 15)),
                   onPressed: () {
                     Get.back();
                     showModalBottomSheet(
@@ -137,7 +137,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
                   },
                 ),
                 DialogOption(
-                  child: const Text('写长评', style: TextStyle(fontSize: 14)),
+                  child: const Text('写长评', style: TextStyle(fontSize: 15)),
                   onPressed: () => Get
                     ..back()
                     ..toNamed(

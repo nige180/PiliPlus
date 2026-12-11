@@ -298,7 +298,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.back();
             Utils.copyText(downloadPath);
           },
-          child: const Text('复制', style: TextStyle(fontSize: 14)),
+          child: const Text('复制', style: TextStyle(fontSize: 15)),
         ),
         DialogOption(
           onPressed: () {
@@ -310,7 +310,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.find<DownloadService>().initDownloadList();
             GStorage.setting.delete(SettingBoxKey.downloadPath);
           },
-          child: const Text('重置', style: TextStyle(fontSize: 14)),
+          child: const Text('重置', style: TextStyle(fontSize: 15)),
         ),
         DialogOption(
           onPressed: () async {
@@ -326,7 +326,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.find<DownloadService>().initDownloadList();
             GStorage.setting.put(SettingBoxKey.downloadPath, path);
           },
-          child: const Text('设置新路径', style: TextStyle(fontSize: 14)),
+          child: const Text('设置新路径', style: TextStyle(fontSize: 15)),
         ),
       ],
     ),
@@ -421,7 +421,7 @@ Future<void> _showFavDialog(BuildContext context) async {
         builder: (context) => AlertDialog(
           clipBehavior: Clip.hardEdge,
           title: const Text('选择默认收藏夹'),
-          contentPadding: const EdgeInsets.only(top: 5, bottom: 18),
+          contentPadding: const EdgeInsets.only(top: 4, bottom: 20),
           content: SingleChildScrollView(
             child: RadioGroup(
               onChanged: (value) {

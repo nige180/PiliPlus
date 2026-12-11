@@ -157,7 +157,7 @@ class LiveCardVApp extends StatelessWidget {
   Widget liveContent(ThemeData theme) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(5, 8, 5, 4),
+        padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -188,7 +188,7 @@ class LiveCardVApp extends StatelessWidget {
   Widget videoStat() {
     return Container(
       height: 50,
-      padding: const EdgeInsets.only(top: 26, left: 10, right: 10),
+      padding: const EdgeInsets.only(top: 24, left: 12, right: 12),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -202,12 +202,12 @@ class LiveCardVApp extends StatelessWidget {
         children: [
           Text(
             item.areaName.toString(),
-            style: const TextStyle(fontSize: 11, color: Colors.white),
+            style: const TextStyle(fontSize: 12, color: Colors.white),
           ),
           if (item.watchedShow?.textLarge case final textLarge?)
             Text(
               textLarge,
-              style: const TextStyle(fontSize: 11, color: Colors.white),
+              style: const TextStyle(fontSize: 12, color: Colors.white),
             ),
         ],
       ),

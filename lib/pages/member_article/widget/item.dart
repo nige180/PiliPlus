@@ -34,7 +34,7 @@ class MemberArticleItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +77,7 @@ class MemberArticleItem extends StatelessWidget {
                     Text(
                       '${item.publishTimeText}',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         height: 1,
                         color: outline,
                       ),

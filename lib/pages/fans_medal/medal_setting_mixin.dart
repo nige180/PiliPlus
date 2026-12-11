@@ -33,7 +33,7 @@ mixin MedalSettingMixin<T extends StatefulWidget> on State<T> {
               controlAffinity: .trailing,
               title: const Text(
                 '个人空间公开显示佩戴的粉丝勋章',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 15),
               ),
               value: !config.closeSpaceMedal,
               onChanged: (value) =>
@@ -44,7 +44,7 @@ mixin MedalSettingMixin<T extends StatefulWidget> on State<T> {
               controlAffinity: .trailing,
               title: const Text(
                 '勋章墙公开显示所有的粉丝勋章',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 15),
               ),
               subtitle: const Text('关闭后，勋章墙仅显示佩戴中的勋章'),
               value: !config.closeSpaceMedal && !config.onlyShowWearing,

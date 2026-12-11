@@ -134,14 +134,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
       Loading() => m3eLoading,
       Success(:final response) => ListView(
         padding: EdgeInsets.only(
-          bottom: MediaQuery.viewPaddingOf(context).bottom + 25,
+          bottom: MediaQuery.viewPaddingOf(context).bottom + 24,
         ),
         children: [
           divider1,
           _item(
             title: '头像',
             widget: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
+              padding: const EdgeInsets.symmetric(vertical: 4),
               child: NetworkImgLayer(
                 width: 55,
                 height: 55,
@@ -261,10 +261,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
       dense: true,
       enabled: current != sex,
       title: Padding(
-        padding: const EdgeInsets.only(left: 10),
+        padding: const EdgeInsets.only(left: 12),
         child: Text(
           text,
-          style: const TextStyle(fontSize: 14),
+          style: const TextStyle(fontSize: 15),
         ),
       ),
       trailing: current == sex ? const Icon(size: 22, Icons.check) : null,
@@ -293,7 +293,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             minLines: lines,
             maxLines: lines,
             autofocus: true,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 15),
             textInputAction: type == ProfileType.sign
                 ? TextInputAction.newline
                 : null,
@@ -305,7 +305,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             decoration: InputDecoration(
               hintText: text,
               hintStyle: TextStyle(
-                fontSize: 14,
+                fontSize: 15,
                 color: theme.colorScheme.outline,
               ),
             ),
@@ -429,7 +429,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       leading: Text(
         title,
         style: const TextStyle(
-          fontSize: 14,
+          fontSize: 15,
           fontWeight: FontWeight.normal,
         ),
       ),
@@ -443,7 +443,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   fontWeight: FontWeight.normal,
                   color: theme.colorScheme.outline,
                 ),

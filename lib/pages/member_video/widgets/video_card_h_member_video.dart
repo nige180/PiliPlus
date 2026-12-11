@@ -76,7 +76,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: Style.safeSpace,
-                vertical: 5,
+                vertical: 4,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,7 +107,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
                                       '上次观看',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 15,
+                                        fontSize: 16,
                                         letterSpacing: 5,
                                       ),
                                     ),
@@ -237,7 +237,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
                 : videoItem.publishTimeText ?? '',
             maxLines: 1,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               height: 1,
               color: theme.colorScheme.outline,
               overflow: TextOverflow.clip,

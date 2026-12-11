@@ -167,7 +167,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
             color: theme.colorScheme.surface,
             borderRadius: const BorderRadius.all(Radius.circular(12)),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: SliderTheme(
                 data: sliderTheme,
                 child: ListView(
@@ -176,7 +176,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     const SizedBox(
                       height: 45,
                       child: Center(
-                        child: Text('弹幕设置', style: TextStyle(fontSize: 14)),
+                        child: Text('弹幕设置', style: TextStyle(fontSize: 15)),
                       ),
                     ),
                     const SizedBox(height: 10),

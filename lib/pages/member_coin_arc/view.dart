@@ -57,7 +57,7 @@ class _MemberCoinArcPageState extends State<MemberCoinArcPage> {
           slivers: [
             SliverPadding(
               padding: EdgeInsets.only(
-                top: 7,
+                top: 8,
                 left: Style.safeSpace + padding.left,
                 right: Style.safeSpace + padding.right,
                 bottom: padding.bottom + 100,

@@ -69,7 +69,7 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
                     for (final e in ArchiveFilterType.values)
                       Obx(
                         () => SearchText(
-                          fontSize: 13,
+                          fontSize: 14,
                           text: e.desc,
                           bgColor: Colors.transparent,
                           textColor: controller.selectedType.value == e

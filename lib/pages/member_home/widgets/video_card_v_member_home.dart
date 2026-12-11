@@ -148,7 +148,7 @@ class VideoCardVMemberHome extends StatelessWidget {
   Widget content(BuildContext context) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
+        padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
         child: Text(
           '${videoItem.title}\n',
           maxLines: 2,

@@ -17,7 +17,7 @@ class MemberComicItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     late final style = TextStyle(
-      fontSize: 13,
+      fontSize: 14,
       color: theme.colorScheme.onSurfaceVariant,
     );
     return Material(
@@ -36,7 +36,7 @@ class MemberComicItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

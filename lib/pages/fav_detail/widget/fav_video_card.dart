@@ -94,7 +94,7 @@ class FavVideoCardH extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,7 +179,7 @@ class FavVideoCardH extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: colorScheme.outline,
                   ),
                 ),
@@ -190,7 +190,7 @@ class FavVideoCardH extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   height: 1,
-                  fontSize: 12,
+                  fontSize: 13,
                   color: colorScheme.outline,
                 ),
               ),

@@ -70,7 +70,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: Style.safeSpace,
-                vertical: 5,
+                vertical: 4,
               ),
               child: Row(
                 spacing: 10,
@@ -146,7 +146,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 13,
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),
                                 ),
@@ -156,7 +156,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -169,7 +169,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                               ownerName,
                               maxLines: 1,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 13,
                                 height: 1,
                                 color: outline,
                               ),

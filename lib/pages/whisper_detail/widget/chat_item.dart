@@ -144,7 +144,7 @@ class ChatItem extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 18),
+          padding: const EdgeInsets.only(top: 8, bottom: 20),
           child: Text(
             DateFormatUtils.chatFormat(item.timestamp.toInt()),
             textAlign: TextAlign.center,
@@ -234,7 +234,7 @@ class ChatItem extends StatelessWidget {
                 letterSpacing: 0.6,
                 height: 1.5,
                 color: textColor.withValues(alpha: 0.6),
-                fontSize: 12,
+                fontSize: 13,
               ),
             ),
           ],
@@ -288,7 +288,7 @@ class ChatItem extends StatelessWidget {
                 letterSpacing: 0.6,
                 height: 1.5,
                 color: textColor.withValues(alpha: 0.6),
-                fontSize: 12,
+                fontSize: 13,
                 overflow: TextOverflow.ellipsis,
               ),
               maxLines: 2,
@@ -381,7 +381,7 @@ class ChatItem extends StatelessWidget {
                               letterSpacing: 0.6,
                               height: 1.5,
                               color: textColor.withValues(alpha: 0.6),
-                              fontSize: 12,
+                              fontSize: 13,
                             ),
                           ),
                           Text(
@@ -390,7 +390,7 @@ class ChatItem extends StatelessWidget {
                               letterSpacing: 0.6,
                               height: 1.5,
                               color: textColor.withValues(alpha: 0.6),
-                              fontSize: 12,
+                              fontSize: 13,
                             ),
                           ),
                         ],
@@ -612,7 +612,7 @@ class ChatItem extends StatelessWidget {
                 letterSpacing: 0.6,
                 height: 1.5,
                 color: textColor.withValues(alpha: 0.6),
-                fontSize: 12,
+                fontSize: 13,
               ),
             ),
           ],
@@ -646,7 +646,7 @@ class ChatItem extends StatelessWidget {
 
   Widget msgTypeTipMessage_18(ThemeData theme, content) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Text(
         jsonDecode(content['content']).map((e) => e['text']).join("\n"),
         textAlign: TextAlign.center,

@@ -177,7 +177,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
       borderRadius: BorderRadius.all(Radius.circular(12)),
     ),
     child: Padding(
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(12),
       child: Row(
         children: [
           if (_pic != null) ...[
@@ -201,7 +201,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                     '@$_uname',
                     style: TextStyle(
                       color: theme.colorScheme.primary,
-                      fontSize: 13,
+                      fontSize: 14,
                     ),
                   ),
                 Text(
@@ -233,7 +233,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
         '说点什么吧',
         style: TextStyle(
           height: 1.75,
-          fontSize: 15,
+          fontSize: 16,
           color: theme.colorScheme.outline,
         ),
       ),
@@ -274,7 +274,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
               style: TextButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
-                  vertical: 10,
+                  vertical: 12,
                 ),
                 visualDensity: VisualDensity.compact,
               ),
@@ -315,7 +315,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                 child: Text(
                   widget.rid != null ? '分享至动态' : '转发动态',
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -328,7 +328,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
-                      vertical: 10,
+                      vertical: 12,
                     ),
                     visualDensity: VisualDensity.compact,
                   ),

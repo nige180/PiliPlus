@@ -186,8 +186,8 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
                 unselectedLabelColor: colorScheme.onSurface,
                 labelStyle:
                     TabBarTheme.of(context).labelStyle
-                        ?.copyWith(fontSize: 13) ??
-                    const TextStyle(fontSize: 13),
+                        ?.copyWith(fontSize: 14) ??
+                    const TextStyle(fontSize: 14),
                 tabs: DynamicsTabType.values
                     .map((e) => Tab(text: e.label))
                     .toList(),

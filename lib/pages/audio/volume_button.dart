@@ -135,7 +135,7 @@ class _VolumeButtonState extends State<VolumeButton> {
                   children: [
                     Text(
                       '${(volume * 100).round()}',
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                     ),
                     Expanded(
                       child: VerticalSlider(

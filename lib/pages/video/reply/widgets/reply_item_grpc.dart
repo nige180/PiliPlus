@@ -101,7 +101,7 @@ Widget _replyItemLayout({
 }) {
   final colorScheme = ColorScheme.of(context);
   Widget child = Padding(
-    padding: const EdgeInsets.fromLTRB(12, 14, 8, 5),
+    padding: const EdgeInsets.fromLTRB(12, 16, 8, 4),
     child: content,
   );
 
@@ -226,7 +226,7 @@ Widget _replyHeaderLayout({
             child: Text(
               cardNumber,
               style: TextStyle(
-                fontSize: 8,
+                fontSize: 9,
                 fontFamily: Assets.digitalNum,
                 color: cardFanColor,
               ),
@@ -487,7 +487,7 @@ class ReplyItemGrpc extends StatelessWidget {
           primary: colorScheme.primary,
           style: TextStyle(
             height: 1.75,
-            fontSize: 14,
+            fontSize: 15,
             color: colorScheme.error,
           ),
         ),
@@ -583,7 +583,7 @@ class ReplyItemGrpc extends StatelessWidget {
         text: 'UP',
         size: .small,
         isStack: false,
-        fontSize: 9,
+        fontSize: 10,
       );
     } else if (GlobalData().showMedal && member.hasFansMedalLevel()) {
       trailing = MedalWidget(
@@ -603,7 +603,7 @@ class ReplyItemGrpc extends StatelessWidget {
           overflow: .ellipsis,
           style: TextStyle(
             color: isVip ? colorScheme.vipColor : colorScheme.outline,
-            fontSize: 13,
+            fontSize: 14,
           ),
         ),
         level: BiliUtils.levelPicture(
@@ -616,7 +616,7 @@ class ReplyItemGrpc extends StatelessWidget {
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
-        style: TextStyle(fontSize: 11, color: colorScheme.outline),
+        style: TextStyle(fontSize: 12, color: colorScheme.outline),
         TextSpan(
           text: replyLevel == 0
               ? DateFormatUtils.format(
@@ -662,7 +662,7 @@ class ReplyItemGrpc extends StatelessWidget {
       ),
       style: TextStyle(
         height: 1.75,
-        fontSize: 12,
+        fontSize: 13,
         color: colorScheme.onSurfaceVariant,
       ),
     );
@@ -675,7 +675,7 @@ class ReplyItemGrpc extends StatelessWidget {
   ) {
     return TextMore.rich(
       primary: colorScheme.primary,
-      style: const TextStyle(height: 1.75, fontSize: 14),
+      style: const TextStyle(height: 1.75, fontSize: 15),
       maxLines: replyLevel == 1 ? replyLengthLimit : null,
       TextSpan(
         children: [
@@ -687,7 +687,7 @@ class ReplyItemGrpc extends StatelessWidget {
                 size: .small,
                 isStack: false,
                 type: .line_primary,
-                fontSize: 9,
+                fontSize: 10,
                 textScaleFactor: 1,
               ),
             ),
@@ -776,7 +776,7 @@ class ReplyItemGrpc extends StatelessWidget {
 
   TextStyle _getActionStyle(ColorScheme colorScheme) => TextStyle(
     height: 1,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: .normal,
     color: colorScheme.outline,
   );
@@ -907,7 +907,7 @@ class ReplyItemGrpc extends StatelessWidget {
         child: TextEllipsis.rich(
           style: TextStyle(
             height: 1.6,
-            fontSize: 14,
+            fontSize: 15,
             color: colorScheme.onSurface.withValues(alpha: 0.85),
           ),
           overflow: TextOverflow.ellipsis,
@@ -933,7 +933,7 @@ class ReplyItemGrpc extends StatelessWidget {
                     text: 'UP',
                     size: .small,
                     isStack: false,
-                    fontSize: 9,
+                    fontSize: 10,
                     textScaleFactor: 1,
                   ),
                 ),
@@ -972,7 +972,7 @@ class ReplyItemGrpc extends StatelessWidget {
             : const .fromLTRB(8, 5, 8, 8),
         child: Text.rich(
           TextSpan(
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: 13),
             children: [
               if (replyItem.replyControl.upReply)
                 TextSpan(
@@ -1403,7 +1403,7 @@ class ReplyItemGrpc extends StatelessWidget {
             leading: Icon(Icons.error_outline, color: errorColor, size: 19),
             title: Text(
               '屏蔽',
-              style: TextStyle(fontSize: 14, color: errorColor),
+              style: TextStyle(fontSize: 15, color: errorColor),
             ),
           )
         else

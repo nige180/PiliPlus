@@ -126,7 +126,7 @@ class _SharePanelState extends State<SharePanel> {
                                   Column(
                                     children: [
                                       Padding(
-                                        padding: const EdgeInsets.all(5),
+                                        padding: const EdgeInsets.all(4),
                                         child: NetworkImgLayer(
                                           width: 40,
                                           height: 40,
@@ -139,7 +139,7 @@ class _SharePanelState extends State<SharePanel> {
                                         item.name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(fontSize: 12),
+                                        style: const TextStyle(fontSize: 13),
                                       ),
                                     ],
                                   ),
@@ -211,7 +211,7 @@ class _SharePanelState extends State<SharePanel> {
                           ),
                         ),
                         const SizedBox(height: 2),
-                        const Text('更多', style: TextStyle(fontSize: 12)),
+                        const Text('更多', style: TextStyle(fontSize: 13)),
                       ],
                     ),
                   ),
@@ -231,7 +231,7 @@ class _SharePanelState extends State<SharePanel> {
                     decoration: InputDecoration(
                       hintText: '说说你的想法吧...',
                       visualDensity: .standard,
-                      hintStyle: const TextStyle(fontSize: 14),
+                      hintStyle: const TextStyle(fontSize: 15),
                       border: const OutlineInputBorder(
                         borderSide: BorderSide.none,
                         borderRadius: BorderRadius.all(Radius.circular(20)),

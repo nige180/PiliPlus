@@ -26,7 +26,7 @@ class DynTopicItem extends StatelessWidget {
               const WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
                 child: Padding(
-                  padding: EdgeInsets.only(right: 5),
+                  padding: EdgeInsets.only(right: 4),
                   child: Icon(
                     CustomIcons.topic_tag,
                     size: 18,
@@ -35,13 +35,13 @@ class DynTopicItem extends StatelessWidget {
               ),
               TextSpan(
                 text: item.name,
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(fontSize: 15),
               ),
             ],
           ),
         ),
         subtitle: Padding(
-          padding: const EdgeInsets.only(left: 23),
+          padding: const EdgeInsets.only(left: 24),
           child: Text(
             '${NumUtils.numFormat(item.view)}浏览 · ${NumUtils.numFormat(item.discuss)}讨论',
             style: TextStyle(color: Theme.of(context).colorScheme.outline),

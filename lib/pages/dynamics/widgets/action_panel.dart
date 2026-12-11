@@ -24,7 +24,7 @@ class ActionPanel extends StatelessWidget {
     final like = moduleStat.like!;
     final btnStyle = TextButton.styleFrom(
       tapTargetSize: .padded,
-      padding: const EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       foregroundColor: outline,
     );
     return Row(

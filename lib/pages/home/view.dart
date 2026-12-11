@@ -92,7 +92,7 @@ class _HomePageState extends CommonPageState<HomePage>
   }
 
   Widget customAppBar() {
-    const padding = EdgeInsets.fromLTRB(14, 6, 14, 0);
+    const padding = EdgeInsets.fromLTRB(16, 8, 16, 0);
     final child = Row(
       children: [
         searchBar(),

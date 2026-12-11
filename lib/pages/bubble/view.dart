@@ -110,7 +110,7 @@ class _BubblePageState extends State<BubblePage>
                             },
                             title: Text(
                               e.text!,
-                              style: const TextStyle(fontSize: 14),
+                              style: const TextStyle(fontSize: 15),
                             ),
                             trailing: isSelected
                                 ? const Icon(size: 22, Icons.check)
@@ -214,7 +214,7 @@ class _BubblePageState extends State<BubblePage>
                       ? null
                       : Text(
                           item.meta!.timeText!,
-                          style: const TextStyle(fontSize: 13),
+                          style: const TextStyle(fontSize: 14),
                         ),
                 ),
               );

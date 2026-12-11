@@ -163,7 +163,7 @@ class ShutdownTimerService {
         (index) => Center(
           child: Text(
             index.toString().padLeft(2, '0'),
-            style: const TextStyle(fontSize: 20, letterSpacing: .4),
+            style: const TextStyle(fontSize: 22, letterSpacing: .4),
           ),
         ),
       ),
@@ -240,7 +240,7 @@ class ShutdownTimerService {
     bool isLive = false,
   }) {
     const Set<int> scheduleTimeMinutes = {0, 15, 30, 45, 60};
-    const TextStyle titleStyle = TextStyle(fontSize: 14);
+    const TextStyle titleStyle = TextStyle(fontSize: 15);
     if (isLive) {
       _waitUntilCompleted = false;
     }

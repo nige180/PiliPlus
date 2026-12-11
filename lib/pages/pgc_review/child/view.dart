@@ -136,7 +136,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
         children: [
           if (author.mid == Accounts.main.mid) ...[
             DialogOption(
-              child: const Text('编辑', style: TextStyle(fontSize: 14)),
+              child: const Text('编辑', style: TextStyle(fontSize: 15)),
               onPressed: () {
                 Get.back();
                 showModalBottomSheet(
@@ -156,7 +156,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
               },
             ),
             DialogOption(
-              child: const Text('删除', style: TextStyle(fontSize: 14)),
+              child: const Text('删除', style: TextStyle(fontSize: 15)),
               onPressed: () {
                 Get.back();
                 showConfirmDialog(
@@ -168,7 +168,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
             ),
           ],
           DialogOption(
-            child: const Text('举报', style: TextStyle(fontSize: 14)),
+            child: const Text('举报', style: TextStyle(fontSize: 15)),
             onPressed: () => Get
               ..back()
               ..toNamed(
@@ -232,7 +232,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                         author.vip!.type == 2
                                     ? theme.colorScheme.vipColor
                                     : theme.colorScheme.outline,
-                                fontSize: 13,
+                                fontSize: 14,
                               ),
                             ),
                             BiliUtils.levelPicture(
@@ -248,7 +248,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                 item.pushTimeStr!,
                                 style: TextStyle(
                                   color: theme.colorScheme.outline,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                               const SizedBox(width: 10),
@@ -283,7 +283,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                   item.title!,
                   style: const TextStyle(
                     height: 1.75,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -360,7 +360,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                 NumUtils.numFormat(item.stat?.likes ?? 0),
                                 style: TextStyle(
                                   color: isLike ? primary : color,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                 ),
                               ),
                             ],
@@ -381,7 +381,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
   Widget _buildHeader(ThemeData theme) => SliverFloatingHeaderWidget(
     backgroundColor: theme.colorScheme.surface,
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(12, 2.5, 6, 2.5),
+      padding: const EdgeInsets.fromLTRB(12, 2, 8, 2),
       child: Row(
         mainAxisAlignment: .spaceBetween,
         children: [
@@ -392,7 +392,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                   ? const SizedBox.shrink()
                   : Text(
                       '${NumUtils.numFormat(count)}条点评',
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                     );
             },
           ),
@@ -408,7 +408,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
               () => Text(
                 _controller.sortType.value.label,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14,
                   color: theme.colorScheme.secondary,
                 ),
               ),

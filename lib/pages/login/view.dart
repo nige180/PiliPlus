@@ -45,7 +45,7 @@ class _LoginPageState extends State<LoginPage> {
     isPortrait = MediaQuery.isPortraitOf(context);
     padding =
         MediaQuery.viewPaddingOf(context).copyWith(top: 0) +
-        const EdgeInsets.only(bottom: 25);
+        const EdgeInsets.only(bottom: 24);
   }
 
   Widget loginByQRCode() {
@@ -193,7 +193,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         const SizedBox(height: 10),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: TextField(
             minLines: 1,
             maxLines: 10,
@@ -375,7 +375,7 @@ class _LoginPageState extends State<LoginPage> {
         const Text('使用手机短信验证码登录'),
         const SizedBox(height: 10),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: DecoratedBox(
             decoration: UnderlineTabIndicator(
               borderSide: BorderSide(
@@ -455,7 +455,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           child: DecoratedBox(
             decoration: UnderlineTabIndicator(
               borderSide: BorderSide(

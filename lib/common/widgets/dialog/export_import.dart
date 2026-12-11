@@ -322,7 +322,7 @@ Future<void> showDataImportExportDialog(BuildContext context) {
   return showDialog(
     context: context,
     builder: (context) {
-      const style = TextStyle(fontSize: 15);
+      const style = TextStyle(fontSize: 16);
       return SimpleDialog(
         clipBehavior: .hardEdge,
         title: const Text('导入/导出所有数据'),
@@ -356,7 +356,7 @@ Future<void> showImportExportDialog<T>(
 }) => showDialog(
   context: context,
   builder: (context) {
-    const style = TextStyle(fontSize: 15);
+    const style = TextStyle(fontSize: 16);
     return SimpleDialog(
       clipBehavior: .hardEdge,
       title: Text('导入/导出$title'),

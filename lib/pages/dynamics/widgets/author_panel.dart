@@ -169,10 +169,10 @@ class AuthorPanel extends StatelessWidget {
               moduleTagText,
               style: TextStyle(
                 height: 1,
-                fontSize: 12,
+                fontSize: 13,
                 color: theme.colorScheme.primary,
               ),
-              strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 12),
+              strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 13),
             ),
           ),
           ?moreBtn,
@@ -208,7 +208,7 @@ class AuthorPanel extends StatelessWidget {
                   moduleAuthor.decorate!.fan!.numStr!.toString(),
                   style: TextStyle(
                     height: 1,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontFamily: Assets.digitalNum,
                     color: ColourUtils.parseColor(
                       moduleAuthor.decorate!.fan!.color!,
@@ -445,7 +445,7 @@ class AuthorPanel extends StatelessWidget {
                                     enabled: selection.canModify,
                                     title: Text(
                                       '${enableSelection ? '停止' : '开启'}评论精选',
-                                      style: const TextStyle(fontSize: 14),
+                                      style: const TextStyle(fontSize: 15),
                                     ),
                                     onTap: () {
                                       Get.back();
@@ -459,7 +459,7 @@ class AuthorPanel extends StatelessWidget {
                                     enabled: reply.canModify,
                                     title: Text(
                                       '${enableReply ? '关闭' : '恢复'}评论',
-                                      style: const TextStyle(fontSize: 14),
+                                      style: const TextStyle(fontSize: 15),
                                     ),
                                     onTap: () {
                                       Get.back();
@@ -514,7 +514,7 @@ class AuthorPanel extends StatelessWidget {
                               enabled: isPrivate,
                               title: const Text(
                                 '所有用户可见',
-                                style: TextStyle(fontSize: 14),
+                                style: TextStyle(fontSize: 15),
                               ),
                               onTap: onTap,
                             ),
@@ -523,7 +523,7 @@ class AuthorPanel extends StatelessWidget {
                               enabled: !isPrivate,
                               title: const Text(
                                 '仅自己可见',
-                                style: TextStyle(fontSize: 14),
+                                style: TextStyle(fontSize: 15),
                               ),
                               onTap: onTap,
                             ),
@@ -593,7 +593,7 @@ class AuthorPanel extends StatelessWidget {
                   title: Text(
                     '屏蔽',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 15,
                       color: theme.colorScheme.error,
                     ),
                   ),

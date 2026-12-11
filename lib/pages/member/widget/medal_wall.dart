@@ -46,14 +46,14 @@ class MedalWall extends StatelessWidget {
               child: Padding(
                 padding: const .only(top: 5, bottom: 8),
                 child: Text.rich(
-                  style: TextStyle(fontSize: 12, color: colorScheme.outline),
+                  style: TextStyle(fontSize: 13, color: colorScheme.outline),
                   TextSpan(
                     children: [
                       const TextSpan(text: '共拥有 '),
                       TextSpan(
                         text: response.count.toString(),
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: colorScheme.primary,
                         ),
                       ),
@@ -100,7 +100,7 @@ class MedalWall extends StatelessWidget {
                         item.targetName!,
                         maxLines: 1,
                         overflow: .ellipsis,
-                        style: const TextStyle(height: 1, fontSize: 14),
+                        style: const TextStyle(height: 1, fontSize: 15),
                       ),
                     ),
                     if (isLiving)
@@ -130,13 +130,13 @@ class MedalWall extends StatelessWidget {
                           '佩戴中',
                           style: TextStyle(
                             height: 1,
-                            fontSize: 10,
+                            fontSize: 11,
                             color: Colors.white,
                           ),
                           strutStyle: StrutStyle(
                             height: 1,
                             leading: 0,
-                            fontSize: 10,
+                            fontSize: 11,
                           ),
                         ),
                       )

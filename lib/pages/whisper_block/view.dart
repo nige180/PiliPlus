@@ -53,7 +53,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                         Text(
                           '点击屏蔽词即可删除',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 14,
                             color: theme.colorScheme.outline,
                           ),
                         ),
@@ -62,7 +62,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                             () => Text(
                               '${_controller.count.value}/${_controller.listLimit}',
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 14,
                                 color: theme.colorScheme.outline,
                               ),
                             ),
@@ -96,9 +96,9 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                   ),
                   Padding(
                     padding: EdgeInsets.only(
-                      left: 25,
-                      right: 25,
-                      bottom: MediaQuery.viewPaddingOf(context).bottom + 10,
+                      left: 24,
+                      right: 24,
+                      bottom: MediaQuery.viewPaddingOf(context).bottom + 12,
                     ),
                     child: FilledButton.tonal(
                       onPressed: _onAdd,
@@ -120,7 +120,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     const Text(
                       '还未添加屏蔽词',
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -159,7 +159,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
         final theme = Theme.of(context);
         return Padding(
           padding:
-              const EdgeInsets.symmetric(horizontal: 14, vertical: 12) +
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 12) +
               EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
           child: ViewInsetsSafeArea(
             child: Column(
@@ -172,7 +172,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     const Text(
                       '添加消息屏蔽词',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -194,10 +194,10 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     isDense: true,
                     hintText: '请输入',
                     visualDensity: .standard,
-                    hintStyle: const TextStyle(fontSize: 14),
+                    hintStyle: const TextStyle(fontSize: 15),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 12,
-                      vertical: 6,
+                      vertical: 8,
                     ),
                     border: const OutlineInputBorder(
                       borderSide: BorderSide.none,

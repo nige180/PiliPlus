@@ -60,7 +60,7 @@ abstract final class Update {
                     children: [
                       Text(
                         '${data['tag_name']}',
-                        style: const TextStyle(fontSize: 20),
+                        style: const TextStyle(fontSize: 22),
                       ),
                       const SizedBox(height: 8),
                       Text('${data['body']}'),

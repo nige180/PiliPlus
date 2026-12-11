@@ -215,7 +215,7 @@ class _DownloadPageState extends State<DownloadPage>
                     return SliverMainAxisGroup(
                       slivers: [
                         SliverPadding(
-                          padding: const EdgeInsets.only(left: 12, bottom: 7),
+                          padding: const EdgeInsets.only(left: 12, bottom: 8),
                           sliver: SliverToBoxAdapter(
                             child: Text(
                               '正在缓存 (${downloadService.waitDownloadQueue.length})',
@@ -247,10 +247,10 @@ class _DownloadPageState extends State<DownloadPage>
                         SliverPadding(
                           padding: EdgeInsets.only(
                             left: 12,
-                            bottom: 7,
+                            bottom: 8,
                             top: downloadService.waitDownloadQueue.isEmpty
                                 ? 0
-                                : 7,
+                                : 8,
                           ),
                           sliver: const SliverToBoxAdapter(
                             child: Text('已缓存视频'),

@@ -52,7 +52,7 @@ class SubVideoCardH extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +112,7 @@ class SubVideoCardH extends StatelessWidget {
           Text(
             DateFormatUtils.dateFormat(videoItem.pubtime),
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               color: Theme.of(context).colorScheme.outline,
             ),
           ),

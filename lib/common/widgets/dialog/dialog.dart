@@ -43,10 +43,10 @@ Widget _statusItem({
     dense: true,
     enabled: enabled,
     title: Padding(
-      padding: const EdgeInsets.only(left: 10),
+      padding: const EdgeInsets.only(left: 12),
       child: Text(
         '标记为 $text',
-        style: const TextStyle(fontSize: 14),
+        style: const TextStyle(fontSize: 15),
       ),
     ),
     trailing: !enabled ? const Icon(size: 22, Icons.check) : null,
@@ -83,10 +83,10 @@ void showPgcFollowDialog({
         ListTile(
           dense: true,
           title: Padding(
-            padding: const EdgeInsets.only(left: 10),
+            padding: const EdgeInsets.only(left: 12),
             child: Text(
               '取消$type',
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 15),
             ),
           ),
           onTap: () {

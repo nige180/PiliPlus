@@ -57,7 +57,7 @@ Widget emoteTooltipBuilder({
                         ]
                       : null,
                 ),
-                style: const TextStyle(fontSize: 12, height: 1),
+                style: const TextStyle(fontSize: 13, height: 1),
               ),
             ],
           );

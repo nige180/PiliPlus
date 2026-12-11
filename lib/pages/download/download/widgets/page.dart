@@ -134,7 +134,7 @@ class PageInfoItem<T extends MultiSelectData> extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             spacing: 10,
@@ -194,7 +194,7 @@ class PageInfoItem<T extends MultiSelectData> extends StatelessWidget {
                         Text(
                           '${pageInfo.entries.fold(0, (p, n) => p + n.totalBytes).formatSize}  ${pageInfo.entries.first.ownerName ?? ""}',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             height: 1.6,
                             color: colorScheme.outline,
                           ),

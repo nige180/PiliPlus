@@ -101,8 +101,8 @@ class _FavNoteChildPageState extends State<FavNoteChildPage>
                   ),
                   child: const Padding(
                     padding: EdgeInsets.only(
-                      top: 14,
-                      bottom: 14,
+                      top: 16,
+                      bottom: 16,
                       right: 12,
                     ),
                     child: Text('全选'),

@@ -124,7 +124,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
               decoration: const InputDecoration(
                 hintText: "输入弹幕内容",
                 border: InputBorder.none,
-                hintStyle: TextStyle(fontSize: 14),
+                hintStyle: TextStyle(fontSize: 15),
               ),
               style: theme.textTheme.bodyLarge,
               // inputFormatters: [LengthLimitingTextInputFormatter(20)],

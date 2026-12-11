@@ -39,7 +39,7 @@ class _MusicRecommendPageState extends State<MusicRecommendPage>
             _buildAppBar(theme, padding),
             SliverPadding(
               padding: EdgeInsets.only(
-                top: 7,
+                top: 8,
                 left: padding.left,
                 right: padding.right,
                 bottom: padding.bottom + 100,

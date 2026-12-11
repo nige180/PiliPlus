@@ -76,7 +76,7 @@ Widget videoSeasonWidget(
                 child: Container(
                   height: 70,
                   alignment: Alignment.bottomLeft,
-                  padding: const EdgeInsets.fromLTRB(10, 0, 8, 8),
+                  padding: const EdgeInsets.fromLTRB(12, 0, 8, 8),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,

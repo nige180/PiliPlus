@@ -23,7 +23,7 @@ class SliverHotKeyword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     late final style = TextStyle(
-      fontSize: 14,
+      fontSize: 15,
       color: ColorScheme.of(context).outline,
     );
 
@@ -56,7 +56,7 @@ class SliverHotKeyword extends StatelessWidget {
                                 i.showName,
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
-                                style: const TextStyle(fontSize: 14),
+                                style: const TextStyle(fontSize: 15),
                               ),
                             ),
                           ),

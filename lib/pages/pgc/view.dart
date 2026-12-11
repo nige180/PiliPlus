@@ -115,10 +115,10 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                                 Colors.transparent,
                               ),
                               splashFactory: NoSplash.splashFactory,
-                              padding: const EdgeInsets.only(right: 10),
+                              padding: const EdgeInsets.only(right: 12),
                               indicatorPadding: const EdgeInsets.symmetric(
                                 horizontal: 4,
-                                vertical: 10,
+                                vertical: 12,
                               ),
                               indicator: BoxDecoration(
                                 color: theme.colorScheme.secondaryContainer,
@@ -132,8 +132,8 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                               labelStyle:
                                   TabBarTheme.of(
                                     context,
-                                  ).labelStyle?.copyWith(fontSize: 14) ??
-                                  const TextStyle(fontSize: 14),
+                                  ).labelStyle?.copyWith(fontSize: 15) ??
+                                  const TextStyle(fontSize: 15),
                               dividerColor: Colors.transparent,
                               tabs: response.map(
                                 (item) {
@@ -223,10 +223,10 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
   Widget _buildRcmdTitle(ThemeData theme) => SliverToBoxAdapter(
     child: Padding(
       padding: const EdgeInsets.only(
-        top: 10,
-        bottom: 10,
+        top: 12,
+        bottom: 12,
         left: 16,
-        right: 10,
+        right: 12,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -377,7 +377,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
         Obx(
           () => controller.accountService.isLogin.value
               ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: moreTextButton(
                     text: '查看全部',
                     onTap: () => Get.toNamed(

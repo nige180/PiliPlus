@@ -37,8 +37,8 @@ Widget content(
       moduleDynamic?.desc?.text ?? moduleDynamic?.major?.opus?.summary?.text;
   return Padding(
     padding: floor == 1
-        ? const EdgeInsets.fromLTRB(12, 0, 12, 6)
-        : const EdgeInsets.only(bottom: 6),
+        ? const EdgeInsets.fromLTRB(12, 0, 12, 8)
+        : const EdgeInsets.only(bottom: 8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -83,8 +83,8 @@ Widget content(
               ? SelectionText.rich(
                   richNodes,
                   style: isSave
-                      ? const TextStyle(fontSize: 15)
-                      : const TextStyle(fontSize: 16),
+                      ? const TextStyle(fontSize: 16)
+                      : const TextStyle(fontSize: 17),
                   contextMenuBuilder: text == null || text.isEmpty
                       ? null
                       : (_, state) => dynTextMenuBuilder(
@@ -95,8 +95,8 @@ Widget content(
                 )
               : TextMore.rich(
                   style: floor == 1
-                      ? const TextStyle(fontSize: 15)
-                      : const TextStyle(fontSize: 14),
+                      ? const TextStyle(fontSize: 16)
+                      : const TextStyle(fontSize: 15),
                   richNodes,
                   maxLines: isSave ? null : 6,
                   onShowMore: () => PageUtils.pushDynDetail(item, isPush: true),

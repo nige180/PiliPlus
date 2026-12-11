@@ -66,7 +66,7 @@ class LiveItem extends StatelessWidget {
 
   Widget liveContent(ThemeData theme) => Expanded(
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(9, 8, 9, 6),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -103,7 +103,7 @@ class LiveItem extends StatelessWidget {
   Widget liveStat(int? online, String? cateName) {
     return Container(
       height: 45,
-      padding: const EdgeInsets.only(top: 22, left: 8, right: 8),
+      padding: const EdgeInsets.only(top: 24, left: 8, right: 8),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -120,11 +120,11 @@ class LiveItem extends StatelessWidget {
         children: [
           Text(
             cateName!,
-            style: const TextStyle(fontSize: 11, color: Colors.white),
+            style: const TextStyle(fontSize: 12, color: Colors.white),
           ),
           Text(
             '${NumUtils.numFormat(online)}围观',
-            style: const TextStyle(fontSize: 11, color: Colors.white),
+            style: const TextStyle(fontSize: 12, color: Colors.white),
           ),
         ],
       ),

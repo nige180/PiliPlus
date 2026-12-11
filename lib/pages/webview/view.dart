@@ -459,7 +459,7 @@ document.styleSheets[0].insertRule('#app__display-area > div.control-panel {disp
                             return AlertDialog(
                               title: Text(
                                 '下载文件: $suggestedFilename ?',
-                                style: const TextStyle(fontSize: 18),
+                                style: const TextStyle(fontSize: 20),
                               ),
                               content: SelectionText(url),
                               actions: [

@@ -110,7 +110,7 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
                                     emote: e.emoji,
                                     triggerMode: kTriggerMode,
                                     child: Padding(
-                                      padding: const EdgeInsets.all(6),
+                                      padding: const EdgeInsets.all(8),
                                       child: NetworkImgLayer(
                                         fit: BoxFit.contain,
                                         src: e.url,

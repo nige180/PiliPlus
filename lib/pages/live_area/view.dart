@@ -178,7 +178,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                   TextSpan(
                     text: '点击进入标签',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: theme.colorScheme.outline,
                     ),
                   ),
@@ -260,7 +260,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                 item.name!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12),
+                style: const TextStyle(fontSize: 13),
               ),
             ],
           ),
@@ -320,7 +320,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
           ),
           child: SearchText(
             text: item.name!,
-            fontSize: 14,
+            fontSize: 15,
             bgColor: Colors.transparent,
             padding: const .symmetric(horizontal: 12, vertical: 4),
             onTap: (value) {

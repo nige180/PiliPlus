@@ -179,7 +179,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕字号',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 16,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -195,7 +195,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕样式',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 16,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -214,7 +214,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕颜色',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 16,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -262,7 +262,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                       ),
                     ),
                     Container(
-                      margin: const EdgeInsets.all(5),
+                      margin: const EdgeInsets.all(4),
                       decoration: const BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.all(Radius.circular(4)),
@@ -289,7 +289,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                   : theme.colorScheme.onInverseSurface,
               borderRadius: const BorderRadius.all(Radius.circular(8)),
             ),
-            padding: const EdgeInsets.symmetric(vertical: 5),
+            padding: const EdgeInsets.symmetric(vertical: 4),
             child: Text(
               title,
               style: TextStyle(
@@ -317,7 +317,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                   : theme.colorScheme.onInverseSurface,
               borderRadius: const BorderRadius.all(Radius.circular(8)),
             ),
-            padding: const EdgeInsets.symmetric(vertical: 5),
+            padding: const EdgeInsets.symmetric(vertical: 4),
             child: Text(
               title,
               style: TextStyle(
@@ -367,7 +367,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                 hintText: "输入弹幕内容",
                 border: InputBorder.none,
                 hintStyle: TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   color: theme.colorScheme.outline,
                 ),
               ),

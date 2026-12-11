@@ -24,7 +24,7 @@ class SearchPgcItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    const TextStyle style = TextStyle(fontSize: 13);
+    const TextStyle style = TextStyle(fontSize: 14);
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
@@ -34,7 +34,7 @@ class SearchPgcItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

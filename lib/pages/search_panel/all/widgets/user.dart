@@ -34,7 +34,7 @@ class SearchAllUserItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    final descStyle = TextStyle(color: colorScheme.outline, fontSize: 12.5);
+    final descStyle = TextStyle(color: colorScheme.outline, fontSize: 13);
     return Material(
       type: .transparency,
       child: Column(
@@ -204,7 +204,7 @@ Widget _buildVideoItem(
                         Text(
                           DurationUtils.formatDuration(video.duration),
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: Colors.white,
                           ),
                         ),
@@ -220,12 +220,12 @@ Widget _buildVideoItem(
                 video.title,
                 maxLines: 2,
                 overflow: .ellipsis,
-                style: const TextStyle(height: 1.4, fontSize: 12.5),
+                style: const TextStyle(height: 1.4, fontSize: 13),
               ),
             ),
             Text(
               DateFormatUtils.dateFormat(video.pubdate),
-              style: TextStyle(color: colorScheme.outline, fontSize: 12),
+              style: TextStyle(color: colorScheme.outline, fontSize: 13),
             ),
           ],
         ),

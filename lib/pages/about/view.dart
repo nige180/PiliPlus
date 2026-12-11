@@ -83,9 +83,9 @@ class _AboutPageState extends State<AboutPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const style = TextStyle(fontSize: 15);
+    const style = TextStyle(fontSize: 16);
     final outline = theme.colorScheme.outline;
-    final subTitleStyle = TextStyle(fontSize: 13, color: outline);
+    final subTitleStyle = TextStyle(fontSize: 14, color: outline);
     final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
@@ -153,7 +153,7 @@ class _AboutPageState extends State<AboutPage> {
               '''
 Build Time: ${DateFormatUtils.format(BuildConfig.buildTime, format: DateFormatUtils.longFormatDs)}
 Commit Hash: ${BuildConfig.commitHash}''',
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 15),
             ),
             leading: const Icon(Icons.info_outline),
             onTap: () => PageUtils.launchURL(

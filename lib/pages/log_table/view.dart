@@ -26,8 +26,8 @@ class _LogPageState<T> extends State<LogPage<T>> {
         slivers: [
           SliverPadding(
             padding: EdgeInsets.only(
-              left: 10 + padding.left,
-              right: 10 + padding.right,
+              left: 12 + padding.left,
+              right: 12 + padding.right,
               bottom: 100 + padding.bottom,
             ),
             sliver: Obx(() => _buildBody(_controller.loadingState.value)),
@@ -87,15 +87,15 @@ class _LogPageState<T> extends State<LogPage<T>> {
       flex: flex,
       child: Padding(
         padding: isHeader
-            ? const EdgeInsets.symmetric(vertical: 6)
+            ? const EdgeInsets.symmetric(vertical: 8)
             : const EdgeInsets.symmetric(vertical: 8),
         child: Center(
           child: Text(
             text,
             textAlign: TextAlign.center,
             style: isHeader
-                ? const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)
-                : const TextStyle(fontSize: 13),
+                ? const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)
+                : const TextStyle(fontSize: 14),
           ),
         ),
       ),

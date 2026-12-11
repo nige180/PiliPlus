@@ -18,8 +18,8 @@ import 'package:material_ui/material_ui.dart' hide TabBar;
 const double _kTabWidth = 51.0;
 const double _kTextAndIconTabWidth = 72.0;
 const EdgeInsets _kTabLabelPadding = EdgeInsets.symmetric(
-  vertical: 7.0,
-  horizontal: 5.0,
+  vertical: 8,
+  horizontal: 4,
 );
 
 /// A Material Design [VerticalTabBar] tab.
@@ -107,7 +107,7 @@ class VerticalTab extends StatelessWidget {
   final double? width;
 
   Widget _buildLabelText() {
-    return child ?? Text(text!, style: const TextStyle(fontSize: 15));
+    return child ?? Text(text!, style: const TextStyle(fontSize: 16));
   }
 
   @override
@@ -2119,7 +2119,7 @@ class _TabsDefaultsM2 extends TabBarThemeData {
   TabAlignment? get tabAlignment =>
       isScrollable ? TabAlignment.start : TabAlignment.fill;
 
-  static const EdgeInsetsGeometry iconMargin = EdgeInsets.only(bottom: 10);
+  static const EdgeInsetsGeometry iconMargin = EdgeInsets.only(bottom: 12);
 }
 
 // BEGIN GENERATED TOKEN PROPERTIES - Tabs

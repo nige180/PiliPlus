@@ -231,7 +231,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           TextSpan(text: argueMsg),
         ],
       ),
-      style: TextStyle(fontSize: 12, color: colorScheme.outline),
+      style: TextStyle(fontSize: 13, color: colorScheme.outline),
     );
   }
 
@@ -277,14 +277,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           onTap: () => Utils.copyText(introController.bvid),
           child: Text(
             introController.bvid,
-            style: TextStyle(fontSize: 14, color: colorScheme.secondary),
+            style: TextStyle(fontSize: 15, color: colorScheme.secondary),
           ),
         ),
         GestureDetector(
           onTap: () => Utils.copyText('av${introController.aid}'),
           child: Text(
             'av${introController.aid}',
-            style: TextStyle(fontSize: 14, color: colorScheme.secondary),
+            style: TextStyle(fontSize: 15, color: colorScheme.secondary),
           ),
         ),
       ],
@@ -322,11 +322,11 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           strutStyle: const StrutStyle(
             leading: 0,
             height: 1,
-            fontSize: 12,
+            fontSize: 13,
           ),
           style: TextStyle(
             height: 1,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: FontWeight.bold,
             color: textColor,
           ),
@@ -378,11 +378,11 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                       strutStyle: const StrutStyle(
                         leading: 0,
                         height: 1,
-                        fontSize: 13,
+                        fontSize: 14,
                       ),
                       style: TextStyle(
                         height: 1,
-                        fontSize: 13,
+                        fontSize: 14,
                         color: colorScheme.onSecondaryContainer,
                       ),
                     ),
@@ -417,14 +417,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
       if (isSelectable) {
         return SelectionText.rich(
           textSpan,
-          style: const TextStyle(fontSize: 16),
+          style: const TextStyle(fontSize: 17),
         );
       }
       return Text.rich(
         textSpan,
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,
-        style: const TextStyle(fontSize: 16),
+        style: const TextStyle(fontSize: 17),
       );
     }
 
@@ -459,7 +459,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               -10 => '特别关注',
               _ => ' 关注 ',
             },
-            style: const TextStyle(fontSize: 13),
+            style: const TextStyle(fontSize: 14),
           ),
         );
       },
@@ -875,7 +875,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 maxLines: 1,
                 overflow: .ellipsis,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14,
                   color: (item.vip?.status ?? 0) > 0 && item.vip?.type == 2
                       ? colorScheme.vipColor
                       : null,
@@ -883,7 +883,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               ),
               Text(
                 item.title!,
-                style: TextStyle(fontSize: 12, color: colorScheme.outline),
+                style: TextStyle(fontSize: 13, color: colorScheme.outline),
               ),
             ],
           ),
@@ -926,7 +926,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: isVip && userStat.card?.vip?.type == 2
                         ? colorScheme.vipColor
                         : null,
@@ -934,7 +934,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 ),
                 Text(
                   '${NumUtils.numFormat(userStat.follower)}粉丝    ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
-                  style: TextStyle(fontSize: 12, color: colorScheme.outline),
+                  style: TextStyle(fontSize: 13, color: colorScheme.outline),
                 ),
               ],
             ),
@@ -961,7 +961,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         Text(
           DateFormatUtils.format(pubdate),
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 13,
             color: colorScheme.outline,
           ),
         ),
@@ -976,7 +976,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => Text(
               '${introController.total.value}人在看',
-              style: TextStyle(fontSize: 12, color: colorScheme.outline),
+              style: TextStyle(fontSize: 13, color: colorScheme.outline),
             ),
           ),
       ],
@@ -1023,7 +1023,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         children: tags
             .map(
               (item) => SearchText(
-                fontSize: 13,
+                fontSize: 14,
                 text: switch (item.tagType) {
                   'bgm' => item.tagName!.replaceFirst('发现', '♫ BGM：'),
                   'topic' => '#${item.tagName}',

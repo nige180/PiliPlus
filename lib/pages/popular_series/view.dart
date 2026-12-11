@@ -156,7 +156,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
                     },
                     title: Text(
                       item.name!,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 15),
                     ),
                     trailing: isCurr ? const Icon(Icons.check, size: 20) : null,
                     contentPadding: const EdgeInsetsGeometry.symmetric(
@@ -172,10 +172,10 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
       child: Text.rich(
         style: TextStyle(
           height: 1,
-          fontSize: 14,
+          fontSize: 15,
           color: colorScheme.onSurfaceVariant,
         ),
-        strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 14),
+        strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 15),
         TextSpan(
           children: [
             TextSpan(text: config.label!),

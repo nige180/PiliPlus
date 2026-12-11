@@ -155,7 +155,7 @@ class _FollowChildPageState extends State<FollowChildPage>
                       padding: const EdgeInsets.only(
                         left: 16,
                         right: 16,
-                        bottom: 6,
+                        bottom: 8,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -187,7 +187,7 @@ class _FollowChildPageState extends State<FollowChildPage>
                       padding: const EdgeInsets.only(
                         left: 16,
                         top: 16,
-                        bottom: 6,
+                        bottom: 8,
                       ),
                       child: Text(
                         '全部关注',

@@ -50,7 +50,7 @@ class _LaterViewChildPageState extends State<LaterViewChildPage>
         slivers: [
           SliverPadding(
             padding: EdgeInsets.only(
-              top: 7,
+              top: 8,
               bottom: MediaQuery.viewPaddingOf(context).bottom + 85,
             ),
             sliver: Obx(

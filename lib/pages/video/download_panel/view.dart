@@ -216,7 +216,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
 
   Widget _buildPopupMenuChild(String text) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -267,7 +267,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
-                            vertical: 5,
+                            vertical: 4,
                           ),
                           child: PagePanel(
                             parts: episode.pages,
@@ -458,7 +458,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: Style.safeSpace,
-                    vertical: 5,
+                    vertical: 4,
                   ),
                   child: Row(
                     spacing: 10,
@@ -533,7 +533,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                                     DateFormatUtils.format(pubdate),
                                     maxLines: 1,
                                     style: TextStyle(
-                                      fontSize: 12,
+                                      fontSize: 13,
                                       height: 1,
                                       color: colorScheme.outline,
                                       overflow: TextOverflow.clip,

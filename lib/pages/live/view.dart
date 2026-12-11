@@ -120,7 +120,7 @@ class _LivePageState extends State<LivePage>
                     final isCurr = index == areaIndex;
                     return SearchText(
                       height: 1,
-                      fontSize: 14,
+                      fontSize: 15,
                       padding: const .symmetric(horizontal: 8, vertical: 5),
                       text: isFirst ? '推荐' : item.title!,
                       bgColor: isCurr
@@ -223,7 +223,7 @@ class _LivePageState extends State<LivePage>
                       final isCurr = index == tagIndex;
                       return SearchText(
                         height: 1,
-                        fontSize: 13,
+                        fontSize: 14,
                         padding: const .symmetric(horizontal: 8, vertical: 5),
                         text: item.name!,
                         bgColor: isCurr
@@ -290,14 +290,14 @@ class _LivePageState extends State<LivePage>
                 TextSpan(
                   text: totalCount.toString(),
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: colorScheme.primary,
                   ),
                 ),
                 TextSpan(
                   text: '人正在直播',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: colorScheme.outline,
                   ),
                 ),
@@ -393,7 +393,7 @@ class _LivePageState extends State<LivePage>
                           item.uname!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12, height: 1),
+                          style: const TextStyle(fontSize: 13, height: 1),
                           textAlign: TextAlign.center,
                         ),
                       ],

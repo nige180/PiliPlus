@@ -45,7 +45,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     _leadingStyle = TextStyle(
-      fontSize: 15,
+      fontSize: 16,
       color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
     );
     final padding = MediaQuery.viewPaddingOf(context);
@@ -67,7 +67,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
         children: [
           const Text(
             '投票类型',
-            style: TextStyle(fontSize: 14),
+            style: TextStyle(fontSize: 15),
           ),
           const SizedBox(height: 12),
           _buildType(theme),
@@ -146,8 +146,8 @@ class _CreateVotePageState extends State<CreateVotePage> {
                       style: FilledButton.styleFrom(
                         minimumSize: Size.zero,
                         padding: const EdgeInsets.only(
-                          left: 10,
-                          right: 14,
+                          left: 12,
+                          right: 16,
                           top: 4,
                           bottom: 4,
                         ),
@@ -162,7 +162,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                           Icon(Icons.add, size: 16),
                           Text(
                             ' 添加选项',
-                            style: TextStyle(fontSize: 13),
+                            style: TextStyle(fontSize: 14),
                           ),
                         ],
                       ),
@@ -315,7 +315,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
               contentPadding: EdgeInsets.zero,
               hintText: hintText ?? desc,
               hintStyle: TextStyle(
-                fontSize: 15,
+                fontSize: 16,
                 color: theme.colorScheme.outline.withValues(alpha: 0.7),
               ),
             ),
@@ -358,7 +358,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
             final style = TextButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 17),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
               shape: RoundedRectangleBorder(
                 side: BorderSide(
                   color: isEnable
@@ -381,11 +381,11 @@ class _CreateVotePageState extends State<CreateVotePage> {
                 ..updateCanCreate(),
               child: Text(
                 '${const ['文字', '图片'][index]}投票',
-                style: const TextStyle(fontSize: 14, height: 1),
+                style: const TextStyle(fontSize: 15, height: 1),
                 strutStyle: const StrutStyle(
                   height: 1,
                   leading: 0,
-                  fontSize: 14,
+                  fontSize: 15,
                 ),
               ),
             );

@@ -216,7 +216,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
     final outline = theme.colorScheme.outline;
     final style = TextButton.styleFrom(
       tapTargetSize: .padded,
-      padding: const EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       foregroundColor: outline,
     );
 
@@ -484,7 +484,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                     text: i,
                                     type: .secondary,
                                     isStack: false,
-                                    fontSize: 11,
+                                    fontSize: 12,
                                   ),
                             if (item.mvCid != 0)
                               GestureDetector(
@@ -521,13 +521,13 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                                 .colorScheme
                                                 .onSecondaryContainer,
                                             height: 1,
-                                            fontSize: 11,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                           ),
                                           strutStyle: const StrutStyle(
                                             leading: 0,
                                             height: 1,
-                                            fontSize: 11,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),

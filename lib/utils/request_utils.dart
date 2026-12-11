@@ -186,7 +186,7 @@ abstract final class RequestUtils {
                     res.toast();
                   }
                 },
-                child: Text(text, style: const TextStyle(fontSize: 14)),
+                child: Text(text, style: const TextStyle(fontSize: 15)),
               ),
               DialogOption(
                 onPressed: () async {
@@ -226,7 +226,7 @@ abstract final class RequestUtils {
                     afterMod?.call(result.contains(-10) ? -10 : 2);
                   }
                 },
-                child: const Text('设置分组', style: TextStyle(fontSize: 14)),
+                child: const Text('设置分组', style: TextStyle(fontSize: 15)),
               ),
               DialogOption(
                 onPressed: () async {
@@ -243,7 +243,7 @@ abstract final class RequestUtils {
                     res.toast();
                   }
                 },
-                child: const Text('取消关注', style: TextStyle(fontSize: 14)),
+                child: const Text('取消关注', style: TextStyle(fontSize: 15)),
               ),
             ],
           ),
@@ -448,7 +448,7 @@ abstract final class RequestUtils {
           builder: (context) {
             return AlertDialog(
               title: Text('${isCopy ? '复制' : '移动'}到'),
-              contentPadding: const EdgeInsets.only(top: 5),
+              contentPadding: const EdgeInsets.only(top: 4),
               content: SingleChildScrollView(
                 child: RadioGroup(
                   onChanged: (value) {

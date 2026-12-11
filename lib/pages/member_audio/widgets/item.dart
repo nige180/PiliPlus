@@ -35,7 +35,7 @@ class MemberAudioItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,7 +73,7 @@ class MemberAudioItem extends StatelessWidget {
                         hasStat ? item.ctime! ~/ 1000 : item.ctime!,
                       ),
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),

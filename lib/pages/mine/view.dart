@@ -133,7 +133,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                         Icon(e.icon, color: primary),
                         Text(
                           e.title,
-                          style: const TextStyle(fontSize: 13),
+                          style: const TextStyle(fontSize: 14),
                         ),
                       ],
                     ),
@@ -556,13 +556,13 @@ class _MediaPageState extends CommonPageState<MinePage>
           dense: true,
           onTap: onPushDetail,
           title: Padding(
-            padding: const EdgeInsets.only(left: 10),
+            padding: const EdgeInsets.only(left: 12),
             child: Text.rich(
               TextSpan(
                 children: [
                   TextSpan(
                     text: '${tab.label}  ',
-                    style: const TextStyle(fontSize: 16, fontWeight: .bold),
+                    style: const TextStyle(fontSize: 17, fontWeight: .bold),
                   ),
                   if (tabCtr.count != null)
                     TextSpan(

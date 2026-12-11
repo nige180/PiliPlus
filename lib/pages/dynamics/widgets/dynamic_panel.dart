@@ -84,7 +84,7 @@ class DynamicPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
               child: authorWidget,
             ),
             if (item.modules.moduleDispute case final moduleDispute?)
@@ -210,13 +210,13 @@ class DynamicPanel extends StatelessWidget {
       textAlign: TextAlign.center,
       style: TextStyle(
         height: 1,
-        fontSize: 13,
+        fontSize: 14,
         color: theme.colorScheme.outline,
       ),
       strutStyle: const StrutStyle(
         height: 1,
         leading: 0,
-        fontSize: 13,
+        fontSize: 14,
       ),
       TextSpan(
         children: [
@@ -247,7 +247,7 @@ class DynamicPanel extends StatelessWidget {
       onTap: onUnfold,
       child: Container(
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         child: child,
       ),
     );
@@ -267,13 +267,13 @@ class DynamicPanel extends StatelessWidget {
       child: Text.rich(
         style: TextStyle(
           height: 1,
-          fontSize: 13,
+          fontSize: 14,
           color: theme.colorScheme.onSecondaryContainer,
         ),
         strutStyle: const StrutStyle(
           leading: 0,
           height: 1,
-          fontSize: 13,
+          fontSize: 14,
         ),
         TextSpan(
           children: [

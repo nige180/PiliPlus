@@ -324,16 +324,16 @@ class LoginPageController extends GetxController
               children: [
                 Text(
                   accountInfo['hindTel'] ?? '未能获取手机号',
-                  style: const TextStyle(fontSize: 18),
+                  style: const TextStyle(fontSize: 20),
                 ),
                 // 带有清空按钮的输入框
                 TextField(
-                  style: const TextStyle(fontSize: 15),
+                  style: const TextStyle(fontSize: 16),
                   controller: textFieldController,
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(
                     hintText: "请输入短信验证码",
-                    hintStyle: const TextStyle(fontSize: 15),
+                    hintStyle: const TextStyle(fontSize: 16),
                     suffixIcon: iconButton(
                       icon: const Icon(Icons.clear),
                       size: 32,
@@ -721,7 +721,7 @@ class LoginPageController extends GetxController
                     TextSpan(
                       text: '\nmid为0时使用匿名',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         color: colorScheme.outline,
                       ),
                     ),

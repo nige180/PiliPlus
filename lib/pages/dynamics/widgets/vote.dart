@@ -178,14 +178,14 @@ class _VotePanelState extends State<VotePanel> {
                                   type: .avatar,
                                 ),
                                 title: Text.rich(
-                                  style: const TextStyle(fontSize: 13),
+                                  style: const TextStyle(fontSize: 14),
                                   TextSpan(
                                     children: [
                                       TextSpan(text: e.name),
                                       TextSpan(
                                         text: ' 投给了',
                                         style: TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 13,
                                           color: colorScheme.outline,
                                         ),
                                       ),
@@ -193,7 +193,7 @@ class _VotePanelState extends State<VotePanel> {
                                   ),
                                 ),
                                 subtitle: Text(
-                                  style: const TextStyle(fontSize: 13),
+                                  style: const TextStyle(fontSize: 14),
                                   e.votes
                                       .map(
                                         (vote) => _voteInfo.options
@@ -390,7 +390,7 @@ class _VotePanelState extends State<VotePanel> {
                         bottom: 8,
                         type: PBadgeType.primary,
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 3,
+                          horizontal: 4,
                           vertical: 1,
                         ),
                         text:
@@ -400,12 +400,12 @@ class _VotePanelState extends State<VotePanel> {
                   ],
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
                     opt.optDesc!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13),
+                    style: const TextStyle(fontSize: 14),
                   ),
                 ),
               ],

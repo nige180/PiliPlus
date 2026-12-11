@@ -140,7 +140,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 leading: item.icon,
                 title: Text(
                   item.title,
-                  style: const TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: 15),
                 ),
               ),
             ),
@@ -204,9 +204,9 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
           children: [
             Padding(
               padding: const EdgeInsets.only(
-                left: 14,
-                right: 14,
-                top: 6,
+                left: 16,
+                right: 16,
+                top: 8,
                 bottom: 0,
               ),
               child: Text(
@@ -233,9 +233,9 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
               ),
             Padding(
               padding: const EdgeInsets.only(
-                left: 14,
-                right: 14,
-                bottom: 10,
+                left: 16,
+                right: 16,
+                bottom: 12,
                 top: 20,
               ),
               child: Row(
@@ -254,9 +254,9 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
             ),
             Padding(
               padding: const EdgeInsets.only(
-                left: 18,
-                right: 18,
-                bottom: 30,
+                left: 20,
+                right: 20,
+                bottom: 32,
               ),
               child: Wrap(
                 alignment: WrapAlignment.start,

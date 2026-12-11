@@ -151,7 +151,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
           decoration: InputDecoration(
             hintText: widget.hint ?? "输入回复内容",
             border: InputBorder.none,
-            hintStyle: const TextStyle(fontSize: 14),
+            hintStyle: const TextStyle(fontSize: 15),
           ),
           style: theme.textTheme.bodyLarge,
         ),
@@ -205,7 +205,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20,
-                    vertical: 10,
+                    vertical: 12,
                   ),
                   visualDensity: VisualDensity.compact,
                 ),
@@ -253,7 +253,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
               title,
               maxLines: 1,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 14,
                 color: theme.colorScheme.onSurface,
               ),
             ),

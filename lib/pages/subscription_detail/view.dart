@@ -67,7 +67,7 @@ class _SubDetailPageState extends State<SubDetailPage>
             _appBar(theme, padding),
             SliverPadding(
               padding: EdgeInsets.only(
-                top: 7,
+                top: 8,
                 left: padding.left,
                 right: padding.right,
                 bottom: padding.bottom + 100,
@@ -125,7 +125,7 @@ class _SubDetailPageState extends State<SubDetailPage>
   Widget _buildAppBar(ThemeData theme, EdgeInsets padding, SubItemModel info) {
     final style = TextStyle(
       height: 1,
-      fontSize: 12.5,
+      fontSize: 13,
       color: theme.colorScheme.outline,
     );
     Widget cover = NetworkImgLayer(
@@ -167,7 +167,7 @@ class _SubDetailPageState extends State<SubDetailPage>
             ),
           ),
           padding: EdgeInsets.only(
-            top: kToolbarHeight + padding.top + 10,
+            top: kToolbarHeight + padding.top + 12,
             left: 12 + padding.left,
             right: 12,
             bottom: 12,
@@ -187,7 +187,7 @@ class _SubDetailPageState extends State<SubDetailPage>
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

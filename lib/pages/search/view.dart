@@ -188,7 +188,7 @@ class _SearchPageState extends State<SearchPage> {
     final secondary = theme.colorScheme.secondary;
     final style = TextStyle(
       height: 1,
-      fontSize: 13,
+      fontSize: 14,
       color: outline,
     );
     return SliverPadding(
@@ -359,7 +359,7 @@ class _SearchPageState extends State<SearchPage> {
                     onLongPress: _searchController.onLongSelect,
                     height: 1,
                     maxLines: 1,
-                    fontSize: 14,
+                    fontSize: 15,
                     overflow: .ellipsis,
                     padding: const .fromLTRB(11, 8, 11, 0),
                   ),

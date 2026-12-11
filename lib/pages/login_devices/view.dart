@@ -72,12 +72,12 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
   }
 
   Widget _buildItem(ColorScheme colorScheme, LoginDevice item) {
-    final style = TextStyle(fontSize: 13, color: colorScheme.outline);
+    final style = TextStyle(fontSize: 14, color: colorScheme.outline);
     return ListTile(
       dense: true,
       title: Text(
         item.deviceName ?? '',
-        style: const TextStyle(fontSize: 14),
+        style: const TextStyle(fontSize: 15),
       ),
       subtitle: Text(
         '${item.latestLoginAt} ${item.source}',

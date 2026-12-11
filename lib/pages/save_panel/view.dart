@@ -502,7 +502,7 @@ class _SavePanelState extends State<SavePanel> {
                                                     .format(.now()),
                                                 textAlign: .end,
                                                 style: TextStyle(
-                                                  fontSize: 13,
+                                                  fontSize: 14,
                                                   color: colorScheme.outline,
                                                 ),
                                               ),
@@ -570,7 +570,7 @@ class _SavePanelState extends State<SavePanel> {
               padding: EdgeInsets.only(
                 left: padding.left,
                 right: padding.right,
-                bottom: 25 + padding.bottom,
+                bottom: 24 + padding.bottom,
               ),
               child: Row(
                 spacing: 40,

@@ -48,7 +48,7 @@ Widget forwardPanel(
   }
 
   child = Container(
-    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     color: theme.dividerColor.withValues(alpha: 0.08),
     child: child,
   );

@@ -204,7 +204,7 @@ class _MemberVideoState extends State<MemberVideo>
 
   @override
   Widget get gridSkeleton => SliverPadding(
-    padding: widget.isSingle ? const EdgeInsets.only(top: 7) : EdgeInsets.zero,
+    padding: widget.isSingle ? const EdgeInsets.only(top: 8) : EdgeInsets.zero,
     sliver: super.gridSkeleton,
   );
 
@@ -247,7 +247,7 @@ class _MemberVideoState extends State<MemberVideo>
     return SliverFloatingHeaderWidget(
       backgroundColor: theme.colorScheme.surface,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 2.5, 8, 2.5),
+        padding: const EdgeInsets.fromLTRB(16, 2, 8, 2),
         child: Row(
           children: [
             ?_buildCount(),
@@ -265,7 +265,7 @@ class _MemberVideoState extends State<MemberVideo>
     if (count != null) {
       return Text(
         '共$count视频',
-        style: const TextStyle(fontSize: 13),
+        style: const TextStyle(fontSize: 14),
       );
     }
     return null;
@@ -276,7 +276,7 @@ class _MemberVideoState extends State<MemberVideo>
     if (episodicButton?.uri?.isNotEmpty ?? false) {
       return Padding(
         padding: EdgeInsets.only(
-          left: _controller.count != null ? 6 : 0,
+          left: _controller.count != null ? 8 : 0,
         ),
         child: TextButton.icon(
           style: Style.buttonStyle,
@@ -289,7 +289,7 @@ class _MemberVideoState extends State<MemberVideo>
           label: Text(
             episodicButton?.text ?? '播放全部',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 14,
               color: theme.colorScheme.secondary,
             ),
           ),
@@ -311,7 +311,7 @@ class _MemberVideoState extends State<MemberVideo>
       label: Text(
         _controller.isVideo ? _controller.order.label : _controller.sort.label,
         style: TextStyle(
-          fontSize: 13,
+          fontSize: 14,
           color: theme.colorScheme.secondary,
         ),
       ),

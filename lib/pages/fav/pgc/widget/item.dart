@@ -52,7 +52,7 @@ class FavPgcItem extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: Style.safeSpace,
-                vertical: 5,
+                vertical: 4,
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +77,7 @@ class FavPgcItem extends StatelessWidget {
                               top: 4,
                               text: item.badge,
                               size: PBadgeSize.small,
-                              fontSize: 10,
+                              fontSize: 11,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 2,
                                 vertical: 1,
@@ -109,7 +109,7 @@ class FavPgcItem extends StatelessWidget {
                           Text(
                             '${item.newEp!.indexShow}${item.isFinish == 0 && item.renewalTime?.isNotEmpty == true ? '，${item.renewalTime}' : ''}',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 14,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),
@@ -121,7 +121,7 @@ class FavPgcItem extends StatelessWidget {
                           Text(
                             item.progress!,
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 14,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),

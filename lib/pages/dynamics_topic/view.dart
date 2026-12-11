@@ -82,8 +82,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     child: Padding(
                       padding: EdgeInsets.only(
                         left: 12 + padding.left,
-                        top: 6,
-                        bottom: 6,
+                        top: 8,
+                        bottom: 8,
                       ),
                       child: Builder(
                         builder: (context) {
@@ -107,13 +107,13 @@ class _DynTopicPageState extends State<DynTopicPage>
                               return Text(
                                 e.sortName!,
                                 style: const TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 14,
                                   height: 1,
                                 ),
                                 strutStyle: const StrutStyle(
                                   height: 1,
                                   leading: 0,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                 ),
                                 textScaler: TextScaler.noScaling,
                               );
@@ -236,7 +236,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               Text(
                 response.topicItem!.name,
                 style: const TextStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -251,7 +251,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                   Text(
                     '${NumUtils.numFormat(response.topicItem!.view)}浏览 · ${NumUtils.numFormat(response.topicItem!.discuss)}讨论',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 14,
                       color: colorScheme.outline,
                     ),
                   ),
@@ -265,7 +265,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                       foregroundColor: _controller.isLike.value
                           ? null
                           : colorScheme.onSurfaceVariant,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       visualDensity: const VisualDensity(
                         horizontal: -4,
                         vertical: -4,
@@ -278,7 +278,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                         : const Icon(FontAwesomeIcons.thumbsUp, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.like),
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                       textScaler: TextScaler.noScaling,
                     ),
                   ),
@@ -292,7 +292,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                       foregroundColor: _controller.isFav.value
                           ? null
                           : colorScheme.onSurfaceVariant,
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       visualDensity: const .new(horizontal: -4, vertical: -4),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
@@ -302,7 +302,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                         : const Icon(FontAwesomeIcons.star, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.fav),
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                       textScaler: TextScaler.noScaling,
                     ),
                   ),

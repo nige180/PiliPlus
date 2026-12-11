@@ -28,7 +28,7 @@ abstract final class DanmakuOptions {
     double speed = 1.0,
   }) {
     return DanmakuOption(
-      fontSize: 15 * (notFullscreen ? danmakuFontScale : danmakuFontScaleFS),
+      fontSize: 16 * (notFullscreen ? danmakuFontScale : danmakuFontScaleFS),
       fontWeight: danmakuFontWeight,
       area: danmakuShowArea,
       duration: danmakuDuration / speed,

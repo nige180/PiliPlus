@@ -56,7 +56,7 @@ class _FavPgcPageState extends State<FavPgcPage>
                 dividerHeight: 0,
                 indicatorWeight: 0,
                 indicatorPadding: const EdgeInsets.symmetric(
-                  horizontal: 3,
+                  horizontal: 4,
                   vertical: 8,
                 ),
                 indicator: BoxDecoration(
@@ -67,8 +67,8 @@ class _FavPgcPageState extends State<FavPgcPage>
                 labelStyle:
                     TabBarTheme.of(
                       context,
-                    ).labelStyle?.copyWith(fontSize: 14) ??
-                    const TextStyle(fontSize: 14),
+                    ).labelStyle?.copyWith(fontSize: 15) ??
+                    const TextStyle(fontSize: 15),
                 labelColor: theme.colorScheme.onSecondaryContainer,
                 unselectedLabelColor: theme.colorScheme.outline,
                 tabs: const [

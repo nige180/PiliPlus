@@ -54,7 +54,7 @@ class SearchActivityItem extends StatelessWidget {
                           Text(
                             item.desc!,
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 13,
                               color: colorScheme.outline,
                             ),
                           ),

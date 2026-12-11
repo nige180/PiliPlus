@@ -36,7 +36,7 @@ class OrderedCheckbox extends StatelessWidget {
                   style: TextStyle(
                     inherit: false,
                     color: theme.colorScheme.onPrimary,
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.bold,
                     shadows: theme.iconTheme.shadows,
                     height: 1.0,

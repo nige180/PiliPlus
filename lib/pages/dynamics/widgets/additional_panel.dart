@@ -79,7 +79,7 @@ Widget? addWidget(
             onTap: () {},
             borderRadius: borderRadius,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               child: Row(
                 children: [
                   Expanded(
@@ -96,7 +96,7 @@ Widget? addWidget(
                           TextSpan(
                             style: TextStyle(
                               color: theme.colorScheme.outline,
-                              fontSize: 13,
+                              fontSize: 14,
                             ),
                             children: [
                               if (reserve.desc1?.text?.isNotEmpty == true)
@@ -238,7 +238,7 @@ Widget? addWidget(
                           content.hint!.text!,
                           style: TextStyle(
                             color: theme.colorScheme.outline,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                       if (content.desc?.text?.isNotEmpty == true)
@@ -257,7 +257,7 @@ Widget? addWidget(
                                 text: ' ${content.desc!.text!}',
                                 style: TextStyle(
                                   color: theme.colorScheme.primary,
-                                  fontSize: 13,
+                                  fontSize: 14,
                                 ),
                                 recognizer: content.desc!.jumpUrl == null
                                     ? null
@@ -289,7 +289,7 @@ Widget? addWidget(
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
                         vertical: -3,
@@ -357,7 +357,7 @@ Widget? addWidget(
                                     ),
                                     const TextSpan(
                                       text: ' 起',
-                                      style: TextStyle(fontSize: 12),
+                                      style: TextStyle(fontSize: 13),
                                     ),
                                   ],
                                 ),
@@ -377,7 +377,7 @@ Widget? addWidget(
                               ),
                             ),
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
+                              horizontal: 12,
                             ),
                             visualDensity: const VisualDensity(
                               horizontal: -2,
@@ -448,7 +448,7 @@ Widget? addWidget(
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: theme.colorScheme.outline,
                         ),
                       ),
@@ -470,7 +470,7 @@ Widget? addWidget(
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(6)),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     visualDensity: const VisualDensity(
                       horizontal: -2,
                       vertical: -3,
@@ -519,7 +519,7 @@ Widget? addWidget(
                           content.desc1!,
                           style: TextStyle(
                             color: theme.colorScheme.outline,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                       if (content.desc2?.isNotEmpty == true)
@@ -527,7 +527,7 @@ Widget? addWidget(
                           content.desc2!,
                           style: TextStyle(
                             color: theme.colorScheme.outline,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                     ],
@@ -543,7 +543,7 @@ Widget? addWidget(
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
                         vertical: -3,
@@ -580,7 +580,7 @@ Widget? addWidget(
                       maxLines: 1,
                       overflow: .ellipsis,
                       team.name!,
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                     ),
                   ],
                 ),
@@ -592,7 +592,7 @@ Widget? addWidget(
         if (content.matchInfo?.title?.isNotEmpty == true) {
           title = Text(
             content.matchInfo!.title!,
-            style: const TextStyle(fontSize: 13),
+            style: const TextStyle(fontSize: 14),
           );
         }
         if (content.matchInfo?.subTitle?.isNotEmpty == true) {
@@ -603,7 +603,7 @@ Widget? addWidget(
               Text(
                 content.matchInfo!.subTitle!,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14,
                   color: theme.colorScheme.outline,
                 ),
               ),
@@ -636,7 +636,7 @@ Widget? addWidget(
                           content.matchInfo!.centerTop!.join(' '),
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                            fontSize: 17,
                           ),
                         ),
                       ),
@@ -644,7 +644,7 @@ Widget? addWidget(
                       Text(
                         content.matchInfo!.centerBottom!,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 14,
                           color: theme.colorScheme.outline,
                         ),
                       ),
@@ -664,7 +664,7 @@ Widget? addWidget(
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
                         vertical: -3,
@@ -680,7 +680,7 @@ Widget? addWidget(
     }
     if (child != null) {
       return Padding(
-        padding: const EdgeInsets.only(top: 6),
+        padding: const EdgeInsets.only(top: 8),
         child: Material(
           borderRadius: borderRadius,
           color: bgColor,

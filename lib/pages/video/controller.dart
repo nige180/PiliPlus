@@ -600,7 +600,7 @@ class VideoDetailController extends GetxController
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.only(top: 5),
+          padding: const EdgeInsets.only(top: 4),
           child: GestureDetector(
             onHorizontalDragUpdate: (DragUpdateDetails details) {
               if (details.delta.dx < 0) {
@@ -613,7 +613,7 @@ class VideoDetailController extends GetxController
               ),
               textColor: theme.colorScheme.onSecondaryContainer,
               padding: const .symmetric(horizontal: 8, vertical: 4),
-              fontSize: 14,
+              fontSize: 15,
               text: item is SegmentModel
                   ? '跳过: ${item.segmentType.shortTitle}'
                   : '上次看到第${(item as int) + 1}P，点击跳转',

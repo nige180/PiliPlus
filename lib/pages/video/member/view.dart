@@ -171,7 +171,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
     return SliverPinnedHeader(
       backgroundColor: colorScheme.surface,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 6, 4),
+        padding: const EdgeInsets.fromLTRB(12, 4, 8, 4),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -188,7 +188,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
     if (count != null) {
       return Text(
         '共$count视频',
-        style: const TextStyle(fontSize: 13),
+        style: const TextStyle(fontSize: 14),
       );
     }
     return null;
@@ -208,7 +208,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
       label: Text(
         _controller.order.label,
         style: TextStyle(
-          fontSize: 13,
+          fontSize: 14,
           color: colorScheme.secondary,
         ),
       ),
@@ -292,7 +292,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
             child: Text(
               memberInfoModel.name ?? '',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 17,
                 fontWeight: FontWeight.bold,
                 color:
                     (memberInfoModel.vip?.status ?? -1) > 0 &&
@@ -380,7 +380,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
                     ? '已关注'
                     : '关注',
                 maxLines: 1,
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(fontSize: 15),
               ),
             ),
           ),
@@ -395,7 +395,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
               child: const Text(
                 '查看主页',
                 maxLines: 1,
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 15),
               ),
             ),
           ),
@@ -436,7 +436,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
       child: Text(
         '$num${type.title}',
         style: TextStyle(
-          fontSize: 14,
+          fontSize: 15,
           color: colorScheme.outline,
         ),
       ),

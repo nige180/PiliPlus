@@ -35,10 +35,10 @@ class AiConclusionPanel extends CommonSlidePage {
           if (res.summary?.isNotEmpty == true) ...[
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   res.summary!,
-                  style: const TextStyle(fontSize: 15, height: 1.5),
+                  style: const TextStyle(fontSize: 16, height: 1.5),
                 ),
               ),
             ),
@@ -54,8 +54,8 @@ class AiConclusionPanel extends CommonSlidePage {
           if (hasOutline)
             SliverPadding(
               padding: EdgeInsets.only(
-                left: 14,
-                right: 14,
+                left: 16,
+                right: 16,
                 bottom: !tap
                     ? 0
                     : MediaQuery.viewPaddingOf(context).bottom + 100,
@@ -71,7 +71,7 @@ class AiConclusionPanel extends CommonSlidePage {
                       Text(
                         item.title!,
                         style: const TextStyle(
-                          fontSize: 14,
+                          fontSize: 15,
                           fontWeight: FontWeight.bold,
                           height: 1.5,
                         ),
@@ -83,7 +83,7 @@ class AiConclusionPanel extends CommonSlidePage {
                             Text.rich(
                               TextSpan(
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 15,
                                   color: theme.colorScheme.onSurface,
                                   height: 1.5,
                                 ),

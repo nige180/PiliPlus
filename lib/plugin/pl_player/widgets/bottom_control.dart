@@ -88,7 +88,7 @@ class BottomControl extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(10, 0, 10, 7),
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
             child: Obx(
               () => Offstage(
                 offstage: !controller.showControls.value,

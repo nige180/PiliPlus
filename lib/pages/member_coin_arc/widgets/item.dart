@@ -99,7 +99,7 @@ class MemberCoinLikeItem extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(5, 6, 0, 0),
+              padding: const EdgeInsets.fromLTRB(4, 8, 0, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -129,7 +129,7 @@ class MemberCoinLikeItem extends StatelessWidget {
                           long: VideoCardV.longFormat,
                         ),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: Theme.of(context).colorScheme.outline,
                         ),
                       ),

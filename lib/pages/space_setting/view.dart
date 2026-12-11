@@ -117,7 +117,7 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
           onTap: onChanged,
           title: Text(
             item.name,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 15),
           ),
           trailing: Transform.scale(
             alignment: Alignment.centerRight,

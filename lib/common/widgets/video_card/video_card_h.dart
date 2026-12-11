@@ -188,7 +188,7 @@ class VideoCardH extends StatelessWidget {
             "$pubdate${videoItem.owner.name}",
             maxLines: 1,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               height: 1,
               color: theme.colorScheme.outline,
               overflow: .ellipsis,

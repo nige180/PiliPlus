@@ -265,21 +265,21 @@ mixin BlockMixin on GetxController {
         contentPadding: const .symmetric(vertical: 10),
         children: [
           DialogOption(
-            child: const Text('赞成票', style: TextStyle(fontSize: 14)),
+            child: const Text('赞成票', style: TextStyle(fontSize: 15)),
             onPressed: () {
               Get.back();
               _doVote(segment.uuid, 1);
             },
           ),
           DialogOption(
-            child: const Text('反对票', style: TextStyle(fontSize: 14)),
+            child: const Text('反对票', style: TextStyle(fontSize: 15)),
             onPressed: () {
               Get.back();
               _doVote(segment.uuid, 0);
             },
           ),
           DialogOption(
-            child: const Text('更改类别', style: TextStyle(fontSize: 14)),
+            child: const Text('更改类别', style: TextStyle(fontSize: 15)),
             onPressed: () {
               Get.back();
               _showCategoryDialog(segment);
@@ -329,11 +329,11 @@ mixin BlockMixin on GetxController {
                             color: blockConfig._getColor(item),
                           ),
                         ),
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 15, height: 1),
                       ),
                       TextSpan(
                         text: ' ${item.title}',
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 15, height: 1),
                       ),
                     ],
                   ),
@@ -374,11 +374,11 @@ mixin BlockMixin on GetxController {
                             color: blockConfig._getColor(item.segmentType),
                           ),
                         ),
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 15, height: 1),
                       ),
                       TextSpan(
                         text: ' ${item.segmentType.title}',
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 15, height: 1),
                       ),
                     ],
                   ),
@@ -386,14 +386,14 @@ mixin BlockMixin on GetxController {
                 contentPadding: const EdgeInsets.only(left: 16, right: 8),
                 subtitle: Text(
                   '${DurationUtils.formatDuration(item.segment.$1 / 1000)} 至 ${DurationUtils.formatDuration(item.segment.$2 / 1000)}',
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: 14),
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       item.skipType.label,
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 14),
                     ),
                     if (item.segment.$2 != 0)
                       SizedBox(

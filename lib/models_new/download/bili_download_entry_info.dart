@@ -111,7 +111,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
       itemBuilder: (_) => [
         PopupMenuItem(
           height: 38,
-          child: const Text('查看详情页', style: TextStyle(fontSize: 13)),
+          child: const Text('查看详情页', style: TextStyle(fontSize: 14)),
           onTap: () {
             if (ep case final ep?) {
               if (ep.from == VideoType.pugv.name) {
@@ -141,13 +141,13 @@ class BiliDownloadEntryInfo with MultiSelectData {
         if (PlatformUtils.isDesktop)
           PopupMenuItem(
             height: 38,
-            child: const Text('打开本地文件夹', style: TextStyle(fontSize: 13)),
+            child: const Text('打开本地文件夹', style: TextStyle(fontSize: 14)),
             onTap: () => PathUtils.openDir(entryDirPath),
           )
         else
           PopupMenuItem(
             height: 38,
-            child: const Text('复制缓存路径', style: TextStyle(fontSize: 13)),
+            child: const Text('复制缓存路径', style: TextStyle(fontSize: 14)),
             onTap: () => Utils.copyText(entryDirPath),
           ),
         if (ownerId case final mid?)
@@ -155,7 +155,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
             height: 38,
             child: Text(
               '访问${ownerName != null ? '：$ownerName' : '用户主页'}',
-              style: const TextStyle(fontSize: 13),
+              style: const TextStyle(fontSize: 14),
             ),
             onTap: () => Get.toNamed('/member?mid=$mid'),
           ),

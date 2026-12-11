@@ -81,8 +81,8 @@ class _MemberContributeState extends State<MemberContribute>
                   labelStyle:
                       TabBarTheme.of(
                         context,
-                      ).labelStyle?.copyWith(fontSize: 14) ??
-                      const TextStyle(fontSize: 14),
+                      ).labelStyle?.copyWith(fontSize: 15) ??
+                      const TextStyle(fontSize: 15),
                   labelColor: theme.colorScheme.onSecondaryContainer,
                   unselectedLabelColor: theme.colorScheme.outline,
                 ),

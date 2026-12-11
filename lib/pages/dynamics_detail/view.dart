@@ -495,7 +495,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
     final outline = theme.colorScheme.outline;
     final btnStyle = TextButton.styleFrom(
       tapTargetSize: .padded,
-      padding: const EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       foregroundColor: outline,
     );
 
@@ -652,7 +652,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                 icon: Icon(Icons.sort, size: 16, color: secondary),
                 label: Text(
                   sortType.descShort,
-                  style: TextStyle(fontSize: 13, color: secondary),
+                  style: TextStyle(fontSize: 14, color: secondary),
                 ),
               ),
             ],

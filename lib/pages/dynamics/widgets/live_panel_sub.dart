@@ -51,7 +51,7 @@ Widget livePanelSub(
               text: live.watchedShow?.textLarge,
               top: 6,
               right: 65,
-              fontSize: 10.5,
+              fontSize: 11,
               type: PBadgeType.gray,
             ),
             if (live.liveStatus == 1)
@@ -79,7 +79,7 @@ Widget livePanelSub(
                 child: Container(
                   height: 80,
                   alignment: Alignment.bottomLeft,
-                  padding: const EdgeInsets.fromLTRB(12, 0, 10, 10),
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,

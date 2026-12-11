@@ -80,7 +80,7 @@ void imageSaveDialog({
                           child: SelectionText(
                             title,
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: 15,
                               color: colorScheme.onSurface,
                             ),
                           ),

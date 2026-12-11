@@ -180,7 +180,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                                 WidgetSpan(
                                   alignment: .middle,
                                   child: Padding(
-                                    padding: const EdgeInsets.only(right: 5),
+                                    padding: const EdgeInsets.only(right: 4),
                                     child: Icon(
                                       CustomIcons.topic_tag,
                                       size: 18,
@@ -349,7 +349,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         Center(
           child: Text(
             _isEdit ? '编辑动态' : '发布动态',
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
         ),
         Align(
@@ -361,7 +361,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
-                  vertical: 10,
+                  vertical: 12,
                 ),
                 visualDensity: VisualDensity.compact,
               ),
@@ -490,7 +490,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           style: FilledButton.styleFrom(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
-              vertical: 10,
+              vertical: 12,
             ),
             visualDensity: VisualDensity.compact,
           ),
@@ -549,7 +549,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           style: OutlinedButton.styleFrom(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
-              vertical: 10,
+              vertical: 12,
             ),
             visualDensity: VisualDensity.compact,
           ),
@@ -613,7 +613,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             Text(
               title,
               maxLines: 1,
-              style: const TextStyle(fontSize: 13),
+              style: const TextStyle(fontSize: 14),
             ),
           ],
         ),
@@ -826,8 +826,8 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                   color: theme.colorScheme.onInverseSurface,
                 ),
-                margin: const EdgeInsets.only(left: 16, right: 16, bottom: 10),
-                padding: const EdgeInsets.fromLTRB(12, 12, 30, 12),
+                margin: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
+                padding: const EdgeInsets.fromLTRB(12, 12, 32, 12),
                 child: Column(
                   spacing: 3,
                   crossAxisAlignment: CrossAxisAlignment.stretch,

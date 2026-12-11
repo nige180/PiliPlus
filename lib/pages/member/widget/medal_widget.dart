@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 const _kFontSize = 10.0;
 const _kStrutStyle = StrutStyle(height: 1, leading: 0, fontSize: _kFontSize);
-const _kPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 3);
+const _kPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
 
 class MedalWidget extends StatelessWidget {
   const MedalWidget({
@@ -38,7 +38,7 @@ class MedalWidget extends StatelessWidget {
   final StrutStyle strutStyle;
   final EdgeInsets padding;
 
-  static const mediumPadding = EdgeInsets.symmetric(horizontal: 6, vertical: 3);
+  static const mediumPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
 
   @override
   Widget build(BuildContext context) {

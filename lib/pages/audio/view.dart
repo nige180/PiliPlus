@@ -152,7 +152,7 @@ class _AudioPageState extends State<AudioPage> {
         padding: EdgeInsets.only(
           left: 20 + padding.left,
           right: 20 + padding.right,
-          bottom: 30 + padding.bottom,
+          bottom: 32 + padding.bottom,
         ),
         child: isPortrait
             ? Column(
@@ -243,11 +243,11 @@ class _AudioPageState extends State<AudioPage> {
                           overflow: TextOverflow.ellipsis,
                           style: isCurr
                               ? TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 15,
                                   color: colorScheme.primary,
                                   fontWeight: FontWeight.bold,
                                 )
-                              : const TextStyle(fontSize: 14),
+                              : const TextStyle(fontSize: 15),
                         ),
                         trailing: isCurr
                             ? null
@@ -287,12 +287,12 @@ class _AudioPageState extends State<AudioPage> {
                               overflow: TextOverflow.ellipsis,
                               style: isCurr
                                   ? TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 15,
                                       color: colorScheme.primary,
                                       fontWeight: FontWeight.bold,
                                     )
                                   : TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 15,
                                       color: colorScheme.onSurfaceVariant,
                                     ),
                               TextSpan(
@@ -334,11 +334,11 @@ class _AudioPageState extends State<AudioPage> {
                         overflow: TextOverflow.ellipsis,
                         style: isCurr
                             ? TextStyle(
-                                fontSize: 14,
+                                fontSize: 15,
                                 color: colorScheme.primary,
                                 fontWeight: FontWeight.bold,
                               )
-                            : const TextStyle(fontSize: 14),
+                            : const TextStyle(fontSize: 15),
                         TextSpan(
                           children: [
                             if (isCurr) ...[
@@ -575,7 +575,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
           Text(
             playMode.label,
-            style: TextStyle(fontSize: 13, color: color),
+            style: TextStyle(fontSize: 14, color: color),
           ),
         ],
       ),
@@ -621,7 +621,7 @@ class _AudioPageState extends State<AudioPage> {
               ListTile(
                 dense: true,
                 leading: const Icon(Icons.warning_amber_rounded, size: 20),
-                title: const Text('举报', style: TextStyle(fontSize: 14)),
+                title: const Text('举报', style: TextStyle(fontSize: 15)),
                 onTap: () {
                   Get.back();
                   PageUtils.reportVideo(_controller.oid.toInt());
@@ -631,7 +631,7 @@ class _AudioPageState extends State<AudioPage> {
                 ListTile(
                   dense: true,
                   leading: const Icon(Icons.info_outline, size: 20),
-                  title: const Text('播放信息', style: TextStyle(fontSize: 14)),
+                  title: const Text('播放信息', style: TextStyle(fontSize: 15)),
                   onTap: () {
                     Get.back();
                     HeaderControlState.showPlayerInfo(context, player: player);
@@ -643,7 +643,7 @@ class _AudioPageState extends State<AudioPage> {
                     leading: const Icon(Icons.volume_up, size: 20),
                     title: Text(
                       '播放器音量: ${player.getProperty('volume').subLength(3)}%',
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 15),
                     ),
                     onTap: () {
                       Get.back();
@@ -830,7 +830,7 @@ class _AudioPageState extends State<AudioPage> {
     return SizedBox(
       height: 30,
       child: DefaultTextStyle(
-        style: TextStyle(fontSize: 13, color: colorScheme.outline),
+        style: TextStyle(fontSize: 14, color: colorScheme.outline),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -938,7 +938,7 @@ class _AudioPageState extends State<AudioPage> {
                     const SizedBox(height: 12),
                     SelectionText(
                       audioItem.arc.title,
-                      style: const TextStyle(height: 1.7, fontSize: 16),
+                      style: const TextStyle(height: 1.7, fontSize: 17),
                     ),
                     const SizedBox(height: 12),
                     if (audioItem.owner.hasName()) ...[
@@ -993,7 +993,7 @@ class _AudioPageState extends State<AudioPage> {
                             ],
                           ),
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 14,
                             color: colorScheme.outline,
                           ),
                         ),

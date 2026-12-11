@@ -46,7 +46,7 @@ class FavNoteItem extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Style.safeSpace,
-            vertical: 5,
+            vertical: 4,
           ),
           child: Row(
             spacing: 10,
@@ -86,7 +86,7 @@ class FavNoteItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         height: 1.4,
-                        fontSize: 14,
+                        fontSize: 15,
                       ),
                     ),
                     const Spacer(),
@@ -94,7 +94,7 @@ class FavNoteItem extends StatelessWidget {
                       item.summary ?? '',
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         height: 1,
                         color: colorScheme.outline,
                       ),
@@ -104,7 +104,7 @@ class FavNoteItem extends StatelessWidget {
                       item.message ?? '',
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         height: 1,
                         color: colorScheme.outline,
                       ),

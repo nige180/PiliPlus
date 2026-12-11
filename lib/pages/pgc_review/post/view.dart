@@ -83,7 +83,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
         ),
         Center(
           child: Padding(
-            padding: const EdgeInsets.only(top: 10, bottom: 8),
+            padding: const EdgeInsets.only(top: 12, bottom: 8),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onHorizontalDragUpdate: (details) =>
@@ -127,7 +127,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                   _ => '轻触评分',
                 },
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   color: score == 0
                       ? theme.colorScheme.outline
                       : const Color(0xFFFFAD35),
@@ -185,8 +185,8 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
             padding: EdgeInsets.only(
               left: 12,
               right: 12,
-              top: 6,
-              bottom: MediaQuery.paddingOf(context).bottom + 6,
+              top: 8,
+              bottom: MediaQuery.paddingOf(context).bottom + 8,
             ),
             width: double.infinity,
             decoration: BoxDecoration(

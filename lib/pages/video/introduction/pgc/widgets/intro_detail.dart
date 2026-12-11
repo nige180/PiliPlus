@@ -110,7 +110,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
 
   Widget _buildInfo() {
     final TextStyle smallTitle = TextStyle(
-      fontSize: 12,
+      fontSize: 13,
       color: theme.colorScheme.onSurface,
     );
     final TextStyle textStyle = TextStyle(
@@ -120,15 +120,15 @@ class _IntroDetailState extends State<PgcIntroPanel>
       controller: _controller,
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.only(
-        left: 14,
-        right: 14,
-        top: 14,
+        left: 16,
+        right: 16,
+        top: 16,
         bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
       ),
       children: [
         SelectionText(
           widget.item.title!,
-          style: const TextStyle(fontSize: 16),
+          style: const TextStyle(fontSize: 17),
         ),
         const SizedBox(height: 4),
         Row(
@@ -195,7 +195,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
             children: widget.videoTags!
                 .map(
                   (item) => SearchText(
-                    fontSize: 13,
+                    fontSize: 14,
                     text: item.tagName!,
                     onTap: (tagName) => Get.toNamed(
                       '/searchResult',

@@ -76,8 +76,8 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
         liveController.title.value,
         spacing: 30,
         velocity: 30,
-        strutStyle: const StrutStyle(fontSize: 15, leading: 0),
-        style: const TextStyle(fontSize: 15, height: 1, color: Colors.white),
+        strutStyle: const StrutStyle(fontSize: 16, leading: 0),
+        style: const TextStyle(fontSize: 16, height: 1, color: Colors.white),
       ),
     );
     if (isFullScreen) {
@@ -94,7 +94,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                 Text(
                   upName,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     color: Colors.white,
                   ),
                 ),
@@ -251,7 +251,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       spacing: 8,
                       children: [
                         Icon(Icons.alt_route, size: 17),
-                        Text('切换路线', style: TextStyle(fontSize: 14)),
+                        Text('切换路线', style: TextStyle(fontSize: 15)),
                       ],
                     ),
                   ),
@@ -261,7 +261,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       spacing: 8,
                       children: [
                         Icon(Icons.info_outline, size: 17),
-                        Text('播放信息', style: TextStyle(fontSize: 14)),
+                        Text('播放信息', style: TextStyle(fontSize: 15)),
                       ],
                     ),
                     onTap: () => HeaderControlState.showPlayerInfo(
@@ -278,7 +278,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                           const Icon(Icons.volume_up, size: 17),
                           Text(
                             '播放器音量: ${player.getProperty('volume').subLength(3)}%',
-                            style: const TextStyle(fontSize: 14),
+                            style: const TextStyle(fontSize: 15),
                           ),
                         ],
                       ),
@@ -321,7 +321,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             final colorScheme = ColorScheme.of(context);
             final secondary = colorScheme.secondary;
             final onSurfaceVariant = colorScheme.onSurfaceVariant;
-            final currStyle = TextStyle(fontSize: 14, color: secondary);
+            final currStyle = TextStyle(fontSize: 15, color: secondary);
             return Column(
               children: [
                 InkWell(
@@ -360,7 +360,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                           stream.protocolName ?? si.toString(),
                           style: isCurrStream
                               ? currStyle
-                              : const TextStyle(fontSize: 14),
+                              : const TextStyle(fontSize: 15),
                         ),
                         children: stream.format.mapIndexed((fi, format) {
                           final isCurrFormat =
@@ -376,7 +376,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                               format.formatName ?? fi.toString(),
                               style: isCurrFormat
                                   ? currStyle
-                                  : const TextStyle(fontSize: 14),
+                                  : const TextStyle(fontSize: 15),
                             ),
                             children: format.codec.mapIndexed((ci, codec) {
                               final isCurrCodec =
@@ -392,7 +392,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                                   '${codec.codecName ?? ci.toString()} (${codec.currentQn.desc})',
                                   style: isCurrCodec
                                       ? currStyle
-                                      : const TextStyle(fontSize: 14),
+                                      : const TextStyle(fontSize: 15),
                                 ),
                                 children: codec.urlInfo.mapIndexed((ui, url) {
                                   final isCurrUrl =
@@ -403,9 +403,9 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                                     title: Text(
                                       '${url.host}...',
                                       style: isCurrUrl
-                                          ? const TextStyle(fontSize: 14)
+                                          ? const TextStyle(fontSize: 15)
                                           : TextStyle(
-                                              fontSize: 14,
+                                              fontSize: 15,
                                               color: onSurfaceVariant,
                                             ),
                                     ),

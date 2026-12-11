@@ -175,7 +175,7 @@ class VideoCardV extends StatelessWidget {
                     isStack: false,
                     size: .small,
                     type: .line_primary,
-                    fontSize: 9,
+                    fontSize: 10,
                   ),
                 if (videoItem.rcmdReason != null)
                   PBadge(
@@ -190,7 +190,7 @@ class VideoCardV extends StatelessWidget {
                     isStack: false,
                     size: .small,
                     type: .line_primary,
-                    fontSize: 9,
+                    fontSize: 10,
                   ),
                 if (videoItem.isFollowed)
                   const PBadge(
