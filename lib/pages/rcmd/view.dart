@@ -35,8 +35,6 @@ class _RcmdPageState extends State<RcmdPage>
     final colorScheme = ColorScheme.of(context);
     final child = Container(
       clipBehavior: .hardEdge,
-      margin: const .symmetric(horizontal: Style.safeSpace),
-      decoration: const BoxDecoration(borderRadius: Style.mdRadius),
       child: refreshIndicator(
         key: controller.refreshKey,
         onRefresh: controller.onRefresh,

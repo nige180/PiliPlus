@@ -45,6 +45,10 @@ abstract final class ThemeUtils {
     final theme = ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      // 页面底色：官方中性浅灰，卡片纯白压在它上面
+      scaffoldBackgroundColor: isDark
+          ? colorScheme.surface
+          : Style.pageBackground,
       fontFamily: fontFamily,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
