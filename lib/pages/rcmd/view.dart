@@ -43,7 +43,12 @@ class _RcmdPageState extends State<RcmdPage>
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverPadding(
-              padding: const .only(top: Style.cardSpace, bottom: 100),
+              padding: const .fromLTRB(
+                Style.listPadding,
+                Style.listPadding,
+                Style.listPadding,
+                100,
+              ),
               sliver: Obx(
                 () => _buildBody(
                   context,

@@ -125,7 +125,7 @@ class VideoCardV extends StatelessWidget {
                             right: 0,
                             bottom: 0,
                             child: Container(
-                              padding: const .fromLTRB(7, 16, 7, 5),
+                              padding: const .fromLTRB(8, 14, 8, 5),
                               decoration: const BoxDecoration(
                                 gradient: LinearGradient(
                                   begin: .topCenter,
@@ -226,7 +226,7 @@ class VideoCardV extends StatelessWidget {
                         (compact
                                 ? AppTypography.metaCompact
                                 : AppTypography.caption)
-                            .copyWith(color: theme.colorScheme.outline),
+                            .copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
                 ),
                 if (videoItem.goto == 'av') const SizedBox(width: 10),
@@ -248,16 +248,16 @@ class VideoCardV extends StatelessWidget {
       children: [
         const BiliIconWidget(
           BiliIcon.playCount,
-          size: 12,
+          size: 11,
           color: Color(0xFFFFFFFF),
         ),
         const SizedBox(width: 3),
         Text(fmt(videoItem.stat.view), style: AppTypography.coverMeta),
         if (videoItem.goto != 'picture') ...[
-          const SizedBox(width: 9),
+          const SizedBox(width: 8),
           const BiliIconWidget(
             BiliIcon.danmakuCount,
-            size: 12,
+            size: 11,
             color: Color(0xFFFFFFFF),
           ),
           const SizedBox(width: 3),

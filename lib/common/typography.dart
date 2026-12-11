@@ -158,6 +158,6 @@ abstract final class AppSpace {
   static const EdgeInsets page = EdgeInsets.symmetric(horizontal: m);
   static const EdgeInsets card = EdgeInsets.all(s);
 
-  /// 卡片封面下方的文字区：左右轻微内缩，上下用 10/12 保持呼吸
-  static const EdgeInsets cardText = EdgeInsets.fromLTRB(2, 10, 2, 12);
+  /// 卡片封面下方的文字区：与封面信息行左边缘对齐（8），上下 8/10
+  static const EdgeInsets cardText = EdgeInsets.fromLTRB(8, 8, 8, 10);
 }
