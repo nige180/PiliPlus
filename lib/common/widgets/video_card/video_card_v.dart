@@ -125,7 +125,7 @@ class VideoCardV extends StatelessWidget {
                             right: 0,
                             bottom: 0,
                             child: Container(
-                              padding: const .fromLTRB(8, 14, 8, 5),
+                              padding: const .fromLTRB(6, 14, 6, 5),
                               decoration: const BoxDecoration(
                                 gradient: LinearGradient(
                                   begin: .topCenter,

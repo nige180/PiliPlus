@@ -159,5 +159,5 @@ abstract final class AppSpace {
   static const EdgeInsets card = EdgeInsets.all(s);
 
   /// 卡片封面下方的文字区：与封面信息行左边缘对齐（8），上下 8/10
-  static const EdgeInsets cardText = EdgeInsets.fromLTRB(8, 8, 8, 10);
+  static const EdgeInsets cardText = EdgeInsets.fromLTRB(6, 7, 6, 8);
 }

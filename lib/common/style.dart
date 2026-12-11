@@ -8,13 +8,13 @@ abstract final class Style {
   /// 官方辅助蓝（链接、进度条 #00AEEC）
   static const brandBlue = Color(0xFF00AEEC);
 
-  static const cardSpace = 6.0;
+  static const cardSpace = 4.0;
 
   /// 栅格竖向间距（官方列表两行卡片之间）
-  static const gridGapY = 10.0;
+  static const gridGapY = 4.0;
 
   /// 页面底色：比卡片白再深一档，卡片才浮得出来
-  static const pageBackground = Color(0xFFEEF1F4);
+  static const pageBackground = Color(0xFFE7EBEF);
 
   /// 列表 / 卡片底色（官方纯白）
   static const cardSurface = Color(0xFFFFFFFF);
@@ -23,7 +23,7 @@ abstract final class Style {
   static const cardHairline = Color(0x12000000);
 
   /// 列表左右页边距（官方双列左右留白 ≈8）
-  static const double listPadding = 8.0;
+  static const double listPadding = 4.0;
   static const safeSpace = 16.0;
   static const mdRadius = BorderRadius.all(imgRadius);
   static const imgRadius = Radius.circular(10);
