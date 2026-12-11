@@ -1,7 +1,13 @@
 import 'package:material_ui/material_ui.dart'
-    show BorderRadius, Radius, BoxConstraints, ButtonStyle, VisualDensity;
+    show BorderRadius, Radius, BoxConstraints, ButtonStyle, VisualDensity, Color;
 
 abstract final class Style {
+  /// 官方品牌粉（dimen: adgame_tag_main_color_type1 = #FF6699）
+  static const brandsPink = Color(0xFFFF6699);
+
+  /// 官方辅助蓝（链接、进度条 #00AEEC）
+  static const brandBlue = Color(0xFF00AEEC);
+
   static const cardSpace = 8.0;
   static const safeSpace = 16.0;
   static const mdRadius = BorderRadius.all(imgRadius);
