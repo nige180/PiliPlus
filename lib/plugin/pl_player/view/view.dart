@@ -407,7 +407,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     final isPlayAll = videoDetailController.isPlayAll;
     final anySeason = isSeason || isPart || isPgc || isPlayAll;
     final isFullScreen = this.isFullScreen;
-    final double widgetWidth = isLandscape && isFullScreen ? 42 : 35;
+    // 官方全屏横屏按钮区更舒展：48 / 竖屏 40
+    final double widgetWidth = isLandscape && isFullScreen ? 48 : 40;
 
     Widget progressWidget(
       BottomControlType bottomControl,
@@ -861,19 +862,25 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
 
     final isNotFileSource = !plPlayerController.isFileSource;
 
+    // 对齐官方播放器底部布局：
+    // 左侧  [播放/暂停] [上一集] [下一集] [时间]
+    // 右侧  [弹幕开关][选集][画质/适配][倍速][全屏]
+    // 官方把「时间」紧跟在播放控制之后、左对齐；全屏恒定在最右端。
+    // 官方全屏横屏下按钮水平间距更宽松
     List<BottomControlType> userSpecifyItemLeft = [
       .playOrPause,
-      .time,
       if (!isNotFileSource || anySeason) ...[.pre, .next],
+      .time,
     ];
 
     final flag =
         isFullScreen || plPlayerController.isDesktopPip || maxWidth >= 500;
     final List<BottomControlType> userSpecifyItemRight = [
+      // 官方右侧最左是弹幕相关（高能进度条在这里承载），随后是选集
       if (isNotFileSource && plPlayerController.showDmChart) .dmChart,
-      if (plPlayerController.isAnim) .superResolution,
-      if (plPlayerController.showViewPoints) .viewPoints,
       if (isNotFileSource && anySeason) .episode,
+      if (plPlayerController.showViewPoints) .viewPoints,
+      if (plPlayerController.isAnim) .superResolution,
       if (flag) .fit,
       if (isNotFileSource) .aiTranslate,
       .subtitle,

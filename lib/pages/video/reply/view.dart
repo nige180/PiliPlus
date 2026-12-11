@@ -12,8 +12,8 @@ import 'package:PiliPlus/pages/common/fab_mixin.dart';
 import 'package:PiliPlus/pages/common/reply/reply_footer_mixin.dart';
 import 'package:PiliPlus/pages/common/reply/vote/reply_vote_item.dart';
 import 'package:PiliPlus/pages/video/reply/controller.dart';
+import 'package:PiliPlus/pages/video/reply/widgets/reply_input_bar.dart';
 import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
-import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -74,70 +74,71 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
         onRefresh: controller.onRefresh,
         isClampingScrollPhysics: widget.isNested,
         child: ScaffoldLayout(
-          body: CustomScrollView(
-            controller: widget.isNested ? null : controller.scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            key: const PageStorageKey(_VideoReplyPanelState),
-            slivers: [
-              SliverFloatingHeaderWidget(
-                backgroundColor: colorScheme.surface,
-                child: Padding(
-                  padding: const .fromLTRB(12, 2.5, 6, 2.5),
-                  child: Obx(() {
-                    final sortType = controller.sortType.value;
-                    return Row(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Text(
-                          sortType.desc,
-                          style: const TextStyle(fontSize: 14),
-                        ),
-                        TextButton.icon(
-                          style: Style.buttonStyle,
-                          onPressed: controller.queryBySort,
-                          icon: Icon(
-                            Icons.sort,
-                            size: 16,
-                            color: colorScheme.secondary,
-                          ),
-                          label: Text(
-                            sortType.descShort,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: colorScheme.secondary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  }),
+          body: Column(
+            children: [
+              Expanded(
+                child: CustomScrollView(
+                  controller: widget.isNested
+                      ? null
+                      : controller.scrollController,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  key: const PageStorageKey(_VideoReplyPanelState),
+                  slivers: [
+                    SliverFloatingHeaderWidget(
+                      backgroundColor: colorScheme.surface,
+                      child: Padding(
+                        padding: const .fromLTRB(12, 2.5, 6, 2.5),
+                        child: Obx(() {
+                          final sortType = controller.sortType.value;
+                          return Row(
+                            mainAxisAlignment: .spaceBetween,
+                            children: [
+                              Text(
+                                sortType.desc,
+                                style: const TextStyle(fontSize: 14),
+                              ),
+                              TextButton.icon(
+                                style: Style.buttonStyle,
+                                onPressed: controller.queryBySort,
+                                icon: Icon(
+                                  Icons.sort,
+                                  size: 16,
+                                  color: colorScheme.secondary,
+                                ),
+                                label: Text(
+                                  sortType.descShort,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: colorScheme.secondary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        }),
+                      ),
+                    ),
+                    Obx(() => _buildBody(controller.loadingState.value)),
+                  ],
                 ),
               ),
-              Obx(() => _buildBody(controller.loadingState.value)),
+              // 官方评论区样式：底部常驻输入条，取代悬浮按钮
+              Obx(() {
+                final (inputDisable, hint) = controller.replyHint;
+                return ReplyInputBar(
+                  enabled: !inputDisable,
+                  hint: hint ?? '发一条友善的评论',
+                  onTap: () {
+                    controller.onReply(
+                      null,
+                      oid: controller.videoCtr.aid,
+                      replyType: controller.replyType,
+                      mentionItem: controller.mentionItem,
+                    );
+                  },
+                );
+              }),
             ],
-          ),
-          fab: SlideTransition(
-            position: fabAnimation,
-            child: Padding(
-              padding: .only(
-                right: kFloatingActionButtonMargin,
-                bottom: kFloatingActionButtonMargin + padding.bottom,
-              ),
-              child: FloatingActionButton(
-                heroTag: null,
-                onPressed: () {
-                  feedBack();
-                  controller.onReply(
-                    null,
-                    oid: controller.videoCtr.aid,
-                    replyType: controller.replyType,
-                    mentionItem: controller.mentionItem,
-                  );
-                },
-                tooltip: '发表评论',
-                child: const Icon(Icons.reply),
-              ),
-            ),
           ),
         ),
       ),

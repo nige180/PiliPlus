@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -498,6 +499,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               animation: introController.tripleAnimation,
               icon: const Icon(FontAwesomeIcons.thumbsUp),
               selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+              toolbarIcon: ToolbarIconType.like,
               selectStatus: introController.hasLike.value,
               semanticsLabel: '点赞',
               text: !isLoading ? NumUtils.numFormat(stat!.like) : null,
@@ -508,8 +510,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.b),
-              selectIcon: const Icon(FontAwesomeIcons.b),
+              icon: const Icon(FontAwesomeIcons.coins),
+              selectIcon: const Icon(FontAwesomeIcons.coins),
+              toolbarIcon: ToolbarIconType.coin,
               onTap: introController.actionCoinVideo,
               selectStatus: introController.hasCoin,
               semanticsLabel: '投币',
@@ -521,6 +524,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               animation: introController.tripleAnimation,
               icon: const Icon(FontAwesomeIcons.star),
               selectIcon: const Icon(FontAwesomeIcons.solidStar),
+              toolbarIcon: ToolbarIconType.fav,
               onTap: () => introController.showFavBottomSheet(context),
               onLongPress: () => introController.showFavBottomSheet(
                 context,
@@ -533,6 +537,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           ),
           ActionItem(
             icon: const Icon(FontAwesomeIcons.shareFromSquare),
+            toolbarIcon: ToolbarIconType.share,
             onTap: () => introController.actionShareVideo(context),
             selectStatus: false,
             semanticsLabel: '分享',

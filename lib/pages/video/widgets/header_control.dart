@@ -1607,8 +1607,9 @@ class HeaderControlState extends State<HeaderControl>
 
   late final isFileSource = videoDetailCtr.isFileSource;
 
-  static const btnWidth = 42.0;
-  static const btnHeight = 34.0;
+  // 对齐官方播放器顶栏：按钮 46×38，触摸区更宽松，图标居中
+  static const btnWidth = 46.0;
+  static const btnHeight = 38.0;
   static const btnStyle = ButtonStyle(padding: WidgetStatePropertyAll(.zero));
 
   @override

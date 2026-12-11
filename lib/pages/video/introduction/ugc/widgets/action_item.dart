@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
+import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,7 @@ class ActionItem extends StatelessWidget {
     super.key,
     required this.icon,
     this.selectIcon,
+    this.toolbarIcon,
     this.onTap,
     this.onLongPress,
     this.text,
@@ -17,11 +19,14 @@ class ActionItem extends StatelessWidget {
     this.animation,
     this.onStartTriple,
     this.onCancelTriple,
-  }) : assert(!selectStatus || selectIcon != null),
+  }) : assert(!selectStatus || selectIcon != null || toolbarIcon != null),
        _isThumbsUp = onStartTriple != null;
 
   final Icon icon;
   final Icon? selectIcon;
+
+  /// 官方矢量图标；提供时优先于 [icon] / [selectIcon]
+  final ToolbarIconType? toolbarIcon;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final String? text;
@@ -41,14 +46,24 @@ class ActionItem extends StatelessWidget {
         ? colorScheme.inversePrimary
         : colorScheme.primary;
     // 图标恒定 20：三连行属于"计数级"操作，视觉尺寸不得盖过标题
-    Widget child = Icon(
-      selectStatus ? selectIcon!.icon! : icon.icon,
-      size: 20,
-      color: selectStatus
-          ? primary
-          : icon.color ?? colorScheme.outline.withValues(alpha: 0.72),
-      semanticLabel: semanticsLabel,
-    );
+    final iconColor = selectStatus
+        ? primary
+        : icon.color ?? colorScheme.outline.withValues(alpha: 0.72);
+    // 官方矢量图标（点赞/投币/收藏/分享）优先；
+    // 官方三连图标本身即为实心 + 负形，激活态同样使用同一图形，仅换色。
+    Widget child = toolbarIcon != null
+        ? ToolbarIcon(
+            toolbarIcon!,
+            size: 20,
+            color: iconColor,
+            semanticLabel: semanticsLabel,
+          )
+        : Icon(
+            selectStatus ? selectIcon!.icon! : icon.icon,
+            size: 20,
+            color: iconColor,
+            semanticLabel: semanticsLabel,
+          );
 
     if (animation != null) {
       child = Stack(

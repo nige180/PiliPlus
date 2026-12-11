@@ -82,13 +82,22 @@ class BottomControl extends StatelessWidget {
         controller.showSeekPreview &&
         !controller.isFileSource;
 
+    // 对齐官方：全屏横屏底部内边距收紧，进度条与按钮行更贴近
     return Padding(
-      padding: const .symmetric(horizontal: 10, vertical: 12),
+      padding: EdgeInsets.symmetric(
+        horizontal: isFullScreen ? 16 : 10,
+        vertical: isFullScreen ? 8 : 12,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+            padding: EdgeInsets.fromLTRB(
+              isFullScreen ? 4 : 12,
+              0,
+              isFullScreen ? 4 : 12,
+              isFullScreen ? 6 : 8,
+            ),
             child: Obx(
               () => Offstage(
                 offstage: !controller.showControls.value,
@@ -106,9 +115,9 @@ class BottomControl extends StatelessWidget {
                         bufferedBarColor: bufferedBarColor,
                         thumbColor: primary,
                         thumbGlowColor: thumbGlowColor,
-                        barHeight: 3.5,
-                        thumbRadius: 7,
-                        thumbGlowRadius: 25,
+                        barHeight: isFullScreen ? 2.5 : 3.5,
+                        thumbRadius: isFullScreen ? 6 : 7,
+                        thumbGlowRadius: isFullScreen ? 20 : 25,
                         onDragStart: onDragStart,
                         onDragUpdate: onDragUpdate,
                         onSeek: onSeek,
