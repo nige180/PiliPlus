@@ -8,7 +8,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// 使用约定：
 /// - 标题类用 [display] / [headline] / [title]，正文用 [body] / [bodyLong]，
-///   辅助信息用 [caption]，角标用 [micro]（11px 为下限）。
+///   辅助信息用 [caption]，角标用 [micro]（11px 是阅读下限）。
+/// - 纯装饰的微型字（等级徽章、楼层号）走 [badge]（10px），不参与正文阶梯。
 /// - 中文行高 1.4~1.6；大字号可用负字距（−0.1 ~ −0.2），正文保持 0。
 /// - 间距只从 [AppSpace] 取值，不再出现 5 / 6 / 9 / 10 这类散值。
 abstract final class AppTypography {
@@ -39,6 +40,19 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w500,
   );
 
+  /// 13 / 19 · 500 —— 双列卡片标题。
+  ///
+  /// 首页是 240dp 上限的栅格，390dp 屏算出两列、卡宽约 173dp，
+  /// 一行只放得下约 11 个汉字；15px 在这里放不下两行，必须降一档。
+  static const titleCompact = TextStyle(
+    fontSize: 13,
+    height: 1.46,
+    fontWeight: FontWeight.w500,
+  );
+
+  /// 11 / 15 · 400 —— 双列卡片的元信息（UP 主、播放量）
+  static const metaCompact = TextStyle(fontSize: 11, height: 1.36);
+
   /// 14 / 21 · 400 —— 正文（短）
   static const body = TextStyle(fontSize: 14, height: 1.5);
 
@@ -58,6 +72,15 @@ abstract final class AppTypography {
   static const micro = TextStyle(
     fontSize: 11,
     height: 1.27,
+    fontWeight: FontWeight.w500,
+  );
+
+  /// 10px —— 纯装饰微型字：等级徽章、楼层号、角标上的计数。
+  /// 不承担阅读，允许低于 11px 正文下限。
+  static const double badgeSize = 10;
+  static const badge = TextStyle(
+    fontSize: badgeSize,
+    height: 1.3,
     fontWeight: FontWeight.w500,
   );
 

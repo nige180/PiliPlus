@@ -24,7 +24,7 @@ class SearchPgcItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    const TextStyle style = TextStyle(fontSize: 13);
+    const TextStyle style = TextStyle(fontSize: 13, height: 1.46);
     return Material(
       type: MaterialType.transparency,
       child: InkWell(

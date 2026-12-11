@@ -151,7 +151,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
           decoration: InputDecoration(
             hintText: widget.hint ?? "输入回复内容",
             border: InputBorder.none,
-            hintStyle: const TextStyle(fontSize: 14),
+            hintStyle: const TextStyle(fontSize: 14, height: 1.5),
           ),
           style: theme.textTheme.bodyLarge,
         ),
@@ -253,7 +253,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
               title,
               maxLines: 1,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 13, height: 1.46,
                 color: theme.colorScheme.onSurface,
               ),
             ),

@@ -78,7 +78,7 @@ class ForwardSeekIndicatorState extends State<ForwardSeekIndicator> {
               Text(
                 '快进${duration.inSeconds}秒',
                 style: const TextStyle(
-                  fontSize: 12.0,
+                  fontSize: 12, height: 1.42,
                   color: Colors.white,
                 ),
               ),

@@ -33,7 +33,7 @@ mixin _LiveTimeMixin on GetxController {
     return Text(
       text,
       style: const TextStyle(
-        fontSize: 12,
+        fontSize: 12, height: 1.42,
         color: Colors.white,
       ),
     );

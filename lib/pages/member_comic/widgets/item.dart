@@ -17,7 +17,7 @@ class MemberComicItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     late final style = TextStyle(
-      fontSize: 13,
+      fontSize: 13, height: 1.46,
       color: theme.colorScheme.onSurfaceVariant,
     );
     return Material(

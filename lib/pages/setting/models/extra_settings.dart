@@ -298,7 +298,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.back();
             Utils.copyText(downloadPath);
           },
-          child: const Text('复制', style: TextStyle(fontSize: 14)),
+          child: const Text('复制', style: TextStyle(fontSize: 14, height: 1.5)),
         ),
         DialogOption(
           onPressed: () {
@@ -310,7 +310,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.find<DownloadService>().initDownloadList();
             GStorage.setting.delete(SettingBoxKey.downloadPath);
           },
-          child: const Text('重置', style: TextStyle(fontSize: 14)),
+          child: const Text('重置', style: TextStyle(fontSize: 14, height: 1.5)),
         ),
         DialogOption(
           onPressed: () async {
@@ -326,7 +326,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.find<DownloadService>().initDownloadList();
             GStorage.setting.put(SettingBoxKey.downloadPath, path);
           },
-          child: const Text('设置新路径', style: TextStyle(fontSize: 14)),
+          child: const Text('设置新路径', style: TextStyle(fontSize: 14, height: 1.5)),
         ),
       ],
     ),

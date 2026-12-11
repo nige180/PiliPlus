@@ -176,7 +176,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     const SizedBox(
                       height: 45,
                       child: Center(
-                        child: Text('弹幕设置', style: TextStyle(fontSize: 14)),
+                        child: Text('弹幕设置', style: TextStyle(fontSize: 14, height: 1.5)),
                       ),
                     ),
                     const SizedBox(height: 10),

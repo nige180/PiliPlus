@@ -616,7 +616,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                               child: Text(
                                 (index + 1).toString(),
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 12, height: 1.42,
                                   color: colorScheme.onSecondaryContainer,
                                 ),
                               ),
@@ -776,7 +776,7 @@ class _EpisodePanelState extends State<EpisodePanel>
         if (!_isSidePanel)
           Text(
             _type.title,
-            style: const TextStyle(fontSize: 16),
+            style: const TextStyle(fontSize: 17, height: 1.41),
           ),
         if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
         iconButton(

@@ -55,7 +55,7 @@ class ActionRowLineItem extends StatelessWidget {
               Text(
                 text!,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 13, height: 1.46,
                   color: selectStatus
                       ? colorScheme.onSecondaryContainer
                       : colorScheme.outline,

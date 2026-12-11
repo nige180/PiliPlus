@@ -112,7 +112,7 @@ class ReplySearchItem extends StatelessWidget {
                       Text(
                         'UP: $upNickname',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 12, height: 1.42,
                           color: Theme.of(context).colorScheme.outline,
                         ),
                       ),

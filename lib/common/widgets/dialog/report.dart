@@ -115,8 +115,8 @@ Future<void> autoWrapReportDialog(
                               labelText: '为帮助审核人员更快处理，请补充问题类型和出现位置等详细信息',
                               border: OutlineInputBorder(),
                               contentPadding: .all(10),
-                              labelStyle: TextStyle(fontSize: 14),
-                              floatingLabelStyle: TextStyle(fontSize: 14),
+                              labelStyle: TextStyle(fontSize: 14, height: 1.5),
+                              floatingLabelStyle: TextStyle(fontSize: 14, height: 1.5),
                             ),
                             onChanged: (value) => reasonDesc = value,
                             validator: (value) =>

@@ -110,7 +110,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
 
   Widget _buildInfo() {
     final TextStyle smallTitle = TextStyle(
-      fontSize: 12,
+      fontSize: 12, height: 1.42,
       color: theme.colorScheme.onSurface,
     );
     final TextStyle textStyle = TextStyle(
@@ -128,7 +128,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
       children: [
         SelectionText(
           widget.item.title!,
-          style: const TextStyle(fontSize: 16),
+          style: const TextStyle(fontSize: 17, height: 1.41),
         ),
         const SizedBox(height: 4),
         Row(

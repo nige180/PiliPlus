@@ -124,7 +124,7 @@ class HistoryItem extends StatelessWidget {
                           const SizedBox(width: 6),
                           Text(
                             '访问：${item.authorName}',
-                            style: const TextStyle(fontSize: 13),
+                            style: const TextStyle(fontSize: 13, height: 1.46),
                           ),
                         ],
                       ),
@@ -142,7 +142,7 @@ class HistoryItem extends StatelessWidget {
                         children: [
                           Icon(Icons.watch_later_outlined, size: 16),
                           SizedBox(width: 6),
-                          Text('稍后再看', style: TextStyle(fontSize: 13)),
+                          Text('稍后再看', style: TextStyle(fontSize: 13, height: 1.46)),
                         ],
                       ),
                     ),
@@ -153,7 +153,7 @@ class HistoryItem extends StatelessWidget {
                       children: [
                         Icon(Icons.close_outlined, size: 16),
                         SizedBox(width: 6),
-                        Text('删除记录', style: TextStyle(fontSize: 13)),
+                        Text('删除记录', style: TextStyle(fontSize: 13, height: 1.46)),
                       ],
                     ),
                   ),
@@ -187,7 +187,7 @@ class HistoryItem extends StatelessWidget {
             Text(
               item.showTitle!,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 13, height: 1.46,
                 color: theme.colorScheme.outline,
               ),
               maxLines: 2,

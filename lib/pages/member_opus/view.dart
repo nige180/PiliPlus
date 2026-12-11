@@ -119,7 +119,7 @@ class _MemberOpusState extends State<MemberOpus>
                                   : null,
                               title: Text(
                                 e.text ?? e.tabName!,
-                                style: const TextStyle(fontSize: 14),
+                                style: const TextStyle(fontSize: 14, height: 1.5),
                               ),
                             ),
                           )

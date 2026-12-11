@@ -112,7 +112,7 @@ class SubVideoCardH extends StatelessWidget {
           Text(
             DateFormatUtils.dateFormat(videoItem.pubtime),
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 12, height: 1.42,
               color: Theme.of(context).colorScheme.outline,
             ),
           ),

@@ -49,7 +49,7 @@ class _HotPageState extends State<HotPage>
           ),
           Text(
             title,
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: 12, height: 1.42),
           ),
         ],
       ),

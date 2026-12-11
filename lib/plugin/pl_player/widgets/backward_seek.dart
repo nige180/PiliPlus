@@ -79,7 +79,7 @@ class BackwardSeekIndicatorState extends State<BackwardSeekIndicator> {
               Text(
                 '快退${duration.inSeconds}秒',
                 style: const TextStyle(
-                  fontSize: 12.0,
+                  fontSize: 12, height: 1.42,
                   color: Colors.white,
                 ),
               ),

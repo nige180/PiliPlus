@@ -495,8 +495,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
   TextStyle get subTitleStyle => TextStyle(
     height: 1.5,
-    fontSize:
-        16 * (isFullScreen.value ? subtitleFontScaleFS : subtitleFontScale),
+    fontSize: 17 * (isFullScreen.value ? subtitleFontScaleFS : subtitleFontScale),
     letterSpacing: 0.1,
     wordSpacing: 0.1,
     color: Colors.white,

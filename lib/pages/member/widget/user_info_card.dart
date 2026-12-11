@@ -132,7 +132,7 @@ class UserInfoCard extends StatelessWidget {
           children: [
             Text(
               NumUtils.numFormat(count),
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 14, height: 1.5),
             ),
             Text(
               type.title,
@@ -302,7 +302,7 @@ class UserInfoCard extends StatelessWidget {
             TextSpan(
               text: card.officialVerify!.spliceTitle!,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 12, height: 1.42,
                 fontWeight: .bold,
                 color: colorScheme.onSurface.withValues(alpha: 0.7),
               ),
@@ -318,7 +318,7 @@ class UserInfoCard extends StatelessWidget {
       padding: const .only(left: 20, top: 6, right: 20),
       child: SelectionText(
         card.sign!.trim().replaceAll(RegExp(r'\n{2,}'), '\n'),
-        style: const TextStyle(fontSize: 14),
+        style: const TextStyle(fontSize: 14, height: 1.5),
       ),
     );
   }
@@ -351,7 +351,7 @@ class UserInfoCard extends StatelessWidget {
               final child = Text(
                 item.title ?? '',
                 style: hasUri
-                    ? TextStyle(fontSize: 12, color: colorScheme.secondary)
+                    ? TextStyle(fontSize: 12, height: 1.42, color: colorScheme.secondary)
                     : style,
                 strutStyle: strutStyle,
               );
@@ -800,7 +800,7 @@ class UserInfoCard extends StatelessWidget {
           Expanded(
             child: Text(
               card.prInfo!.content!,
-              style: TextStyle(fontSize: 13, color: textColor),
+              style: TextStyle(fontSize: 13, height: 1.46, color: textColor),
             ),
           ),
           if (prInfo.url?.isNotEmpty ?? false) ...[
@@ -885,14 +885,14 @@ class UserInfoCard extends StatelessWidget {
                 TextSpan(
                   text: NumUtils.numFormat(count),
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 12, height: 1.42,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
                 TextSpan(
                   text: desc,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 13, height: 1.46,
                     color: colorScheme.outline,
                   ),
                 ),
@@ -977,14 +977,14 @@ class UserInfoCard extends StatelessWidget {
               maxLines: 1,
               overflow: .ellipsis,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 13, height: 1.46,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
           ),
           Text(
             '${flag ? '等${item.items!.length}人' : ''}也关注了TA',
-            style: TextStyle(fontSize: 13, color: colorScheme.outline),
+            style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
           ),
           Icon(
             Icons.keyboard_arrow_right,
@@ -1108,13 +1108,13 @@ Widget _headerTitle(TopTitle title) {
           title.title!,
           maxLines: 1,
           overflow: .ellipsis,
-          style: const TextStyle(fontSize: 12, color: Colors.white),
+          style: const TextStyle(fontSize: 12, height: 1.42, color: Colors.white),
         ),
         if (title.subTitle?.isNotEmpty ?? false)
           Text(
             title.subTitle!,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 12, height: 1.42,
               fontFamily: Assets.digitalNum,
               color: title.subTitleColorFormat?.colors?.isNotEmpty == true
                   ? ColourUtils.parseMedalColor(

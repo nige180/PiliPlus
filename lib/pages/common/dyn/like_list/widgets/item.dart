@@ -61,7 +61,7 @@ class DynLikeItem extends StatelessWidget {
                                           author.vip.type == 2)
                                       ? colorScheme.vipColor
                                       : null,
-                                  fontSize: 14,
+                                  fontSize: 14, height: 1.5,
                                 ),
                               ),
                             ),
@@ -78,7 +78,7 @@ class DynLikeItem extends StatelessWidget {
                             maxLines: 1,
                             overflow: .ellipsis,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 11, height: 1.27,
                               color: colorScheme.outline,
                             ),
                           ),

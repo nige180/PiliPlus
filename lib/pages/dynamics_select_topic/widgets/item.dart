@@ -35,7 +35,7 @@ class DynTopicItem extends StatelessWidget {
               ),
               TextSpan(
                 text: item.name,
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(fontSize: 14, height: 1.5),
               ),
             ],
           ),

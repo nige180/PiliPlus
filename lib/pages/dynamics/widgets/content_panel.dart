@@ -83,8 +83,8 @@ Widget content(
               ? SelectionText.rich(
                   richNodes,
                   style: isSave
-                      ? const TextStyle(fontSize: 15)
-                      : const TextStyle(fontSize: 16),
+                      ? const TextStyle(fontSize: 15, height: 1.47)
+                      : const TextStyle(fontSize: 17, height: 1.41),
                   contextMenuBuilder: text == null || text.isEmpty
                       ? null
                       : (_, state) => dynTextMenuBuilder(
@@ -95,8 +95,8 @@ Widget content(
                 )
               : TextMore.rich(
                   style: floor == 1
-                      ? const TextStyle(fontSize: 15)
-                      : const TextStyle(fontSize: 14),
+                      ? const TextStyle(fontSize: 15, height: 1.47)
+                      : const TextStyle(fontSize: 14, height: 1.5),
                   richNodes,
                   maxLines: isSave ? null : 6,
                   onShowMore: () => PageUtils.pushDynDetail(item, isPush: true),

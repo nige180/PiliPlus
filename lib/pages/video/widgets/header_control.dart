@@ -151,7 +151,7 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
                 '$batteryLevel%',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 13, height: 1.46,
                 ),
               );
             },
@@ -163,7 +163,7 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
             now.value,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13,
+              fontSize: 13, height: 1.46,
             ),
           ),
         ),
@@ -326,8 +326,8 @@ class HeaderControlState extends State<HeaderControl>
   late final PlPlayerController plPlayerController = widget.controller;
   late final VideoDetailController videoDetailCtr = widget.videoDetailCtr;
   late final PlayUrlModel videoInfo = videoDetailCtr.data;
-  static const TextStyle subTitleStyle = TextStyle(fontSize: 12);
-  static const TextStyle titleStyle = TextStyle(fontSize: 14);
+  static const TextStyle subTitleStyle = TextStyle(fontSize: 12, height: 1.42);
+  static const TextStyle titleStyle = TextStyle(fontSize: 14, height: 1.5);
 
   String get heroTag => widget.heroTag;
   late final UgcIntroController ugcIntroController;
@@ -1135,7 +1135,7 @@ class HeaderControlState extends State<HeaderControl>
           title: Row(
             children: [
               const Expanded(child: Text('保存字幕')),
-              const Text('格式: ', style: TextStyle(fontSize: 14)),
+              const Text('格式: ', style: TextStyle(fontSize: 14, height: 1.5)),
               Builder(
                 builder: (context) => PopupMenuButton<SubtitleFormat>(
                   tooltip: '',
@@ -1542,7 +1542,7 @@ class HeaderControlState extends State<HeaderControl>
           onLongPress: () => Utils.copyText(item.content.text),
           title: Text(
             item.content.text,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 14, height: 1.5),
           ),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1572,7 +1572,7 @@ class HeaderControlState extends State<HeaderControl>
                         child: Text(
                           extra.like.toString(),
                           style: const TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 10, height: 1.3,
                             letterSpacing: 0,
                             // fontWeight: FontWeight.bold,
                           ),
@@ -1648,8 +1648,8 @@ class HeaderControlState extends State<HeaderControl>
               title,
               spacing: 30,
               velocity: 30,
-              strutStyle: const StrutStyle(fontSize: 16, leading: 0),
-              style: const TextStyle(color: Colors.white, fontSize: 16),
+              strutStyle: const StrutStyle(fontSize: 17, leading: 0),
+              style: const TextStyle(color: Colors.white, fontSize: 17, height: 1.41),
               provider: effectiveProvider,
             );
           },
@@ -1666,7 +1666,7 @@ class HeaderControlState extends State<HeaderControl>
                 '${introController.total.value}人正在看',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 11,
+                  fontSize: 11, height: 1.27,
                 ),
               ),
             ),

@@ -23,7 +23,7 @@ class CustomToast extends StatelessWidget {
       child: Text(
         msg,
         style: TextStyle(
-          fontSize: 13,
+          fontSize: 13, height: 1.46,
           color: colorScheme.onPrimaryContainer,
         ),
       ),

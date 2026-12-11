@@ -251,7 +251,7 @@ class _MemberPageState extends State<MemberPage> {
                       ),
                       child: Text(
                         '${e.isFollow ? '已' : ''}预约',
-                        style: const TextStyle(fontSize: 13),
+                        style: const TextStyle(fontSize: 13, height: 1.46),
                       ),
                     );
                     if (e.dynamicId?.isNotEmpty ?? false) {
@@ -277,12 +277,12 @@ class _MemberPageState extends State<MemberPage> {
                       dense: true,
                       title: Text(
                         e.name!,
-                        style: const TextStyle(fontSize: 14),
+                        style: const TextStyle(fontSize: 14, height: 1.5),
                       ),
                       subtitle: Padding(
                         padding: const .only(top: 2.0),
                         child: Text.rich(
-                          style: TextStyle(fontSize: 12, color: scheme.outline),
+                          style: TextStyle(fontSize: 12, height: 1.42, color: scheme.outline),
                           TextSpan(
                             children: [
                               TextSpan(
@@ -303,7 +303,7 @@ class _MemberPageState extends State<MemberPage> {
                                 TextSpan(
                                   text: ' ${lottery.text}',
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 12, height: 1.42,
                                     color: scheme.primary,
                                   ),
                                   recognizer:

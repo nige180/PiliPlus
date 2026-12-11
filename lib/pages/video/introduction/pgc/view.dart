@@ -267,7 +267,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
           Expanded(
             child: Text(
               item.title!,
-              style: const TextStyle(fontSize: 16),
+              style: const TextStyle(fontSize: 17, height: 1.41),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -278,7 +278,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
       List<Widget> desc() => [
         Text(
           item.newEp!.desc!,
-          style: TextStyle(fontSize: 12, color: colorScheme.outline),
+          style: TextStyle(fontSize: 12, height: 1.42, color: colorScheme.outline),
         ),
         Text.rich(
           TextSpan(
@@ -290,7 +290,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
               ),
             ],
           ),
-          style: TextStyle(fontSize: 12, color: colorScheme.outline),
+          style: TextStyle(fontSize: 12, height: 1.42, color: colorScheme.outline),
         ),
       ];
       Widget stat() => Wrap(
@@ -321,7 +321,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
               Expanded(
                 child: Text(
                   '简介：${item.evaluate}',
-                  style: TextStyle(fontSize: 13, color: colorScheme.outline),
+                  style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
                 ),
               ),
             ],
@@ -354,7 +354,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
                     Text(
                       role,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12, height: 1.42,
                         color: colorScheme.outline,
                       ),
                     ),
@@ -387,14 +387,14 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
         ],
         Text(
           item.title!,
-          style: const TextStyle(fontSize: 16),
+          style: const TextStyle(fontSize: 17, height: 1.41),
         ),
         if (item.subtitle?.isNotEmpty == true) ...[
           const SizedBox(height: 5),
           Text(
             item.subtitle!,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 13, height: 1.46,
               color: colorScheme.onSurfaceVariant,
             ),
           ),

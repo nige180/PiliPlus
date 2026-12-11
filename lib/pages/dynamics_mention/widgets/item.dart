@@ -31,7 +31,7 @@ class DynMentionItem extends StatelessWidget {
         ),
         title: Text(
           item.name!,
-          style: const TextStyle(fontSize: 14),
+          style: const TextStyle(fontSize: 14, height: 1.5),
         ),
         subtitle: item.fans == null
             ? null

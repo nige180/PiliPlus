@@ -132,8 +132,8 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                               labelStyle:
                                   TabBarTheme.of(
                                     context,
-                                  ).labelStyle?.copyWith(fontSize: 14) ??
-                                  const TextStyle(fontSize: 14),
+                                  ).labelStyle?.copyWith(fontSize: 14, height: 1.5) ??
+                                  const TextStyle(fontSize: 14, height: 1.5),
                               dividerColor: Colors.transparent,
                               tabs: response.map(
                                 (item) {

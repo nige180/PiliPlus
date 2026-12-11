@@ -253,7 +253,7 @@ class _FollowPageState extends State<FollowPage>
                 },
               );
             },
-            child: const Text('修改名称', style: TextStyle(fontSize: 14)),
+            child: const Text('修改名称', style: TextStyle(fontSize: 14, height: 1.5)),
           ),
           DialogOption(
             onPressed: () {
@@ -265,7 +265,7 @@ class _FollowPageState extends State<FollowPage>
                 onConfirm: () => _followController.onDelTag(index, item.tagid!),
               );
             },
-            child: const Text('删除分组', style: TextStyle(fontSize: 14)),
+            child: const Text('删除分组', style: TextStyle(fontSize: 14, height: 1.5)),
           ),
         ],
       ),

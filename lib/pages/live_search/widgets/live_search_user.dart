@@ -19,7 +19,7 @@ class LiveSearchUserItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = TextStyle(
-      fontSize: 13,
+      fontSize: 13, height: 1.46,
       color: theme.colorScheme.outline,
     );
     return Material(
@@ -46,7 +46,7 @@ class LiveSearchUserItem extends StatelessWidget {
                     Text(
                       item.name!,
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 14, height: 1.5,
                       ),
                     ),
                     if (item.liveStatus == 1) ...[

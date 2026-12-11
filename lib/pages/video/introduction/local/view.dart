@@ -146,7 +146,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 12, height: 1.42,
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),
                                 ),
@@ -156,7 +156,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 12, height: 1.42,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),

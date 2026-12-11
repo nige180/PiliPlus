@@ -140,7 +140,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 leading: item.icon,
                 title: Text(
                   item.title,
-                  style: const TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: 14, height: 1.5),
                 ),
               ),
             ),

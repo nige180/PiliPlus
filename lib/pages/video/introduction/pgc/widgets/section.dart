@@ -283,7 +283,7 @@ class _SectionPanelState extends State<SectionPanel> {
             ),
             maxLines: 2,
             overflow: .ellipsis,
-            style: TextStyle(fontSize: 12.5, color: color, height: 1.3),
+            style: TextStyle(fontSize: 12, color: color, height: 1.3),
           ),
         ],
       ),

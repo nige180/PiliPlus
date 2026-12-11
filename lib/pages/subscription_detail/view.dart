@@ -125,7 +125,7 @@ class _SubDetailPageState extends State<SubDetailPage>
   Widget _buildAppBar(ThemeData theme, EdgeInsets padding, SubItemModel info) {
     final style = TextStyle(
       height: 1,
-      fontSize: 12.5,
+      fontSize: 12,
       color: theme.colorScheme.outline,
     );
     Widget cover = NetworkImgLayer(
@@ -187,7 +187,7 @@ class _SubDetailPageState extends State<SubDetailPage>
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 15,
+                          fontSize: 15, height: 1.47,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

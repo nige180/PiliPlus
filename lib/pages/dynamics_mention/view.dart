@@ -122,7 +122,7 @@ class _DynMentionPanelState
               filled: true,
               fillColor: theme.colorScheme.onInverseSurface,
               hintText: '输入你想@的人',
-              hintStyle: const TextStyle(fontSize: 14),
+              hintStyle: const TextStyle(fontSize: 14, height: 1.5),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
                 child: Icon(Icons.search, size: 20),

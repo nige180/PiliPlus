@@ -75,7 +75,7 @@ class SubItem extends StatelessWidget {
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
     final style = TextStyle(
-      fontSize: 13,
+      fontSize: 13, height: 1.46,
       color: theme.colorScheme.outline,
     );
     return Expanded(

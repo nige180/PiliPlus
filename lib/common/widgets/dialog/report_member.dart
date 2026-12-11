@@ -37,7 +37,7 @@ Future<void> showMemberReportDialog(
                 children: [
                   Text(
                     '举报: $name',
-                    style: const TextStyle(fontSize: 18),
+                    style: const TextStyle(fontSize: 17, height: 1.41),
                   ),
                   Text('uid: $mid'),
                 ],
@@ -99,7 +99,7 @@ Future<void> showMemberReportDialog(
                           Expanded(
                             child: Text(
                               _reason[index],
-                              style: const TextStyle(fontSize: 14),
+                              style: const TextStyle(fontSize: 14, height: 1.5),
                             ),
                           ),
                         ],
@@ -147,7 +147,7 @@ Future<void> showMemberReportDialog(
                             Expanded(
                               child: Text(
                                 _reasonV2[index],
-                                style: const TextStyle(fontSize: 14),
+                                style: const TextStyle(fontSize: 14, height: 1.5),
                               ),
                             ),
                           ],

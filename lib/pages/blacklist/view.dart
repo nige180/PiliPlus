@@ -266,7 +266,7 @@ class _BlackListPageState extends State<BlackListPage>
                       item.uname!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 14, height: 1.5),
                     ),
                     subtitle: Text(
                       '添加时间: ${DateFormatUtils.format(item.mtime, format: DateFormatUtils.longFormatDs)}',

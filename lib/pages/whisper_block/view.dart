@@ -53,7 +53,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                         Text(
                           '点击屏蔽词即可删除',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 13, height: 1.46,
                             color: theme.colorScheme.outline,
                           ),
                         ),
@@ -62,7 +62,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                             () => Text(
                               '${_controller.count.value}/${_controller.listLimit}',
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: theme.colorScheme.outline,
                               ),
                             ),
@@ -120,7 +120,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     const Text(
                       '还未添加屏蔽词',
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 15, height: 1.47,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -172,7 +172,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     const Text(
                       '添加消息屏蔽词',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 14, height: 1.5,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -194,7 +194,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     isDense: true,
                     hintText: '请输入',
                     visualDensity: .standard,
-                    hintStyle: const TextStyle(fontSize: 14),
+                    hintStyle: const TextStyle(fontSize: 14, height: 1.5),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 12,
                       vertical: 6,

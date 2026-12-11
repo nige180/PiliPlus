@@ -297,7 +297,7 @@ class WhisperSessionItem extends StatelessWidget {
                     maxLines: 1,
                     overflow: .ellipsis,
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: 15, height: 1.47,
                       color:
                           vipInfo?['status'] != null &&
                               vipInfo!['status'] > 0 &&
@@ -330,7 +330,7 @@ class WhisperSessionItem extends StatelessWidget {
             Text(
               DateFormatUtils.dateFormat((item.timestamp ~/ 1000000).toInt()),
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 12, height: 1.42,
                 color: theme.colorScheme.outline,
               ),
             ),

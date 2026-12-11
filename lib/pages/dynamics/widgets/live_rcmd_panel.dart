@@ -45,7 +45,7 @@ Widget liveRcmdPanel(
               text: liveRcmd.watchedShow?.textLarge,
               top: 6,
               right: 65,
-              fontSize: 10.5,
+              fontSize: 10,
               type: PBadgeType.gray,
             ),
             if (liveRcmd.liveStatus == 1)

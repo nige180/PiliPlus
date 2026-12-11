@@ -178,7 +178,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                   TextSpan(
                     text: '点击进入标签',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 13, height: 1.46,
                       color: theme.colorScheme.outline,
                     ),
                   ),
@@ -260,7 +260,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                 item.name!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12),
+                style: const TextStyle(fontSize: 12, height: 1.42),
               ),
             ],
           ),

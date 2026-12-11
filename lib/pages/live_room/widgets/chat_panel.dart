@@ -108,7 +108,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                                 text: '${item.name}: ',
                                 style: TextStyle(
                                   color: nameColor,
-                                  fontSize: 14,
+                                  fontSize: 14, height: 1.5,
                                 ),
                                 recognizer: item.extra.mid == 0
                                     ? null
@@ -125,7 +125,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                                   text: '@${reply.name} ',
                                   style: TextStyle(
                                     color: primary,
-                                    fontSize: 14,
+                                    fontSize: 14, height: 1.5,
                                   ),
                                   recognizer: NoDeadlineTapGestureRecognizer()
                                     ..onTap = () =>
@@ -292,7 +292,7 @@ class LiveRoomChatPanel extends StatelessWidget {
               text: nonMatchStr,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 14,
+                fontSize: 14, height: 1.5,
               ),
             ),
           );
@@ -305,7 +305,7 @@ class LiveRoomChatPanel extends StatelessWidget {
         text: obj.text,
         style: const TextStyle(
           color: Colors.white,
-          fontSize: 14,
+          fontSize: 14, height: 1.5,
         ),
       );
     }
@@ -336,24 +336,24 @@ class LiveRoomChatPanel extends StatelessWidget {
       items: <PopupMenuEntry<Never>>[
         CustomPopupMenuItem(
           height: 38,
-          child: Text(item.name, style: const TextStyle(fontSize: 13)),
+          child: Text(item.name, style: const TextStyle(fontSize: 13, height: 1.46)),
         ),
         const CustomPopupMenuDivider(height: 1),
         PopupMenuItem(
           height: 38,
           onTap: () => Utils.copyText(Utils.jsonEncoder.convert(item.toJson())),
-          child: const Text('复制弹幕信息', style: TextStyle(fontSize: 13)),
+          child: const Text('复制弹幕信息', style: TextStyle(fontSize: 13, height: 1.46)),
         ),
         PopupMenuItem(
           height: 38,
           onTap: () => Get.toNamed('/member?mid=${item.extra.mid}'),
-          child: const Text('去TA的个人空间', style: TextStyle(fontSize: 13)),
+          child: const Text('去TA的个人空间', style: TextStyle(fontSize: 13, height: 1.46)),
         ),
         if (liveRoomController.isMainLogin) ...[
           PopupMenuItem(
             height: 38,
             onTap: () => liveRoomController.onAtUser(item),
-            child: const Text('@TA', style: TextStyle(fontSize: 13)),
+            child: const Text('@TA', style: TextStyle(fontSize: 13, height: 1.46)),
           ),
           PopupMenuItem(
             height: 38,
@@ -369,7 +369,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                 res.toast();
               }
             },
-            child: const Text('屏蔽发送者', style: TextStyle(fontSize: 13)),
+            child: const Text('屏蔽发送者', style: TextStyle(fontSize: 13, height: 1.46)),
           ),
           PopupMenuItem(
             height: 38,
@@ -379,7 +379,7 @@ class LiveRoomChatPanel extends StatelessWidget {
               msg: item.text,
               extra: item.extra,
             ),
-            child: const Text('举报选中弹幕', style: TextStyle(fontSize: 13)),
+            child: const Text('举报选中弹幕', style: TextStyle(fontSize: 13, height: 1.46)),
           ),
         ],
       ],

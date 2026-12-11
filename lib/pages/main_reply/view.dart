@@ -180,7 +180,7 @@ class _MainReplyPageState extends State<MainReplyPage>
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,
-                  style: TextStyle(fontSize: 13, color: secondary),
+                  style: TextStyle(fontSize: 13, height: 1.46, color: secondary),
                 ),
               ),
             ),

@@ -264,7 +264,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         padding: const EdgeInsets.only(left: 10),
         child: Text(
           text,
-          style: const TextStyle(fontSize: 14),
+          style: const TextStyle(fontSize: 14, height: 1.5),
         ),
       ),
       trailing: current == sex ? const Icon(size: 22, Icons.check) : null,
@@ -293,7 +293,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             minLines: lines,
             maxLines: lines,
             autofocus: true,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: 14, height: 1.5),
             textInputAction: type == ProfileType.sign
                 ? TextInputAction.newline
                 : null,
@@ -305,7 +305,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             decoration: InputDecoration(
               hintText: text,
               hintStyle: TextStyle(
-                fontSize: 14,
+                fontSize: 14, height: 1.5,
                 color: theme.colorScheme.outline,
               ),
             ),
@@ -429,7 +429,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       leading: Text(
         title,
         style: const TextStyle(
-          fontSize: 14,
+          fontSize: 14, height: 1.5,
           fontWeight: FontWeight.normal,
         ),
       ),
@@ -443,7 +443,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 14, height: 1.5,
                   fontWeight: FontWeight.normal,
                   color: theme.colorScheme.outline,
                 ),

@@ -145,7 +145,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                         TextSpan(
                           text: " 等人",
                           style: theme.textTheme.titleSmall!.copyWith(
-                            fontSize: 12,
+                            fontSize: 12, height: 1.42,
                           ),
                         ),
                       TextSpan(
@@ -191,7 +191,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                     Text(
                       DateFormatUtils.dateFormat(item.replyTime),
                       style: theme.textTheme.bodyMedium!.copyWith(
-                        fontSize: 13,
+                        fontSize: 13, height: 1.46,
                         color: theme.colorScheme.outline,
                       ),
                     ),

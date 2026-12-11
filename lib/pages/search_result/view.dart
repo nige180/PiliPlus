@@ -134,8 +134,8 @@ class _SearchResultPageState extends State<SearchResultPage>
               labelStyle:
                   TabBarTheme.of(
                     context,
-                  ).labelStyle?.copyWith(fontSize: 13) ??
-                  const TextStyle(fontSize: 13),
+                  ).labelStyle?.copyWith(fontSize: 13, height: 1.46) ??
+                  const TextStyle(fontSize: 13, height: 1.46),
               dividerColor: Colors.transparent,
               dividerHeight: 0,
               unselectedLabelColor: theme.colorScheme.outline,

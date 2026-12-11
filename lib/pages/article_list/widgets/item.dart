@@ -69,7 +69,7 @@ class ArticleListItem extends StatelessWidget {
                       Text(
                         item.summary!,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 12, height: 1.42,
                           color: theme.colorScheme.outline,
                         ),
                         maxLines: 1,

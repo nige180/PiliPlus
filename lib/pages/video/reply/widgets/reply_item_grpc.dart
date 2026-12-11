@@ -226,7 +226,7 @@ Widget _replyHeaderLayout({
             child: Text(
               cardNumber,
               style: TextStyle(
-                fontSize: 8,
+                fontSize: 10, height: 1.3,
                 fontFamily: Assets.digitalNum,
                 color: cardFanColor,
               ),
@@ -583,7 +583,7 @@ class ReplyItemGrpc extends StatelessWidget {
         text: 'UP',
         size: .small,
         isStack: false,
-        fontSize: 9,
+        fontSize: 10,
       );
     } else if (GlobalData().showMedal && member.hasFansMedalLevel()) {
       trailing = MedalWidget(
@@ -603,7 +603,7 @@ class ReplyItemGrpc extends StatelessWidget {
           overflow: .ellipsis,
           style: TextStyle(
             color: isVip ? colorScheme.vipColor : colorScheme.outline,
-            fontSize: 13,
+            fontSize: 13, height: 1.46,
           ),
         ),
         level: BiliUtils.levelPicture(
@@ -616,7 +616,7 @@ class ReplyItemGrpc extends StatelessWidget {
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
-        style: TextStyle(fontSize: 11, color: colorScheme.outline),
+        style: TextStyle(fontSize: 11, height: 1.27, color: colorScheme.outline),
         TextSpan(
           text: replyLevel == 0
               ? DateFormatUtils.format(
@@ -687,7 +687,7 @@ class ReplyItemGrpc extends StatelessWidget {
                 size: .small,
                 isStack: false,
                 type: .line_primary,
-                fontSize: 9,
+                fontSize: 10,
                 textScaleFactor: 1,
               ),
             ),
@@ -933,7 +933,7 @@ class ReplyItemGrpc extends StatelessWidget {
                     text: 'UP',
                     size: .small,
                     isStack: false,
-                    fontSize: 9,
+                    fontSize: 10,
                     textScaleFactor: 1,
                   ),
                 ),
@@ -972,7 +972,7 @@ class ReplyItemGrpc extends StatelessWidget {
             : const .fromLTRB(8, 5, 8, 8),
         child: Text.rich(
           TextSpan(
-            style: const TextStyle(fontSize: 12),
+            style: const TextStyle(fontSize: 12, height: 1.42),
             children: [
               if (replyItem.replyControl.upReply)
                 TextSpan(
@@ -1403,7 +1403,7 @@ class ReplyItemGrpc extends StatelessWidget {
             leading: Icon(Icons.error_outline, color: errorColor, size: 19),
             title: Text(
               '屏蔽',
-              style: TextStyle(fontSize: 14, color: errorColor),
+              style: TextStyle(fontSize: 14, height: 1.5, color: errorColor),
             ),
           )
         else

@@ -65,7 +65,7 @@ class DetailItem extends StatelessWidget {
               contentPadding: const .only(left: 16, right: 8),
               subtitle: Text(
                 '${DurationUtils.formatDuration(item.segment.first / 1000)} 至 ${DurationUtils.formatDuration(item.segment[1] / 1000)}',
-                style: const TextStyle(fontSize: 13),
+                style: const TextStyle(fontSize: 13, height: 1.46),
               ),
             ),
           )
@@ -368,7 +368,7 @@ class DetailItem extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 12, height: 1.42,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -378,7 +378,7 @@ class DetailItem extends StatelessWidget {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 12, height: 1.42,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),

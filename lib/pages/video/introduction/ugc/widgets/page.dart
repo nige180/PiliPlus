@@ -161,7 +161,7 @@ class _PagePanelState extends State<PagePanel> {
               child: Text(
                 ' 正在播放：${_parts[_index].part}',
                 overflow: .ellipsis,
-                style: TextStyle(fontSize: 12, color: colorScheme.outline),
+                style: TextStyle(fontSize: 12, height: 1.42, color: colorScheme.outline),
               ),
             ),
             const SizedBox(width: 10),
@@ -174,7 +174,7 @@ class _PagePanelState extends State<PagePanel> {
                 onPressed: () => widget.showEpisodes!(type: .part),
                 child: Text(
                   '共${_parts.length}集',
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: 13, height: 1.46),
                 ),
               ),
             ),
@@ -236,7 +236,7 @@ class _PagePanelState extends State<PagePanel> {
                   child: Text(
                     (index + 1).toString(),
                     style: TextStyle(
-                      fontSize: 10.5,
+                      fontSize: 10, height: 1.3,
                       color: colorScheme.onSecondaryContainer,
                     ),
                   ),

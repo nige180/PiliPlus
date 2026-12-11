@@ -188,7 +188,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
   }
 
   void _showExportDialog() {
-    const style = TextStyle(fontSize: 14);
+    const style = TextStyle(fontSize: 14, height: 1.5);
     showDialog(
       context: context,
       builder: (context) => SimpleDialog(
@@ -228,7 +228,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
   }
 
   void _showImportDialog() {
-    const style = TextStyle(fontSize: 14);
+    const style = TextStyle(fontSize: 14, height: 1.5);
     showDialog(
       context: context,
       builder: (context) => SimpleDialog(

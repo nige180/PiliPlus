@@ -45,7 +45,11 @@ class _RcmdPageState extends State<RcmdPage>
             SliverPadding(
               padding: const .only(top: Style.cardSpace, bottom: 100),
               sliver: Obx(
-                () => _buildBody(colorScheme, controller.loadingState.value),
+                () => _buildBody(
+                  context,
+                  colorScheme,
+                  controller.loadingState.value,
+                ),
               ),
             ),
           ],
@@ -81,10 +85,21 @@ class _RcmdPageState extends State<RcmdPage>
     mainAxisExtent: MediaQuery.textScalerOf(context).scale(90),
   );
 
+  /// 栅格实际列数，算法与 [SliverGridDelegateWithExtentAndRatio] 保持一致。
+  /// 390dp 屏 + 240dp 上限 = 2 列，卡宽约 173dp，需要压缩字号。
+  bool _isCompactGrid(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final columns = (width / (Pref.recommendCardWidth + Style.cardSpace))
+        .ceil();
+    return columns > 1;
+  }
+
   Widget _buildBody(
+    BuildContext context,
     ColorScheme colorScheme,
     LoadingState<List<dynamic>?> loadingState,
   ) {
+    final compact = _isCompactGrid(context);
     return switch (loadingState) {
       Loading() => _buildSkeleton,
       Success(:final response) =>
@@ -121,6 +136,7 @@ class _RcmdPageState extends State<RcmdPage>
                         : index;
                     return VideoCardV(
                       videoItem: response[actualIndex],
+                      compact: compact,
                       onRemove: () {
                         if (controller.lastRefreshAt != null &&
                             actualIndex < controller.lastRefreshAt!) {
@@ -135,6 +151,7 @@ class _RcmdPageState extends State<RcmdPage>
                   } else {
                     return VideoCardV(
                       videoItem: response[index],
+                      compact: compact,
                       onRemove: () => controller.loadingState
                         ..value.data!.removeAt(index)
                         ..refresh(),

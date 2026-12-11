@@ -200,7 +200,7 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                           child: Text(
                             (index + 1).toString(),
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 17, height: 1.41,
                               fontStyle: FontStyle.italic,
                               fontWeight: FontWeight.bold,
                               color: switch (index) {
@@ -224,7 +224,7 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                           ),
                           Text(
                             item.nickname!,
-                            style: const TextStyle(fontSize: 14),
+                            style: const TextStyle(fontSize: 14, height: 1.5),
                           ),
                         ],
                       ),
@@ -234,13 +234,13 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                             TextSpan(
                               text: item.day!.toString(),
                               style: const TextStyle(
-                                fontSize: 14,
+                                fontSize: 14, height: 1.5,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             const TextSpan(
                               text: ' 天',
-                              style: TextStyle(fontSize: 13),
+                              style: TextStyle(fontSize: 13, height: 1.46),
                             ),
                           ],
                         ),

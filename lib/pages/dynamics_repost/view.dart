@@ -201,7 +201,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                     '@$_uname',
                     style: TextStyle(
                       color: theme.colorScheme.primary,
-                      fontSize: 13,
+                      fontSize: 13, height: 1.46,
                     ),
                   ),
                 Text(
@@ -315,7 +315,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                 child: Text(
                   widget.rid != null ? '分享至动态' : '转发动态',
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: 15, height: 1.47,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

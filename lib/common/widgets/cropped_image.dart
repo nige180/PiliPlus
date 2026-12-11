@@ -163,7 +163,7 @@ class RenderCroppedImage extends RenderBox {
       final textPainter = TextPainter(
         text: TextSpan(
           text: position,
-          style: const TextStyle(fontSize: 12.5, color: _kPosForeground),
+          style: const TextStyle(fontSize: 12, height: 1.42, color: _kPosForeground),
         ),
         textDirection: .ltr,
       )..layout();

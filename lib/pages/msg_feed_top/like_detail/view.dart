@@ -138,7 +138,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
             TextSpan(
               text: " 赞了我",
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 13, height: 1.46,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
@@ -150,7 +150,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
       subtitle: Text(
         DateFormatUtils.dateFormat(item.likeTime),
         style: theme.textTheme.bodyMedium!.copyWith(
-          fontSize: 13,
+          fontSize: 13, height: 1.46,
           color: theme.colorScheme.outline,
         ),
       ),

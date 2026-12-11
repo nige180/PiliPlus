@@ -559,7 +559,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       if (liveController.onlineCount.value case final onlineCount?) {
         return Text(
           '高能观众($onlineCount)',
-          style: const TextStyle(fontSize: 12, color: Colors.white),
+          style: const TextStyle(fontSize: 12, height: 1.42, color: Colors.white),
         );
       }
       return const SizedBox.shrink();
@@ -631,7 +631,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                                   child: Text(
                                     roomInfoH5.anchorInfo!.baseInfo!.uname!,
                                     style: const TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 14, height: 1.5,
                                       color: Colors.white,
                                     ),
                                   ),
@@ -952,7 +952,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                                   key: ValueKey(likeClickTime),
                                   'x$likeClickTime',
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 17, height: 1.41,
                                     color: colorScheme.isDark
                                         ? colorScheme.primary
                                         : colorScheme.inversePrimary,

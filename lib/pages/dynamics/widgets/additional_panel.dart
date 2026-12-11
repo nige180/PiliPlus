@@ -96,7 +96,7 @@ Widget? addWidget(
                           TextSpan(
                             style: TextStyle(
                               color: theme.colorScheme.outline,
-                              fontSize: 13,
+                              fontSize: 13, height: 1.46,
                             ),
                             children: [
                               if (reserve.desc1?.text?.isNotEmpty == true)
@@ -238,7 +238,7 @@ Widget? addWidget(
                           content.hint!.text!,
                           style: TextStyle(
                             color: theme.colorScheme.outline,
-                            fontSize: 13,
+                            fontSize: 13, height: 1.46,
                           ),
                         ),
                       if (content.desc?.text?.isNotEmpty == true)
@@ -257,7 +257,7 @@ Widget? addWidget(
                                 text: ' ${content.desc!.text!}',
                                 style: TextStyle(
                                   color: theme.colorScheme.primary,
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                 ),
                                 recognizer: content.desc!.jumpUrl == null
                                     ? null
@@ -357,7 +357,7 @@ Widget? addWidget(
                                     ),
                                     const TextSpan(
                                       text: ' 起',
-                                      style: TextStyle(fontSize: 12),
+                                      style: TextStyle(fontSize: 12, height: 1.42),
                                     ),
                                   ],
                                 ),
@@ -448,7 +448,7 @@ Widget? addWidget(
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 13, height: 1.46,
                           color: theme.colorScheme.outline,
                         ),
                       ),
@@ -519,7 +519,7 @@ Widget? addWidget(
                           content.desc1!,
                           style: TextStyle(
                             color: theme.colorScheme.outline,
-                            fontSize: 13,
+                            fontSize: 13, height: 1.46,
                           ),
                         ),
                       if (content.desc2?.isNotEmpty == true)
@@ -527,7 +527,7 @@ Widget? addWidget(
                           content.desc2!,
                           style: TextStyle(
                             color: theme.colorScheme.outline,
-                            fontSize: 13,
+                            fontSize: 13, height: 1.46,
                           ),
                         ),
                     ],
@@ -580,7 +580,7 @@ Widget? addWidget(
                       maxLines: 1,
                       overflow: .ellipsis,
                       team.name!,
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 13, height: 1.46),
                     ),
                   ],
                 ),
@@ -592,7 +592,7 @@ Widget? addWidget(
         if (content.matchInfo?.title?.isNotEmpty == true) {
           title = Text(
             content.matchInfo!.title!,
-            style: const TextStyle(fontSize: 13),
+            style: const TextStyle(fontSize: 13, height: 1.46),
           );
         }
         if (content.matchInfo?.subTitle?.isNotEmpty == true) {
@@ -603,7 +603,7 @@ Widget? addWidget(
               Text(
                 content.matchInfo!.subTitle!,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 13, height: 1.46,
                   color: theme.colorScheme.outline,
                 ),
               ),
@@ -636,7 +636,7 @@ Widget? addWidget(
                           content.matchInfo!.centerTop!.join(' '),
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                            fontSize: 17, height: 1.41,
                           ),
                         ),
                       ),
@@ -644,7 +644,7 @@ Widget? addWidget(
                       Text(
                         content.matchInfo!.centerBottom!,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 13, height: 1.46,
                           color: theme.colorScheme.outline,
                         ),
                       ),

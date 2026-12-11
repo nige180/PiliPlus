@@ -116,7 +116,7 @@ class _FavTopicPageState extends State<FavTopicPage>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 14, height: 1.5,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),

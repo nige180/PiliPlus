@@ -129,7 +129,7 @@ class MemberCoinLikeItem extends StatelessWidget {
                           long: VideoCardV.longFormat,
                         ),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 11, height: 1.27,
                           color: Theme.of(context).colorScheme.outline,
                         ),
                       ),

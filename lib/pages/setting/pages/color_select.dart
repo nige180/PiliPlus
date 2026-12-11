@@ -217,7 +217,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                     Text(
                       '自定义',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12, height: 1.42,
                         color: isCurr
                             ? null
                             : theme.colorScheme.onSurfaceVariant,
@@ -253,7 +253,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                     Text(
                       e.label,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12, height: 1.42,
                         color: isCurr ? null : theme.colorScheme.outline,
                       ),
                     ),

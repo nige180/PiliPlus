@@ -107,7 +107,7 @@ class MemberFavItem extends StatelessWidget {
                           ? '创建者: ${item.upper?.name}\n${item.mediaCount}个视频 · ${NumUtils.numFormat(item.viewCount)}播放'
                           : '${item.mediaCount}个内容',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 12, height: 1.42,
                         color: theme.colorScheme.outline,
                       ),
                     ),

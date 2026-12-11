@@ -47,7 +47,7 @@ class FollowTypeItem extends StatelessWidget {
                   children: [
                     Text(
                       item.uname!,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 14, height: 1.5),
                     ),
                     if (item.sign case final sign?)
                       Text(
@@ -55,7 +55,7 @@ class FollowTypeItem extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 13, height: 1.46,
                           color: ColorScheme.of(context).outline,
                         ),
                       ),

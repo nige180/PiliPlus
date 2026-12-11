@@ -179,7 +179,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕字号',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 15, height: 1.47,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -195,7 +195,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕样式',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 15, height: 1.47,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -214,7 +214,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕颜色',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 15, height: 1.47,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -367,7 +367,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                 hintText: "输入弹幕内容",
                 border: InputBorder.none,
                 hintStyle: TextStyle(
-                  fontSize: 15,
+                  fontSize: 15, height: 1.47,
                   color: theme.colorScheme.outline,
                 ),
               ),

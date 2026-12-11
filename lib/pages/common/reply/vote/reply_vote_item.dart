@@ -37,7 +37,7 @@ Widget buildVoteCard(
                   '${NumUtils.numFormat(voteCard.count.toInt())}人参与',
                   maxLines: 1,
                   overflow: .ellipsis,
-                  style: TextStyle(fontSize: 13, color: colorScheme.outline),
+                  style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
                 ),
               ],
             ),

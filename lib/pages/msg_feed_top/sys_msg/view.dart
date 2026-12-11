@@ -107,7 +107,7 @@ class _SysMsgPageState extends State<SysMsgPage> {
                     Text.rich(
                       _buildContent(theme, item.content ?? ''),
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 14, height: 1.5,
                         color: theme.colorScheme.onSurface.withValues(
                           alpha: 0.85,
                         ),
@@ -121,7 +121,7 @@ class _SysMsgPageState extends State<SysMsgPage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodyMedium!.copyWith(
-                          fontSize: 13,
+                          fontSize: 13, height: 1.46,
                           color: theme.colorScheme.outline,
                         ),
                       ),

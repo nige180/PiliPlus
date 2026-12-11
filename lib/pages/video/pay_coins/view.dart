@@ -414,7 +414,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                 Center(
                   child: Text(
                     '${_coins != null ? '硬币余额：${max(0.0, _coins.toDouble().toPrecision(1))}' : ''}${widget.hasCoin ? '${_coins != null ? '，' : ''}已投1枚硬币' : ''}',
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
                   ),
                 ),
               ],

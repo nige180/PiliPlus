@@ -73,8 +73,8 @@ class _PgcReviewPageState extends State<PgcReviewPage>
             labelStyle:
                 TabBarTheme.of(
                   context,
-                ).labelStyle?.copyWith(fontSize: 13) ??
-                const TextStyle(fontSize: 13),
+                ).labelStyle?.copyWith(fontSize: 13, height: 1.46) ??
+                const TextStyle(fontSize: 13, height: 1.46),
             dividerColor: Colors.transparent,
             tabs: PgcReviewType.values.map((e) => Tab(text: e.label)).toList(),
             onTap: (index) {
@@ -120,7 +120,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               children: [
                 DialogOption(
-                  child: const Text('写短评', style: TextStyle(fontSize: 14)),
+                  child: const Text('写短评', style: TextStyle(fontSize: 14, height: 1.5)),
                   onPressed: () {
                     Get.back();
                     showModalBottomSheet(
@@ -137,7 +137,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
                   },
                 ),
                 DialogOption(
-                  child: const Text('写长评', style: TextStyle(fontSize: 14)),
+                  child: const Text('写长评', style: TextStyle(fontSize: 14, height: 1.5)),
                   onPressed: () => Get
                     ..back()
                     ..toNamed(

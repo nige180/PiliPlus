@@ -133,7 +133,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                   item.anchorInfo.nickName,
                   maxLines: 1,
                   overflow: .ellipsis,
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: 13, height: 1.46),
                 ),
               ),
             ),
@@ -142,14 +142,14 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             flex: 3,
             child: Text(
               '${medal.intimacy}/${NumUtils.numFormat(medal.nextIntimacy)}',
-              style: TextStyle(fontSize: 13, color: colorScheme.outline),
+              style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
             ),
           ),
           Expanded(
             flex: 3,
             child: Text(
               '${medal.todayFeed}/${NumUtils.numFormat(medal.dayLimit)}',
-              style: TextStyle(fontSize: 13, color: colorScheme.outline),
+              style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
             ),
           ),
           Expanded(
@@ -251,7 +251,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
 
   Widget _header() {
     return DefaultTextStyle(
-      style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+      style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.onSurfaceVariant),
       child: const Padding(
         padding: .fromLTRB(12, 0, 12, 10),
         child: Row(
@@ -277,7 +277,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
         final descStyle = TextStyle(
-          fontSize: 13,
+          fontSize: 13, height: 1.46,
           color: colorScheme.onSurfaceVariant,
         );
         final color = checked ? colorScheme.primary : colorScheme.outline;

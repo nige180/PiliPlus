@@ -148,7 +148,7 @@ mixin LiveMedalMixin<T extends StatefulWidget>
                   ),
                   Text(
                     item.anchorInfo.nickName,
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(fontSize: 14, height: 1.5),
                   ),
                 ],
               ),

@@ -143,12 +143,12 @@ class _MemberFavoriteState extends State<MemberFavorite>
                           ),
                           TextSpan(
                             text: ' ${data.value.name}',
-                            style: const TextStyle(fontSize: 14),
+                            style: const TextStyle(fontSize: 14, height: 1.5),
                           ),
                           TextSpan(
                             text: ' ${data.value.mediaListResponse?.count}',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 13, height: 1.46,
                               color: theme.colorScheme.outline,
                             ),
                           ),

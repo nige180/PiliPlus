@@ -36,7 +36,7 @@ class MemberCheeseItem extends StatelessWidget {
           Text(
             item.status!,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 13, height: 1.46,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
@@ -46,7 +46,7 @@ class MemberCheeseItem extends StatelessWidget {
           Text(
             '收藏于${DateFormatUtils.dateFormat(int.parse(item.ctime!))}',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 12, height: 1.42,
               color: theme.colorScheme.outline,
             ),
           ),

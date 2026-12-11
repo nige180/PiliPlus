@@ -163,7 +163,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                             index - _controller.topCount,
                             theme.colorScheme.outline,
                           ),
-                          fontSize: 17,
+                          fontSize: 17, height: 1.41,
                           fontStyle: FontStyle.italic,
                         ),
                       ),

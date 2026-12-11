@@ -147,7 +147,7 @@ class MusicVideoCardH extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 12, height: 1.42,
                     color: Theme.of(context).colorScheme.outline,
                   ),
                 ),

@@ -133,7 +133,7 @@ class PostPanel extends CommonSlidePage {
                       content: textField,
                       title: Text(
                         '${isFirst ? '开始' : '结束'}: ',
-                        style: const TextStyle(fontSize: 16),
+                        style: const TextStyle(fontSize: 17, height: 1.41),
                       ),
                       contentPadding: const .fromLTRB(24, 6, 24, 16),
                       actions: [
@@ -258,7 +258,7 @@ class _PostPanelState extends State<PostPanel>
         child: Row(
           children: [
             const SizedBox(width: 16),
-            const Expanded(child: Text('提交片段', style: TextStyle(fontSize: 16))),
+            const Expanded(child: Text('提交片段', style: TextStyle(fontSize: 17, height: 1.41))),
             iconButton(
               size: 32,
               context: context,

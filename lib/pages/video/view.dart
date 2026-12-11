@@ -1327,8 +1327,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         indicator: flag ? const BoxDecoration() : null,
         labelColor: flag ? colorScheme.onSurface : null,
         labelStyle:
-            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13) ??
-            const TextStyle(fontSize: 13),
+            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13, height: 1.46) ??
+            const TextStyle(fontSize: 13, height: 1.46),
         onTap: (value) {
           void animToTop() {
             if (onTap != null) {
@@ -1406,7 +1406,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 child: Text(
                   '发弹幕',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 12, height: 1.42,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),

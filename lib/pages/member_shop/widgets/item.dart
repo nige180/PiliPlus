@@ -74,7 +74,7 @@ class MemberShopItem extends StatelessWidget {
                               if (netPrice.pricePrefix?.isNotEmpty == true)
                                 TextSpan(
                                   text: '${netPrice.pricePrefix} ',
-                                  style: const TextStyle(fontSize: 11),
+                                  style: const TextStyle(fontSize: 11, height: 1.27),
                                 ),
                               TextSpan(
                                 text:
@@ -95,7 +95,7 @@ class MemberShopItem extends StatelessWidget {
                               )
                               .join('|'),
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 11, height: 1.27,
                             color: colorScheme.outline,
                           ),
                         ),
@@ -105,7 +105,7 @@ class MemberShopItem extends StatelessWidget {
                     Text(
                       '来自${item.itemSourceName}',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 11, height: 1.27,
                         color: colorScheme.freeColor,
                       ),
                     ),

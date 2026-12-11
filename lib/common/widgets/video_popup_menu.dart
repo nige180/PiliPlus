@@ -329,7 +329,7 @@ class VideoPopupMenu extends StatelessWidget {
                     children: [
                       e.icon,
                       const SizedBox(width: 6),
-                      Text(e.title, style: const TextStyle(fontSize: 13)),
+                      Text(e.title, style: const TextStyle(fontSize: 13, height: 1.46)),
                     ],
                   ),
                 ),

@@ -90,7 +90,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                       children: [
                         Text(
                           sortType.desc,
-                          style: const TextStyle(fontSize: 13),
+                          style: const TextStyle(fontSize: 13, height: 1.46),
                         ),
                         TextButton.icon(
                           style: Style.buttonStyle,
@@ -103,7 +103,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                           label: Text(
                             sortType.descShort,
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 13, height: 1.46,
                               color: colorScheme.secondary,
                             ),
                           ),

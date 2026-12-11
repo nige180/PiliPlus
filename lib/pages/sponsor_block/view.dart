@@ -122,7 +122,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         ),
         trailing: Text(
           '${_blockLimit}s',
-          style: const TextStyle(fontSize: 13),
+          style: const TextStyle(fontSize: 13, height: 1.46),
         ),
       );
     },
@@ -394,7 +394,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         title: Text('服务器状态', style: titleStyle),
         trailing: Text(
           status,
-          style: TextStyle(fontSize: 13, color: color),
+          style: TextStyle(fontSize: 13, height: 1.46, color: color),
         ),
       );
     },
@@ -416,7 +416,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
             children: [
               const TextSpan(
                 text: 'Color Picker ',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: 15, height: 1.47),
               ),
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
@@ -459,10 +459,10 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    const titleStyle = TextStyle(fontSize: 15);
+    const titleStyle = TextStyle(fontSize: 15, height: 1.47);
 
     final subTitleStyle = TextStyle(
-      fontSize: 13,
+      fontSize: 13, height: 1.46,
       color: theme.colorScheme.outline,
     );
 
@@ -633,7 +633,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           subtitle: Text(
             item.first.description,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 12, height: 1.42,
               color: isDisable ? null : theme.colorScheme.outline,
             ),
           ),

@@ -19,7 +19,7 @@ mixin _LiveDMStreamMixin
       return Text(
         watchedShow,
         style: const TextStyle(
-          fontSize: 12,
+          fontSize: 12, height: 1.42,
           color: Colors.white,
         ),
       );

@@ -24,10 +24,10 @@ class ImSettingsItem extends StatelessWidget {
       }
     }
 
-    const titleStyle = TextStyle(fontSize: 14);
+    const titleStyle = TextStyle(fontSize: 14, height: 1.5);
     final colorScheme = ColorScheme.of(context);
     final outline = colorScheme.outline;
-    final subtitleStyle = TextStyle(fontSize: 13, color: outline);
+    final subtitleStyle = TextStyle(fontSize: 13, height: 1.46, color: outline);
 
     if (item.hasSwitch_1()) {
       Future<void> onChanged() async {
@@ -96,17 +96,17 @@ class ImSettingsItem extends StatelessWidget {
             if (selected != null)
               Text(
                 selected.text,
-                style: TextStyle(fontSize: 13, color: outline),
+                style: TextStyle(fontSize: 13, height: 1.46, color: outline),
               )
             else if (sw1tch != null)
               Text(
                 sw1tch.title,
-                style: TextStyle(fontSize: 13, color: outline),
+                style: TextStyle(fontSize: 13, height: 1.46, color: outline),
               )
             else if (item.redirect.hasSelectedSummary())
               Text(
                 item.redirect.selectedSummary,
-                style: TextStyle(fontSize: 13, color: outline),
+                style: TextStyle(fontSize: 13, height: 1.46, color: outline),
               ),
             Icon(color: outline, Icons.keyboard_arrow_right),
           ],

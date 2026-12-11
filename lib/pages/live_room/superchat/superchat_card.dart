@@ -113,7 +113,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           onTap: () => Get.toNamed('/member?mid=${item.uid}'),
           child: Text(
             '访问: ${item.userInfo.uname}',
-            style: const TextStyle(fontSize: 13),
+            style: const TextStyle(fontSize: 13, height: 1.46),
           ),
         ),
         PopupMenuItem(
@@ -121,7 +121,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           onTap: () => Utils.copyText(Utils.jsonEncoder.convert(item.toJson())),
           child: const Text(
             '复制 SC 信息',
-            style: TextStyle(fontSize: 13),
+            style: TextStyle(fontSize: 13, height: 1.46),
           ),
         ),
         PopupMenuItem(
@@ -132,7 +132,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           },
           child: const Text(
             '保存为图片',
-            style: TextStyle(fontSize: 13),
+            style: TextStyle(fontSize: 13, height: 1.46),
           ),
         ),
         PopupMenuItem(
@@ -140,7 +140,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           onTap: widget.onReport,
           child: const Text(
             '举报',
-            style: TextStyle(fontSize: 13),
+            style: TextStyle(fontSize: 13, height: 1.46),
           ),
         ),
       ],
@@ -198,7 +198,7 @@ Widget _build({
     remains_ = Obx(
       () => Text(
         remains.toString(),
-        style: const TextStyle(fontSize: 14, color: Colors.grey),
+        style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.grey),
       ),
     );
   } else {
@@ -212,7 +212,7 @@ Widget _build({
             item.startSime,
             format: DateFormatUtils.longFormatDs,
           ),
-          style: TextStyle(color: bottomColor, fontSize: 13.5),
+          style: TextStyle(color: bottomColor, fontSize: 13, height: 1.46),
         ),
       ],
     );

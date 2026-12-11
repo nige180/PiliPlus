@@ -46,7 +46,7 @@ Widget _statusItem({
       padding: const EdgeInsets.only(left: 10),
       child: Text(
         '标记为 $text',
-        style: const TextStyle(fontSize: 14),
+        style: const TextStyle(fontSize: 14, height: 1.5),
       ),
     ),
     trailing: !enabled ? const Icon(size: 22, Icons.check) : null,
@@ -86,7 +86,7 @@ void showPgcFollowDialog({
             padding: const EdgeInsets.only(left: 10),
             child: Text(
               '取消$type',
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 14, height: 1.5),
             ),
           ),
           onTap: () {

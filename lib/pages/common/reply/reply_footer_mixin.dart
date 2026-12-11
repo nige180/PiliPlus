@@ -39,7 +39,7 @@ mixin ReplyFooterMixin<T extends StatefulWidget, R> on State<T> {
               child: Text(
                 fold.bottomText,
                 textAlign: .center,
-                style: TextStyle(fontSize: 12, color: colorScheme.outline),
+                style: TextStyle(fontSize: 12, height: 1.42, color: colorScheme.outline),
               ),
             ),
           ),
@@ -56,7 +56,7 @@ mixin ReplyFooterMixin<T extends StatefulWidget, R> on State<T> {
       child: Text(
         controller.isEnd ? '没有更多了' : '加载中...',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 12, color: colorScheme.outline),
+        style: TextStyle(fontSize: 12, height: 1.42, color: colorScheme.outline),
       ),
     );
   }

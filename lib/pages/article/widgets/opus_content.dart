@@ -529,7 +529,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: colorScheme.outline,
                               ),
                             ),
@@ -586,7 +586,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -596,7 +596,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -645,7 +645,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -655,7 +655,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -691,7 +691,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: colorScheme.outline,
                               ),
                             ),
@@ -734,7 +734,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: colorScheme.outline,
                               ),
                             ),
@@ -771,7 +771,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -813,7 +813,7 @@ class OpusContent extends StatelessWidget {
                                       maxLines: 1,
                                       overflow: .ellipsis,
                                       style: TextStyle(
-                                        fontSize: 13,
+                                        fontSize: 13, height: 1.46,
                                         color: colorScheme.outline,
                                       ),
                                     ),
@@ -823,7 +823,7 @@ class OpusContent extends StatelessWidget {
                                       maxLines: 1,
                                       overflow: .ellipsis,
                                       style: TextStyle(
-                                        fontSize: 13,
+                                        fontSize: 13, height: 1.46,
                                         color: colorScheme.outline,
                                       ),
                                     ),
@@ -886,7 +886,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -925,7 +925,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -954,7 +954,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: colorScheme.outline,
                               ),
                             ),
@@ -996,7 +996,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: colorScheme.outline,
                               ),
                             ),
@@ -1006,7 +1006,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 13, height: 1.46,
                                   color: colorScheme.outline,
                                 ),
                               ),
@@ -1050,7 +1050,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: colorScheme.outline,
                               ),
                             ),
@@ -1091,7 +1091,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                                 color: colorScheme.outline,
                               ),
                             ),
@@ -1395,7 +1395,7 @@ Widget moduleBlockedItem(
                     Text(
                       moduleBlocked.hintMessage!,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 13, height: 1.46,
                         color: colorScheme.outline,
                       ),
                     ),
@@ -1457,7 +1457,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                           TextSpan(
                             text: '${item.name} · ${item.count}',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 13, height: 1.46,
                               color: colorScheme.outline,
                             ),
                           ),

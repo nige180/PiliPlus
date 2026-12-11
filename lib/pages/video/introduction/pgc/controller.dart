@@ -157,14 +157,14 @@ class PgcIntroController extends CommonIntroController {
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
           DialogOption(
-            child: const Text('复制链接', style: TextStyle(fontSize: 14)),
+            child: const Text('复制链接', style: TextStyle(fontSize: 14, height: 1.5)),
             onPressed: () {
               Get.back();
               Utils.copyText(videoUrl);
             },
           ),
           DialogOption(
-            child: const Text('其它app打开', style: TextStyle(fontSize: 14)),
+            child: const Text('其它app打开', style: TextStyle(fontSize: 14, height: 1.5)),
             onPressed: () {
               Get.back();
               PiliAndroidHelper.openUrl(videoUrl);
@@ -172,7 +172,7 @@ class PgcIntroController extends CommonIntroController {
           ),
           if (PlatformUtils.isMobile)
             DialogOption(
-              child: const Text('分享视频', style: TextStyle(fontSize: 14)),
+              child: const Text('分享视频', style: TextStyle(fontSize: 14, height: 1.5)),
               onPressed: () {
                 final item = findEpisode(cid.value);
                 Get.back();
@@ -184,7 +184,7 @@ class PgcIntroController extends CommonIntroController {
             ),
           if (isLogin)
             DialogOption(
-              child: const Text('分享至动态', style: TextStyle(fontSize: 14)),
+              child: const Text('分享至动态', style: TextStyle(fontSize: 14, height: 1.5)),
               onPressed: () {
                 Get.back();
                 final item = findEpisode(cid.value);
@@ -226,7 +226,7 @@ class PgcIntroController extends CommonIntroController {
             DialogOption(
               child: const Text(
                 '分享至消息',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 14, height: 1.5),
               ),
               onPressed: () {
                 Get.back();

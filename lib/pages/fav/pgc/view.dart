@@ -67,8 +67,8 @@ class _FavPgcPageState extends State<FavPgcPage>
                 labelStyle:
                     TabBarTheme.of(
                       context,
-                    ).labelStyle?.copyWith(fontSize: 14) ??
-                    const TextStyle(fontSize: 14),
+                    ).labelStyle?.copyWith(fontSize: 14, height: 1.5) ??
+                    const TextStyle(fontSize: 14, height: 1.5),
                 labelColor: theme.colorScheme.onSecondaryContainer,
                 unselectedLabelColor: theme.colorScheme.outline,
                 tabs: const [

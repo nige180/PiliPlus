@@ -115,7 +115,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
                 child: Text(
                   e.text,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 14, height: 1.5,
                     color: e.selected ? theme.colorScheme.primary : null,
                   ),
                 ),

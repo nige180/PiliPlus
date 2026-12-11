@@ -20,8 +20,8 @@ class BottomControl extends StatefulWidget {
     required this.plPlayerController,
     required this.liveRoomCtr,
     required this.onRefresh,
-    this.subTitleStyle = const TextStyle(fontSize: 12),
-    this.titleStyle = const TextStyle(fontSize: 14),
+    this.subTitleStyle = const TextStyle(fontSize: 12, height: 1.42),
+    this.titleStyle = const TextStyle(fontSize: 14, height: 1.5),
   });
 
   final PlPlayerController plPlayerController;
@@ -145,7 +145,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                             boxFit.desc,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13,
+                              fontSize: 13, height: 1.46,
                             ),
                           ),
                         ),
@@ -156,7 +156,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Text(
                     plPlayerController.videoFit.value.desc,
-                    style: const TextStyle(color: Colors.white, fontSize: 13),
+                    style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
                   ),
                 ),
               ),
@@ -184,7 +184,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                               e.desc,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 13, height: 1.46,
                               ),
                             ),
                           ),
@@ -195,7 +195,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Text(
                       quality.desc,
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
                     ),
                   ),
                 );

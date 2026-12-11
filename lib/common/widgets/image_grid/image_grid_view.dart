@@ -152,25 +152,25 @@ class ImageGridView extends StatelessWidget {
           PopupMenuItem(
             height: 42,
             onTap: () => ImageUtils.onShareImg(item.url),
-            child: const Text('分享', style: TextStyle(fontSize: 14)),
+            child: const Text('分享', style: TextStyle(fontSize: 14, height: 1.5)),
           ),
         PopupMenuItem(
           height: 42,
           onTap: () => ImageUtils.downloadImg([item.url]),
-          child: const Text('保存图片', style: TextStyle(fontSize: 14)),
+          child: const Text('保存图片', style: TextStyle(fontSize: 14, height: 1.5)),
         ),
         if (PlatformUtils.isDesktop)
           PopupMenuItem(
             height: 42,
             onTap: () => PageUtils.launchURL(item.url),
-            child: const Text('网页打开', style: TextStyle(fontSize: 14)),
+            child: const Text('网页打开', style: TextStyle(fontSize: 14, height: 1.5)),
           ),
         if (picArr.length > 1)
           PopupMenuItem(
             height: 42,
             onTap: () =>
                 ImageUtils.downloadImg(picArr.map((item) => item.url).toList()),
-            child: const Text('保存全部', style: TextStyle(fontSize: 14)),
+            child: const Text('保存全部', style: TextStyle(fontSize: 14, height: 1.5)),
           ),
         if (item.isLivePhoto)
           PopupMenuItem(
@@ -183,7 +183,7 @@ class ImageGridView extends StatelessWidget {
             ),
             child: Text(
               '保存${Platform.isIOS ? '实况' : '视频'}',
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 14, height: 1.5),
             ),
           ),
       ],

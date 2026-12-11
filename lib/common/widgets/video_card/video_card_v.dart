@@ -25,10 +25,14 @@ class VideoCardV extends StatelessWidget {
   final BaseRcmdVideoItemModel videoItem;
   final VoidCallback? onRemove;
 
+  /// 双列栅格（卡宽 ≈173dp）下压一档字号；单列保持 15px。
+  final bool compact;
+
   const VideoCardV({
     super.key,
     required this.videoItem,
     this.onRemove,
+    this.compact = false,
   });
 
   Future<void> onPushDetail() async {
@@ -163,9 +167,11 @@ class VideoCardV extends StatelessWidget {
                 videoItem.title,
                 maxLines: 2,
                 overflow: .ellipsis,
-                style: AppTypography.title.copyWith(
-                  color: theme.colorScheme.onSurface,
-                ),
+                style:
+                    (compact
+                            ? AppTypography.titleCompact
+                            : AppTypography.title)
+                        .copyWith(color: theme.colorScheme.onSurface),
               ),
             ),
             videoStat(theme),
@@ -209,9 +215,11 @@ class VideoCardV extends StatelessWidget {
                     maxLines: 1,
                     overflow: .ellipsis,
                     semanticsLabel: 'UP：${videoItem.owner.name}',
-                    style: AppTypography.caption.copyWith(
-                      color: theme.colorScheme.outline,
-                    ),
+                    style:
+                        (compact
+                                ? AppTypography.metaCompact
+                                : AppTypography.caption)
+                            .copyWith(color: theme.colorScheme.outline),
                   ),
                 ),
                 if (videoItem.goto == 'av') const SizedBox(width: 10),

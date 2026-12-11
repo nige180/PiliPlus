@@ -111,7 +111,7 @@ class _SelectTopicPanelState
               filled: true,
               fillColor: theme.colorScheme.onInverseSurface,
               hintText: '搜索话题',
-              hintStyle: const TextStyle(fontSize: 14),
+              hintStyle: const TextStyle(fontSize: 14, height: 1.5),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
                 child: Icon(Icons.search, size: 20),

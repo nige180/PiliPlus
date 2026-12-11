@@ -84,11 +84,11 @@ class _WhisperDetailPageState
                   _whisperDetailController.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(height: 1, fontSize: 16),
+                  style: const TextStyle(height: 1, fontSize: 17),
                   strutStyle: const StrutStyle(
                     leading: 0,
                     height: 1,
-                    fontSize: 16,
+                    fontSize: 17,
                   ),
                 ),
               ),
@@ -206,13 +206,13 @@ class _WhisperDetailPageState
               msgType: .EN_MSG_TYPE_DRAW_BACK,
               index: index,
             ),
-            child: const Text('撤回', style: TextStyle(fontSize: 14)),
+            child: const Text('撤回', style: TextStyle(fontSize: 14, height: 1.5)),
           )
         else
           PopupMenuItem(
             height: 42,
             onTap: () => onReport(item),
-            child: const Text('举报', style: TextStyle(fontSize: 14)),
+            child: const Text('举报', style: TextStyle(fontSize: 14, height: 1.5)),
           ),
       ],
     );
@@ -249,7 +249,7 @@ class _WhisperDetailPageState
                   );
                 },
                 dense: true,
-                title: const Text('撤回', style: TextStyle(fontSize: 14)),
+                title: const Text('撤回', style: TextStyle(fontSize: 14, height: 1.5)),
               )
             : ListTile(
                 onTap: () {
@@ -257,7 +257,7 @@ class _WhisperDetailPageState
                   onReport(item);
                 },
                 dense: true,
-                title: const Text('举报', style: TextStyle(fontSize: 14)),
+                title: const Text('举报', style: TextStyle(fontSize: 14, height: 1.5)),
               ),
       ),
     );

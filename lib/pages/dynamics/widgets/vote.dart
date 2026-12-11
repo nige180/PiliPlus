@@ -178,14 +178,14 @@ class _VotePanelState extends State<VotePanel> {
                                   type: .avatar,
                                 ),
                                 title: Text.rich(
-                                  style: const TextStyle(fontSize: 13),
+                                  style: const TextStyle(fontSize: 13, height: 1.46),
                                   TextSpan(
                                     children: [
                                       TextSpan(text: e.name),
                                       TextSpan(
                                         text: ' 投给了',
                                         style: TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 12, height: 1.42,
                                           color: colorScheme.outline,
                                         ),
                                       ),
@@ -193,7 +193,7 @@ class _VotePanelState extends State<VotePanel> {
                                   ),
                                 ),
                                 subtitle: Text(
-                                  style: const TextStyle(fontSize: 13),
+                                  style: const TextStyle(fontSize: 13, height: 1.46),
                                   e.votes
                                       .map(
                                         (vote) => _voteInfo.options
@@ -405,7 +405,7 @@ class _VotePanelState extends State<VotePanel> {
                     opt.optDesc!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13),
+                    style: const TextStyle(fontSize: 13, height: 1.46),
                   ),
                 ),
               ],

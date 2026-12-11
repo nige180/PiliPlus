@@ -290,14 +290,14 @@ class _LivePageState extends State<LivePage>
                 TextSpan(
                   text: totalCount.toString(),
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 13, height: 1.46,
                     color: colorScheme.primary,
                   ),
                 ),
                 TextSpan(
                   text: '人正在直播',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 13, height: 1.46,
                     color: colorScheme.outline,
                   ),
                 ),

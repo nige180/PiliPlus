@@ -78,7 +78,7 @@ class _NoteListPageState extends State<NoteListPage>
                       final count = _controller.count.value;
                       return Text(
                         '笔记${count == -1 ? '' : '($count)'}',
-                        style: const TextStyle(fontSize: 16),
+                        style: const TextStyle(fontSize: 17, height: 1.41),
                       );
                     }),
                   ),
@@ -245,7 +245,7 @@ class _NoteListPageState extends State<NoteListPage>
                                       item.author!.vipInfo!.type == 2
                                   ? theme.colorScheme.vipColor
                                   : theme.colorScheme.outline,
-                              fontSize: 13,
+                              fontSize: 13, height: 1.46,
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -263,7 +263,7 @@ class _NoteListPageState extends State<NoteListPage>
                         item.pubtime!,
                         style: TextStyle(
                           color: theme.colorScheme.outline,
-                          fontSize: 12,
+                          fontSize: 12, height: 1.42,
                         ),
                       ),
                     if (item.summary != null) ...[

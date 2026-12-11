@@ -47,7 +47,7 @@ class SearchUserItem extends StatelessWidget {
                     Text(
                       item.uname!,
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 14, height: 1.5,
                       ),
                     ),
                     const SizedBox(width: 6),

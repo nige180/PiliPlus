@@ -183,7 +183,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
     }
   }
 
-  final leadingStyle = const TextStyle(fontSize: 14);
+  final leadingStyle = const TextStyle(fontSize: 14, height: 1.5);
 
   void _onEditCover(BuildContext context) {
     if (_cover?.isNotEmpty == true) {
@@ -200,7 +200,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
               },
               child: const Text(
                 '替换封面',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 14, height: 1.5),
               ),
             ),
             DialogOption(
@@ -211,7 +211,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
               },
               child: const Text(
                 '移除封面',
-                style: TextStyle(fontSize: 14),
+                style: TextStyle(fontSize: 14, height: 1.5),
               ),
             ),
           ],
@@ -279,13 +279,13 @@ class _CreateFavPageState extends State<CreateFavPage> {
                         TextSpan(
                           text: '*',
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 14, height: 1.5,
                             color: theme.colorScheme.error,
                           ),
                         ),
                         const TextSpan(
                           text: '名称',
-                          style: TextStyle(fontSize: 14),
+                          style: TextStyle(fontSize: 14, height: 1.5),
                         ),
                       ],
                     ),
@@ -297,7 +297,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                     readOnly: _attr != null && BiliUtils.isDefaultFav(_attr!),
                     controller: _titleController,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 14, height: 1.5,
                       color: _attr != null && BiliUtils.isDefaultFav(_attr!)
                           ? theme.colorScheme.outline
                           : null,
@@ -309,7 +309,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                       isDense: true,
                       hintText: '名称',
                       hintStyle: TextStyle(
-                        fontSize: 14,
+                        fontSize: 14, height: 1.5,
                         color: theme.colorScheme.outline,
                       ),
                       border: const OutlineInputBorder(
@@ -334,7 +334,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                     child: Text(
                       '简介',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 14, height: 1.5,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -344,7 +344,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                       minLines: 6,
                       maxLines: 6,
                       controller: _introController,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 14, height: 1.5),
                       inputFormatters: [
                         LengthLimitingTextInputFormatter(200),
                       ],
@@ -352,7 +352,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                         isDense: true,
                         hintText: '可填写简介',
                         hintStyle: TextStyle(
-                          fontSize: 14,
+                          fontSize: 14, height: 1.5,
                           color: theme.colorScheme.outline,
                         ),
                         border: const OutlineInputBorder(

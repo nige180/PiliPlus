@@ -202,12 +202,12 @@ class LiveCardVApp extends StatelessWidget {
         children: [
           Text(
             item.areaName.toString(),
-            style: const TextStyle(fontSize: 11, color: Colors.white),
+            style: const TextStyle(fontSize: 11, height: 1.27, color: Colors.white),
           ),
           if (item.watchedShow?.textLarge case final textLarge?)
             Text(
               textLarge,
-              style: const TextStyle(fontSize: 11, color: Colors.white),
+              style: const TextStyle(fontSize: 11, height: 1.27, color: Colors.white),
             ),
         ],
       ),
