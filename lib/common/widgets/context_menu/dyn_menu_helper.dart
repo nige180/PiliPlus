@@ -80,7 +80,7 @@ void _showEmoteDialog(ModuleDynamicModel? moduleDynamic) {
                   },
                 ).toList(),
               ),
-              style: const TextStyle(fontSize: 15, height: 1.7),
+              style: const TextStyle(fontSize: 15, height: 1.45),
             ),
           ),
         ),
@@ -100,7 +100,7 @@ void _showTextDialog(String text) {
           child: SingleChildScrollView(
             child: Text(
               text,
-              style: const TextStyle(fontSize: 15, height: 1.7),
+              style: const TextStyle(fontSize: 15, height: 1.45),
             ),
           ),
         ),

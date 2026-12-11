@@ -216,7 +216,7 @@ class _InfoCard extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           title,
-          style: TextStyle(fontWeight: .bold, color: color, fontSize: 15, height: 1.47),
+          style: TextStyle(fontWeight: .bold, color: color, fontSize: 15, height: 1.45),
         ),
         ...map.entries.map(
           (entry) => Text.rich(
@@ -252,7 +252,7 @@ class _InfoCard extends StatelessWidget {
           const Expanded(
             child: Text(
               '相关信息',
-              style: TextStyle(fontWeight: .bold, fontSize: 15, height: 1.47),
+              style: TextStyle(fontWeight: .bold, fontSize: 15, height: 1.45),
               maxLines: 1,
               overflow: .ellipsis,
             ),
@@ -328,14 +328,14 @@ class _ReportCard extends StatelessWidget {
               children: [
                 Text(
                   report.item.error.toString(),
-                  style: const TextStyle(fontWeight: .bold, fontSize: 15, height: 1.47),
+                  style: const TextStyle(fontWeight: .bold, fontSize: 15, height: 1.45),
                   maxLines: 2,
                   overflow: .ellipsis,
                 ),
                 Text(
                   dateTime,
                   style: TextStyle(
-                    height: 1.2,
+                    height: 1.5,
                     color: colorScheme.outline,
                     fontSize: 13,
                   ),
@@ -379,7 +379,7 @@ class _ReportCard extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: colorScheme.error,
-            fontSize: 15, height: 1.47,
+            fontSize: 15, height: 1.45,
           ),
         ),
         const SizedBox(height: 8),
@@ -406,7 +406,7 @@ class _ReportCard extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: colorScheme.error,
-              fontSize: 15, height: 1.47,
+              fontSize: 15, height: 1.45,
             ),
           ),
           const SizedBox(height: 8),
@@ -433,7 +433,7 @@ class _ReportCard extends StatelessWidget {
                     )
                     .toList(),
               ),
-              style: const TextStyle(fontFamily: 'Monospace', fontSize: 13, height: 1.46),
+              style: const TextStyle(fontFamily: 'Monospace', fontSize: 13, height: 1.5),
             ),
           ),
         ],

@@ -75,7 +75,7 @@ class FavArticleItem extends StatelessWidget {
                           maxLines: 1,
                           style: TextStyle(
                             fontSize: 13,
-                            height: 1,
+                            height: 1.5,
                             color: theme.colorScheme.outline,
                           ),
                         ),
@@ -92,7 +92,7 @@ class FavArticleItem extends StatelessWidget {
                               maxLines: 1,
                               style: TextStyle(
                                 fontSize: 13,
-                                height: 1,
+                                height: 1.5,
                                 color: theme.colorScheme.outline,
                               ),
                             ),

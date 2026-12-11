@@ -83,7 +83,7 @@ class RenderReserveBtn extends RenderProxyBox {
     return TextSpan(
       text: count.toString(),
       style: TextStyle(
-        height: 1,
+        height: 1.42,
         fontSize: 12,
         color: _color,
         fontWeight: .bold,

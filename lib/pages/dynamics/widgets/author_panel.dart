@@ -168,7 +168,7 @@ class AuthorPanel extends StatelessWidget {
             child: Text(
               moduleTagText,
               style: TextStyle(
-                height: 1,
+                height: 1.42,
                 fontSize: 12,
                 color: theme.colorScheme.primary,
               ),
@@ -207,8 +207,8 @@ class AuthorPanel extends StatelessWidget {
                 child: Text(
                   moduleAuthor.decorate!.fan!.numStr!.toString(),
                   style: TextStyle(
-                    height: 1,
-                    fontSize: 11,
+                    height: 1.42,
+                    fontSize: 12,
                     fontFamily: Assets.digitalNum,
                     color: ColourUtils.parseColor(
                       moduleAuthor.decorate!.fan!.color!,

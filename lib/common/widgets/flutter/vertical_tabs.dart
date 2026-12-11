@@ -107,7 +107,7 @@ class VerticalTab extends StatelessWidget {
   final double? width;
 
   Widget _buildLabelText() {
-    return child ?? Text(text!, style: const TextStyle(fontSize: 15, height: 1.47));
+    return child ?? Text(text!, style: const TextStyle(fontSize: 15, height: 1.45));
   }
 
   @override

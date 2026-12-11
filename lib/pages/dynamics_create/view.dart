@@ -349,7 +349,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         Center(
           child: Text(
             _isEdit ? '编辑动态' : '发布动态',
-            style: const TextStyle(fontSize: 15, height: 1.47, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 15, height: 1.45, fontWeight: FontWeight.bold),
           ),
         ),
         Align(
@@ -613,7 +613,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             Text(
               title,
               maxLines: 1,
-              style: const TextStyle(fontSize: 13, height: 1.46),
+              style: const TextStyle(fontSize: 13, height: 1.5),
             ),
           ],
         ),

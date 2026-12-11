@@ -534,7 +534,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                                     maxLines: 1,
                                     style: TextStyle(
                                       fontSize: 12,
-                                      height: 1,
+                                      height: 1.42,
                                       color: colorScheme.outline,
                                       overflow: TextOverflow.clip,
                                     ),

@@ -85,7 +85,7 @@ class SeasonPanel extends StatelessWidget {
                       maxLines: 1,
                       overflow: .ellipsis,
                       style: TextStyle(
-                        height: 1,
+                        height: 1.5,
                         fontSize: 13,
                         color: isCurr
                             ? colorScheme.primary

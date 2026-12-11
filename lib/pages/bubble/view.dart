@@ -214,7 +214,7 @@ class _BubblePageState extends State<BubblePage>
                       ? null
                       : Text(
                           item.meta!.timeText!,
-                          style: const TextStyle(fontSize: 13, height: 1.46),
+                          style: const TextStyle(fontSize: 13, height: 1.5),
                         ),
                 ),
               );

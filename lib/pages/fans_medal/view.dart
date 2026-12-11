@@ -133,7 +133,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                   item.anchorInfo.nickName,
                   maxLines: 1,
                   overflow: .ellipsis,
-                  style: const TextStyle(fontSize: 13, height: 1.46),
+                  style: const TextStyle(fontSize: 13, height: 1.5),
                 ),
               ),
             ),
@@ -142,14 +142,14 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             flex: 3,
             child: Text(
               '${medal.intimacy}/${NumUtils.numFormat(medal.nextIntimacy)}',
-              style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
+              style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.outline),
             ),
           ),
           Expanded(
             flex: 3,
             child: Text(
               '${medal.todayFeed}/${NumUtils.numFormat(medal.dayLimit)}',
-              style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
+              style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.outline),
             ),
           ),
           Expanded(
@@ -171,7 +171,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                         child: const Text(
                           '取消佩戴',
                           style: TextStyle(
-                            height: 1,
+                            height: 1.42,
                             fontSize: 12,
                             color: BiliColors.linkBlue,
                           ),
@@ -200,7 +200,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                           child: const Text(
                             '佩戴',
                             style: TextStyle(
-                              height: 1,
+                              height: 1.42,
                               fontSize: 12,
                               color: BiliColors.linkPurple,
                             ),
@@ -224,7 +224,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                           child: const Text(
                             '删除',
                             style: TextStyle(
-                              height: 1,
+                              height: 1.42,
                               fontSize: 12,
                               color: BiliColors.linkOrange,
                             ),
@@ -251,7 +251,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
 
   Widget _header() {
     return DefaultTextStyle(
-      style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.onSurfaceVariant),
+      style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.onSurfaceVariant),
       child: const Padding(
         padding: .fromLTRB(12, 0, 12, 10),
         child: Row(
@@ -277,7 +277,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
         final descStyle = TextStyle(
-          fontSize: 13, height: 1.46,
+          fontSize: 13, height: 1.5,
           color: colorScheme.onSurfaceVariant,
         );
         final color = checked ? colorScheme.primary : colorScheme.outline;

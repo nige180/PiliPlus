@@ -99,7 +99,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                 Expanded(
                   child: Text(
                     widget.panelTitle ?? '稍后再看',
-                    style: const TextStyle(fontSize: 17, height: 1.41),
+                    style: const TextStyle(fontSize: 16, height: 1.4),
                   ),
                 ),
                 iconButton(
@@ -263,7 +263,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13, height: 1.46,
+                                  fontSize: 13, height: 1.5,
                                   color: theme.colorScheme.outline,
                                 ),
                               ),

@@ -265,7 +265,7 @@ class _MemberVideoState extends State<MemberVideo>
     if (count != null) {
       return Text(
         '共$count视频',
-        style: const TextStyle(fontSize: 13, height: 1.46),
+        style: const TextStyle(fontSize: 13, height: 1.5),
       );
     }
     return null;
@@ -289,7 +289,7 @@ class _MemberVideoState extends State<MemberVideo>
           label: Text(
             episodicButton?.text ?? '播放全部',
             style: TextStyle(
-              fontSize: 13, height: 1.46,
+              fontSize: 13, height: 1.5,
               color: theme.colorScheme.secondary,
             ),
           ),
@@ -311,7 +311,7 @@ class _MemberVideoState extends State<MemberVideo>
       label: Text(
         _controller.isVideo ? _controller.order.label : _controller.sort.label,
         style: TextStyle(
-          fontSize: 13, height: 1.46,
+          fontSize: 13, height: 1.5,
           color: theme.colorScheme.secondary,
         ),
       ),

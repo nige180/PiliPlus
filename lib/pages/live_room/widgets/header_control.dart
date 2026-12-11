@@ -77,7 +77,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
         spacing: 30,
         velocity: 30,
         strutStyle: const StrutStyle(fontSize: 15, leading: 0),
-        style: const TextStyle(fontSize: 15, height: 1, color: Colors.white),
+        style: const TextStyle(fontSize: 15, height: 1.45, color: Colors.white),
       ),
     );
     if (isFullScreen) {

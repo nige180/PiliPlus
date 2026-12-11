@@ -128,7 +128,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
       children: [
         SelectionText(
           widget.item.title!,
-          style: const TextStyle(fontSize: 17, height: 1.41),
+          style: const TextStyle(fontSize: 16, height: 1.4),
         ),
         const SizedBox(height: 4),
         Row(

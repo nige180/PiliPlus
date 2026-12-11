@@ -145,7 +145,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                             boxFit.desc,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13, height: 1.46,
+                              fontSize: 13, height: 1.5,
                             ),
                           ),
                         ),
@@ -156,7 +156,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Text(
                     plPlayerController.videoFit.value.desc,
-                    style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                    style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
                   ),
                 ),
               ),
@@ -184,7 +184,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                               e.desc,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13, height: 1.46,
+                                fontSize: 13, height: 1.5,
                               ),
                             ),
                           ),
@@ -195,7 +195,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Text(
                       quality.desc,
-                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
                     ),
                   ),
                 );

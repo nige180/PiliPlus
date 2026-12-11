@@ -28,7 +28,7 @@ class MatchInfoItem extends StatelessWidget {
         if (team.title != null)
           Text(
             team.title!,
-            style: const TextStyle(fontSize: 13, height: 1.46),
+            style: const TextStyle(fontSize: 13, height: 1.5),
           ),
       ],
     );
@@ -56,7 +56,7 @@ Widget buildTeamInfo(MatchTeam team) {
       if (team.title != null)
         Text(
           team.title!,
-          style: const TextStyle(fontSize: 13, height: 1.46),
+          style: const TextStyle(fontSize: 13, height: 1.5),
         ),
     ],
   );
@@ -127,7 +127,7 @@ Widget buildContestItem(ColorScheme colorScheme, MatchContest contest) {
       if (contest.season?.title != null)
         Text(
           contest.season!.title!,
-          style: const TextStyle(fontWeight: .bold, fontSize: 17, height: 1.41),
+          style: const TextStyle(fontWeight: .bold, fontSize: 16, height: 1.4),
         ),
       Padding(
         padding: const .only(top: 4),
@@ -149,7 +149,7 @@ Widget buildContestItem(ColorScheme colorScheme, MatchContest contest) {
                 ),
             ],
           ),
-          style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
+          style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.outline),
         ),
       ),
       const SizedBox(height: 5),
@@ -160,7 +160,7 @@ Widget buildContestItem(ColorScheme colorScheme, MatchContest contest) {
               ? 'VS'
               : '${contest.homeScore ?? 0} : ${contest.awayScore ?? 0}',
           style: const TextStyle(
-            fontSize: 20, height: 1.3,
+            fontSize: 18, height: 1.38,
             fontWeight: .bold,
             letterSpacing: 1.5,
           ),

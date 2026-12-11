@@ -107,7 +107,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
                                       '上次观看',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 15, height: 1.47,
+                                        fontSize: 15, height: 1.45,
                                         letterSpacing: 5,
                                       ),
                                     ),
@@ -238,7 +238,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
             maxLines: 1,
             style: TextStyle(
               fontSize: 12,
-              height: 1,
+              height: 1.42,
               color: theme.colorScheme.outline,
               overflow: TextOverflow.clip,
             ),

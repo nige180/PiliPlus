@@ -73,7 +73,7 @@ class MemberAudioItem extends StatelessWidget {
                         hasStat ? item.ctime! ~/ 1000 : item.ctime!,
                       ),
                       style: TextStyle(
-                        fontSize: 13, height: 1.46,
+                        fontSize: 13, height: 1.5,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),

@@ -103,7 +103,7 @@ void showReplyCopyDialog(
                       ).toList(),
                     )
                   : TextSpan(text: message),
-              style: const TextStyle(fontSize: 15, height: 1.7),
+              style: const TextStyle(fontSize: 15, height: 1.45),
             ),
           ),
         ),

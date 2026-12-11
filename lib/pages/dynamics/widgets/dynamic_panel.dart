@@ -209,7 +209,7 @@ class DynamicPanel extends StatelessWidget {
     Widget child = Text.rich(
       textAlign: TextAlign.center,
       style: TextStyle(
-        height: 1,
+        height: 1.5,
         fontSize: 13,
         color: theme.colorScheme.outline,
       ),
@@ -266,7 +266,7 @@ class DynamicPanel extends StatelessWidget {
       ),
       child: Text.rich(
         style: TextStyle(
-          height: 1,
+          height: 1.5,
           fontSize: 13,
           color: theme.colorScheme.onSecondaryContainer,
         ),

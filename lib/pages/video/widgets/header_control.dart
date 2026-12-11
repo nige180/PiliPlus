@@ -151,7 +151,7 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
                 '$batteryLevel%',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13, height: 1.46,
+                  fontSize: 13, height: 1.5,
                 ),
               );
             },
@@ -163,7 +163,7 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
             now.value,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13, height: 1.46,
+              fontSize: 13, height: 1.5,
             ),
           ),
         ),
@@ -1648,8 +1648,8 @@ class HeaderControlState extends State<HeaderControl>
               title,
               spacing: 30,
               velocity: 30,
-              strutStyle: const StrutStyle(fontSize: 17, leading: 0),
-              style: const TextStyle(color: Colors.white, fontSize: 17, height: 1.41),
+              strutStyle: const StrutStyle(fontSize: 16, leading: 0),
+              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
               provider: effectiveProvider,
             );
           },
@@ -1666,7 +1666,7 @@ class HeaderControlState extends State<HeaderControl>
                 '${introController.total.value}人正在看',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 11, height: 1.27,
+                  fontSize: 12, height: 1.42,
                 ),
               ),
             ),

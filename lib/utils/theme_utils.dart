@@ -54,7 +54,7 @@ abstract final class ThemeUtils {
         scrolledUnderElevation: 0,
         backgroundColor: colorScheme.surface,
         titleTextStyle: TextStyle(
-          fontSize: 17, height: 1.41,
+          fontSize: 16, height: 1.4,
           fontWeight: fontWeight,
           fontFamily: fontFamily,
           color: colorScheme.onSurface,
@@ -93,7 +93,7 @@ abstract final class ThemeUtils {
           : const ProgressIndicatorThemeData(year2023: false),
       dialogTheme: DialogThemeData(
         titleTextStyle: TextStyle(
-          fontSize: 17, height: 1.41,
+          fontSize: 16, height: 1.4,
           fontWeight: fontWeight,
           fontFamily: fontFamily,
           color: colorScheme.onSurface,

@@ -220,7 +220,7 @@ Widget _buildVideoItem(
                 video.title,
                 maxLines: 2,
                 overflow: .ellipsis,
-                style: const TextStyle(height: 1.4, fontSize: 12),
+                style: const TextStyle(height: 1.42, fontSize: 12),
               ),
             ),
             Text(

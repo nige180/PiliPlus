@@ -58,7 +58,7 @@ class ArticleListItem extends StatelessWidget {
                       item.title!,
                       style: const TextStyle(
                         fontSize: 14,
-                        height: 1.42,
+                        height: 1.5,
                         letterSpacing: 0.3,
                       ),
                       maxLines: 2,

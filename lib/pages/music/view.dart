@@ -484,7 +484,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                     text: i,
                                     type: .secondary,
                                     isStack: false,
-                                    fontSize: 11,
+                                    fontSize: 12,
                                   ),
                             if (item.mvCid != 0)
                               GestureDetector(
@@ -520,14 +520,14 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                             color: theme
                                                 .colorScheme
                                                 .onSecondaryContainer,
-                                            height: 1,
-                                            fontSize: 11,
+                                            height: 1.42,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                           ),
                                           strutStyle: const StrutStyle(
                                             leading: 0,
                                             height: 1,
-                                            fontSize: 11,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),

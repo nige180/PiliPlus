@@ -133,7 +133,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                     spacing: 6,
                     children: [
                       const Icon(CustomIcons.identifier_circle, size: 16),
-                      Text(bvid, style: const TextStyle(fontSize: 13, height: 1.46)),
+                      Text(bvid, style: const TextStyle(fontSize: 13, height: 1.5)),
                     ],
                   ),
                 ),
@@ -144,7 +144,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                     spacing: 6,
                     children: [
                       Icon(MdiIcons.clockTimeEightOutline, size: 16),
-                      Text('稍后再看', style: TextStyle(fontSize: 13, height: 1.46)),
+                      Text('稍后再看', style: TextStyle(fontSize: 13, height: 1.5)),
                     ],
                   ),
                 ),
@@ -196,7 +196,7 @@ class SearchArchiveGrpc extends StatelessWidget {
             maxLines: 1,
             style: TextStyle(
               fontSize: 12,
-              height: 1,
+              height: 1.42,
               color: theme.colorScheme.outline,
               overflow: TextOverflow.clip,
             ),

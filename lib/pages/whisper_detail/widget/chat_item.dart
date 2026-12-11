@@ -232,7 +232,7 @@ class ChatItem extends StatelessWidget {
               '${content['author']} · 直播',
               style: TextStyle(
                 letterSpacing: 0.6,
-                height: 1.5,
+                height: 1.42,
                 color: textColor.withValues(alpha: 0.6),
                 fontSize: 12,
               ),
@@ -286,7 +286,7 @@ class ChatItem extends StatelessWidget {
               summary,
               style: TextStyle(
                 letterSpacing: 0.6,
-                height: 1.5,
+                height: 1.42,
                 color: textColor.withValues(alpha: 0.6),
                 fontSize: 12,
                 overflow: TextOverflow.ellipsis,
@@ -379,7 +379,7 @@ class ChatItem extends StatelessWidget {
                             i['field2'],
                             style: TextStyle(
                               letterSpacing: 0.6,
-                              height: 1.5,
+                              height: 1.42,
                               color: textColor.withValues(alpha: 0.6),
                               fontSize: 12,
                             ),
@@ -388,7 +388,7 @@ class ChatItem extends StatelessWidget {
                             i['field3'],
                             style: TextStyle(
                               letterSpacing: 0.6,
-                              height: 1.5,
+                              height: 1.42,
                               color: textColor.withValues(alpha: 0.6),
                               fontSize: 12,
                             ),
@@ -610,7 +610,7 @@ class ChatItem extends StatelessWidget {
               '${content['author']}${type != null ? ' · $type' : ''}',
               style: TextStyle(
                 letterSpacing: 0.6,
-                height: 1.5,
+                height: 1.42,
                 color: textColor.withValues(alpha: 0.6),
                 fontSize: 12,
               ),

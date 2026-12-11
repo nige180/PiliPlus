@@ -123,7 +123,7 @@ Widget _replyItemLayout({
       children: [
         child,
         Divider(
-          indent: 55,
+          indent: 58,
           endIndent: 15,
           height: 0.3,
           color: colorScheme.outline.withValues(alpha: 0.08),
@@ -190,8 +190,8 @@ Widget _replyHeaderLayout({
   final header = GestureDetector(
     onTap: onTap,
     child: TranslucentRow(
-      spacing: 12,
-      extraWidth: 46,
+      spacing: 6,
+      extraWidth: 52,
       children: [
         avatar,
         Flexible(child: userInfo),
@@ -338,7 +338,7 @@ Widget _replySubReplyListLayout({
 }) {
   final colorScheme = ColorScheme.of(context);
   return Padding(
-    padding: const EdgeInsets.only(left: 42, right: 4),
+    padding: const EdgeInsets.only(left: 52, right: 4),
     child: Material(
       animationDuration: Duration.zero,
       color: colorScheme.onInverseSurface,
@@ -486,7 +486,7 @@ class ReplyItemGrpc extends StatelessWidget {
           reason!.desc,
           primary: colorScheme.primary,
           style: TextStyle(
-            height: 1.75,
+            height: 1.5,
             fontSize: 14,
             color: colorScheme.error,
           ),
@@ -552,7 +552,7 @@ class ReplyItemGrpc extends StatelessWidget {
             },
       avatar: PendantAvatar(
         member.face,
-        size: 34,
+        size: 46,
         badgeSize: 14,
         vipStatus: member.vipStatus.toInt(),
         officialType: member.hasOfficialVerifyType()
@@ -603,7 +603,7 @@ class ReplyItemGrpc extends StatelessWidget {
           overflow: .ellipsis,
           style: TextStyle(
             color: isVip ? colorScheme.vipColor : colorScheme.outline,
-            fontSize: 13, height: 1.46,
+            fontSize: 13, height: 1.5,
           ),
         ),
         level: BiliUtils.levelPicture(
@@ -616,7 +616,7 @@ class ReplyItemGrpc extends StatelessWidget {
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
-        style: TextStyle(fontSize: 11, height: 1.27, color: colorScheme.outline),
+        style: TextStyle(fontSize: 12, height: 1.42, color: colorScheme.outline),
         TextSpan(
           text: replyLevel == 0
               ? DateFormatUtils.format(
@@ -661,7 +661,7 @@ class ReplyItemGrpc extends StatelessWidget {
         ],
       ),
       style: TextStyle(
-        height: 1.75,
+        height: 1.42,
         fontSize: 12,
         color: colorScheme.onSurfaceVariant,
       ),
@@ -675,7 +675,7 @@ class ReplyItemGrpc extends StatelessWidget {
   ) {
     return TextMore.rich(
       primary: colorScheme.primary,
-      style: const TextStyle(height: 1.75, fontSize: 14),
+      style: const TextStyle(height: 1.5, fontSize: 14),
       maxLines: replyLevel == 1 ? replyLengthLimit : null,
       TextSpan(
         children: [
@@ -775,7 +775,7 @@ class ReplyItemGrpc extends StatelessWidget {
   }
 
   TextStyle _getActionStyle(ColorScheme colorScheme) => TextStyle(
-    height: 1,
+    height: 1.42,
     fontSize: 12,
     fontWeight: .normal,
     color: colorScheme.outline,
@@ -906,7 +906,7 @@ class ReplyItemGrpc extends StatelessWidget {
         padding: padding,
         child: TextEllipsis.rich(
           style: TextStyle(
-            height: 1.6,
+            height: 1.5,
             fontSize: 14,
             color: colorScheme.onSurface.withValues(alpha: 0.85),
           ),

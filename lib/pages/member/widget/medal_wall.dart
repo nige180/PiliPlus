@@ -53,7 +53,7 @@ class MedalWall extends StatelessWidget {
                       TextSpan(
                         text: response.count.toString(),
                         style: TextStyle(
-                          fontSize: 13, height: 1.46,
+                          fontSize: 13, height: 1.5,
                           color: colorScheme.primary,
                         ),
                       ),
@@ -100,7 +100,7 @@ class MedalWall extends StatelessWidget {
                         item.targetName!,
                         maxLines: 1,
                         overflow: .ellipsis,
-                        style: const TextStyle(height: 1, fontSize: 14),
+                        style: const TextStyle(height: 1.5, fontSize: 14),
                       ),
                     ),
                     if (isLiving)
@@ -129,7 +129,7 @@ class MedalWall extends StatelessWidget {
                         child: const Text(
                           '佩戴中',
                           style: TextStyle(
-                            height: 1,
+                            height: 1.3,
                             fontSize: 10,
                             color: Colors.white,
                           ),

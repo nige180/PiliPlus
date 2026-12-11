@@ -82,7 +82,7 @@ class _MemberAudioState extends State<MemberAudio>
                         children: [
                           Text(
                             '共${_controller.totalSize ?? 0}首',
-                            style: const TextStyle(fontSize: 13, height: 1.46),
+                            style: const TextStyle(fontSize: 13, height: 1.5),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 6),
@@ -97,7 +97,7 @@ class _MemberAudioState extends State<MemberAudio>
                               label: Text(
                                 '播放全部',
                                 style: TextStyle(
-                                  fontSize: 13, height: 1.46,
+                                  fontSize: 13, height: 1.5,
                                   color: colorScheme.secondary,
                                 ),
                               ),

@@ -84,11 +84,11 @@ class _WhisperDetailPageState
                   _whisperDetailController.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(height: 1, fontSize: 17),
+                  style: const TextStyle(height: 1.4, fontSize: 16),
                   strutStyle: const StrutStyle(
                     leading: 0,
                     height: 1,
-                    fontSize: 17,
+                    fontSize: 16,
                   ),
                 ),
               ),

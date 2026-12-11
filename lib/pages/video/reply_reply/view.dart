@@ -255,7 +255,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                 return count != -1
                     ? Text(
                         '相关回复共${NumUtils.numFormat(count)}条',
-                        style: const TextStyle(fontSize: 13, height: 1.46),
+                        style: const TextStyle(fontSize: 13, height: 1.5),
                       )
                     : const SizedBox.shrink();
               },
@@ -321,7 +321,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
               label: Obx(
                 () => Text(
                   controller.sortType.value.label,
-                  style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.secondary),
+                  style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.secondary),
                 ),
               ),
             ),

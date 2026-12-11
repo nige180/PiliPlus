@@ -187,7 +187,7 @@ class _SearchPageState extends State<SearchPage> {
     final outline = theme.colorScheme.outline;
     final secondary = theme.colorScheme.secondary;
     final style = TextStyle(
-      height: 1,
+      height: 1.5,
       fontSize: 13,
       color: outline,
     );

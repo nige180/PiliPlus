@@ -84,8 +84,8 @@ class _ViewPointsPageState extends State<ViewPointsPage>
         child: Row(
           children: [
             const SizedBox(width: 16),
-            const Expanded(child: Text('分段信息', style: TextStyle(fontSize: 17, height: 1.41))),
-            const Text('分段进度条 ', style: TextStyle(fontSize: 17, height: 1.41)),
+            const Expanded(child: Text('分段信息', style: TextStyle(fontSize: 16, height: 1.4))),
+            const Text('分段进度条 ', style: TextStyle(fontSize: 16, height: 1.4)),
             Obx(
               () => Transform.scale(
                 alignment: .centerLeft,

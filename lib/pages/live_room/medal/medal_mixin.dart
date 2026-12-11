@@ -47,7 +47,7 @@ mixin LiveMedalMixin<T extends StatefulWidget>
           ),
           child: const Text(
             '未佩戴',
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1),
+            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.42),
             strutStyle: StrutStyle(fontSize: 12, height: 1, leading: 0),
           ),
         ),

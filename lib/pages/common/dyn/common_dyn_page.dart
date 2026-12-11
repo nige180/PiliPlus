@@ -169,7 +169,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,
-                  style: TextStyle(fontSize: 13, height: 1.46, color: secondary),
+                  style: TextStyle(fontSize: 13, height: 1.5, color: secondary),
                 ),
               ),
             ),

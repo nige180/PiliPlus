@@ -57,7 +57,7 @@ class _UpPanelState extends State<UpPanel> {
               child: Text.rich(
                 textAlign: .center,
                 style: TextStyle(
-                  fontSize: 13, height: 1.46,
+                  fontSize: 13, height: 1.5,
                   color: theme.colorScheme.primary,
                 ),
                 TextSpan(
@@ -236,7 +236,7 @@ class _UpPanelState extends State<UpPanel> {
                     color: currentMid == item.mid
                         ? theme.colorScheme.primary
                         : theme.colorScheme.outline,
-                    height: 1.1,
+                    height: 1.42,
                     fontSize: 12,
                   ),
                 ),

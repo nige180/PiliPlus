@@ -191,7 +191,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                     Text(
                       DateFormatUtils.dateFormat(item.replyTime),
                       style: theme.textTheme.bodyMedium!.copyWith(
-                        fontSize: 13, height: 1.46,
+                        fontSize: 13, height: 1.5,
                         color: theme.colorScheme.outline,
                       ),
                     ),

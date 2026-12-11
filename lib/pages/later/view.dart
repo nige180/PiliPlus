@@ -225,7 +225,7 @@ class _LaterPageState extends State<LaterPage>
                 child: Padding(
                   padding: const .symmetric(horizontal: 12, vertical: 6),
                   child: Text.rich(
-                    style: TextStyle(fontSize: 14, height: 1, color: color),
+                    style: TextStyle(fontSize: 14, height: 1.5, color: color),
                     strutStyle: const StrutStyle(
                       leading: 0,
                       height: 1,
@@ -266,7 +266,7 @@ class _LaterPageState extends State<LaterPage>
             child: Padding(
               padding: const .symmetric(horizontal: 12, vertical: 6),
               child: Text.rich(
-                style: TextStyle(fontSize: 14, height: 1, color: color),
+                style: TextStyle(fontSize: 14, height: 1.5, color: color),
                 strutStyle: const StrutStyle(
                   leading: 0,
                   height: 1,

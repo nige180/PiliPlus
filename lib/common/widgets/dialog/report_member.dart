@@ -37,7 +37,7 @@ Future<void> showMemberReportDialog(
                 children: [
                   Text(
                     '举报: $name',
-                    style: const TextStyle(fontSize: 17, height: 1.41),
+                    style: const TextStyle(fontSize: 16, height: 1.4),
                   ),
                   Text('uid: $mid'),
                 ],

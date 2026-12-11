@@ -170,7 +170,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                               maxLines: 1,
                               style: TextStyle(
                                 fontSize: 12,
-                                height: 1,
+                                height: 1.42,
                                 color: outline,
                               ),
                             ),

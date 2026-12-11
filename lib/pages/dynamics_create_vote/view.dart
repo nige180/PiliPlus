@@ -45,7 +45,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     _leadingStyle = TextStyle(
-      fontSize: 15, height: 1.47,
+      fontSize: 15, height: 1.45,
       color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
     );
     final padding = MediaQuery.viewPaddingOf(context);
@@ -162,7 +162,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                           Icon(Icons.add, size: 16),
                           Text(
                             ' 添加选项',
-                            style: TextStyle(fontSize: 13, height: 1.46),
+                            style: TextStyle(fontSize: 13, height: 1.5),
                           ),
                         ],
                       ),
@@ -315,7 +315,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
               contentPadding: EdgeInsets.zero,
               hintText: hintText ?? desc,
               hintStyle: TextStyle(
-                fontSize: 15, height: 1.47,
+                fontSize: 15, height: 1.45,
                 color: theme.colorScheme.outline.withValues(alpha: 0.7),
               ),
             ),
@@ -381,7 +381,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                 ..updateCanCreate(),
               child: Text(
                 '${const ['文字', '图片'][index]}投票',
-                style: const TextStyle(fontSize: 14, height: 1),
+                style: const TextStyle(fontSize: 14, height: 1.5),
                 strutStyle: const StrutStyle(
                   height: 1,
                   leading: 0,

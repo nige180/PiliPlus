@@ -195,7 +195,7 @@ class PageInfoItem<T extends MultiSelectData> extends StatelessWidget {
                           '${pageInfo.entries.fold(0, (p, n) => p + n.totalBytes).formatSize}  ${pageInfo.entries.first.ownerName ?? ""}',
                           style: TextStyle(
                             fontSize: 12,
-                            height: 1.6,
+                            height: 1.42,
                             color: colorScheme.outline,
                           ),
                         ),

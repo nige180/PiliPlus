@@ -36,7 +36,7 @@ class MemberCheeseItem extends StatelessWidget {
           Text(
             item.status!,
             style: TextStyle(
-              fontSize: 13, height: 1.46,
+              fontSize: 13, height: 1.5,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),

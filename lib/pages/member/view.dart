@@ -251,7 +251,7 @@ class _MemberPageState extends State<MemberPage> {
                       ),
                       child: Text(
                         '${e.isFollow ? '已' : ''}预约',
-                        style: const TextStyle(fontSize: 13, height: 1.46),
+                        style: const TextStyle(fontSize: 13, height: 1.5),
                       ),
                     );
                     if (e.dynamicId?.isNotEmpty ?? false) {

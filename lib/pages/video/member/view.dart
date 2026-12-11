@@ -188,7 +188,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
     if (count != null) {
       return Text(
         '共$count视频',
-        style: const TextStyle(fontSize: 13, height: 1.46),
+        style: const TextStyle(fontSize: 13, height: 1.5),
       );
     }
     return null;
@@ -208,7 +208,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
       label: Text(
         _controller.order.label,
         style: TextStyle(
-          fontSize: 13, height: 1.46,
+          fontSize: 13, height: 1.5,
           color: colorScheme.secondary,
         ),
       ),
@@ -292,7 +292,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
             child: Text(
               memberInfoModel.name ?? '',
               style: TextStyle(
-                fontSize: 17, height: 1.41,
+                fontSize: 16, height: 1.4,
                 fontWeight: FontWeight.bold,
                 color:
                     (memberInfoModel.vip?.status ?? -1) > 0 &&

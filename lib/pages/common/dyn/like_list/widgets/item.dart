@@ -78,7 +78,7 @@ class DynLikeItem extends StatelessWidget {
                             maxLines: 1,
                             overflow: .ellipsis,
                             style: TextStyle(
-                              fontSize: 11, height: 1.27,
+                              fontSize: 12, height: 1.42,
                               color: colorScheme.outline,
                             ),
                           ),

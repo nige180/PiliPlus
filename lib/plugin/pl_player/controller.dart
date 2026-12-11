@@ -494,8 +494,8 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
   late PlayRepeat playRepeat = Pref.playRepeat;
 
   TextStyle get subTitleStyle => TextStyle(
-    height: 1.5,
-    fontSize: 17 * (isFullScreen.value ? subtitleFontScaleFS : subtitleFontScale),
+    height: 1.4,
+    fontSize: 16 * (isFullScreen.value ? subtitleFontScaleFS : subtitleFontScale),
     letterSpacing: 0.1,
     wordSpacing: 0.1,
     color: Colors.white,

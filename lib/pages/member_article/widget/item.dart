@@ -78,7 +78,7 @@ class MemberArticleItem extends StatelessWidget {
                       '${item.publishTimeText}',
                       style: TextStyle(
                         fontSize: 12,
-                        height: 1,
+                        height: 1.42,
                         color: outline,
                       ),
                     ),

@@ -253,7 +253,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
               title,
               maxLines: 1,
               style: TextStyle(
-                fontSize: 13, height: 1.46,
+                fontSize: 13, height: 1.5,
                 color: theme.colorScheme.onSurface,
               ),
             ),

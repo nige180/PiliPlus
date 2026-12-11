@@ -163,7 +163,7 @@ class ShutdownTimerService {
         (index) => Center(
           child: Text(
             index.toString().padLeft(2, '0'),
-            style: const TextStyle(fontSize: 20, height: 1.3, letterSpacing: .4),
+            style: const TextStyle(fontSize: 18, height: 1.38, letterSpacing: .4),
           ),
         ),
       ),

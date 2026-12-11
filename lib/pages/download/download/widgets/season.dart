@@ -191,7 +191,7 @@ class SeasonInfoItem extends StatelessWidget {
                           seasonInfo.uname,
                           style: TextStyle(
                             fontSize: 12,
-                            height: 1.6,
+                            height: 1.42,
                             color: colorScheme.outline,
                           ),
                         ),

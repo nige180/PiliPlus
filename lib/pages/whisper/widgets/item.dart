@@ -297,7 +297,7 @@ class WhisperSessionItem extends StatelessWidget {
                     maxLines: 1,
                     overflow: .ellipsis,
                     style: TextStyle(
-                      fontSize: 15, height: 1.47,
+                      fontSize: 15, height: 1.45,
                       color:
                           vipInfo?['status'] != null &&
                               vipInfo!['status'] > 0 &&

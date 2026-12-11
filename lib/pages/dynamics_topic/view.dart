@@ -108,7 +108,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                                 e.sortName!,
                                 style: const TextStyle(
                                   fontSize: 13,
-                                  height: 1,
+                                  height: 1.5,
                                 ),
                                 strutStyle: const StrutStyle(
                                   height: 1,
@@ -236,7 +236,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               Text(
                 response.topicItem!.name,
                 style: const TextStyle(
-                  fontSize: 17, height: 1.41,
+                  fontSize: 16, height: 1.4,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -251,7 +251,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                   Text(
                     '${NumUtils.numFormat(response.topicItem!.view)}浏览 · ${NumUtils.numFormat(response.topicItem!.discuss)}讨论',
                     style: TextStyle(
-                      fontSize: 13, height: 1.46,
+                      fontSize: 13, height: 1.5,
                       color: colorScheme.outline,
                     ),
                   ),
@@ -278,7 +278,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                         : const Icon(FontAwesomeIcons.thumbsUp, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.like),
-                      style: const TextStyle(fontSize: 13, height: 1.46),
+                      style: const TextStyle(fontSize: 13, height: 1.5),
                       textScaler: TextScaler.noScaling,
                     ),
                   ),
@@ -302,7 +302,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                         : const Icon(FontAwesomeIcons.star, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.fav),
-                      style: const TextStyle(fontSize: 13, height: 1.46),
+                      style: const TextStyle(fontSize: 13, height: 1.5),
                       textScaler: TextScaler.noScaling,
                     ),
                   ),

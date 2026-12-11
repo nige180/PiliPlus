@@ -1327,8 +1327,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         indicator: flag ? const BoxDecoration() : null,
         labelColor: flag ? colorScheme.onSurface : null,
         labelStyle:
-            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13, height: 1.46) ??
-            const TextStyle(fontSize: 13, height: 1.46),
+            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 13, height: 1.5) ??
+            const TextStyle(fontSize: 13, height: 1.5),
         onTap: (value) {
           void animToTop() {
             if (onTap != null) {

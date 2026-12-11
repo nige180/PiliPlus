@@ -290,14 +290,14 @@ class _LivePageState extends State<LivePage>
                 TextSpan(
                   text: totalCount.toString(),
                   style: TextStyle(
-                    fontSize: 13, height: 1.46,
+                    fontSize: 13, height: 1.5,
                     color: colorScheme.primary,
                   ),
                 ),
                 TextSpan(
                   text: '人正在直播',
                   style: TextStyle(
-                    fontSize: 13, height: 1.46,
+                    fontSize: 13, height: 1.5,
                     color: colorScheme.outline,
                   ),
                 ),
@@ -393,7 +393,7 @@ class _LivePageState extends State<LivePage>
                           item.uname!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 12, height: 1),
+                          style: const TextStyle(fontSize: 12, height: 1.42),
                           textAlign: TextAlign.center,
                         ),
                       ],

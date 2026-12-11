@@ -55,7 +55,7 @@ class FollowTypeItem extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13, height: 1.46,
+                          fontSize: 13, height: 1.5,
                           color: ColorScheme.of(context).outline,
                         ),
                       ),

@@ -670,7 +670,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                             maxLines: 1,
                             style: TextStyle(
                               fontSize: 12,
-                              height: 1,
+                              height: 1.42,
                               color: colorScheme.outline,
                               overflow: .clip,
                             ),
@@ -776,7 +776,7 @@ class _EpisodePanelState extends State<EpisodePanel>
         if (!_isSidePanel)
           Text(
             _type.title,
-            style: const TextStyle(fontSize: 17, height: 1.41),
+            style: const TextStyle(fontSize: 16, height: 1.4),
           ),
         if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
         iconButton(

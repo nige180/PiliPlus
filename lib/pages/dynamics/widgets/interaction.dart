@@ -51,7 +51,7 @@ Widget _item(
   ModuleInteractionItem item,
 ) {
   return Text.rich(
-    style: const TextStyle(fontSize: 13, height: 1.3),
+    style: const TextStyle(fontSize: 13, height: 1.5),
     strutStyle: const StrutStyle(fontSize: 13, height: 1.3, leading: 0),
     TextSpan(
       children: [

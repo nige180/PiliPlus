@@ -119,7 +119,7 @@ class VideoCardHLater extends StatelessWidget {
                       videoItem.subtitle!,
                       textAlign: TextAlign.start,
                       style: TextStyle(
-                        fontSize: 13, height: 1.46,
+                        fontSize: 13, height: 1.5,
                         color: theme.colorScheme.outline,
                       ),
                       maxLines: 2,
@@ -146,7 +146,7 @@ class VideoCardHLater extends StatelessWidget {
                       maxLines: 1,
                       style: TextStyle(
                         fontSize: 12,
-                        height: 1,
+                        height: 1.42,
                         color: theme.colorScheme.outline,
                         overflow: TextOverflow.clip,
                       ),

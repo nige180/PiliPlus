@@ -952,7 +952,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                                   key: ValueKey(likeClickTime),
                                   'x$likeClickTime',
                                   style: TextStyle(
-                                    fontSize: 17, height: 1.41,
+                                    fontSize: 16, height: 1.4,
                                     color: colorScheme.isDark
                                         ? colorScheme.primary
                                         : colorScheme.inversePrimary,

@@ -170,7 +170,7 @@ class _SectionPanelState extends State<SectionPanel> {
           child: Text(
             section.title ?? (index + 1).toString(),
             style: TextStyle(
-              height: 1,
+              height: 1.5,
               fontSize: 14,
               color: index == _sectionIndex
                   ? colorScheme.onSecondaryContainer
@@ -283,7 +283,7 @@ class _SectionPanelState extends State<SectionPanel> {
             ),
             maxLines: 2,
             overflow: .ellipsis,
-            style: TextStyle(fontSize: 12, color: color, height: 1.3),
+            style: TextStyle(fontSize: 12, color: color, height: 1.42),
           ),
         ],
       ),

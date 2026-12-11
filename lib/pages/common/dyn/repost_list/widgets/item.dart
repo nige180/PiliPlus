@@ -112,7 +112,7 @@ class DynRepostItem extends StatelessWidget {
                                             author.vip.type == 2)
                                         ? colorScheme.vipColor
                                         : colorScheme.outline,
-                                    fontSize: 13, height: 1.46,
+                                    fontSize: 13, height: 1.5,
                                   ),
                                 ),
                               ),
@@ -127,7 +127,7 @@ class DynRepostItem extends StatelessWidget {
                         Text(
                           moduleAuthor.ptimeLabelText,
                           style: TextStyle(
-                            fontSize: 11, height: 1.27,
+                            fontSize: 12, height: 1.42,
                             color: colorScheme.outline,
                           ),
                         ),

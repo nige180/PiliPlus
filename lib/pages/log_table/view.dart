@@ -94,8 +94,8 @@ class _LogPageState<T> extends State<LogPage<T>> {
             text,
             textAlign: TextAlign.center,
             style: isHeader
-                ? const TextStyle(fontSize: 13, height: 1.46, fontWeight: FontWeight.bold)
-                : const TextStyle(fontSize: 13, height: 1.46),
+                ? const TextStyle(fontSize: 13, height: 1.5, fontWeight: FontWeight.bold)
+                : const TextStyle(fontSize: 13, height: 1.5),
           ),
         ),
       ),

@@ -83,9 +83,9 @@ class _AboutPageState extends State<AboutPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const style = TextStyle(fontSize: 15, height: 1.47);
+    const style = TextStyle(fontSize: 15, height: 1.45);
     final outline = theme.colorScheme.outline;
-    final subTitleStyle = TextStyle(fontSize: 13, height: 1.46, color: outline);
+    final subTitleStyle = TextStyle(fontSize: 13, height: 1.5, color: outline);
     final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(

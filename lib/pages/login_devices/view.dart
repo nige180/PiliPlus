@@ -72,7 +72,7 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
   }
 
   Widget _buildItem(ColorScheme colorScheme, LoginDevice item) {
-    final style = TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline);
+    final style = TextStyle(fontSize: 13, height: 1.5, color: colorScheme.outline);
     return ListTile(
       dense: true,
       title: Text(

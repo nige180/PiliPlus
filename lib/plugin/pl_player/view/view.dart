@@ -509,7 +509,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         type.label,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13, height: 1.46,
+                          fontSize: 13, height: 1.5,
                         ),
                       ),
                     ),
@@ -520,7 +520,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 type.label,
-                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
               ),
             ),
           );
@@ -608,7 +608,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         boxFit.desc,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13, height: 1.46,
+                          fontSize: 13, height: 1.5,
                         ),
                       ),
                     ),
@@ -619,7 +619,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 fit.desc,
-                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
               ),
             ),
           );
@@ -642,7 +642,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   value: '',
                   child: Text(
                     "关闭翻译",
-                    style: TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                    style: TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
                   ),
                 ),
                 ...list.map(
@@ -651,7 +651,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     value: e.lang,
                     child: Text(
                       e.title!,
-                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
                     ),
                   ),
                 ),
@@ -691,7 +691,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       "关闭字幕",
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 13, height: 1.46,
+                        fontSize: 13, height: 1.5,
                       ),
                     ),
                   ),
@@ -748,7 +748,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     onTap: () => plPlayerController.setPlaybackSpeed(speed),
                     child: Text(
                       "${speed}X",
-                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                      style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
                       semanticsLabel: "$speed倍速",
                     ),
                   ),
@@ -759,7 +759,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
               "${plPlayerController.playbackSpeed}X",
-              style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+              style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
               semanticsLabel: "${plPlayerController.playbackSpeed}倍速",
             ),
           ),
@@ -821,10 +821,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     child: Text(
                       item.newDesc ?? item.quality.toString(),
                       style: enabled
-                          ? const TextStyle(color: Colors.white, fontSize: 13, height: 1.46)
+                          ? const TextStyle(color: Colors.white, fontSize: 13, height: 1.5)
                           : const TextStyle(
                               color: Color(0x62FFFFFF),
-                              fontSize: 13, height: 1.46,
+                              fontSize: 13, height: 1.5,
                             ),
                     ),
                   );
@@ -835,7 +835,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 currentVideoQa.shortDesc,
-                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.46),
+                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5),
               ),
             ),
           );
@@ -1398,7 +1398,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                           '${plPlayerController.enableAutoLongPressSpeed ? (plPlayerController.longPressStatus.value ? plPlayerController.lastPlaybackSpeed : plPlayerController.playbackSpeed) * 2 : plPlayerController.longPressSpeed}倍速中',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13, height: 1.46,
+                            fontSize: 13, height: 1.5,
                           ),
                         ),
                       ),
@@ -1506,7 +1506,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         Text(
                           '${(volume * 100.0).round()}%',
                           style: const TextStyle(
-                            fontSize: 13, height: 1.46,
+                            fontSize: 13, height: 1.5,
                             color: Colors.white,
                           ),
                         ),
@@ -1555,7 +1555,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       Text(
                         '${(_brightnessValue.value * 100.0).round()}%',
                         style: const TextStyle(
-                          fontSize: 13, height: 1.46,
+                          fontSize: 13, height: 1.5,
                           color: Colors.white,
                         ),
                       ),

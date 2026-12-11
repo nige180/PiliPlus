@@ -3,16 +3,16 @@
 import os, re, sys
 
 SIZE_MAP = {
-    '8': 10, '9': 10, '10': 10, '10.5': 10,
-    '11': 11, '11.9': 11,
+    # 官方 dimen/text_size_* 阶梯：22 / 18 / 16 / 15 / 14 / 13 / 12 / 10
+    '8': 10, '9': 10, '10': 10, '10.5': 10, '11': 12, '11.9': 12,
     '12': 12, '12.0': 12, '12.5': 12,
     '13': 13, '13.0': 13, '13.5': 13,
     '14': 14, '14.0': 14,
     '15': 15,
-    '16': 17, '17': 17, '18': 17,
-    '20': 20, '22.4': 20, '25': 20,
+    '16': 16, '17': 16, '18': 16,
+    '20': 18, '22.4': 22, '22': 22, '25': 22,
 }
-HEIGHT = {10: 1.3, 11: 1.27, 12: 1.42, 13: 1.46, 14: 1.5, 15: 1.47, 17: 1.41, 20: 1.3}
+HEIGHT = {10: 1.3, 12: 1.42, 13: 1.5, 14: 1.5, 15: 1.45, 16: 1.4, 18: 1.38, 22: 1.32}
 
 SIZE_RE = re.compile(r'fontSize:\s*([0-9]+(?:\.[0-9]+)?)')
 
@@ -46,7 +46,7 @@ def transform(src):
         return 'fontSize: %s' % fmt(new)
     src = SIZE_RE.sub(fs_sub, src)
 
-    # 2) 给 TextStyle(...) / copyWith(...) 补行高
+    # 2) 行高：按目标字号统一（含已有的 height 值一起改，避免两层比例打架）
     out = []
     pos = 0
     for m in re.finditer(r'\b(TextStyle|copyWith)\s*\(', src):
@@ -57,17 +57,22 @@ def transform(src):
             continue
         body = src[m.end():end]
         fsm = re.search(r'fontSize:\s*([0-9]+(?:\.[0-9]+)?)', body)
-        if not fsm or re.search(r'\bheight:\s*[0-9.]', body):
+        if not fsm:
             continue
         size = int(float(fsm.group(1)))
         h = HEIGHT.get(size)
         if h is None:
             continue
-        abs_start = m.end() + fsm.start()
-        abs_end = m.end() + fsm.end()
-        out.append(src[pos:abs_start])
-        out.append('fontSize: %s, height: %s' % (fsm.group(1), h))
-        pos = abs_end
+        hh = re.search(r'\bheight:\s*[0-9.]+', body)
+        seg_start = m.end() + (hh.start() if hh else fsm.start())
+        seg_end = m.end() + (hh.end() if hh else fsm.end())
+        if hh:
+            repl = 'height: %s' % h
+        else:
+            repl = 'fontSize: %s, height: %s' % (fsm.group(1), h)
+        out.append(src[pos:seg_start])
+        out.append(repl)
+        pos = seg_end
         stat['h'] += 1
     out.append(src[pos:])
     return ''.join(out), stat

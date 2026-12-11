@@ -148,7 +148,7 @@ class _MemberFavoriteState extends State<MemberFavorite>
                           TextSpan(
                             text: ' ${data.value.mediaListResponse?.count}',
                             style: TextStyle(
-                              fontSize: 13, height: 1.46,
+                              fontSize: 13, height: 1.5,
                               color: theme.colorScheme.outline,
                             ),
                           ),

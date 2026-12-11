@@ -137,7 +137,7 @@ class UserInfoCard extends StatelessWidget {
             Text(
               type.title,
               style: TextStyle(
-                height: 1.2,
+                height: 1.42,
                 fontSize: 12,
                 color: colorScheme.outline,
               ),
@@ -210,12 +210,12 @@ class UserInfoCard extends StatelessWidget {
               strutStyle: const StrutStyle(
                 height: 1,
                 leading: 0,
-                fontSize: 17,
+                fontSize: 16,
                 fontWeight: .bold,
               ),
               style: TextStyle(
-                height: 1,
-                fontSize: 17,
+                height: 1.4,
+                fontSize: 16,
                 fontWeight: .bold,
                 color: (card.vip?.status ?? -1) > 0 && card.vip?.type == 2
                     ? colorScheme.vipColor
@@ -244,7 +244,7 @@ class UserInfoCard extends StatelessWidget {
                   fontWeight: .bold,
                 ),
                 style: const TextStyle(
-                  height: 1,
+                  height: 1.3,
                   fontSize: 10,
                   color: Colors.white,
                   fontWeight: .bold,
@@ -326,7 +326,7 @@ class UserInfoCard extends StatelessWidget {
   Widget _buildExtraInfo(ColorScheme colorScheme) {
     final style = TextStyle(
       fontSize: 12,
-      height: 1,
+      height: 1.42,
       color: colorScheme.outline,
     );
     const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: 12);
@@ -800,7 +800,7 @@ class UserInfoCard extends StatelessWidget {
           Expanded(
             child: Text(
               card.prInfo!.content!,
-              style: TextStyle(fontSize: 13, height: 1.46, color: textColor),
+              style: TextStyle(fontSize: 13, height: 1.5, color: textColor),
             ),
           ),
           if (prInfo.url?.isNotEmpty ?? false) ...[
@@ -892,7 +892,7 @@ class UserInfoCard extends StatelessWidget {
                 TextSpan(
                   text: desc,
                   style: TextStyle(
-                    fontSize: 13, height: 1.46,
+                    fontSize: 13, height: 1.5,
                     color: colorScheme.outline,
                   ),
                 ),
@@ -977,14 +977,14 @@ class UserInfoCard extends StatelessWidget {
               maxLines: 1,
               overflow: .ellipsis,
               style: TextStyle(
-                fontSize: 13, height: 1.46,
+                fontSize: 13, height: 1.5,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
           ),
           Text(
             '${flag ? '等${item.items!.length}人' : ''}也关注了TA',
-            style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
+            style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.outline),
           ),
           Icon(
             Icons.keyboard_arrow_right,

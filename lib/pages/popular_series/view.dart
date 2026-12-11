@@ -171,7 +171,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
       },
       child: Text.rich(
         style: TextStyle(
-          height: 1,
+          height: 1.5,
           fontSize: 14,
           color: colorScheme.onSurfaceVariant,
         ),

@@ -99,7 +99,7 @@ class VideoCardV extends StatelessWidget {
             onTap: onPushDetail,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-            borderRadius: const .all(.circular(12)),
+            borderRadius: const .all(.circular(6)),
             child: Column(
               crossAxisAlignment: .start,
               children: [
@@ -116,7 +116,7 @@ class VideoCardV extends StatelessWidget {
                             src: videoItem.cover,
                             width: maxWidth,
                             height: maxHeight,
-                            borderRadius: const .vertical(top: .circular(12)),
+                            borderRadius: const .vertical(top: .circular(6)),
                           ),
                           if (videoItem.duration > 0)
                             PBadge(

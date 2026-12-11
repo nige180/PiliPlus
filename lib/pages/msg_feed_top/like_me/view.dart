@@ -283,7 +283,7 @@ class _LikeMePageState extends State<LikeMePage> {
                 text: ' 等${item.counts}人',
                 style: theme.textTheme.titleSmall!.copyWith(
                   fontSize: 12,
-                  height: 1.5,
+                  height: 1.42,
                 ),
               ),
             TextSpan(
@@ -317,7 +317,7 @@ class _LikeMePageState extends State<LikeMePage> {
           Text(
             DateFormatUtils.dateFormat(item.likeTime),
             style: theme.textTheme.bodyMedium!.copyWith(
-              fontSize: 13, height: 1.46,
+              fontSize: 13, height: 1.5,
               color: theme.colorScheme.outline,
             ),
           ),

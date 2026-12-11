@@ -149,7 +149,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 13, height: 1.46,
+                            fontSize: 13, height: 1.5,
                             color: theme.colorScheme.outline,
                           ),
                         ),
@@ -180,7 +180,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
       Success(:final response) => Builder(
         builder: (context) {
           late final subTitleS = TextStyle(
-            fontSize: 13, height: 1.46,
+            fontSize: 13, height: 1.5,
             color: theme.colorScheme.outline,
           );
           return Column(

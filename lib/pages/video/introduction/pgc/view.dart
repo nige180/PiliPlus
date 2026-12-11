@@ -267,7 +267,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
           Expanded(
             child: Text(
               item.title!,
-              style: const TextStyle(fontSize: 17, height: 1.41),
+              style: const TextStyle(fontSize: 16, height: 1.4),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -321,7 +321,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
               Expanded(
                 child: Text(
                   '简介：${item.evaluate}',
-                  style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
+                  style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.outline),
                 ),
               ),
             ],
@@ -387,14 +387,14 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
         ],
         Text(
           item.title!,
-          style: const TextStyle(fontSize: 17, height: 1.41),
+          style: const TextStyle(fontSize: 16, height: 1.4),
         ),
         if (item.subtitle?.isNotEmpty == true) ...[
           const SizedBox(height: 5),
           Text(
             item.subtitle!,
             style: TextStyle(
-              fontSize: 13, height: 1.46,
+              fontSize: 13, height: 1.5,
               color: colorScheme.onSurfaceVariant,
             ),
           ),

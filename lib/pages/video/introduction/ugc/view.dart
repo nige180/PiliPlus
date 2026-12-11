@@ -325,7 +325,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             fontSize: 12,
           ),
           style: TextStyle(
-            height: 1,
+            height: 1.42,
             fontSize: 12,
             fontWeight: FontWeight.bold,
             color: textColor,
@@ -381,7 +381,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                         fontSize: 13,
                       ),
                       style: TextStyle(
-                        height: 1,
+                        height: 1.5,
                         fontSize: 13,
                         color: colorScheme.onSecondaryContainer,
                       ),
@@ -417,14 +417,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
       if (isSelectable) {
         return SelectionText.rich(
           textSpan,
-          style: const TextStyle(fontSize: 17, height: 1.41),
+          style: const TextStyle(fontSize: 16, height: 1.4),
         );
       }
       return Text.rich(
         textSpan,
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,
-        style: const TextStyle(fontSize: 17, height: 1.41),
+        style: const TextStyle(fontSize: 16, height: 1.4),
       );
     }
 
@@ -459,7 +459,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               -10 => '特别关注',
               _ => ' 关注 ',
             },
-            style: const TextStyle(fontSize: 13, height: 1.46),
+            style: const TextStyle(fontSize: 13, height: 1.5),
           ),
         );
       },
@@ -875,7 +875,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 maxLines: 1,
                 overflow: .ellipsis,
                 style: TextStyle(
-                  fontSize: 13, height: 1.46,
+                  fontSize: 13, height: 1.5,
                   color: (item.vip?.status ?? 0) > 0 && item.vip?.type == 2
                       ? colorScheme.vipColor
                       : null,
@@ -926,7 +926,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: TextStyle(
-                    fontSize: 13, height: 1.46,
+                    fontSize: 13, height: 1.5,
                     color: isVip && userStat.card?.vip?.type == 2
                         ? colorScheme.vipColor
                         : null,

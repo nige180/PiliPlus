@@ -37,7 +37,7 @@ class PopupMenuText<T> extends StatelessWidget {
           },
           itemBuilder: itemBuilder,
           child: Text.rich(
-            style: TextStyle(height: 1, fontSize: 14, color: secondary),
+            style: TextStyle(height: 1.5, fontSize: 14, color: secondary),
             strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 14),
             TextSpan(
               text: getSelectTitle(select),

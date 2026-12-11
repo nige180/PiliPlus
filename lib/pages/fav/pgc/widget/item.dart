@@ -109,7 +109,7 @@ class FavPgcItem extends StatelessWidget {
                           Text(
                             '${item.newEp!.indexShow}${item.isFinish == 0 && item.renewalTime?.isNotEmpty == true ? '，${item.renewalTime}' : ''}',
                             style: TextStyle(
-                              fontSize: 13, height: 1.46,
+                              fontSize: 13, height: 1.5,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),
@@ -121,7 +121,7 @@ class FavPgcItem extends StatelessWidget {
                           Text(
                             item.progress!,
                             style: TextStyle(
-                              fontSize: 13, height: 1.46,
+                              fontSize: 13, height: 1.5,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),

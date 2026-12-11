@@ -38,7 +38,7 @@ class AiConclusionPanel extends CommonSlidePage {
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: Text(
                   res.summary!,
-                  style: const TextStyle(fontSize: 15, height: 1.5),
+                  style: const TextStyle(fontSize: 15, height: 1.45),
                 ),
               ),
             ),

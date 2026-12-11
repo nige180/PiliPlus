@@ -174,7 +174,7 @@ class _PagePanelState extends State<PagePanel> {
                 onPressed: () => widget.showEpisodes!(type: .part),
                 child: Text(
                   '共${_parts.length}集',
-                  style: const TextStyle(fontSize: 13, height: 1.46),
+                  style: const TextStyle(fontSize: 13, height: 1.5),
                 ),
               ),
             ),
@@ -250,7 +250,7 @@ class _PagePanelState extends State<PagePanel> {
                     maxLines: 2,
                     overflow: .ellipsis,
                     style: TextStyle(
-                      height: 1.1,
+                      height: 1.5,
                       fontSize: 13,
                       color: isCurr
                           ? colorScheme.primary

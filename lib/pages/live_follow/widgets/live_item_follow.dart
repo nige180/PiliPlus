@@ -117,12 +117,12 @@ class LiveCardVFollow extends StatelessWidget {
         children: [
           Text(
             liveItem.areaName.toString(),
-            style: const TextStyle(fontSize: 11, height: 1.27, color: Colors.white),
+            style: const TextStyle(fontSize: 12, height: 1.42, color: Colors.white),
           ),
           if (liveItem.textSmall case final textSmall?)
             Text(
               '$textSmall围观',
-              style: const TextStyle(fontSize: 11, height: 1.27, color: Colors.white),
+              style: const TextStyle(fontSize: 12, height: 1.42, color: Colors.white),
             ),
         ],
       ),

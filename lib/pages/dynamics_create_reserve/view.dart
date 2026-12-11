@@ -35,7 +35,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     _leadingStyle = TextStyle(
-      fontSize: 15, height: 1.47,
+      fontSize: 15, height: 1.45,
       color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
     );
     final padding = MediaQuery.viewPaddingOf(context);
@@ -204,7 +204,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
               contentPadding: EdgeInsets.zero,
               hintText: hintText ?? desc,
               hintStyle: TextStyle(
-                fontSize: 15, height: 1.47,
+                fontSize: 15, height: 1.45,
                 color: theme.colorScheme.outline.withValues(alpha: 0.7),
               ),
             ),

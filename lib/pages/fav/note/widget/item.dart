@@ -85,7 +85,7 @@ class FavNoteItem extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        height: 1.4,
+                        height: 1.5,
                         fontSize: 14,
                       ),
                     ),
@@ -95,7 +95,7 @@ class FavNoteItem extends StatelessWidget {
                       maxLines: 1,
                       style: TextStyle(
                         fontSize: 14,
-                        height: 1,
+                        height: 1.5,
                         color: colorScheme.outline,
                       ),
                     ),
@@ -105,7 +105,7 @@ class FavNoteItem extends StatelessWidget {
                       maxLines: 1,
                       style: TextStyle(
                         fontSize: 13,
-                        height: 1,
+                        height: 1.5,
                         color: colorScheme.outline,
                       ),
                     ),

@@ -73,8 +73,8 @@ class _PgcReviewPageState extends State<PgcReviewPage>
             labelStyle:
                 TabBarTheme.of(
                   context,
-                ).labelStyle?.copyWith(fontSize: 13, height: 1.46) ??
-                const TextStyle(fontSize: 13, height: 1.46),
+                ).labelStyle?.copyWith(fontSize: 13, height: 1.5) ??
+                const TextStyle(fontSize: 13, height: 1.5),
             dividerColor: Colors.transparent,
             tabs: PgcReviewType.values.map((e) => Tab(text: e.label)).toList(),
             onTap: (index) {

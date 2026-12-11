@@ -179,7 +179,7 @@ class FavVideoCardH extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 13, height: 1.46,
+                    fontSize: 13, height: 1.5,
                     color: colorScheme.outline,
                   ),
                 ),
@@ -189,7 +189,7 @@ class FavVideoCardH extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  height: 1,
+                  height: 1.42,
                   fontSize: 12,
                   color: colorScheme.outline,
                 ),

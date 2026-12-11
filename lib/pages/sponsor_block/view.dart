@@ -122,7 +122,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         ),
         trailing: Text(
           '${_blockLimit}s',
-          style: const TextStyle(fontSize: 13, height: 1.46),
+          style: const TextStyle(fontSize: 13, height: 1.5),
         ),
       );
     },
@@ -394,7 +394,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         title: Text('服务器状态', style: titleStyle),
         trailing: Text(
           status,
-          style: TextStyle(fontSize: 13, height: 1.46, color: color),
+          style: TextStyle(fontSize: 13, height: 1.5, color: color),
         ),
       );
     },
@@ -416,7 +416,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
             children: [
               const TextSpan(
                 text: 'Color Picker ',
-                style: TextStyle(fontSize: 15, height: 1.47),
+                style: TextStyle(fontSize: 15, height: 1.45),
               ),
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
@@ -428,11 +428,11 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     color: color,
                   ),
                 ),
-                style: const TextStyle(fontSize: 13, height: 1),
+                style: const TextStyle(fontSize: 13, height: 1.5),
               ),
               TextSpan(
                 text: ' ${item.first.title}',
-                style: const TextStyle(fontSize: 13, height: 1),
+                style: const TextStyle(fontSize: 13, height: 1.5),
               ),
             ],
           ),
@@ -459,10 +459,10 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    const titleStyle = TextStyle(fontSize: 15, height: 1.47);
+    const titleStyle = TextStyle(fontSize: 15, height: 1.45);
 
     final subTitleStyle = TextStyle(
-      fontSize: 13, height: 1.46,
+      fontSize: 13, height: 1.5,
       color: theme.colorScheme.outline,
     );
 
@@ -555,11 +555,11 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                           color: color,
                         ),
                       ),
-                      style: const TextStyle(fontSize: 14, height: 1),
+                      style: const TextStyle(fontSize: 14, height: 1.5),
                     ),
                     TextSpan(
                       text: ' ${item.first.title}',
-                      style: const TextStyle(fontSize: 14, height: 1),
+                      style: const TextStyle(fontSize: 14, height: 1.5),
                     ),
                   ],
                 ),
@@ -593,7 +593,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text.rich(
                         style: TextStyle(
-                          height: 1,
+                          height: 1.5,
                           fontSize: 14,
                           color: isDisable
                               ? theme.colorScheme.outline.withValues(

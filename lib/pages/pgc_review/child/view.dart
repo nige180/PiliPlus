@@ -232,7 +232,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                         author.vip!.type == 2
                                     ? theme.colorScheme.vipColor
                                     : theme.colorScheme.outline,
-                                fontSize: 13, height: 1.46,
+                                fontSize: 13, height: 1.5,
                               ),
                             ),
                             BiliUtils.levelPicture(
@@ -282,7 +282,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                 Text(
                   item.title!,
                   style: const TextStyle(
-                    height: 1.75,
+                    height: 1.45,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
@@ -392,7 +392,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                   ? const SizedBox.shrink()
                   : Text(
                       '${NumUtils.numFormat(count)}条点评',
-                      style: const TextStyle(fontSize: 13, height: 1.46),
+                      style: const TextStyle(fontSize: 13, height: 1.5),
                     );
             },
           ),
@@ -408,7 +408,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
               () => Text(
                 _controller.sortType.value.label,
                 style: TextStyle(
-                  fontSize: 13, height: 1.46,
+                  fontSize: 13, height: 1.5,
                   color: theme.colorScheme.secondary,
                 ),
               ),

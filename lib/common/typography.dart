@@ -15,71 +15,78 @@ import 'package:material_ui/material_ui.dart';
 abstract final class AppTypography {
   const AppTypography._();
 
-  // ---------- 字号阶梯 ----------
+  // ---------- 字号阶梯（对齐 B 站官方 dimen/text_size_*）----------
 
-  /// 20 / 26 · 600 —— 页面大标题
+  /// 22 / 29 · 600 —— text_size_check_edit：页面大标题
   static const display = TextStyle(
-    fontSize: 20,
-    height: 1.3,
+    fontSize: 22,
+    height: 1.32,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -0.3,
+  );
+
+  /// 18 / 25 · 600 —— text_size_normal / xxlarge：页面标题、弹窗主标题
+  static const headline = TextStyle(
+    fontSize: 18,
+    height: 1.38,
     fontWeight: FontWeight.w600,
     letterSpacing: -0.2,
   );
 
-  /// 17 / 24 · 600 —— 视频标题
-  static const headline = TextStyle(
-    fontSize: 17,
-    height: 1.41,
+  /// 16 / 22 · 600 —— text_size_xlarge / headline：区块标题
+  static const section = TextStyle(
+    fontSize: 16,
+    height: 1.4,
     fontWeight: FontWeight.w600,
-    letterSpacing: -0.1,
   );
 
-  /// 15 / 22 · 500 —— 卡片标题、区块标题
+  /// 15 / 22 · 500 —— text_size_title：视频标题（单列）
   static const title = TextStyle(
     fontSize: 15,
-    height: 1.47,
+    height: 1.45,
     fontWeight: FontWeight.w500,
   );
 
   /// 13 / 19 · 500 —— 双列卡片标题。
-  ///
-  /// 首页是 240dp 上限的栅格，390dp 屏算出两列、卡宽约 173dp，
-  /// 一行只放得下约 11 个汉字；15px 在这里放不下两行，必须降一档。
+  /// 首页是 240dp 上限的栅格，390dp 屏两列、卡宽约 173dp，一行约 11 个汉字。
   static const titleCompact = TextStyle(
     fontSize: 13,
     height: 1.46,
     fontWeight: FontWeight.w500,
   );
 
-  /// 11 / 15 · 400 —— 双列卡片的元信息（UP 主、播放量）
-  static const metaCompact = TextStyle(fontSize: 11, height: 1.36);
-
-  /// 14 / 21 · 400 —— 正文（短）
+  /// 14 / 21 · 400 —— text_size_large / subtitle：正文（短）
   static const body = TextStyle(fontSize: 14, height: 1.5);
 
-  /// 14 / 22.4 · 400 —— 正文（长段落：简介、专栏）
+  /// 14 / 22.4 · 400 —— 长段落：简介、专栏
   static const bodyLong = TextStyle(fontSize: 14, height: 1.6);
 
-  /// 13 / 19 · 400 —— 次级信息：UP 主名、功能按钮、弹幕设置
+  /// 13 / 21 · 400 —— text_size_body_primary：评论正文
+  static const bodyPrimary = TextStyle(fontSize: 13, height: 1.6);
+
+  /// 13 / 19 · 400 —— UP 主名、功能按钮、弹幕设置
   static const label = TextStyle(fontSize: 13, height: 1.46);
 
-  /// 12 / 17 · 400 —— 辅助信息：播放量、弹幕数、时间
+  /// 12 / 17 · 400 —— text_size_medium / body_secondary：播放量、弹幕数、时间
   static const caption = TextStyle(fontSize: 12, height: 1.42);
 
-  /// 11px —— 最小可读字号（供 PBadge 等只接受 double 的组件使用）
-  static const double microSize = 11;
+  /// 12 / 17 · 400 —— 双列卡片的元信息（UP 主、播放量）
+  static const metaCompact = TextStyle(fontSize: 12, height: 1.42);
 
-  /// 11 / 14 · 500 —— 角标：时长、集数、直播中（最小可读字号）
+  /// 10px —— text_size_small / supplementary：角标下限，只给时长、集数、计数
+  static const double microSize = 10;
+
+  /// 10 / 13 · 500 —— 角标：时长、集数、直播中
   static const micro = TextStyle(
-    fontSize: 11,
-    height: 1.27,
+    fontSize: 10,
+    height: 1.3,
     fontWeight: FontWeight.w500,
   );
 
-  /// 10px —— 纯装饰微型字：等级徽章、楼层号、角标上的计数。
-  /// 不承担阅读，允许低于 11px 正文下限。
+  /// 10 / 13 · 500 —— 等级徽章、楼层号、角标上的计数
   static const double badgeSize = 10;
   static const badge = TextStyle(
-    fontSize: badgeSize,
+    fontSize: 10,
     height: 1.3,
     fontWeight: FontWeight.w500,
   );
@@ -99,18 +106,18 @@ abstract final class AppTypography {
 
     return TextTheme(
       displayLarge: w(display),
-      displayMedium: w(display),
-      displaySmall: w(display),
+      displayMedium: w(headline),
+      displaySmall: w(section),
       headlineLarge: w(headline),
-      headlineMedium: w(headline),
-      headlineSmall: w(headline),
+      headlineMedium: w(section),
+      headlineSmall: w(title),
       titleLarge: w(title),
-      titleMedium: w(title),
-      titleSmall: w(label),
+      titleMedium: w(label),
+      titleSmall: w(caption),
       bodyLarge: w(body),
-      bodyMedium: w(body),
+      bodyMedium: w(bodyPrimary),
       bodySmall: w(caption),
-      labelLarge: w(title),
+      labelLarge: w(label),
       labelMedium: w(caption),
       labelSmall: w(micro),
     );

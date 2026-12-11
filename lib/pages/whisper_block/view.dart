@@ -53,7 +53,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                         Text(
                           '点击屏蔽词即可删除',
                           style: TextStyle(
-                            fontSize: 13, height: 1.46,
+                            fontSize: 13, height: 1.5,
                             color: theme.colorScheme.outline,
                           ),
                         ),
@@ -62,7 +62,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                             () => Text(
                               '${_controller.count.value}/${_controller.listLimit}',
                               style: TextStyle(
-                                fontSize: 13, height: 1.46,
+                                fontSize: 13, height: 1.5,
                                 color: theme.colorScheme.outline,
                               ),
                             ),
@@ -120,7 +120,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     const Text(
                       '还未添加屏蔽词',
                       style: TextStyle(
-                        fontSize: 15, height: 1.47,
+                        fontSize: 15, height: 1.45,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

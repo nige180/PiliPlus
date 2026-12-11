@@ -575,7 +575,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
           Text(
             playMode.label,
-            style: TextStyle(fontSize: 13, height: 1.46, color: color),
+            style: TextStyle(fontSize: 13, height: 1.5, color: color),
           ),
         ],
       ),
@@ -830,7 +830,7 @@ class _AudioPageState extends State<AudioPage> {
     return SizedBox(
       height: 30,
       child: DefaultTextStyle(
-        style: TextStyle(fontSize: 13, height: 1.46, color: colorScheme.outline),
+        style: TextStyle(fontSize: 13, height: 1.5, color: colorScheme.outline),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -938,7 +938,7 @@ class _AudioPageState extends State<AudioPage> {
                     const SizedBox(height: 12),
                     SelectionText(
                       audioItem.arc.title,
-                      style: const TextStyle(height: 1.7, fontSize: 17),
+                      style: const TextStyle(height: 1.4, fontSize: 16),
                     ),
                     const SizedBox(height: 12),
                     if (audioItem.owner.hasName()) ...[
@@ -993,7 +993,7 @@ class _AudioPageState extends State<AudioPage> {
                             ],
                           ),
                           style: TextStyle(
-                            fontSize: 13, height: 1.46,
+                            fontSize: 13, height: 1.5,
                             color: colorScheme.outline,
                           ),
                         ),

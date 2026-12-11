@@ -120,11 +120,11 @@ class LiveItem extends StatelessWidget {
         children: [
           Text(
             cateName!,
-            style: const TextStyle(fontSize: 11, height: 1.27, color: Colors.white),
+            style: const TextStyle(fontSize: 12, height: 1.42, color: Colors.white),
           ),
           Text(
             '${NumUtils.numFormat(online)}围观',
-            style: const TextStyle(fontSize: 11, height: 1.27, color: Colors.white),
+            style: const TextStyle(fontSize: 12, height: 1.42, color: Colors.white),
           ),
         ],
       ),

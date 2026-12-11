@@ -329,11 +329,11 @@ mixin BlockMixin on GetxController {
                             color: blockConfig._getColor(item),
                           ),
                         ),
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 14, height: 1.5),
                       ),
                       TextSpan(
                         text: ' ${item.title}',
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 14, height: 1.5),
                       ),
                     ],
                   ),
@@ -374,11 +374,11 @@ mixin BlockMixin on GetxController {
                             color: blockConfig._getColor(item.segmentType),
                           ),
                         ),
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 14, height: 1.5),
                       ),
                       TextSpan(
                         text: ' ${item.segmentType.title}',
-                        style: const TextStyle(fontSize: 14, height: 1),
+                        style: const TextStyle(fontSize: 14, height: 1.5),
                       ),
                     ],
                   ),
@@ -386,14 +386,14 @@ mixin BlockMixin on GetxController {
                 contentPadding: const EdgeInsets.only(left: 16, right: 8),
                 subtitle: Text(
                   '${DurationUtils.formatDuration(item.segment.$1 / 1000)} 至 ${DurationUtils.formatDuration(item.segment.$2 / 1000)}',
-                  style: const TextStyle(fontSize: 13, height: 1.46),
+                  style: const TextStyle(fontSize: 13, height: 1.5),
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       item.skipType.label,
-                      style: const TextStyle(fontSize: 13, height: 1.46),
+                      style: const TextStyle(fontSize: 13, height: 1.5),
                     ),
                     if (item.segment.$2 != 0)
                       SizedBox(
