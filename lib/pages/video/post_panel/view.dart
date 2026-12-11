@@ -172,7 +172,7 @@ class PostPanel extends CommonSlidePage {
                                 Expanded(child: textField),
                                 iconButton(
                                   size: 34,
-                                  iconSize: 19,
+                                  iconSize: 24,
                                   tooltip: '取消',
                                   onPressed: Get.back,
                                   iconColor: colorScheme.outline,
@@ -181,7 +181,7 @@ class PostPanel extends CommonSlidePage {
                                 ),
                                 iconButton(
                                   size: 34,
-                                  iconSize: 19,
+                                  iconSize: 24,
                                   tooltip: '确定',
                                   onPressed: () => Get.back(result: initV),
                                   iconColor: colorScheme.onSecondaryContainer,

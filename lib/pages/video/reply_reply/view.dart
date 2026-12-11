@@ -166,7 +166,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                         Text(isDialogue ? '对话列表' : '评论详情'),
                         IconButton(
                           tooltip: '关闭',
-                          icon: const Icon(Icons.close, size: 20),
+                          icon: const Icon(Icons.close, size: 24),
                           onPressed: Get.back,
                         ),
                       ],
@@ -298,7 +298,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
               },
               icon: const Icon(
                 Icons.view_comfortable_outlined,
-                size: 22,
+                size: 24,
               ),
               color: colorScheme.outline,
               tooltip: '线程化展示',
@@ -317,7 +317,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: colorScheme.secondary),
+              icon: Icon(Icons.sort, size: 24, color: colorScheme.secondary),
               label: Obx(
                 () => Text(
                   controller.sortType.value.label,

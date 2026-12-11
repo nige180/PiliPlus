@@ -334,7 +334,7 @@ class _Preview extends StatelessWidget {
                 onPressed: () {},
                 icon: Icon(
                   Icons.person_rounded,
-                  size: 22,
+                  size: 24,
                   color: colorScheme.primary,
                 ),
               ),

@@ -53,11 +53,11 @@ Future<void> autoWrapReportDialog(
       children: [
         title,
         iconButton(
-          iconSize: 21,
+          iconSize: 24,
           tooltip: '网页举报',
           onPressed: () =>
               Get.toNamed('/webview', parameters: {'url': reportUrl}),
-          icon: const Icon(MdiIcons.web, size: 22),
+          icon: const Icon(MdiIcons.web, size: 24),
         ),
       ],
     );
@@ -232,7 +232,7 @@ class _CheckBoxTextState extends State<CheckBoxText> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              size: 22,
+              size: 24,
               _selected
                   ? Icons.check_box_outlined
                   : Icons.check_box_outline_blank,

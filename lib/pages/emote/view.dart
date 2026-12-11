@@ -142,7 +142,7 @@ class _EmotePanelState extends State<EmotePanel>
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: iconButton(
-                          iconSize: 20,
+                          iconSize: 24,
                           iconColor: theme.colorScheme.onSurfaceVariant
                               .withValues(alpha: 0.8),
                           onPressed: () => Get.toNamed(

@@ -202,7 +202,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
         ..queryBySort(),
       icon: Icon(
         Icons.sort,
-        size: 16,
+        size: 24,
         color: colorScheme.secondary,
       ),
       label: Text(

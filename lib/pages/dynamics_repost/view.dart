@@ -305,7 +305,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                     onPressed: Get.back,
                     icon: Icon(
                       Icons.arrow_back_outlined,
-                      size: 18,
+                      size: 24,
                       color: theme.colorScheme.onSecondaryContainer,
                     ),
                   ),
@@ -368,11 +368,11 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
             mainAxisSize: .min,
             children: [
               reply
-                  ? Icon(Icons.check_box_outlined, color: color, size: 20)
+                  ? Icon(Icons.check_box_outlined, color: color, size: 24)
                   : Icon(
                       Icons.check_box_outline_blank_outlined,
                       color: color,
-                      size: 20,
+                      size: 24,
                     ),
               Text(
                 '同时评论',

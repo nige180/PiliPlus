@@ -98,7 +98,7 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
                 onPressed: () => controller.onShowFilterDialog(context),
                 icon: Icon(
                   Icons.filter_list_outlined,
-                  size: 18,
+                  size: 24,
                   color: colorScheme.primary,
                 ),
               ),

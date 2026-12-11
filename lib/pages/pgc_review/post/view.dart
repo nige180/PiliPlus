@@ -69,7 +69,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
             title: Text(widget.name),
             actions: [
               IconButton(
-                icon: const Icon(Icons.clear, size: 20),
+                icon: const Icon(Icons.clear, size: 24),
                 onPressed: Get.back,
               ),
               const SizedBox(width: 2),
@@ -98,12 +98,12 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                       () => index <= _score.value - 1
                           ? const Icon(
                               CustomIcons.star_favorite_solid,
-                              size: 50,
+                              size: 24,
                               color: Color(0xFFFFAD35),
                             )
                           : const Icon(
                               CustomIcons.star_favorite_line,
-                              size: 50,
+                              size: 24,
                               color: Colors.grey,
                             ),
                     );
@@ -167,7 +167,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                     mainAxisSize: .min,
                     children: [
                       Icon(
-                        size: 22,
+                        size: 24,
                         shareFeed
                             ? Icons.check_box_outlined
                             : Icons.check_box_outline_blank_outlined,

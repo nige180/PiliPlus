@@ -158,7 +158,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
                       item.name!,
                       style: const TextStyle(fontSize: 14, height: 1.5),
                     ),
-                    trailing: isCurr ? const Icon(Icons.check, size: 20) : null,
+                    trailing: isCurr ? const Icon(Icons.check, size: 24) : null,
                     contentPadding: const EdgeInsetsGeometry.symmetric(
                       horizontal: 16,
                     ),
@@ -182,7 +182,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
               child: Icon(
-                size: 18,
+                size: 24,
                 Icons.keyboard_arrow_down,
                 color: colorScheme.onSurfaceVariant,
               ),

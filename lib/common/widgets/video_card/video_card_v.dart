@@ -218,7 +218,7 @@ class VideoCardV extends StatelessWidget {
                     width: 20,
                     height: 20,
                     child: VideoPopupMenu(
-                      iconSize: 16,
+                      iconSize: 24,
                       videoItem: videoItem,
                       onRemove: onRemove,
                     ),
@@ -242,7 +242,7 @@ class VideoCardV extends StatelessWidget {
       children: [
         const BiliIconWidget(
           BiliIcon.playCount,
-          size: 11,
+          size: 24,
           color: Color(0xFFFFFFFF),
         ),
         const SizedBox(width: 3),
@@ -251,7 +251,7 @@ class VideoCardV extends StatelessWidget {
           const SizedBox(width: 8),
           const BiliIconWidget(
             BiliIcon.danmakuCount,
-            size: 11,
+            size: 24,
             color: Color(0xFFFFFFFF),
           ),
           const SizedBox(width: 3),

@@ -22,7 +22,7 @@ Widget noneWidget(ThemeData theme, String? tips) => Row(
   children: [
     Icon(
       Icons.error,
-      size: 18,
+      size: 24,
       color: theme.colorScheme.outline,
     ),
     Text(
@@ -52,7 +52,7 @@ Widget module(
       return Row(
         spacing: 4,
         children: [
-          const Icon(FontAwesomeIcons.ghost, size: 14),
+          const Icon(FontAwesomeIcons.ghost, size: 24),
           Text(major!.none!.tips!),
         ],
       );

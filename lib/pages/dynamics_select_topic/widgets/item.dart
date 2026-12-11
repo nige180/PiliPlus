@@ -29,7 +29,7 @@ class DynTopicItem extends StatelessWidget {
                   padding: EdgeInsets.only(right: 5),
                   child: Icon(
                     CustomIcons.topic_tag,
-                    size: 18,
+                    size: 24,
                   ),
                 ),
               ),

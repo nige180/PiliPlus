@@ -103,7 +103,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                   ),
                 ),
                 iconButton(
-                  iconSize: 20,
+                  iconSize: 24,
                   tooltip: widget.desc ? '顺序播放' : '倒序播放',
                   icon: widget.desc
                       ? const Icon(MdiIcons.sortAscending)
@@ -114,7 +114,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                   },
                 ),
                 iconButton(
-                  iconSize: 20,
+                  iconSize: 24,
                   tooltip: '关闭',
                   icon: const Icon(Icons.close),
                   onPressed: Get.back,
@@ -316,7 +316,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                         padding: const EdgeInsets.all(9),
                         child: Icon(
                           Icons.clear,
-                          size: 18,
+                          size: 24,
                           color: theme.colorScheme.outline,
                         ),
                       ),

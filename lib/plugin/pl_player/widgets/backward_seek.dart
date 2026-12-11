@@ -72,7 +72,7 @@ class BackwardSeekIndicatorState extends State<BackwardSeekIndicator> {
             children: [
               const Icon(
                 Icons.fast_rewind,
-                size: 24.0,
+                size: 24,
                 color: Colors.white,
               ),
               const SizedBox(height: 8.0),

@@ -13,29 +13,29 @@ extension ThreeDotItemTypeExt on ThreeDotItemType {
   Icon get icon => switch (this) {
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_MSG_SETTING => const Icon(
       Icons.settings,
-      size: 20,
+      size: 24,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_READ_ALL => const Icon(
       Icons.cleaning_services,
-      size: 20,
+      size: 24,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_CLEAR_LIST => const Icon(
       Icons.delete_forever_outlined,
-      size: 20,
+      size: 24,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_UP_HELPER => const Icon(
       Icons.live_tv,
-      size: 20,
+      size: 24,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_CONTACTS => const Icon(
       Icons.account_box_outlined,
-      size: 20,
+      size: 24,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_FANS_GROUP_HELPER => const Icon(
       Icons.notifications_none,
-      size: 20,
+      size: 24,
     ),
-    _ => const Icon(MdiIcons.circleMedium, size: 20),
+    _ => const Icon(MdiIcons.circleMedium, size: 24),
   };
 
   void action({

@@ -240,7 +240,7 @@ Widget userAvatar({
                               color: colorScheme.secondaryContainer,
                             ),
                             child: Icon(
-                              size: 14,
+                              size: 24,
                               MdiIcons.incognito,
                               color: colorScheme.onSecondaryContainer,
                             ),
@@ -264,7 +264,7 @@ Widget userAvatar({
             onPressed: mainController.toMinePage,
             icon: Icon(
               Icons.person_rounded,
-              size: 22,
+              size: 24,
               color: colorScheme.primary,
             ),
           ),

@@ -259,13 +259,13 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                 if (index <= item.score - 1) {
                                   return const Icon(
                                     CustomIcons.star_favorite_solid,
-                                    size: 13,
+                                    size: 24,
                                     color: Color(0xFFFFAD35),
                                   );
                                 }
                                 return const Icon(
                                   CustomIcons.star_favorite_line,
-                                  size: 14,
+                                  size: 24,
                                   color: Colors.grey,
                                 );
                               },
@@ -330,7 +330,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                               isDislike
                                   ? FontAwesomeIcons.solidThumbsDown
                                   : FontAwesomeIcons.thumbsDown,
-                              size: 16,
+                              size: 24,
                               color: isDislike ? primary : color,
                             ),
                           ),
@@ -353,7 +353,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                 isLike
                                     ? FontAwesomeIcons.solidThumbsUp
                                     : FontAwesomeIcons.thumbsUp,
-                                size: 16,
+                                size: 24,
                                 color: isLike ? primary : color,
                               ),
                               Text(
@@ -401,7 +401,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
             onPressed: _controller.queryBySort,
             icon: Icon(
               Icons.sort,
-              size: 16,
+              size: 24,
               color: theme.colorScheme.secondary,
             ),
             label: Obx(

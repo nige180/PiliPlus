@@ -214,7 +214,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                           const WidgetSpan(
                             alignment: PlaceholderAlignment.middle,
                             child: Icon(
-                              size: 18,
+                              size: 24,
                               Icons.keyboard_arrow_right,
                               color: Colors.white,
                             ),
@@ -234,7 +234,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                   bottom: 0,
                   child: ElevatedButton.icon(
                     style: const ButtonStyle(visualDensity: .comfortable),
-                    icon: const Icon(Icons.arrow_downward_rounded, size: 20),
+                    icon: const Icon(Icons.arrow_downward_rounded, size: 24),
                     label: const Text('回到底部'),
                     onPressed: liveRoomController.handleJumpToBottom,
                   ),

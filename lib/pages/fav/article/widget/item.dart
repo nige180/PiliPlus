@@ -109,7 +109,7 @@ class FavArticleItem extends StatelessWidget {
             right: 12,
             bottom: -6,
             child: iconButton(
-              iconSize: 18,
+              iconSize: 24,
               onPressed: onDelete,
               icon: const Icon(Icons.clear),
               iconColor: theme.colorScheme.outline,

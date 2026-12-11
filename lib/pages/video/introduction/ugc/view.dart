@@ -223,7 +223,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             child: Padding(
               padding: const .only(right: 2),
               child: Icon(
-                size: 13,
+                size: 24,
                 Icons.error_outline,
                 color: colorScheme.outline,
               ),
@@ -363,12 +363,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                       children: [
                         Icon(
                           Icons.shield_outlined,
-                          size: 16,
+                          size: 24,
                           color: colorScheme.onSecondaryContainer,
                         ),
                         Icon(
                           Icons.play_arrow_rounded,
-                          size: 12,
+                          size: 24,
                           color: colorScheme.onSecondaryContainer,
                         ),
                       ],
@@ -820,12 +820,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                         ? const Icon(
                             Icons.offline_bolt,
                             color: BiliColors.yellow,
-                            size: 14,
+                            size: 24,
                           )
                         : const Icon(
                             Icons.offline_bolt,
                             color: Colors.lightBlueAccent,
-                            size: 14,
+                            size: 24,
                           ),
                   ),
                 ),
@@ -853,7 +853,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                             padding: const .all(2),
                             child: Icon(
                               MdiIcons.plus,
-                              size: 16,
+                              size: 24,
                               color: colorScheme.onSecondaryContainer,
                             ),
                           ),
@@ -969,7 +969,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         if (MineController.anonymity.value)
           Icon(
             MdiIcons.incognito,
-            size: 15,
+            size: 24,
             color: colorScheme.outline,
             semanticLabel: '无痕',
           ),

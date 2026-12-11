@@ -236,7 +236,7 @@ class _FullScreenScState extends State<FullScreenSc> {
                     ),
                   ),
                   child: Icon(
-                    size: 18,
+                    size: 24,
                     CustomIcons.open_in_full_rotate_45,
                     color: _colorScheme.onSecondaryContainer,
                   ),

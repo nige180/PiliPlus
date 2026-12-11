@@ -305,7 +305,7 @@ Widget _replyTranslateButton({
         spacing: 3,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.translate, size: 16, color: color),
+          Icon(Icons.translate, size: 24, color: color),
           Text(label, style: textStyle.copyWith(color: color)),
         ],
       ),
@@ -820,7 +820,7 @@ class ReplyItemGrpc extends StatelessWidget {
             textStyle: textStyle,
             icon: Icon(
               Icons.reply,
-              size: 18,
+              size: 24,
               color: colorScheme.outline.withValues(alpha: 0.8),
             ),
             onPressed: () {
@@ -1388,7 +1388,7 @@ class ReplyItemGrpc extends StatelessWidget {
               }
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.delete_outlined, color: errorColor, size: 19),
+            leading: Icon(Icons.delete_outlined, color: errorColor, size: 24),
             title: Text('删除', style: style.copyWith(color: errorColor)),
           ),
         if (ownerMid.isZero)
@@ -1401,7 +1401,7 @@ class ReplyItemGrpc extends StatelessWidget {
               return;
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.error_outline, color: errorColor, size: 19),
+            leading: Icon(Icons.error_outline, color: errorColor, size: 24),
             title: Text(
               '屏蔽',
               style: TextStyle(fontSize: 14, height: 1.5, color: errorColor),
@@ -1440,7 +1440,7 @@ class ReplyItemGrpc extends StatelessWidget {
               );
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.error_outline, color: errorColor, size: 19),
+            leading: Icon(Icons.error_outline, color: errorColor, size: 24),
             title: Text('举报', style: style.copyWith(color: errorColor)),
           ),
         if (replyLevel == 1 && !isSubReply && ownerMid == upMid)
@@ -1450,7 +1450,7 @@ class ReplyItemGrpc extends StatelessWidget {
               onToggleTop?.call(item);
             },
             minLeadingWidth: 0,
-            leading: const Icon(Icons.vertical_align_top, size: 19),
+            leading: const Icon(Icons.vertical_align_top, size: 24),
             title: Text(
               '${replyItem.replyControl.isUpTop ? '取消' : ''}置顶',
               style: style,
@@ -1462,7 +1462,7 @@ class ReplyItemGrpc extends StatelessWidget {
             Utils.copyText(message);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.copy_all_outlined, size: 19),
+          leading: const Icon(Icons.copy_all_outlined, size: 24),
           title: Text('复制全部', style: style),
         ),
         ListTile(
@@ -1471,7 +1471,7 @@ class ReplyItemGrpc extends StatelessWidget {
             showReplyCopyDialog(context, message, item.content.emotes);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.copy_outlined, size: 19),
+          leading: const Icon(Icons.copy_outlined, size: 24),
           title: Text('自由复制', style: style),
         ),
         ListTile(
@@ -1480,7 +1480,7 @@ class ReplyItemGrpc extends StatelessWidget {
             SavePanel.toSavePanel(upMid: upMid, item: item);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.save_alt, size: 19),
+          leading: const Icon(Icons.save_alt, size: 24),
           title: Text('保存评论', style: style),
         ),
         if (getReplyChain != null && item.id != item.root)
@@ -1490,7 +1490,7 @@ class ReplyItemGrpc extends StatelessWidget {
               SavePanel.toSavePanel(upMid: upMid, item: getReplyChain!());
             },
             minLeadingWidth: 0,
-            leading: const Icon(Icons.save_alt, size: 19),
+            leading: const Icon(Icons.save_alt, size: 24),
             title: Text('保存评论链', style: style),
           ),
         if (kDebugMode || item.mid == ownerMid)
@@ -1500,7 +1500,7 @@ class ReplyItemGrpc extends StatelessWidget {
               onCheckReply?.call(item);
             },
             minLeadingWidth: 0,
-            leading: const Icon(CustomIcons.shield_reply, size: 19),
+            leading: const Icon(CustomIcons.shield_reply, size: 24),
             title: Text('检查评论', style: style),
           ),
       ],

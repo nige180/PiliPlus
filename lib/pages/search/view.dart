@@ -96,7 +96,7 @@ class _SearchPageState extends State<SearchPage> {
         () => _searchController.showUidBtn.value
             ? IconButton(
                 tooltip: 'UID搜索用户',
-                icon: const Icon(Icons.person_outline, size: 22),
+                icon: const Icon(Icons.person_outline, size: 24),
                 onPressed: () => Get.toNamed(
                   '/member?mid=${_searchController.controller.text}',
                 ),
@@ -105,13 +105,13 @@ class _SearchPageState extends State<SearchPage> {
       ),
       IconButton(
         tooltip: '清空',
-        icon: const Icon(Icons.clear, size: 22),
+        icon: const Icon(Icons.clear, size: 24),
         onPressed: _searchController.onClear,
       ),
       IconButton(
         tooltip: '搜索',
         onPressed: _searchController.submit,
-        icon: const Icon(Icons.search, size: 22),
+        icon: const Icon(Icons.search, size: 24),
       ),
       const SizedBox(width: 10),
     ],
@@ -234,7 +234,7 @@ class _SearchPageState extends State<SearchPage> {
                                     style: style,
                                   ),
                                   Icon(
-                                    size: 18,
+                                    size: 24,
                                     Icons.keyboard_arrow_right,
                                     color: outline,
                                   ),
@@ -257,7 +257,7 @@ class _SearchPageState extends State<SearchPage> {
                         : _searchController.queryRecommendList,
                     icon: Icon(
                       Icons.refresh_outlined,
-                      size: 18,
+                      size: 24,
                       color: secondary,
                     ),
                     label: Text(
@@ -333,7 +333,7 @@ class _SearchPageState extends State<SearchPage> {
                         onPressed: _searchController.onClearHistory,
                         icon: Icon(
                           Icons.clear_all_outlined,
-                          size: 18,
+                          size: 24,
                           color: secondary,
                         ),
                         label: Text(
@@ -376,7 +376,7 @@ class _SearchPageState extends State<SearchPage> {
     () {
       bool enable = _searchController.recordSearchHistory.value;
       return IconButton(
-        iconSize: 22,
+        iconSize: 24,
         tooltip: enable ? '记录搜索' : '无痕搜索',
         icon: DisabledIcon(
           disable: !enable,
@@ -403,7 +403,7 @@ class _SearchPageState extends State<SearchPage> {
   );
 
   Widget get _exportBtn => IconButton(
-    iconSize: 22,
+    iconSize: 24,
     tooltip: '导入/导出历史记录',
     icon: Icon(
       Icons.import_export_outlined,

@@ -136,7 +136,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: BiliIconWidget(BiliIcon.comment, color: color,
-                    size: 16),
+                    size: 24),
                 );
               case 'RICH_TEXT_NODE_TYPE_GAME':
                 icon = WidgetSpan(
@@ -144,7 +144,7 @@ class OpusContent extends StatelessWidget {
                   child: Icon(
                     Icons.sports_esports_outlined,
                     color: color,
-                    size: 19,
+                    size: 24,
                   ),
                 );
               case 'RICH_TEXT_NODE_TYPE_MUSIC':
@@ -545,7 +545,7 @@ class OpusContent extends StatelessWidget {
                           alignment: .bottom,
                           child: Icon(
                             Icons.error,
-                            size: 18,
+                            size: 24,
                             color: colorScheme.outline,
                           ),
                         ),
@@ -1446,7 +1446,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                           WidgetSpan(
                             alignment: .middle,
                             child: Icon(
-                              size: 18,
+                              size: 24,
                               Icons.article_outlined,
                               color: colorScheme.outline,
                             ),

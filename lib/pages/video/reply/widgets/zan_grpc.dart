@@ -139,7 +139,7 @@ class ZanButtonGrpc extends StatelessWidget {
               isDislike
                   ? FontAwesomeIcons.solidThumbsDown
                   : FontAwesomeIcons.thumbsDown,
-              size: 16,
+              size: 24,
               color: isDislike ? primary : outline,
               semanticLabel: isDislike ? '已踩' : '点踩',
             ),
@@ -159,7 +159,7 @@ class ZanButtonGrpc extends StatelessWidget {
                   isLike
                       ? FontAwesomeIcons.solidThumbsUp
                       : FontAwesomeIcons.thumbsUp,
-                  size: 16,
+                  size: 24,
                   color: isLike ? primary : outline,
                   semanticLabel: isLike ? '已赞' : '点赞',
                 ),

@@ -77,7 +77,7 @@ class _FollowPageState extends State<FollowPage>
                 ),
                 child: FloatingActionButton.extended(
                   onPressed: _followController.toggleOrderType,
-                  icon: const Icon(Icons.format_list_bulleted, size: 20),
+                  icon: const Icon(Icons.format_list_bulleted, size: 24),
                   label: Obx(
                     () => Text(_followController.orderType.value.title),
                   ),
@@ -135,7 +135,7 @@ class _FollowPageState extends State<FollowPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.block, size: 19),
+                      Icon(Icons.block, size: 24),
                       Text('黑名单管理'),
                     ],
                   ),
@@ -185,7 +185,7 @@ class _FollowPageState extends State<FollowPage>
                             Text(
                               '${item.name}${count != null ? '($count)' : ''} ',
                             ),
-                            const Icon(Icons.menu, size: 18),
+                            const Icon(Icons.menu, size: 24),
                           ],
                         ),
                       ),

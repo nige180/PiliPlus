@@ -183,7 +183,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                                     padding: const EdgeInsets.only(right: 5),
                                     child: Icon(
                                       CustomIcons.topic_tag,
-                                      size: 18,
+                                      size: 24,
                                       color: hasTopic
                                           ? null
                                           : theme.colorScheme.outline,
@@ -207,7 +207,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                         if (hasTopic)
                           iconButton(
                             size: 22,
-                            iconSize: 16,
+                            iconSize: 24,
                             icon: const Icon(Icons.clear),
                             bgColor: theme.colorScheme.onInverseSurface,
                             iconColor: theme.colorScheme.onSurfaceVariant,
@@ -307,7 +307,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                   }),
                   child: const SizedBox.square(
                     dimension: 100,
-                    child: Icon(Icons.add, size: 35),
+                    child: Icon(Icons.add, size: 24),
                   ),
                 ),
               ),
@@ -340,7 +340,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               onPressed: Get.back,
               icon: Icon(
                 Icons.arrow_back_outlined,
-                size: 18,
+                size: 24,
                 color: theme.colorScheme.onSecondaryContainer,
               ),
             ),
@@ -390,7 +390,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                size: 19,
+                size: 24,
                 index == 0 ? Icons.visibility : Icons.visibility_off,
               ),
               const SizedBox(width: 4),
@@ -405,7 +405,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              size: 19,
+              size: 24,
               _isPrivate.value ? Icons.visibility_off : Icons.visibility,
               color: color,
             ),
@@ -419,7 +419,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               strutStyle: const StrutStyle(leading: 0, height: 1),
             ),
             Icon(
-              size: 20,
+              size: 24,
               Icons.keyboard_arrow_right,
               color: color,
             ),
@@ -445,7 +445,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    size: 19,
+                    size: 24,
                     item.iconData,
                   ),
                   const SizedBox(width: 4),
@@ -461,7 +461,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              size: 19,
+              size: 24,
               _replyOption.value.iconData,
               color: color,
             ),
@@ -475,7 +475,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               strutStyle: const StrutStyle(leading: 0, height: 1),
             ),
             Icon(
-              size: 20,
+              size: 24,
               Icons.keyboard_arrow_right,
               color: color,
             ),
@@ -555,7 +555,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           ),
           onPressed: () => _publishTime.value = null,
           label: Text(DateFormatUtils.longFormatD.format(_publishTime.value!)),
-          icon: const Icon(Icons.clear, size: 20),
+          icon: const Icon(Icons.clear, size: 24),
           iconAlignment: IconAlignment.end,
         );
 
@@ -573,7 +573,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         // if (kDebugMode)
         //   ToolbarIconButton(
         //     onPressed: editController.clear,
-        //     icon: const Icon(Icons.clear, size: 22),
+        //     icon: const Icon(Icons.clear, size: 24),
         //     selected: false,
         //   ),
       ],
@@ -636,7 +636,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         children: [
           item(
             onTap: _onReserve,
-            icon: Icon(CustomIcons.live_reserve, size: 28, color: color),
+            icon: Icon(CustomIcons.live_reserve, size: 24, color: color),
             title: '直播预约',
           ),
         ],
@@ -847,7 +847,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               top: 2,
               child: iconButton(
                 size: 30,
-                iconSize: 18,
+                iconSize: 24,
                 icon: const Icon(Icons.clear),
                 onPressed: () => _reserveCard.value = null,
                 iconColor: theme.colorScheme.onSurfaceVariant,

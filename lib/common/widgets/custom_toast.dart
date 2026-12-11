@@ -85,7 +85,7 @@ class NotifyWarning extends StatelessWidget {
         children: [
           Icon(
             Icons.warning_amber_rounded,
-            size: 22,
+            size: 24,
             color: onSurfaceVariant,
           ),
           Text(msg, style: TextStyle(color: onSurfaceVariant)),

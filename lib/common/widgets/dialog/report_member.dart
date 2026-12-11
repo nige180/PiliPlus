@@ -44,7 +44,7 @@ Future<void> showMemberReportDialog(
               ),
             ),
             iconButton(
-              iconSize: 21,
+              iconSize: 24,
               tooltip: '网页举报',
               onPressed: () => Get.toNamed(
                 '/webview',
@@ -87,12 +87,12 @@ Future<void> showMemberReportDialog(
                         children: [
                           checked
                               ? Icon(
-                                  size: 22,
+                                  size: 24,
                                   Icons.check_box,
                                   color: theme.colorScheme.primary,
                                 )
                               : Icon(
-                                  size: 22,
+                                  size: 24,
                                   Icons.check_box_outline_blank,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
@@ -135,12 +135,12 @@ Future<void> showMemberReportDialog(
                           children: [
                             checked
                                 ? Icon(
-                                    size: 22,
+                                    size: 24,
                                     Icons.radio_button_checked,
                                     color: theme.colorScheme.primary,
                                   )
                                 : Icon(
-                                    size: 22,
+                                    size: 24,
                                     Icons.radio_button_off,
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),

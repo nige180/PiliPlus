@@ -112,7 +112,7 @@ Widget? addWidget(
                                 WidgetSpan(
                                   alignment: PlaceholderAlignment.middle,
                                   child: Icon(
-                                    size: 17,
+                                    size: 24,
                                     Icons.card_giftcard,
                                     color: theme.colorScheme.primary,
                                   ),
@@ -248,7 +248,7 @@ Widget? addWidget(
                               WidgetSpan(
                                 alignment: PlaceholderAlignment.middle,
                                 child: Icon(
-                                  size: 17,
+                                  size: 24,
                                   Icons.card_giftcard,
                                   color: theme.colorScheme.primary,
                                 ),

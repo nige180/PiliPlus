@@ -785,7 +785,7 @@ class RichTextEditingController extends TextEditingController {
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     Icons.bar_chart_rounded,
-                    size: 22,
+                    size: 24,
                     color: richStyle!.color,
                   ),
                 ),

@@ -179,7 +179,7 @@ class _BlackListPageState extends State<BlackListPage>
             FloatingActionButton(
               tooltip: '导入/导出',
               onPressed: _showImportExportDialog,
-              child: const Icon(Icons.swap_vert, size: 26),
+              child: const Icon(Icons.swap_vert, size: 24),
             ),
             FloatingActionButton(
               tooltip: '添加',

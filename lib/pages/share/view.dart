@@ -91,7 +91,7 @@ class _SharePanelState extends State<SharePanel> {
                 const Text('分享给'),
                 iconButton(
                   size: 32,
-                  iconSize: 18,
+                  iconSize: 24,
                   tooltip: '关闭',
                   icon: const Icon(Icons.clear),
                   onPressed: Get.back,
@@ -160,7 +160,7 @@ class _SharePanelState extends State<SharePanel> {
                                       ),
                                       child: const Icon(
                                         Icons.check,
-                                        size: 20,
+                                        size: 24,
                                         color: Colors.white,
                                       ),
                                     ),

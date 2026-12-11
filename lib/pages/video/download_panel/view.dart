@@ -165,7 +165,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
           Builder(
             builder: (context) => iconButton(
               size: 34,
-              iconSize: 20,
+              iconSize: 24,
               tooltip: '缓存字幕/分段',
               onPressed: () {
                 _downloadService.toggleCachePlayInfo();
@@ -192,7 +192,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                       data.contains(ConnectivityResult.wifi)
                           ? Icons.wifi
                           : Icons.signal_cellular_alt,
-                      size: 20,
+                      size: 24,
                       color: colorScheme.primary,
                     ),
                   );
@@ -205,7 +205,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
               padding: const .only(left: 6),
               child: Icon(
                 Icons.wifi,
-                size: 20,
+                size: 24,
                 color: colorScheme.primary,
               ),
             ),
@@ -226,7 +226,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
             strutStyle: const StrutStyle(height: 1, leading: 0),
           ),
           Icon(
-            size: 18,
+            size: 24,
             Icons.keyboard_arrow_down,
             color: colorScheme.onSurfaceVariant,
           ),
@@ -562,7 +562,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                                 bottom: 0,
                                 right: 0,
                                 child: Icon(
-                                  size: 13,
+                                  size: 24,
                                   color: colorScheme.secondary.withValues(
                                     alpha: 0.8,
                                   ),

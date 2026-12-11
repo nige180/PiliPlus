@@ -102,7 +102,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
               return iconButton(
                 tooltip: '表情',
                 onPressed: () => updatePanelType(isEmoji ? .keyboard : .emoji),
-                iconSize: 22,
+                iconSize: 24,
                 icon: const Icon(Icons.emoji_emotions_outlined),
                 iconColor: isEmoji
                     ? theme.colorScheme.primary
@@ -133,7 +133,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
           Obx(
             () => enablePublish.value
                 ? iconButton(
-                    iconSize: 22,
+                    iconSize: 24,
                     iconColor: theme.colorScheme.onSurfaceVariant,
                     onPressed: () {
                       editController.clear();
@@ -147,7 +147,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
           Obx(
             () => iconButton(
               tooltip: '发送',
-              iconSize: 22,
+              iconSize: 24,
               iconColor: enablePublish.value
                   ? theme.colorScheme.primary
                   : theme.colorScheme.outline,

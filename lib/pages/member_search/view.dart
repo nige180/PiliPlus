@@ -28,7 +28,7 @@ class _MemberSearchPageState extends State<MemberSearchPage> {
           IconButton(
             tooltip: '搜索',
             onPressed: _controller.submit,
-            icon: const Icon(Icons.search, size: 22),
+            icon: const Icon(Icons.search, size: 24),
           ),
           const SizedBox(width: 10),
         ],
@@ -44,7 +44,7 @@ class _MemberSearchPageState extends State<MemberSearchPage> {
             border: InputBorder.none,
             suffixIcon: IconButton(
               tooltip: '清空',
-              icon: const Icon(Icons.clear, size: 22),
+              icon: const Icon(Icons.clear, size: 24),
               onPressed: _controller.onClear,
             ),
           ),

@@ -385,7 +385,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                       top: -6,
                       child: iconButton(
                         size: 24,
-                        iconSize: 14,
+                        iconSize: 24,
                         bgColor: const Color(0xEEFFFFFF),
                         iconColor: Colors.black54,
                         icon: const Icon(Icons.clear),
@@ -659,10 +659,10 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         // IconButton(
         //   tooltip: '刷新',
         //   onPressed: liveController.queryLiveUrl,
-        //   icon: const Icon(Icons.refresh, size: 20),
+        //   icon: const Icon(Icons.refresh, size: 24),
         // ),
         PopupMenuButton(
-          icon: const Icon(Icons.more_vert, size: 20),
+          icon: const Icon(Icons.more_vert, size: 24),
           itemBuilder: (BuildContext context) {
             final liveUrl =
                 'https://live.bilibili.com/${liveController.roomId}';
@@ -692,7 +692,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.favorite_border, size: 19),
+                      Icon(Icons.favorite_border, size: 24),
                       Text('粉丝团'),
                     ],
                   ),
@@ -703,7 +703,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                   spacing: 10,
                   mainAxisSize: .min,
                   children: [
-                    Icon(Icons.copy, size: 19),
+                    Icon(Icons.copy, size: 24),
                     Text('复制链接'),
                   ],
                 ),
@@ -715,7 +715,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.share, size: 19),
+                      Icon(Icons.share, size: 24),
                       Text('分享直播间'),
                     ],
                   ),
@@ -726,7 +726,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                   spacing: 10,
                   mainAxisSize: .min,
                   children: [
-                    Icon(Icons.open_in_browser, size: 19),
+                    Icon(Icons.open_in_browser, size: 24),
                     Text('浏览器打开'),
                   ],
                 ),
@@ -758,7 +758,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.forward_to_inbox, size: 19),
+                      Icon(Icons.forward_to_inbox, size: 24),
                       Text('分享至消息'),
                     ],
                   ),
@@ -881,12 +881,12 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                         onPressed: liveController.toggleDanmaku,
                         icon: enableShowLiveDanmaku
                             ? const Icon(
-                                size: 22,
+                                size: 24,
                                 CustomIcons.dm_on,
                                 color: baseWhite,
                               )
                             : const Icon(
-                                size: 22,
+                                size: 24,
                                 CustomIcons.dm_off,
                                 color: baseWhite,
                               ),
@@ -925,7 +925,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                             child: const SizedBox.square(
                               dimension: 34,
                               child: Icon(
-                                size: 22,
+                                size: 24,
                                 color: baseWhite,
                                 Icons.thumb_up_off_alt,
                               ),
@@ -973,7 +973,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     style: IconButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () => liveController.onSendDanmaku(true),
                     icon: const Icon(
-                      size: 22,
+                      size: 24,
                       color: baseWhite,
                       Icons.emoji_emotions_outlined,
                     ),

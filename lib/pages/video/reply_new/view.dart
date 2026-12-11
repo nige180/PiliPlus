@@ -172,8 +172,8 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
                 tooltip: '图片',
                 selected: false,
                 icon: widget.canUploadPic
-                    ? const Icon(Icons.image, size: 22)
-                    : const Icon(Icons.image_not_supported, size: 22),
+                    ? const Icon(Icons.image, size: 24)
+                    : const Icon(Icons.image_not_supported, size: 24),
                 onPressed: widget.canUploadPic
                     ? onPickImageThrottle
                     : () => SmartDialog.showToast('当前评论区不支持发送图片'),
@@ -192,7 +192,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
                 onPressed: _syncToDynamic.toggle,
                 icon: const Icon(
                   CustomIcons.repeat_rounded_rotate_90,
-                  size: 22,
+                  size: 24,
                 ),
                 selected: _syncToDynamic.value,
               ),
@@ -291,7 +291,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
                 );
               }
             },
-            icon: Icon(Icons.post_add, size: 28, color: color),
+            icon: Icon(Icons.post_add, size: 24, color: color),
             title: '插入内容',
           ),
           if (heroTag != null) ...[
@@ -306,7 +306,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
             //         debugPrint(e.toString());
             //       }
             //     },
-            //     icon: Icon(Icons.edit_note, size: 28, color: color),
+            //     icon: Icon(Icons.edit_note, size: 24, color: color),
             //     title: '笔记',
             //   ),
             item(
@@ -323,7 +323,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
                   debugPrint(e.toString());
                 }
               },
-              icon: Icon(Icons.my_location, size: 28, color: color),
+              icon: Icon(Icons.my_location, size: 24, color: color),
               title: '视频进度',
             ),
             if (isRoot && widget.canUploadPic)
@@ -359,7 +359,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
                 },
                 icon: Icon(
                   Icons.enhance_photo_translate_outlined,
-                  size: 28,
+                  size: 24,
                   color: color,
                 ),
                 title: '视频截图',
@@ -404,7 +404,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
     final latexOn = _latexOn.value;
     return ToolbarIconButton(
       onPressed: latexOn ? _unlatexify : _latexify,
-      icon: const Icon(Icons.functions, size: 22),
+      icon: const Icon(Icons.functions, size: 24),
       tooltip: '公式',
       selected: latexOn,
     );

@@ -189,7 +189,7 @@ class _RcmdPageState extends State<RcmdPage>
           children: [
             BiliIconWidget(
               BiliIcon.replay,
-              size: 14,
+              size: 24,
               color: colorScheme.onSurfaceVariant,
             ),
             const SizedBox(width: 6),
@@ -210,7 +210,7 @@ class _RcmdPageState extends State<RcmdPage>
             const SizedBox(width: 1),
             Icon(
               Icons.arrow_upward_rounded,
-              size: 14,
+              size: 24,
               color: colorScheme.primary,
             ),
           ],

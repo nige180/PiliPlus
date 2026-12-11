@@ -366,10 +366,10 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
       IconButton(
         tooltip: '浏览器打开',
         onPressed: () => PageUtils.inAppWebview(controller.url),
-        icon: const Icon(Icons.open_in_browser_outlined, size: 19),
+        icon: const Icon(Icons.open_in_browser_outlined, size: 24),
       ),
       PopupMenuButton(
-        icon: const Icon(Icons.more_vert, size: 19),
+        icon: const Icon(Icons.more_vert, size: 24),
         itemBuilder: (BuildContext context) => <PopupMenuEntry>[
           PopupMenuItem(
             onTap: () => ShareUtils.shareText(controller.url),
@@ -377,7 +377,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               spacing: 10,
               mainAxisSize: .min,
               children: [
-                Icon(Icons.share_outlined, size: 19),
+                Icon(Icons.share_outlined, size: 24),
                 Text('分享'),
               ],
             ),
@@ -388,7 +388,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               spacing: 10,
               mainAxisSize: .min,
               children: [
-                Icon(Icons.copy_rounded, size: 19),
+                Icon(Icons.copy_rounded, size: 24),
                 Text('复制链接'),
               ],
             ),
@@ -427,7 +427,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                 spacing: 10,
                 mainAxisSize: .min,
                 children: [
-                  Icon(Icons.forward_to_inbox, size: 19),
+                  Icon(Icons.forward_to_inbox, size: 24),
                   Text('分享至消息'),
                 ],
               ),
@@ -491,7 +491,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
             style: btnStyle,
             onPressed: onPressed,
             label: Text(count, style: TextStyle(color: color)),
-            icon: Icon(status ? activatedIcon : icon, size: 16, color: color),
+            icon: Icon(status ? activatedIcon : icon, size: 24, color: color),
           );
         }
 

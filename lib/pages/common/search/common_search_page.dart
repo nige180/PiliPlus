@@ -60,7 +60,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
         IconButton(
           tooltip: '搜索',
           onPressed: controller.onRefresh,
-          icon: const Icon(Icons.search_outlined, size: 22),
+          icon: const Icon(Icons.search_outlined, size: 24),
         ),
         ...?extraActions,
         const SizedBox(width: 10),
@@ -77,7 +77,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
           border: InputBorder.none,
           suffixIcon: IconButton(
             tooltip: '清空',
-            icon: const Icon(Icons.clear, size: 22),
+            icon: const Icon(Icons.clear, size: 24),
             onPressed: () => controller
               ..loadingState.value = LoadingState.loading()
               ..onClear()

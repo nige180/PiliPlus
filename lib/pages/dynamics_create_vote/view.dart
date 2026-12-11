@@ -159,7 +159,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add, size: 16),
+                          Icon(Icons.add, size: 24),
                           Text(
                             ' 添加选项',
                             style: TextStyle(fontSize: 13, height: 1.5),
@@ -337,7 +337,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
         if (showDel)
           iconButton(
             size: 26,
-            iconSize: 18,
+            iconSize: 24,
             tooltip: '移除',
             icon: const Icon(Icons.clear),
             onPressed: onDel,
@@ -407,7 +407,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                         color: theme.colorScheme.primary,
                       ),
                       child: Icon(
-                        size: 10,
+                        size: 24,
                         Icons.check,
                         color: theme.colorScheme.onPrimary,
                       ),

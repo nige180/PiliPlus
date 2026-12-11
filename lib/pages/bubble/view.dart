@@ -113,14 +113,14 @@ class _BubblePageState extends State<BubblePage>
                               style: const TextStyle(fontSize: 14, height: 1.5),
                             ),
                             trailing: isSelected
-                                ? const Icon(size: 22, Icons.check)
+                                ? const Icon(size: 24, Icons.check)
                                 : null,
                           );
                         },
                       ).toList(),
                     ),
                   ),
-                  icon: const Icon(Icons.sort, size: 20),
+                  icon: const Icon(Icons.sort, size: 24),
                   label: Text(item.text!),
                 );
               }

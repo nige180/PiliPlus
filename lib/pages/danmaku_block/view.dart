@@ -109,7 +109,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
       itemBuilder: (context, itemIndex) {
         final SimpleRule item = list[itemIndex];
         final child = iconButton(
-          iconSize: 20,
+          iconSize: 24,
           tooltip: '删除',
           icon: const Icon(Icons.delete_outlined),
           onPressed: () => showConfirmDialog(
@@ -133,7 +133,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     iconButton(
-                      iconSize: 20,
+                      iconSize: 24,
                       tooltip: '编辑',
                       icon: const Icon(Icons.edit_outlined),
                       onPressed: () => _showAddDialog(

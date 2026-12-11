@@ -176,7 +176,7 @@ class _MainReplyPageState extends State<MainReplyPage>
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: secondary),
+              icon: Icon(Icons.sort, size: 24, color: secondary),
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,

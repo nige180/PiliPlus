@@ -49,7 +49,7 @@ class ColorPalette extends StatelessWidget {
             child: Icon(
               Icons.check_rounded,
               color: primary,
-              size: 12,
+              size: 24,
             ),
           ),
         ],

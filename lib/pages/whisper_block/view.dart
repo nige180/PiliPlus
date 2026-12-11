@@ -104,7 +104,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       onPressed: _onAdd,
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [Icon(Icons.add, size: 22), Text('添加消息屏蔽词')],
+                        children: [Icon(Icons.add, size: 24), Text('添加消息屏蔽词')],
                       ),
                     ),
                   ),
@@ -133,7 +133,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add, size: 22),
+                          Icon(Icons.add, size: 24),
                           Text('添加'),
                         ],
                       ),
@@ -218,7 +218,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                   },
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [Icon(Icons.add, size: 22), Text('添加消息屏蔽词')],
+                    children: [Icon(Icons.add, size: 24), Text('添加消息屏蔽词')],
                   ),
                 ),
               ],

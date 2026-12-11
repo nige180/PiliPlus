@@ -234,7 +234,7 @@ List<InlineSpan> _parseSummary(
                   WidgetSpan(
                     alignment: .middle,
                     child: Icon(
-                      size: 20,
+                      size: 24,
                       Icons.bar_chart_rounded,
                       color: colorScheme.primary,
                     ),
@@ -260,7 +260,7 @@ List<InlineSpan> _parseSummary(
                       alignment: .middle,
                       child: Icon(
                         Icons.link,
-                        size: 20,
+                        size: 24,
                         color: colorScheme.primary,
                       ),
                     ),
@@ -272,7 +272,7 @@ List<InlineSpan> _parseSummary(
                       alignment: .middle,
                       child: Icon(
                         Icons.play_circle_outline_outlined,
-                        size: 16,
+                        size: 24,
                         color: colorScheme.primary,
                       ),
                     ),

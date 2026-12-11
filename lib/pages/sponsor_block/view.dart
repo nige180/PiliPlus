@@ -612,7 +612,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                             WidgetSpan(
                               alignment: .middle,
                               child: Icon(
-                                size: 14,
+                                size: 24,
                                 MdiIcons.unfoldMoreHorizontal,
                                 color: isDisable
                                     ? theme.colorScheme.outline.withValues(

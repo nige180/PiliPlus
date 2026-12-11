@@ -59,7 +59,7 @@ Widget content(
                     child: Padding(
                       padding: const EdgeInsets.only(right: 4),
                       child: Icon(
-                        size: 18,
+                        size: 24,
                         CustomIcons.topic_tag,
                         color: theme.colorScheme.primary,
                       ),

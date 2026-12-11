@@ -257,7 +257,7 @@ class _HistoryPageState extends State<HistoryPage>
                         alignment: PlaceholderAlignment.middle,
                         child: Icon(
                           Icons.info_outline,
-                          size: 18,
+                          size: 24,
                           color: theme.onSecondaryContainer,
                         ),
                       ),

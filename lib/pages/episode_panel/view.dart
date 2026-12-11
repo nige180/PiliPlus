@@ -721,7 +721,7 @@ class _EpisodePanelState extends State<EpisodePanel>
   Widget _buildFavBtn(bool? isFav) {
     if (isFav == null) return const SizedBox.shrink();
     return iconButton(
-      iconSize: 22,
+      iconSize: 24,
       tooltip: isFav ? '取消订阅' : '订阅',
       icon: isFav
           ? const Icon(Icons.notifications_off_outlined)
@@ -739,7 +739,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       .pgc => throw UnimplementedError(),
     };
     return iconButton(
-      iconSize: 22,
+      iconSize: 24,
       tooltip: isReversed ? '正序播放' : '倒序播放',
       icon: isReversed
           ? const Icon(MdiIcons.sortDescending)
@@ -753,7 +753,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       final tabIndex = _rxTabIndex.value;
       final reversed = _isReversed(tabIndex);
       return iconButton(
-        iconSize: 22,
+        iconSize: 24,
         tooltip: reversed ? '顺序' : '倒序',
         icon: reversed
             ? const Icon(MdiIcons.sortNumericDescending)
@@ -780,19 +780,19 @@ class _EpisodePanelState extends State<EpisodePanel>
           ),
         if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
         iconButton(
-          iconSize: 22,
+          iconSize: 24,
           tooltip: '跳至顶部',
           icon: const Icon(Icons.vertical_align_top),
           onPressed: _jumpToTop,
         ),
         iconButton(
-          iconSize: 22,
+          iconSize: 24,
           tooltip: '跳至底部',
           icon: const Icon(Icons.vertical_align_bottom),
           onPressed: _jumpToBottom,
         ),
         iconButton(
-          iconSize: 22,
+          iconSize: 24,
           tooltip: '跳至当前',
           icon: const Icon(Icons.my_location),
           onPressed: _jumpToCurrent,
@@ -802,7 +802,7 @@ class _EpisodePanelState extends State<EpisodePanel>
         _buildUiReverseBtn,
         if (!_isSidePanel)
           iconButton(
-            iconSize: 22,
+            iconSize: 24,
             tooltip: '关闭',
             icon: const Icon(Icons.close),
             onPressed: Get.back,

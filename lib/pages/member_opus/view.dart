@@ -126,7 +126,7 @@ class _MemberOpusState extends State<MemberOpus>
                           .toList(),
                     ),
                   ),
-                  icon: const Icon(size: 20, Icons.sort),
+                  icon: const Icon(size: 24, Icons.sort),
                   label: Obx(
                     () {
                       final type = _controller.type.value;

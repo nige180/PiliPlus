@@ -371,7 +371,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
             ..queryPgcFollow(),
           icon: const Icon(
             Icons.refresh,
-            size: 20,
+            size: 24,
           ),
         ),
         Obx(

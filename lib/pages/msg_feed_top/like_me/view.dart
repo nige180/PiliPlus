@@ -45,7 +45,7 @@ class _LikeMePageState extends State<LikeMePage> {
               ),
             ),
             icon: Icon(
-              size: 20,
+              size: 24,
               Icons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),
@@ -336,7 +336,7 @@ class _LikeMePageState extends State<LikeMePage> {
           if (item.noticeState == 1) ...[
             if (item.item?.image?.isNotEmpty == true) const SizedBox(width: 4),
             Icon(
-              size: 18,
+              size: 24,
               Icons.notifications_off,
               color: theme.colorScheme.outline,
             ),

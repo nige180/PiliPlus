@@ -159,7 +159,7 @@ class _MemberHomeState extends State<MemberHome>
                       WidgetSpan(
                         alignment: .middle,
                         child: Icon(
-                          size: 18,
+                          size: 24,
                           Icons.bar_chart_rounded,
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -208,7 +208,7 @@ class _MemberHomeState extends State<MemberHome>
                         padding: const .only(left: 10),
                         child: Icon(
                           visible ? Icons.visibility : Icons.visibility_off,
-                          size: 17,
+                          size: 24,
                           color: outline,
                         ),
                       ),

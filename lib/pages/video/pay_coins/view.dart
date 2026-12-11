@@ -439,7 +439,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                             _coinWithLike.value
                                 ? Icons.check_box_outlined
                                 : Icons.check_box_outline_blank,
-                            size: 20,
+                            size: 24,
                             color: Colors.white,
                           ),
                         ),

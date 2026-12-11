@@ -57,7 +57,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               tooltip: '刷新',
               icon: const Icon(
                 Icons.refresh,
-                size: 18,
+                size: 24,
                 color: Colors.white,
               ),
               onTap: widget.onRefresh,
@@ -67,7 +67,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               height: 30,
               tooltip: '屏蔽',
               icon: const Icon(
-                size: 18,
+                size: 24,
                 Icons.block,
                 color: Colors.white,
               ),
@@ -95,12 +95,12 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                   tooltip: "${enableShowLiveDanmaku ? '关闭' : '开启'}弹幕",
                   icon: enableShowLiveDanmaku
                       ? const Icon(
-                          size: 18,
+                          size: 24,
                           CustomIcons.dm_on,
                           color: Colors.white,
                         )
                       : const Icon(
-                          size: 18,
+                          size: 24,
                           CustomIcons.dm_off,
                           color: Colors.white,
                         ),
@@ -121,7 +121,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               height: 30,
               tooltip: '弹幕设置',
               icon: const Icon(
-                size: 18,
+                size: 24,
                 CustomIcons.dm_settings,
                 color: Colors.white,
               ),

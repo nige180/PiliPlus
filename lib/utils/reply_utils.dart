@@ -146,12 +146,12 @@ abstract final class ReplyUtils {
                     alignment: .middle,
                     child: isBan
                         ? Icon(
-                            size: 22,
+                            size: 24,
                             color: color,
                             Icons.highlight_off_outlined,
                           )
                         : Icon(
-                            size: 22,
+                            size: 24,
                             color: color,
                             Icons.check_circle_outline_rounded,
                           ),

@@ -317,7 +317,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                   mainAxisSize: .min,
                   children: [
                     Icon(
-                      size: 20,
+                      size: 24,
                       color: color,
                       checked ? Icons.check_box : Icons.check_box_outline_blank,
                     ),

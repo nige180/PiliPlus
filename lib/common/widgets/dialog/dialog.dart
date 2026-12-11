@@ -49,7 +49,7 @@ Widget _statusItem({
         style: const TextStyle(fontSize: 14, height: 1.5),
       ),
     ),
-    trailing: !enabled ? const Icon(size: 22, Icons.check) : null,
+    trailing: !enabled ? const Icon(size: 24, Icons.check) : null,
     onTap: onTap,
   );
 }

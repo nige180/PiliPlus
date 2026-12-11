@@ -267,7 +267,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           style: const TextStyle(fontSize: 14, height: 1.5),
         ),
       ),
-      trailing: current == sex ? const Icon(size: 22, Icons.check) : null,
+      trailing: current == sex ? const Icon(size: 24, Icons.check) : null,
       onTap: () {
         Get.back();
         _update(type: ProfileType.sex, datum: sex);

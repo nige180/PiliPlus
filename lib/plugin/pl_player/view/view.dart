@@ -424,7 +424,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         tooltip: '上一集',
         icon: const Icon(
           Icons.skip_previous,
-          size: 22,
+          size: 24,
           color: Colors.white,
         ),
         onTap: () {
@@ -441,7 +441,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         tooltip: '下一集',
         icon: const Icon(
           Icons.skip_next,
-          size: 22,
+          size: 24,
           color: Colors.white,
         ),
         onTap: () {
@@ -461,7 +461,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             tooltip: on ? '关闭弹幕' : '开启弹幕',
             icon: Icon(
               on ? CustomIcons.dm_on : CustomIcons.dm_off,
-              size: 22,
+              size: 24,
               color: Colors.white,
             ),
             onTap: () {
@@ -501,7 +501,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 disable: !show,
                 child: const Icon(
                   Icons.show_chart,
-                  size: 22,
+                  size: 24,
                   color: Colors.white,
                 ),
               ),
@@ -563,7 +563,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 disable: !videoDetailController.showVP.value,
                 child: const Icon(
                   CustomIcons.view_headline_rotate_90,
-                  size: 22,
+                  size: 24,
                   color: Colors.white,
                 ),
               ),
@@ -588,7 +588,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         tooltip: '选集',
         icon: const Icon(
           Icons.list,
-          size: 22,
+          size: 24,
           color: Colors.white,
         ),
         onTap: () {
@@ -685,7 +685,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 height: 30,
                 child: const Icon(
                   Icons.translate,
-                  size: 18,
+                  size: 24,
                   color: Colors.white,
                 ),
               ),
@@ -740,12 +740,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 child: val == 0
                     ? const Icon(
                         Icons.closed_caption_off_outlined,
-                        size: 22,
+                        size: 24,
                         color: Colors.white,
                       )
                     : const Icon(
                         Icons.closed_caption_off_rounded,
-                        size: 22,
+                        size: 24,
                         color: Colors.white,
                       ),
               ),
@@ -911,6 +911,35 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         mainAxisSize: .min,
         children: userSpecifyItemLeft.map(progressWidget).toList(),
       ),
+      // 官方：弹幕输入条嵌在控制条中间，左右两侧图标各归各位
+      title: isNotFileSource && isFullScreen && !plPlayerController.isDesktopPip
+          ? Padding(
+              padding: const .symmetric(horizontal: 8),
+              child: GestureDetector(
+                behavior: .opaque,
+                onTap: videoDetailController.showShootDanmakuSheet,
+                child: Container(
+                  height: 30,
+                  width: double.infinity,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    color: Color(0x33000000),
+                    borderRadius: BorderRadius.all(Radius.circular(15)),
+                  ),
+                  child: const Text(
+                    '发个友善的弹幕见证当下',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      height: 1.2,
+                      color: Color(0xB3FFFFFF),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : null,
       right: Row(
         mainAxisSize: .min,
         children: userSpecifyItemRight.map(progressWidget).toList(),
@@ -1525,7 +1554,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                               ? Icons.volume_down
                               : Icons.volume_up,
                           color: Colors.white,
-                          size: 20.0,
+                          size: 24,
                         ),
                         const SizedBox(width: 2.0),
                         Text(
@@ -1574,7 +1603,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                             ? Icons.brightness_medium
                             : Icons.brightness_high,
                         color: Colors.white,
-                        size: 18.0,
+                        size: 24,
                       ),
                       const SizedBox(width: 2.0),
                       Text(
@@ -1825,12 +1854,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                             icon: controlsLock
                                 ? const Icon(
                                     FontAwesomeIcons.lock,
-                                    size: 15,
+                                    size: 24,
                                     color: Colors.white,
                                   )
                                 : const Icon(
                                     FontAwesomeIcons.lockOpen,
-                                    size: 15,
+                                    size: 24,
                                     color: Colors.white,
                                   ),
                             onTap: () =>
@@ -1865,7 +1894,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                           tooltip: '截图',
                           icon: const Icon(
                             Icons.photo_camera,
-                            size: 20,
+                            size: 24,
                             color: Colors.white,
                           ),
                           onLongPress:
@@ -2309,12 +2338,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   _dmActionItem(
                     extra.isLike
                         ? const Icon(
-                            size: 20,
+                            size: 24,
                             CustomIcons.player_dm_tip_like_solid,
                             color: Colors.white,
                           )
                         : const Icon(
-                            size: 20,
+                            size: 24,
                             CustomIcons.player_dm_tip_like,
                             color: Colors.white,
                           ),
@@ -2340,7 +2369,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
 
               _dmActionItem(
                 const Icon(
-                  size: 19,
+                  size: 24,
                   CustomIcons.player_dm_tip_copy,
                   color: Colors.white,
                 ),
@@ -2349,7 +2378,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               if (item.content.selfSend)
                 _dmActionItem(
                   const Icon(
-                    size: 20,
+                    size: 24,
                     CustomIcons.player_dm_tip_recall,
                     color: Colors.white,
                   ),
@@ -2361,7 +2390,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               else
                 _dmActionItem(
                   const Icon(
-                    size: 20,
+                    size: 24,
                     CustomIcons.player_dm_tip_back,
                     color: Colors.white,
                   ),
@@ -2374,7 +2403,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               if (seekOffset != null)
                 _dmActionItem(
                   const Icon(
-                    size: 18,
+                    size: 24,
                     Icons.gps_fixed_outlined,
                     color: Colors.white,
                   ),
@@ -2385,7 +2414,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             LiveDanmaku() => [
               _dmActionItem(
                 const Icon(
-                  size: 20,
+                  size: 24,
                   MdiIcons.accountOutline,
                   color: Colors.white,
                 ),
@@ -2393,7 +2422,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               ),
               _dmActionItem(
                 const Icon(
-                  size: 19,
+                  size: 24,
                   CustomIcons.player_dm_tip_copy,
                   color: Colors.white,
                 ),
@@ -2401,7 +2430,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               ),
               _dmActionItem(
                 const Icon(
-                  size: 20,
+                  size: 24,
                   CustomIcons.player_dm_tip_back,
                   color: Colors.white,
                 ),

@@ -109,7 +109,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                     onPressed: controller.queryBySort,
                     icon: Icon(
                       Icons.sort,
-                      size: 16,
+                      size: 24,
                       color: colorScheme.secondary,
                     ),
                     label: Text(

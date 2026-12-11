@@ -56,7 +56,7 @@ List<SettingsModel> get replySettings => [
   if (Platform.isAndroid)
     const SwitchModel(
       title: '使用「哔哩发评反诈」检查评论',
-      leading: BiliIconWidget(BiliIcon.coin, size: 22),
+      leading: BiliIconWidget(BiliIcon.coin, size: 24),
       setKey: SettingBoxKey.biliSendCommAntifraud,
       defaultVal: false,
     ),

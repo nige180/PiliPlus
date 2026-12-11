@@ -188,7 +188,7 @@ class _WhisperPageState extends State<WhisperPage> {
                             ),
                             child: Icon(
                               item.icon,
-                              size: 20,
+                              size: 24,
                               color: theme.colorScheme.primary,
                             ),
                           ),

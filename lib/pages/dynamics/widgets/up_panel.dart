@@ -73,7 +73,7 @@ class _UpPanelState extends State<UpPanel> {
                           controller.showLiveUp
                               ? Icons.expand_less
                               : Icons.expand_more,
-                          size: 12,
+                          size: 24,
                           color: theme.colorScheme.primary,
                         ),
                       ),
@@ -85,7 +85,7 @@ class _UpPanelState extends State<UpPanel> {
                               ? Icons.keyboard_arrow_right
                               : Icons.keyboard_arrow_left,
                           color: theme.colorScheme.primary,
-                          size: 14,
+                          size: 24,
                         ),
                       ),
                   ],

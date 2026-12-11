@@ -50,7 +50,7 @@ Widget emoteTooltipBuilder({
                           WidgetSpan(
                             child: Icon(
                               Icons.keyboard_arrow_right,
-                              size: 14,
+                              size: 24,
                               color: colorScheme.outline,
                             ),
                           ),

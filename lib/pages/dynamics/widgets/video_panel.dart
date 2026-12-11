@@ -112,7 +112,7 @@ Widget videoSeasonWidget(
                           Text('${NumUtils.numFormat(stat.danmu)}弹幕'),
                         ],
                         const Spacer(),
-                        const PlayIcon(size: 50),
+                        const PlayIcon(size: 24),
                       ],
                     ),
                   ),

@@ -130,7 +130,7 @@ class _AboutPageState extends State<AboutPage> {
                 const Icon(
                   Icons.accessibility_new,
                   semanticLabel: "无障碍适配",
-                  size: 18,
+                  size: 24,
                 ),
               ],
             ),
@@ -180,14 +180,14 @@ Commit Hash: ${BuildConfig.commitHash}''',
               onTap: AndroidHelper.openLinkVerifySettings,
               leading: const Icon(MdiIcons.linkBoxOutline),
               title: const Text('打开受支持的链接'),
-              trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
+              trailing: Icon(Icons.arrow_forward, size: 24, color: outline),
             ),
           ListTile(
             onTap: () =>
                 PageUtils.launchURL('${Constants.sourceCodeUrl}/issues'),
             leading: const Icon(Icons.feedback_outlined),
             title: const Text('问题反馈'),
-            trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
+            trailing: Icon(Icons.arrow_forward, size: 24, color: outline),
           ),
           ListTile(
             onTap: () => Get.toNamed('/logs'),
@@ -198,7 +198,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
             leading: const Icon(Icons.bug_report_outlined),
             title: const Text('错误日志'),
             subtitle: Text('长按清除日志', style: subTitleStyle),
-            trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
+            trailing: Icon(Icons.arrow_forward, size: 24, color: outline),
           ),
           ListTile(
             onTap: () {

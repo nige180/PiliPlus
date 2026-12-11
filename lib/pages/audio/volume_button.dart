@@ -82,7 +82,7 @@ class _VolumeButtonState extends State<VolumeButton> {
                     ? Icons.volume_down
                     : Icons.volume_up,
                 color: theme.onSurfaceVariant,
-                size: 22.0,
+                size: 24,
               ),
             ),
           );

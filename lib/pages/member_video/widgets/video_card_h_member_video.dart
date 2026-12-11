@@ -199,7 +199,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
             width: 29,
             height: 29,
             child: VideoPopupMenu(
-              iconSize: 17,
+              iconSize: 24,
               videoItem: videoItem,
             ),
           ),

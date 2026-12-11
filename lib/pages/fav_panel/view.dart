@@ -104,7 +104,7 @@ class _FavPanelState extends State<FavPanel> {
                         ? Padding(
                             padding: const .only(right: 8),
                             child: Icon(
-                              size: 21.6,
+                              size: 24,
                               color: colorScheme.outline,
                               Icons.indeterminate_check_box_outlined,
                             ),

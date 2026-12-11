@@ -145,7 +145,7 @@ class LiveCardVApp extends StatelessWidget {
               },
               icon: Icon(
                 Icons.more_vert_outlined,
-                size: 17,
+                size: 24,
                 color: theme.colorScheme.outline,
               ),
             ),

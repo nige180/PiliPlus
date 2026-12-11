@@ -45,7 +45,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
           onPressed: () => CreateDynPanel.onCreateDyn(context),
           icon: Icon(
             Icons.add,
-            size: 18,
+            size: 24,
             color: colorScheme.onSecondaryContainer,
           ),
         ),

@@ -104,7 +104,7 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
       leading: enabled
           ? const Icon(Icons.group_outlined)
           : Icon(
-              size: 23,
+              size: 24,
               Icons.lock_outline,
               color: scheme.outline,
             ),

@@ -284,7 +284,7 @@ class ShutdownTimerService {
                         ),
                         trailing: _durationInMinutes == minutes
                             ? Icon(
-                                size: 20,
+                                size: 24,
                                 Icons.done,
                                 color: theme.colorScheme.primary,
                               )

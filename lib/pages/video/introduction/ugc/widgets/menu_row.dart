@@ -45,7 +45,7 @@ class ActionRowLineItem extends StatelessWidget {
               if (iconData != null)
                 Icon(
                   iconData,
-                  size: 13,
+                  size: 24,
                   color: selectStatus
                       ? colorScheme.onSecondaryContainer
                       : colorScheme.outline,
@@ -103,7 +103,7 @@ class ActionIconItem extends StatelessWidget {
             ),
             child: Icon(
               iconData,
-              size: 20,
+              size: 24,
               color: colorScheme.onSurfaceVariant,
             ),
           ),

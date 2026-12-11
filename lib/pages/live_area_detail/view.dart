@@ -102,7 +102,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                         ),
                       ),
                       iconButton(
-                        iconSize: 20,
+                        iconSize: 24,
                         tooltip:
                             '切换${_controller.showFirstFrame ? '封面' : '首帧'}',
                         icon: _controller.showFirstFrame
@@ -115,7 +115,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                         },
                       ),
                       iconButton(
-                        iconSize: 20,
+                        iconSize: 24,
                         tooltip: '显示菜单',
                         icon: const Icon(Icons.menu),
                         onPressed: () =>

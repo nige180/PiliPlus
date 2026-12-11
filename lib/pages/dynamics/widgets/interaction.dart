@@ -60,7 +60,7 @@ Widget _item(
           child: Padding(
             padding: const .only(right: 6),
             child: Icon(
-              size: 13,
+              size: 24,
               color: theme.colorScheme.outline,
               switch (item.type) {
                 1 => FontAwesomeIcons.comment,

@@ -161,7 +161,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                 SmartDialog.showToast('账号未登录');
               }
             },
-            icon: const Icon(CustomIcons.topic_tag, size: 20),
+            icon: const Icon(CustomIcons.topic_tag, size: 24),
             label: const Text('参与话题'),
           ),
         ),
@@ -274,8 +274,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onLike,
                     icon: _controller.isLike.value
-                        ? const BiliIconWidget(BiliIcon.liked, size: 13)
-                        : const BiliIconWidget(BiliIcon.like, size: 13),
+                        ? const BiliIconWidget(BiliIcon.liked, size: 24)
+                        : const BiliIconWidget(BiliIcon.like, size: 24),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.like),
                       style: const TextStyle(fontSize: 13, height: 1.5),
@@ -298,8 +298,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onFav,
                     icon: _controller.isFav.value
-                        ? const BiliIconWidget(BiliIcon.favorited, size: 13)
-                        : const BiliIconWidget(BiliIcon.favorite, size: 13),
+                        ? const BiliIconWidget(BiliIcon.favorited, size: 24)
+                        : const BiliIconWidget(BiliIcon.favorite, size: 24),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.fav),
                       style: const TextStyle(fontSize: 13, height: 1.5),
@@ -413,7 +413,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               mainAxisAlignment: .center,
               children: [
                 Text(item.foldDesc!),
-                const Icon(Icons.keyboard_arrow_right, size: 22),
+                const Icon(Icons.keyboard_arrow_right, size: 24),
               ],
             ),
           ),

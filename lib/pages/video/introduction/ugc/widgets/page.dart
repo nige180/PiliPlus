@@ -277,7 +277,7 @@ class _PagePanelState extends State<PagePanel> {
                           WidgetSpan(
                             alignment: .middle,
                             child: Icon(
-                              size: 13,
+                              size: 24,
                               color: colorScheme.secondary.withValues(
                                 alpha: .8,
                               ),

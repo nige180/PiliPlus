@@ -91,7 +91,7 @@ class _MemberAudioState extends State<MemberAudio>
                               onPressed: _controller.toViewPlayAll,
                               icon: Icon(
                                 Icons.play_circle_outline_rounded,
-                                size: 16,
+                                size: 24,
                                 color: colorScheme.secondary,
                               ),
                               label: Text(

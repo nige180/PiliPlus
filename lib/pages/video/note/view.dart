@@ -84,7 +84,7 @@ class _NoteListPageState extends State<NoteListPage>
                   ),
                   IconButton(
                     tooltip: '关闭',
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: const Icon(Icons.close, size: 24),
                     onPressed: Get.back,
                   ),
                   const SizedBox(width: 2),

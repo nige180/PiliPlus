@@ -71,7 +71,7 @@ class ForwardSeekIndicatorState extends State<ForwardSeekIndicator> {
             children: [
               const Icon(
                 Icons.fast_forward,
-                size: 24.0,
+                size: 24,
                 color: Colors.white,
               ),
               const SizedBox(height: 8.0),

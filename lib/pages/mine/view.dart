@@ -572,7 +572,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                   WidgetSpan(
                     child: Icon(
                       Icons.arrow_forward_ios,
-                      size: 18,
+                      size: 24,
                       color: secondary,
                     ),
                   ),
@@ -583,7 +583,7 @@ class _MediaPageState extends CommonPageState<MinePage>
           trailing: IconButton(
             tooltip: '刷新',
             onPressed: tabCtr.onRefresh,
-            icon: const Icon(Icons.refresh, size: 20),
+            icon: const Icon(Icons.refresh, size: 24),
           ),
         ),
         child,

@@ -151,7 +151,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                 ),
                 leading: index < _controller.topCount
                     ? const Icon(
-                        size: 17,
+                        size: 24,
                         Icons.vertical_align_top_outlined,
                         color: Color(0xFFd1403e),
                       )

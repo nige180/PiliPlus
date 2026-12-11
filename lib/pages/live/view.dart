@@ -142,7 +142,7 @@ class _LivePageState extends State<LivePage>
           ),
           iconButton(
             size: 26,
-            iconSize: 18,
+            iconSize: 24,
             context: context,
             tooltip: '切换${controller.showFirstFrame ? '封面' : '首帧'}',
             icon: controller.showFirstFrame
@@ -156,7 +156,7 @@ class _LivePageState extends State<LivePage>
           const SizedBox(width: 8),
           iconButton(
             size: 26,
-            iconSize: 16,
+            iconSize: 24,
             context: context,
             tooltip: '游戏赛事',
             icon: const Icon(Icons.gamepad),
@@ -172,7 +172,7 @@ class _LivePageState extends State<LivePage>
           const SizedBox(width: 8),
           iconButton(
             size: 26,
-            iconSize: 16,
+            iconSize: 24,
             context: context,
             tooltip: '全部标签',
             icon: const Icon(Icons.widgets),

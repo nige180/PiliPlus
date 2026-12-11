@@ -118,7 +118,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                   alignment: Alignment.center,
                   margin: const EdgeInsets.all(2),
                   child: Icon(
-                    size: 22,
+                    size: 24,
                     Icons.edit,
                     color: theme.colorScheme.onSecondaryContainer,
                   ),
@@ -377,7 +377,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
           Obx(
             () => enablePublish.value
                 ? iconButton(
-                    iconSize: 22,
+                    iconSize: 24,
                     iconColor: theme.colorScheme.onSurfaceVariant,
                     onPressed: () {
                       editController.clear();
@@ -391,7 +391,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
           Obx(
             () => iconButton(
               tooltip: '发送',
-              iconSize: 22,
+              iconSize: 24,
               iconColor: enablePublish.value
                   ? theme.colorScheme.primary
                   : theme.colorScheme.outline,

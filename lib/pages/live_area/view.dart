@@ -280,7 +280,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                     }
                     return iconButton(
                       size: 17,
-                      iconSize: 13,
+                      iconSize: 24,
                       icon: isFav
                           ? const Icon(MdiIcons.check)
                           : const Icon(MdiIcons.plus),
@@ -347,7 +347,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
               final isDark = theme.brightness == Brightness.dark;
               return iconButton(
                 size: 16,
-                iconSize: 12,
+                iconSize: 24,
                 icon: const Icon(Icons.horizontal_rule),
                 bgColor: isDark
                     ? theme.colorScheme.error

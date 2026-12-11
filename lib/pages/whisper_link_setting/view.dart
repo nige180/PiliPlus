@@ -154,7 +154,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                           ),
                         ),
                         trailing: Icon(
-                          size: 22,
+                          size: 24,
                           Icons.keyboard_arrow_right,
                           color: theme.colorScheme.outline,
                         ),

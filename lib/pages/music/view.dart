@@ -233,7 +233,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
         onPressed: onPressed,
         icon: Icon(
           status ? activatedIcon : icon,
-          size: 16,
+          size: 24,
           color: color,
         ),
         style: style,
@@ -403,7 +403,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                 children: [
                   child,
                   Icon(
-                    size: 18,
+                    size: 24,
                     color: outline,
                     Icons.keyboard_arrow_right,
                   ),
@@ -509,7 +509,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                       children: [
                                         Icon(
                                           Icons.play_circle_outline,
-                                          size: 11,
+                                          size: 24,
                                           color: theme
                                               .colorScheme
                                               .onSecondaryContainer,

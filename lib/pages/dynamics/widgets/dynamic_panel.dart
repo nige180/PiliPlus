@@ -224,7 +224,7 @@ class DynamicPanel extends StatelessWidget {
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: Icon(
-              size: 19,
+              size: 24,
               Icons.keyboard_arrow_down,
               color: theme.colorScheme.outline,
             ),
@@ -282,7 +282,7 @@ class DynamicPanel extends StatelessWidget {
               child: Padding(
                 padding: const .only(right: 4),
                 child: Icon(
-                  size: 15,
+                  size: 24,
                   Icons.warning_rounded,
                   color: theme.colorScheme.onSecondaryContainer,
                 ),

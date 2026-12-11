@@ -130,7 +130,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
             ),
             trailing: iconButton(
               size: 38,
-              iconSize: 22,
+              iconSize: 24,
               tooltip: '移除',
               onPressed: () {
                 if (_selectedFont == font) {
@@ -230,7 +230,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                             padding: const .only(left: 8),
                             child: iconButton(
                               size: 32,
-                              iconSize: 20,
+                              iconSize: 24,
                               tooltip: '导入',
                               context: context,
                               onPressed: () async {

@@ -750,7 +750,7 @@ class LoginPageController extends GetxController
                     switchAccountDialog(parentContext);
                   }
                 },
-                iconSize: 18,
+                iconSize: 24,
                 icon: Icon(Icons.login_outlined, color: colorScheme.secondary),
               ),
             ],

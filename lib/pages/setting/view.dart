@@ -317,7 +317,7 @@ class _SettingPageState extends State<SettingPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  size: 18,
+                  size: 24,
                   applyTextScaling: true,
                   Icons.search,
                 ),

@@ -45,7 +45,7 @@ class PopupMenuText<T> extends StatelessWidget {
                 WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    size: 14,
+                    size: 24,
                     MdiIcons.unfoldMoreHorizontal,
                     color: secondary,
                   ),

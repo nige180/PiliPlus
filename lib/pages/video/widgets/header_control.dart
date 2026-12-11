@@ -381,7 +381,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     introController.viewLater();
                   },
-                  leading: const Icon(Icons.watch_later_outlined, size: 20),
+                  leading: const Icon(Icons.watch_later_outlined, size: 24),
                   title: const Text('添加至「稍后再看」', style: titleStyle),
                 ),
                 if (videoDetailCtr.epId == null)
@@ -391,7 +391,7 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       videoDetailCtr.showNoteList(context);
                     },
-                    leading: const Icon(Icons.note_alt_outlined, size: 20),
+                    leading: const Icon(Icons.note_alt_outlined, size: 24),
                     title: const Text('查看笔记', style: titleStyle),
                   ),
                 if (!isFileSource)
@@ -403,7 +403,7 @@ class HeaderControlState extends State<HeaderControl>
                     },
                     leading: const Icon(
                       MdiIcons.folderDownloadOutline,
-                      size: 22,
+                      size: 24,
                     ),
                     title: const Text('离线缓存', style: titleStyle),
                   ),
@@ -416,7 +416,7 @@ class HeaderControlState extends State<HeaderControl>
                         widget.videoDetailCtr.cover.value,
                       ]);
                     },
-                    leading: const Icon(Icons.image_outlined, size: 20),
+                    leading: const Icon(Icons.image_outlined, size: 24),
                     title: const Text('保存封面', style: titleStyle),
                   ),
                 ListTile(
@@ -428,7 +428,7 @@ class HeaderControlState extends State<HeaderControl>
                       isFullScreen: isFullScreen,
                     );
                   },
-                  leading: const Icon(Icons.hourglass_top_outlined, size: 20),
+                  leading: const Icon(Icons.hourglass_top_outlined, size: 24),
                   title: const Text('定时关闭', style: titleStyle),
                   subtitle: shutdownTimerService.isActive
                       ? ShutdownPanel(
@@ -452,7 +452,7 @@ class HeaderControlState extends State<HeaderControl>
                     },
                     leading: const Icon(
                       Icons.link,
-                      size: 22,
+                      size: 24,
                     ),
                     title: const Text('播放地址', style: titleStyle),
                   ),
@@ -462,7 +462,7 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       videoDetailCtr.queryVideoUrl(fromReset: true);
                     },
-                    leading: const Icon(Icons.refresh_outlined, size: 20),
+                    leading: const Icon(Icons.refresh_outlined, size: 24),
                     title: const Text('重载视频', style: titleStyle),
                   ),
                 ],
@@ -470,7 +470,7 @@ class HeaderControlState extends State<HeaderControl>
                   dense: true,
                   leading: const Icon(
                     Icons.stay_current_landscape_outlined,
-                    size: 22,
+                    size: 24,
                   ),
                   title: const Text('超分辨率', style: titleStyle),
                   titleStyle: theme.textTheme.bodyLarge,
@@ -494,7 +494,7 @@ class HeaderControlState extends State<HeaderControl>
                     Builder(
                       builder: (context) => ListTile(
                         dense: true,
-                        leading: const Icon(Icons.volume_up, size: 20),
+                        leading: const Icon(Icons.volume_up, size: 24),
                         title: const Text('播放器音量'),
                         subtitle: Text(
                           '当前: ${Pref.playerVolume.toStringAsFixed(0)}%',
@@ -510,7 +510,7 @@ class HeaderControlState extends State<HeaderControl>
                   ListTile(
                     dense: true,
                     title: const Text('CDN 设置', style: titleStyle),
-                    leading: const Icon(MdiIcons.cloudPlusOutline, size: 20),
+                    leading: const Icon(MdiIcons.cloudPlusOutline, size: 24),
                     subtitle: Text(
                       '当前：${VideoUtils.cdnService.desc}，无法播放请切换',
                       style: subTitleStyle,
@@ -620,7 +620,7 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       showSetVideoQa();
                     },
-                    leading: const Icon(Icons.play_circle_outline, size: 20),
+                    leading: const Icon(Icons.play_circle_outline, size: 24),
                     title: const Text('选择画质', style: titleStyle),
                     subtitle: Text(
                       '当前画质 ${videoDetailCtr.currentVideoQa.value?.desc}',
@@ -634,7 +634,7 @@ class HeaderControlState extends State<HeaderControl>
                         Get.back();
                         showSetAudioQa();
                       },
-                      leading: const Icon(Icons.album_outlined, size: 20),
+                      leading: const Icon(Icons.album_outlined, size: 24),
                       title: const Text('选择音质', style: titleStyle),
                       subtitle: Text(
                         '当前音质 ${videoDetailCtr.currentAudioQa!.desc}',
@@ -647,7 +647,7 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       showSetDecodeFormats();
                     },
-                    leading: const Icon(Icons.av_timer_outlined, size: 20),
+                    leading: const Icon(Icons.av_timer_outlined, size: 24),
                     title: const Text('解码格式', style: titleStyle),
                     subtitle: Text(
                       '当前解码格式 ${videoDetailCtr.currentDecodeFormats.description}',
@@ -657,7 +657,7 @@ class HeaderControlState extends State<HeaderControl>
                 ],
                 PopupListTile(
                   dense: true,
-                  leading: const Icon(Icons.repeat, size: 20),
+                  leading: const Icon(Icons.repeat, size: 24),
                   title: const Text('播放顺序', style: titleStyle),
                   titleStyle: theme.textTheme.bodyLarge,
                   value: () {
@@ -678,7 +678,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     showDanmakuPool();
                   },
-                  leading: const Icon(CustomIcons.dm_on, size: 20),
+                  leading: const Icon(CustomIcons.dm_on, size: 24),
                   title: const Text('弹幕列表', style: titleStyle),
                 ),
                 ListTile(
@@ -687,7 +687,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     showSetDanmaku();
                   },
-                  leading: const Icon(CustomIcons.dm_settings, size: 20),
+                  leading: const Icon(CustomIcons.dm_settings, size: 24),
                   title: const Text('弹幕设置', style: titleStyle),
                 ),
                 ListTile(
@@ -696,7 +696,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     showSetSubtitle();
                   },
-                  leading: const Icon(Icons.subtitles_outlined, size: 20),
+                  leading: const Icon(Icons.subtitles_outlined, size: 24),
                   title: const Text('字幕设置', style: titleStyle),
                 ),
                 ListTile(
@@ -730,7 +730,7 @@ class HeaderControlState extends State<HeaderControl>
                       SmartDialog.showToast('加载失败: $e');
                     }
                   },
-                  leading: const Icon(Icons.file_open_outlined, size: 20),
+                  leading: const Icon(Icons.file_open_outlined, size: 24),
                   title: const Text('加载字幕', style: titleStyle),
                 ),
                 if (!videoDetailCtr.isFileSource &&
@@ -741,14 +741,14 @@ class HeaderControlState extends State<HeaderControl>
                       Get.back();
                       onExportSubtitle();
                     },
-                    leading: const Icon(Icons.download_outlined, size: 20),
+                    leading: const Icon(Icons.download_outlined, size: 24),
                     title: const Text('保存字幕', style: titleStyle),
                   ),
                 if (plPlayerController.videoPlayerController case final player?)
                   ListTile(
                     dense: true,
                     title: const Text('播放信息', style: titleStyle),
-                    leading: const Icon(Icons.info_outline, size: 20),
+                    leading: const Icon(Icons.info_outline, size: 24),
                     onTap: () => showPlayerInfo(context, player: player),
                   ),
                 ListTile(
@@ -761,7 +761,7 @@ class HeaderControlState extends State<HeaderControl>
                     Get.back();
                     PageUtils.reportVideo(videoDetailCtr.aid);
                   },
-                  leading: const Icon(Icons.error_outline, size: 20),
+                  leading: const Icon(Icons.error_outline, size: 24),
                   title: const Text('举报', style: titleStyle),
                 ),
               ],
@@ -909,7 +909,7 @@ class HeaderControlState extends State<HeaderControl>
                           const Text('选择画质', style: titleStyle),
                           Icon(
                             Icons.info_outline,
-                            size: 16,
+                            size: 24,
                             color: theme.colorScheme.outline,
                           ),
                         ],
@@ -1165,7 +1165,7 @@ class HeaderControlState extends State<HeaderControl>
                           WidgetSpan(
                             alignment: .middle,
                             child: Icon(
-                              size: 14,
+                              size: 24,
                               MdiIcons.unfoldMoreHorizontal,
                               color: secondary,
                             ),
@@ -1701,29 +1701,13 @@ class HeaderControlState extends State<HeaderControl>
                     style: btnStyle,
                     icon: const BiliIconWidget(
                       BiliIcon.backArrow,
-                      size: 15,
+                      size: 24,
                       color: Colors.white,
                     ),
                     onPressed: () =>
                         plPlayerController.onPopInvokedWithResult(false, null),
                   ),
                 ),
-                if (!plPlayerController.isDesktopPip &&
-                    (!isFullScreen || !isPortrait))
-                  SizedBox(
-                    width: btnWidth,
-                    height: btnHeight,
-                    child: IconButton(
-                      tooltip: '返回主页',
-                      style: btnStyle,
-                      icon: const BiliIconWidget(
-                        BiliIcon.home,
-                        size: 15,
-                        color: Colors.white,
-                      ),
-                      onPressed: plPlayerController.onCloseAll,
-                    ),
-                  ),
               ],
             ),
             right: Row(
@@ -1745,12 +1729,12 @@ class HeaderControlState extends State<HeaderControl>
                             plPlayerController.setAlwaysOnTop(!isAlwaysOnTop),
                         icon: isAlwaysOnTop
                             ? const Icon(
-                                size: 22,
+                                size: 24,
                                 Icons.push_pin,
                                 color: Colors.white,
                               )
                             : const Icon(
-                                size: 22,
+                                size: 24,
                                 Icons.push_pin_outlined,
                                 color: Colors.white,
                               ),
@@ -1769,7 +1753,7 @@ class HeaderControlState extends State<HeaderControl>
                           onPressed: videoDetailCtr.toAudioPage,
                           icon: const Icon(
                             Icons.headphones_outlined,
-                            size: 22,
+                            size: 24,
                             color: Colors.white,
                           ),
                         ),
@@ -1783,7 +1767,7 @@ class HeaderControlState extends State<HeaderControl>
                         onPressed: videoDetailCtr.onCast,
                         icon: const Icon(
                           Icons.cast,
-                          size: 22,
+                          size: 24,
                           color: Colors.white,
                         ),
                       ),
@@ -1799,7 +1783,7 @@ class HeaderControlState extends State<HeaderControl>
                         onPressed: () => videoDetailCtr.onBlock(context),
                         icon: const Icon(
                           CustomIcons.shield_play_arrow,
-                          size: 22,
+                          size: 24,
                           color: Colors.white,
                         ),
                       ),
@@ -1817,7 +1801,7 @@ class HeaderControlState extends State<HeaderControl>
                               onPressed: videoDetailCtr.showSBDetail,
                               icon: const Icon(
                                 MdiIcons.advertisements,
-                                size: 22,
+                                size: 24,
                                 color: Colors.white,
                               ),
                             ),
@@ -1835,7 +1819,7 @@ class HeaderControlState extends State<HeaderControl>
                       onPressed: videoDetailCtr.showShootDanmakuSheet,
                       icon: const Icon(
                         Icons.comment_outlined,
-                        size: 22,
+                        size: 24,
                         color: Colors.white,
                       ),
                     ),
@@ -1862,12 +1846,12 @@ class HeaderControlState extends State<HeaderControl>
                           },
                           icon: enableShowDanmaku
                               ? const Icon(
-                                  size: 22,
+                                  size: 24,
                                   CustomIcons.dm_on,
                                   color: Colors.white,
                                 )
                               : const Icon(
-                                  size: 22,
+                                  size: 24,
                                   CustomIcons.dm_off,
                                   color: Colors.white,
                                 ),
@@ -1885,7 +1869,7 @@ class HeaderControlState extends State<HeaderControl>
                       style: btnStyle,
                       onPressed: showSetDanmaku,
                       icon: const Icon(
-                        size: 22,
+                        size: 24,
                         CustomIcons.dm_settings,
                         color: Colors.white,
                       ),
@@ -1909,7 +1893,7 @@ class HeaderControlState extends State<HeaderControl>
                       },
                       icon: const Icon(
                         Icons.picture_in_picture_outlined,
-                        size: 22,
+                        size: 24,
                         color: Colors.white,
                       ),
                     ),
@@ -2030,7 +2014,7 @@ class HeaderControlState extends State<HeaderControl>
                     onPressed: showSettingSheet,
                     icon: const Icon(
                       Icons.more_vert_outlined,
-                      size: 22,
+                      size: 24,
                       color: Colors.white,
                     ),
                   ),

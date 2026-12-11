@@ -110,7 +110,7 @@ void imageSaveDialog({
                           )
                         else
                           iconButton(
-                            iconSize: 18,
+                            iconSize: 24,
                             tooltip: '复制链接',
                             onPressed: () {
                               Get.back();

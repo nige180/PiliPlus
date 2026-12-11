@@ -283,7 +283,7 @@ class _MemberVideoState extends State<MemberVideo>
           onPressed: _controller.toViewPlayAll,
           icon: Icon(
             Icons.play_circle_outline_rounded,
-            size: 16,
+            size: 24,
             color: theme.colorScheme.secondary,
           ),
           label: Text(
@@ -305,7 +305,7 @@ class _MemberVideoState extends State<MemberVideo>
       onPressed: _controller.queryBySort,
       icon: Icon(
         Icons.sort,
-        size: 16,
+        size: 24,
         color: theme.colorScheme.secondary,
       ),
       label: Text(

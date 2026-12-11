@@ -125,7 +125,7 @@ class _DynMentionPanelState
               hintStyle: const TextStyle(fontSize: 14, height: 1.5),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
-                child: Icon(Icons.search, size: 20),
+                child: Icon(Icons.search, size: 24),
               ),
               prefixIconConstraints: const .new(minHeight: 0, minWidth: 0),
               contentPadding: const EdgeInsets.symmetric(
@@ -145,7 +145,7 @@ class _DynMentionPanelState
                             ),
                             child: Icon(
                               Icons.clear,
-                              size: 16,
+                              size: 24,
                               color: theme.colorScheme.onSecondaryContainer,
                             ),
                           ),

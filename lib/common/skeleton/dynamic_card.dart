@@ -93,7 +93,7 @@ class DynamicCardSkeleton extends StatelessWidget {
                       onPressed: () {},
                       icon: const Icon(
                         Icons.radio_button_unchecked_outlined,
-                        size: 20,
+                        size: 24,
                       ),
                       style: buttonStyle,
                       label: Text(e),

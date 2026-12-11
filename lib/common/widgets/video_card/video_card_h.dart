@@ -132,7 +132,7 @@ class VideoCardH extends StatelessWidget {
                                     children: [
                                       const BiliIconWidget(
                                         BiliIcon.playCount,
-                                        size: 12,
+                                        size: 24,
                                         color: Color(0xFFFFFFFF),
                                       ),
                                       Text(
@@ -160,7 +160,7 @@ class VideoCardH extends StatelessWidget {
             width: 29,
             height: 29,
             child: VideoPopupMenu(
-              iconSize: 17,
+              iconSize: 24,
               videoItem: videoItem,
               onRemove: onRemove,
             ),

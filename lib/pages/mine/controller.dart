@@ -194,7 +194,7 @@ class MineController extends GetxController with AccountMixin {
                 children: <Widget>[
                   Row(
                     children: <Widget>[
-                      const Icon(MdiIcons.incognito, size: 20),
+                      const Icon(MdiIcons.incognito, size: 24),
                       const SizedBox(width: 10),
                       Text('已进入无痕模式', style: theme.textTheme.titleMedium),
                     ],
@@ -264,7 +264,7 @@ class MineController extends GetxController with AccountMixin {
               ),
               child: Row(
                 children: [
-                  const Icon(MdiIcons.incognitoOff, size: 20),
+                  const Icon(MdiIcons.incognitoOff, size: 24),
                   const SizedBox(width: 10),
                   Text('已退出无痕模式', style: theme.textTheme.titleMedium),
                 ],

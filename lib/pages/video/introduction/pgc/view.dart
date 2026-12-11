@@ -195,7 +195,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
               final isFav = introController.isFav.value;
               return iconButton(
                 size: 28,
-                iconSize: 26,
+                iconSize: 24,
                 tooltip: '${isFav ? '取消' : ''}收藏',
                 onPressed: () => introController.onFavPugv(isFav),
                 icon: isFav

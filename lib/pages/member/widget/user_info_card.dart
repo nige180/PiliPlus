@@ -288,12 +288,12 @@ class UserInfoCard extends StatelessWidget {
                       ? const Icon(
                           Icons.offline_bolt,
                           color: BiliColors.yellow,
-                          size: 18,
+                          size: 24,
                         )
                       : const Icon(
                           Icons.offline_bolt,
                           color: Colors.lightBlueAccent,
-                          size: 18,
+                          size: 24,
                         ),
                 ),
               ),
@@ -414,7 +414,7 @@ class UserInfoCard extends StatelessWidget {
               alignment: .middle,
               child: Icon(
                 Icons.info,
-                size: 17,
+                size: 24,
                 color: isLight
                     ? colorScheme.onErrorContainer
                     : colorScheme.onError,
@@ -480,7 +480,7 @@ class UserInfoCard extends StatelessWidget {
                   );
                 }
               },
-              icon: const Icon(Icons.mail_outline, size: 21),
+              icon: const Icon(Icons.mail_outline, size: 24),
               style: ButtonStyle(
                 side: WidgetStatePropertyAll(
                   BorderSide(
@@ -515,7 +515,7 @@ class UserInfoCard extends StatelessWidget {
                         alignment: .middle,
                         child: Icon(
                           Icons.block,
-                          size: 16,
+                          size: 24,
                           color: colorScheme.outline,
                         ),
                       ),
@@ -525,7 +525,7 @@ class UserInfoCard extends StatelessWidget {
                         alignment: .middle,
                         child: Icon(
                           Icons.sort,
-                          size: 16,
+                          size: 24,
                           color: colorScheme.outline,
                         ),
                       ),
@@ -901,7 +901,7 @@ class UserInfoCard extends StatelessWidget {
           ),
           Icon(
             Icons.keyboard_arrow_right,
-            size: 20,
+            size: 24,
             color: colorScheme.outline,
           ),
         ],
@@ -988,7 +988,7 @@ class UserInfoCard extends StatelessWidget {
           ),
           Icon(
             Icons.keyboard_arrow_right,
-            size: 20,
+            size: 24,
             color: colorScheme.outline,
           ),
         ],

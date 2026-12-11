@@ -350,7 +350,7 @@ class WhisperSessionItem extends StatelessWidget {
           ),
           if (item.isMuted)
             Icon(
-              size: 16,
+              size: 24,
               Icons.notifications_off,
               color: theme.colorScheme.outline,
             )

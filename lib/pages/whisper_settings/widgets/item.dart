@@ -156,7 +156,7 @@ class ImSettingsItem extends StatelessWidget {
               },
               title: Text(e.text, style: titleStyle),
               trailing: e.selected
-                  ? Icon(size: 20, Icons.check, color: colorScheme.primary)
+                  ? Icon(size: 24, Icons.check, color: colorScheme.primary)
                   : null,
             );
           },

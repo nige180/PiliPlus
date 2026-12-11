@@ -122,7 +122,7 @@ class SearchArchiveGrpc extends StatelessWidget {
               icon: Icon(
                 Icons.more_vert_outlined,
                 color: Theme.of(context).colorScheme.outline,
-                size: 17,
+                size: 24,
               ),
               position: PopupMenuPosition.under,
               itemBuilder: (context) => [
@@ -132,7 +132,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                   child: Row(
                     spacing: 6,
                     children: [
-                      const Icon(CustomIcons.identifier_circle, size: 16),
+                      const Icon(CustomIcons.identifier_circle, size: 24),
                       Text(bvid, style: const TextStyle(fontSize: 13, height: 1.5)),
                     ],
                   ),
@@ -143,7 +143,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                   child: const Row(
                     spacing: 6,
                     children: [
-                      Icon(MdiIcons.clockTimeEightOutline, size: 16),
+                      Icon(MdiIcons.clockTimeEightOutline, size: 24),
                       Text('稍后再看', style: TextStyle(fontSize: 13, height: 1.5)),
                     ],
                   ),

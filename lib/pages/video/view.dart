@@ -657,7 +657,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       height: 34,
                       child: IconButton(
                         tooltip: '返回',
-                        icon: BiliIconWidget(BiliIcon.backArrow, size: 15,
+                        icon: BiliIconWidget(BiliIcon.backArrow, size: 24,
                           color: colorScheme.onSurface),
                         onPressed: Get.back,
                       ),
@@ -667,7 +667,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       height: 34,
                       child: IconButton(
                         tooltip: '返回主页',
-                        icon: BiliIconWidget(BiliIcon.home, size: 15,
+                        icon: BiliIconWidget(BiliIcon.home, size: 24,
                           color: colorScheme.onSurface),
                         onPressed:
                             videoDetailController.plPlayerController.onCloseAll,
@@ -695,7 +695,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                                   ?.showSettingSheet(),
                           icon: Icon(
                             Icons.more_vert_outlined,
-                            size: 19,
+                            size: 24,
                             color: colorScheme.onSurface,
                           ),
                         ),
@@ -1093,7 +1093,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     tooltip: '返回',
                     icon: const Icon(
                       FontAwesomeIcons.arrowLeft,
-                      size: 15,
+                      size: 24,
                       color: Colors.white,
                       shadows: [
                         Shadow(
@@ -1112,7 +1112,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     tooltip: '返回主页',
                     icon: const Icon(
                       FontAwesomeIcons.house,
-                      size: 15,
+                      size: 24,
                       color: Colors.white,
                       shadows: [
                         Shadow(
@@ -1151,7 +1151,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
   Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PopupMenuButton(
     icon: Icon(
-      size: 22,
+      size: 24,
       Icons.more_vert,
       color: color,
       shadows: shadows,
@@ -1425,7 +1425,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       }
                     },
                     icon: Icon(
-                      size: 22,
+                      size: 24,
                       enableShowDanmaku
                           ? CustomIcons.dm_on
                           : CustomIcons.dm_off,
@@ -1719,7 +1719,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                         ),
                       ),
                     ),
-                    const Icon(Icons.keyboard_arrow_up_rounded, size: 26),
+                    const Icon(Icons.keyboard_arrow_up_rounded, size: 24),
                   ],
                 ),
               ),

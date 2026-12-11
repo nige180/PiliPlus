@@ -245,7 +245,7 @@ class _InfoCard extends StatelessWidget {
         children: [
           Icon(
             Icons.info_outline,
-            size: 22,
+            size: 24,
             color: colorScheme.primary,
           ),
           const SizedBox(width: 8),
@@ -259,7 +259,7 @@ class _InfoCard extends StatelessWidget {
           ),
           iconButton(
             size: 34,
-            iconSize: 22,
+            iconSize: 24,
             tooltip: '复制',
             onPressed: () {
               final report = Report(
@@ -279,11 +279,11 @@ class _InfoCard extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.copy_outlined, size: 16),
+            icon: const Icon(Icons.copy_outlined, size: 24),
           ),
           iconButton(
             size: 34,
-            iconSize: 22,
+            iconSize: 24,
             tooltip: info.isExpanded ? '收起' : '展开',
             icon: Icon(
               info.isExpanded ? Icons.expand_less : Icons.expand_more,
@@ -345,7 +345,7 @@ class _ReportCard extends StatelessWidget {
           ),
           iconButton(
             size: 34,
-            iconSize: 22,
+            iconSize: 24,
             tooltip: '复制',
             onPressed: () {
               Utils.copyText('```\n$report```', needToast: false);
@@ -356,11 +356,11 @@ class _ReportCard extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.copy_outlined, size: 16),
+            icon: const Icon(Icons.copy_outlined, size: 24),
           ),
           iconButton(
             size: 34,
-            iconSize: 22,
+            iconSize: 24,
             tooltip: report.isExpanded ? '收起' : '展开',
             icon: Icon(
               report.isExpanded ? Icons.expand_less : Icons.expand_more,

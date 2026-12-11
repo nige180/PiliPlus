@@ -237,7 +237,7 @@ class _LaterPageState extends State<LaterPage>
                         WidgetSpan(
                           alignment: .middle,
                           child: Icon(
-                            size: 14,
+                            size: 24,
                             MdiIcons.unfoldMoreHorizontal,
                             color: color,
                           ),
@@ -278,7 +278,7 @@ class _LaterPageState extends State<LaterPage>
                     WidgetSpan(
                       alignment: .middle,
                       child: Icon(
-                        size: 14,
+                        size: 24,
                         MdiIcons.unfoldMoreHorizontal,
                         color: color,
                       ),

@@ -144,7 +144,7 @@ TextSpan? richNode(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     Icons.link,
-                    size: 20,
+                    size: 24,
                     color: theme.colorScheme.primary,
                   ),
                 ),
@@ -167,7 +167,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    size: 20,
+                    size: 24,
                     Icons.bar_chart_rounded,
                     color: theme.colorScheme.primary,
                   ),
@@ -194,7 +194,7 @@ TextSpan? richNode(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     Icons.redeem_rounded,
-                    size: 16,
+                    size: 24,
                     color: theme.colorScheme.primary,
                   ),
                 ),
@@ -221,7 +221,7 @@ TextSpan? richNode(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     Icons.shopping_bag_outlined,
-                    size: 16,
+                    size: 24,
                     color: theme.colorScheme.primary,
                   ),
                 ),
@@ -245,7 +245,7 @@ TextSpan? richNode(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     Icons.play_circle_outline_outlined,
-                    size: 16,
+                    size: 24,
                     color: theme.colorScheme.primary,
                   ),
                 ),
@@ -346,7 +346,7 @@ TextSpan? richNode(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     Icons.play_circle_outline_outlined,
-                    size: 16,
+                    size: 24,
                     color: theme.colorScheme.primary,
                   ),
                 ),

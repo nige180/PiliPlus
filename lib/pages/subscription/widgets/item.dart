@@ -122,7 +122,7 @@ class SubItem extends StatelessWidget {
                 foregroundColor: theme.colorScheme.outline,
                 padding: EdgeInsets.zero,
               ),
-              icon: const Icon(Icons.delete_outline, size: 18),
+              icon: const Icon(Icons.delete_outline, size: 24),
             ),
           ),
         ],

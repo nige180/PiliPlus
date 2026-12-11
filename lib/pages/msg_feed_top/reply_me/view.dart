@@ -43,7 +43,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
               ),
             ),
             icon: Icon(
-              size: 20,
+              size: 24,
               Icons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),

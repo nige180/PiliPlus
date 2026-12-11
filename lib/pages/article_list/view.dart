@@ -215,7 +215,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
           onPressed: () => PageUtils.inAppWebview(
             '${HttpString.baseUrl}/read/mobile-readlist/rl${_controller.id}',
           ),
-          icon: const Icon(Icons.open_in_browser_outlined, size: 19),
+          icon: const Icon(Icons.open_in_browser_outlined, size: 24),
         ),
         const SizedBox(width: 10),
       ],

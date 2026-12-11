@@ -52,7 +52,7 @@ class ActionPanel extends StatelessWidget {
                     mentionItem: item.modules.moduleAuthor?.mentionItem,
                   ),
                 ),
-                icon: BiliIconWidget(BiliIcon.share, size: 16,
+                icon: BiliIconWidget(BiliIcon.share, size: 24,
                   color: outline),
                 style: btnStyle,
                 label: Text(
@@ -71,7 +71,7 @@ class ActionPanel extends StatelessWidget {
               isPush: true,
               viewComment: true,
             ),
-            icon: BiliIconWidget(BiliIcon.comment, size: 16,
+            icon: BiliIconWidget(BiliIcon.comment, size: 24,
               color: outline),
             style: btnStyle,
             label: Text(
@@ -96,7 +96,7 @@ class ActionPanel extends StatelessWidget {
               }
               final likeIcon = Icon(
                 icon,
-                size: 16,
+                size: 24,
                 color: color,
                 semanticLabel: label,
               );

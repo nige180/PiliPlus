@@ -106,7 +106,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
       icon: Icon(
         Icons.more_vert_outlined,
         color: colorScheme.outline,
-        size: 18,
+        size: 24,
       ),
       itemBuilder: (_) => [
         PopupMenuItem(

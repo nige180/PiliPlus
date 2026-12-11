@@ -219,7 +219,7 @@ class _VotePanelState extends State<VotePanel> {
                       users: list.take(3),
                     ),
                     Icon(
-                      size: 18,
+                      size: 24,
                       color: theme.colorScheme.outline.withValues(alpha: .7),
                       Icons.keyboard_arrow_right,
                     ),
@@ -367,7 +367,7 @@ class _VotePanelState extends State<VotePanel> {
                           ),
                           child: selected
                               ? Icon(
-                                  size: 15,
+                                  size: 24,
                                   Icons.check_rounded,
                                   color: colorScheme.onPrimaryContainer,
                                 )
@@ -512,7 +512,7 @@ class PercentageChip extends StatelessWidget {
                       if (selected)
                         Icon(
                           Icons.check_circle,
-                          size: 12,
+                          size: 24,
                           color: colorScheme.onPrimaryContainer,
                         ),
                     ],

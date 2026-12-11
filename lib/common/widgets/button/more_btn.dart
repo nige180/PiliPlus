@@ -15,7 +15,7 @@ Widget moreTextButton({
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
           child: Icon(
-            size: 22,
+            size: 24,
             color: color,
             Icons.keyboard_arrow_right,
           ),

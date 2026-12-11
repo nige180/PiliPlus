@@ -516,7 +516,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
         count = text;
       }
       final color = status ? primary : outline;
-      final child = Icon(status ? activatedIcon : icon, size: 16, color: color);
+      final child = Icon(status ? activatedIcon : icon, size: 24, color: color);
       return TextButton.icon(
         icon: child,
         style: btnStyle,
@@ -649,7 +649,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
               TextButton.icon(
                 style: Style.buttonStyle,
                 onPressed: controller.queryBySort,
-                icon: Icon(Icons.sort, size: 16, color: secondary),
+                icon: Icon(Icons.sort, size: 24, color: secondary),
                 label: Text(
                   sortType.descShort,
                   style: TextStyle(fontSize: 13, height: 1.5, color: secondary),

@@ -200,7 +200,7 @@ class _FavDetailPageState extends State<FavDetailPage>
         return attr == -1 || !BiliUtils.isPublicFav(attr)
             ? const SizedBox.shrink()
             : IconButton(
-                iconSize: 22,
+                iconSize: 24,
                 tooltip: '分享',
                 onPressed: () => ShareUtils.shareText(
                   'https://www.bilibili.com/medialist/detail/ml${controller.mediaId}',
@@ -399,7 +399,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                           bool isFav = folderInfo.favState == 1;
                           return iconButton(
                             size: 28,
-                            iconSize: 18,
+                            iconSize: 24,
                             tooltip: '${isFav ? '取消' : ''}收藏',
                             onPressed: () => controller.onFav(isFav),
                             icon: isFav

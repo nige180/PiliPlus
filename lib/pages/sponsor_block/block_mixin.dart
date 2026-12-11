@@ -418,7 +418,7 @@ mixin BlockMixin on GetxController {
                             item.skipType == SkipType.showOnly
                                 ? Icons.my_location
                                 : MdiIcons.debugStepOver,
-                            size: 18,
+                            size: 24,
                             color: ColorScheme.of(
                               context,
                             ).onSurface.withValues(alpha: 0.7),

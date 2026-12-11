@@ -367,12 +367,12 @@ abstract final class RequestUtils {
                         alignment: .middle,
                         child: isSuccess
                             ? Icon(
-                                size: 22,
+                                size: 24,
                                 color: color,
                                 Icons.check_circle_outline_rounded,
                               )
                             : Icon(
-                                size: 22,
+                                size: 24,
                                 color: color,
                                 Icons.highlight_off_outlined,
                               ),

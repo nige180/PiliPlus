@@ -106,7 +106,7 @@ class HistoryItem extends StatelessWidget {
                 icon: Icon(
                   Icons.more_vert_outlined,
                   color: theme.colorScheme.outline,
-                  size: 18,
+                  size: 24,
                 ),
                 position: PopupMenuPosition.under,
                 itemBuilder: (_) => [
@@ -119,7 +119,7 @@ class HistoryItem extends StatelessWidget {
                         children: [
                           const Icon(
                             MdiIcons.accountCircleOutline,
-                            size: 16,
+                            size: 24,
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -140,7 +140,7 @@ class HistoryItem extends StatelessWidget {
                       height: 38,
                       child: const Row(
                         children: [
-                          Icon(Icons.watch_later_outlined, size: 16),
+                          Icon(Icons.watch_later_outlined, size: 24),
                           SizedBox(width: 6),
                           Text('稍后再看', style: TextStyle(fontSize: 13, height: 1.5)),
                         ],
@@ -151,7 +151,7 @@ class HistoryItem extends StatelessWidget {
                     height: 38,
                     child: const Row(
                       children: [
-                        Icon(Icons.close_outlined, size: 16),
+                        Icon(Icons.close_outlined, size: 24),
                         SizedBox(width: 6),
                         Text('删除记录', style: TextStyle(fontSize: 13, height: 1.5)),
                       ],

@@ -113,7 +113,7 @@ class _WhisperDetailPageState
               ),
             ),
             icon: Icon(
-              size: 22,
+              size: 24,
               Icons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),

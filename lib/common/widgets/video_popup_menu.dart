@@ -52,19 +52,19 @@ class VideoPopupMenu extends StatelessWidget {
                 if (videoItem.bvid?.isNotEmpty == true) ...[
                   _VideoCustomAction(
                     videoItem.bvid!,
-                    const Icon(CustomIcons.identifier_circle, size: 16),
+                    const Icon(CustomIcons.identifier_circle, size: 24),
                     () => Utils.copyText(videoItem.bvid!),
                   ),
                   if (Accounts.main.isLogin)
                     _VideoCustomAction(
                       '稍后再看',
-                      const Icon(MdiIcons.clockTimeEightOutline, size: 16),
+                      const Icon(MdiIcons.clockTimeEightOutline, size: 24),
                       () => UserHttp.toViewLater(bvid: videoItem.bvid),
                     ),
                   if (videoItem.cid != null && Pref.enableAi)
                     _VideoCustomAction(
                       'AI总结',
-                      const Icon(CustomIcons.ai_circle, size: 16),
+                      const Icon(CustomIcons.ai_circle, size: 24),
                       () async {
                         final res = await UgcIntroController.getAiConclusion(
                           videoItem.bvid!,
@@ -93,12 +93,12 @@ class VideoPopupMenu extends StatelessWidget {
                 if (videoItem is! SpaceArchiveItem) ...[
                   _VideoCustomAction(
                     '访问：${videoItem.owner.name}',
-                    const Icon(MdiIcons.accountCircleOutline, size: 16),
+                    const Icon(MdiIcons.accountCircleOutline, size: 24),
                     () => Get.toNamed('/member?mid=${videoItem.owner.mid}'),
                   ),
                   _VideoCustomAction(
                     '不感兴趣',
-                    const Icon(MdiIcons.thumbDownOutline, size: 16),
+                    const Icon(MdiIcons.thumbDownOutline, size: 24),
                     () {
                       final rcmd = Accounts.get(.recommend);
                       if (rcmd.accessKey == null || rcmd.accessKey == "") {
@@ -263,7 +263,7 @@ class VideoPopupMenu extends StatelessWidget {
                   ),
                   _VideoCustomAction(
                     '拉黑：${videoItem.owner.name}',
-                    const Icon(MdiIcons.cancel, size: 16),
+                    const Icon(MdiIcons.cancel, size: 24),
                     () => showDialog(
                       context: context,
                       builder: (context) {
@@ -316,8 +316,8 @@ class VideoPopupMenu extends StatelessWidget {
                 _VideoCustomAction(
                   "${MineController.anonymity.value ? '退出' : '进入'}无痕模式",
                   MineController.anonymity.value
-                      ? const Icon(MdiIcons.incognitoOff, size: 16)
-                      : const Icon(MdiIcons.incognito, size: 16),
+                      ? const Icon(MdiIcons.incognitoOff, size: 24)
+                      : const Icon(MdiIcons.incognito, size: 24),
                   MineController.onChangeAnonymity,
                 ),
               ]

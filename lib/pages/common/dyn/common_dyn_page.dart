@@ -165,7 +165,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: secondary),
+              icon: Icon(Icons.sort, size: 24, color: secondary),
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,
@@ -360,7 +360,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
         ),
       ),
     ),
-    icon: const Icon(CustomIcons.splitscreen_rotate_90, size: 19),
+    icon: const Icon(CustomIcons.splitscreen_rotate_90, size: 24),
   );
 
   FloatingActionButtonLocation get floatingActionButtonLocation =>
