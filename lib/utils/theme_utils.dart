@@ -80,13 +80,6 @@ abstract final class ThemeUtils {
       cardTheme: CardThemeData(
         elevation: 0,
         color: isDark ? null : Style.cardSurface,
-        shape: RoundedRectangleBorder(
-          borderRadius: Style.borderRadius6,
-          side: BorderSide(
-            width: 0.5,
-            color: isDark ? colorScheme.outlineVariant : Style.cardHairline,
-          ),
-        ),
         margin: EdgeInsets.zero,
         shadowColor: Colors.transparent,
         surfaceTintColor: isDark ? colorScheme.onSurfaceVariant : null,

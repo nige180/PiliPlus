@@ -13,8 +13,8 @@ abstract final class Style {
   /// 栅格竖向间距（官方列表两行卡片之间）
   static const gridGapY = 4.0;
 
-  /// 页面底色：比卡片白再深一档，卡片才浮得出来
-  static const pageBackground = Color(0xFFE7EBEF);
+  /// 页面底色：官方中性浅灰（不偏蓝），白卡压在上面靠明度分界
+  static const pageBackground = Color(0xFFF4F5F7);
 
   /// 列表 / 卡片底色（官方纯白）
   static const cardSurface = Color(0xFFFFFFFF);

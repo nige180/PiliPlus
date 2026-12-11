@@ -91,74 +91,57 @@ class VideoCardV extends StatelessWidget {
       cover: videoItem.cover,
       bvid: videoItem.bvid,
     );
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Card(
-          child: InkWell(
-            onTap: onPushDetail,
-            onLongPress: onLongPress,
-            onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-            borderRadius: const .all(.circular(6)),
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                AspectRatio(
-                  aspectRatio: Style.aspectRatio,
-                  child: LayoutBuilder(
-                    builder: (context, boxConstraints) {
-                      double maxWidth = boxConstraints.maxWidth;
-                      double maxHeight = boxConstraints.maxHeight;
-                      return Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          NetworkImgLayer(
-                            src: videoItem.cover,
-                            width: maxWidth,
-                            height: maxHeight,
-                            borderRadius: const .vertical(top: .circular(6)),
-                          ),
-                          // 与官方一致：播放量、弹幕数、时长都压在封面上，
-                          // 底部一层由透明到 35% 黑的渐变保证白字可读。
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            child: Container(
-                              padding: const .fromLTRB(6, 14, 6, 5),
-                              decoration: const BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: .topCenter,
-                                  end: .bottomCenter,
-                                  colors: [Color(0x00000000), Color(0x59000000)],
-                                ),
-                              ),
-                              child: _coverMeta(),
+    return Card(
+      child: InkWell(
+        onTap: onPushDetail,
+        onLongPress: onLongPress,
+        onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
+        borderRadius: const .all(.circular(6)),
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            AspectRatio(
+              aspectRatio: Style.aspectRatio,
+              child: LayoutBuilder(
+                builder: (context, boxConstraints) {
+                  double maxWidth = boxConstraints.maxWidth;
+                  double maxHeight = boxConstraints.maxHeight;
+                  return Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      NetworkImgLayer(
+                        src: videoItem.cover,
+                        width: maxWidth,
+                        height: maxHeight,
+                        borderRadius: const .vertical(top: .circular(6)),
+                      ),
+                      // 与官方一致：播放量、弹幕数、时长都压在封面上，
+                      // 底部一层由透明到 35% 黑的渐变保证白字可读。
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: Container(
+                          padding: const .fromLTRB(6, 14, 6, 5),
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: .topCenter,
+                              end: .bottomCenter,
+                              colors: [Color(0x00000000), Color(0x59000000)],
                             ),
                           ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-                content(context),
-              ],
+                          child: _coverMeta(),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ),
-          ),
+            content(context),
+          ],
         ),
-        if (videoItem.goto == 'av')
-          Positioned(
-            right: -5,
-            bottom: -2,
-            width: 29,
-            height: 29,
-            child: VideoPopupMenu(
-              iconSize: 17,
-              videoItem: videoItem,
-              onRemove: onRemove,
-            ),
-          ),
-      ],
+      ),
     );
   }
 
@@ -176,9 +159,7 @@ class VideoCardV extends StatelessWidget {
                 maxLines: 2,
                 overflow: .ellipsis,
                 style:
-                    (compact
-                            ? AppTypography.titleCompact
-                            : AppTypography.title)
+                    (compact ? AppTypography.titleCompact : AppTypography.title)
                         .copyWith(color: theme.colorScheme.onSurface),
               ),
             ),
@@ -226,10 +207,23 @@ class VideoCardV extends StatelessWidget {
                         (compact
                                 ? AppTypography.metaCompact
                                 : AppTypography.caption)
-                            .copyWith(color: theme.colorScheme.onSurfaceVariant),
+                            .copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                   ),
                 ),
-                if (videoItem.goto == 'av') const SizedBox(width: 10),
+                if (videoItem.goto == 'av') ...[
+                  const SizedBox(width: 2),
+                  SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: VideoPopupMenu(
+                      iconSize: 16,
+                      videoItem: videoItem,
+                      onRemove: onRemove,
+                    ),
+                  ),
+                ],
               ],
             ),
           ],

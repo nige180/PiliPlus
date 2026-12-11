@@ -1,6 +1,8 @@
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/typography.dart';
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -109,70 +111,115 @@ class _RcmdPageState extends State<RcmdPage>
       Loading() => _buildSkeleton,
       Success(:final response) =>
         response != null && response.isNotEmpty
-            ? SliverGrid.builder(
-                gridDelegate: gridDelegate,
-                itemBuilder: (context, index) {
-                  if (index == response.length - 1) {
-                    controller.onLoadMore();
-                  }
-                  if (controller.lastRefreshAt != null) {
-                    if (controller.lastRefreshAt == index) {
-                      return GestureDetector(
-                        onTap: () => controller
-                          ..animateToTop()
-                          ..onRefresh(),
-                        child: Card(
-                          child: Container(
-                            alignment: Alignment.center,
-                            padding: const .symmetric(horizontal: 10),
-                            child: Text(
-                              '上次看到这里\n点击刷新',
-                              textAlign: .center,
-                              style: TextStyle(
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }
-                    final actualIndex = index > controller.lastRefreshAt!
-                        ? index - 1
-                        : index;
-                    return VideoCardV(
-                      videoItem: response[actualIndex],
-                      compact: compact,
-                      onRemove: () {
-                        if (controller.lastRefreshAt != null &&
-                            actualIndex < controller.lastRefreshAt!) {
-                          controller.lastRefreshAt =
-                              controller.lastRefreshAt! - 1;
-                        }
-                        controller.loadingState
-                          ..value.data!.removeAt(actualIndex)
-                          ..refresh();
-                      },
-                    );
-                  } else {
-                    return VideoCardV(
-                      videoItem: response[index],
-                      compact: compact,
-                      onRemove: () => controller.loadingState
-                        ..value.data!.removeAt(index)
-                        ..refresh(),
-                    );
-                  }
-                },
-                itemCount: controller.lastRefreshAt != null
-                    ? response.length + 1
-                    : response.length,
-              )
+            ? _buildGrid(context, response, compact)
             : HttpError(onReload: controller.onReload),
       Error(:final errMsg) => HttpError(
         errMsg: errMsg,
         onReload: controller.onReload,
       ),
     };
+  }
+
+  /// 官方做法：上次看到的位置是一条通栏提示，横跨两列，而不是占一个格子
+  Widget _buildGrid(
+    BuildContext context,
+    List<dynamic> response,
+    bool compact,
+  ) {
+    Widget card(int realIndex) => VideoCardV(
+      videoItem: response[realIndex],
+      compact: compact,
+      onRemove: () {
+        if (controller.lastRefreshAt != null &&
+            realIndex < controller.lastRefreshAt!) {
+          controller.lastRefreshAt = controller.lastRefreshAt! - 1;
+        }
+        controller.loadingState
+          ..value.data!.removeAt(realIndex)
+          ..refresh();
+      },
+    );
+
+    final tipIndex = controller.lastRefreshAt;
+    if (tipIndex == null || tipIndex <= 0 || tipIndex > response.length) {
+      return SliverGrid.builder(
+        gridDelegate: gridDelegate,
+        itemBuilder: (context, index) {
+          if (index == response.length - 1) {
+            controller.onLoadMore();
+          }
+          return card(index);
+        },
+        itemCount: response.length,
+      );
+    }
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverGrid.builder(
+          gridDelegate: gridDelegate,
+          itemBuilder: (context, index) => card(index),
+          itemCount: tipIndex,
+        ),
+        SliverToBoxAdapter(child: _refreshTip(context)),
+        SliverGrid.builder(
+          gridDelegate: gridDelegate,
+          itemBuilder: (context, index) {
+            final realIndex = tipIndex + index;
+            if (realIndex == response.length - 1) {
+              controller.onLoadMore();
+            }
+            return card(realIndex);
+          },
+          itemCount: response.length - tipIndex,
+        ),
+      ],
+    );
+  }
+
+  /// 通栏「上次看到这里 · 点击刷新」：图标 + 灰字 + 主色动作，上下留白与卡片行间距一致
+  Widget _refreshTip(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return InkWell(
+      onTap: () => controller
+        ..animateToTop()
+        ..onRefresh(),
+      child: Container(
+        height: 36,
+        margin: const EdgeInsets.symmetric(vertical: 10),
+        alignment: Alignment.center,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BiliIconWidget(
+              BiliIcon.replay,
+              size: 14,
+              color: colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              '上次看到这里',
+              style: AppTypography.caption.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              '点击刷新',
+              style: AppTypography.caption.copyWith(
+                color: colorScheme.primary,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            const SizedBox(width: 1),
+            Icon(
+              Icons.arrow_upward_rounded,
+              size: 14,
+              color: colorScheme.primary,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget get _buildSkeleton => SliverGrid(
