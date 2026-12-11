@@ -417,14 +417,22 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
       if (isSelectable) {
         return SelectionText.rich(
           textSpan,
-          style: const TextStyle(fontSize: 17),
+          style: const TextStyle(
+            fontSize: 19,
+            height: 1.4,
+            fontWeight: FontWeight.w600,
+          ),
         );
       }
       return Text.rich(
         textSpan,
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,
-        style: const TextStyle(fontSize: 17),
+        style: const TextStyle(
+          fontSize: 19,
+          height: 1.4,
+          fontWeight: FontWeight.w600,
+        ),
       );
     }
 
@@ -442,13 +450,17 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           onPressed: () => introController.actionRelationMod(context),
           style: TextButton.styleFrom(
             tapTargetSize: .shrinkWrap,
-            visualDensity: const VisualDensity(vertical: -2.8),
+            fixedSize: const Size.fromHeight(34),
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(17),
+            ),
             foregroundColor: attr != 0
                 ? colorScheme.outline
-                : colorScheme.onSecondaryContainer,
+                : Colors.white,
             backgroundColor: attr != 0
                 ? colorScheme.onInverseSurface
-                : colorScheme.secondaryContainer,
+                : colorScheme.primary,
           ),
           child: Text(
             switch (attr) {
@@ -457,9 +469,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               4 || 6 => '已互关',
               128 => '已拉黑',
               -10 => '特别关注',
-              _ => ' 关注 ',
+              _ => '关注',
             },
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         );
       },

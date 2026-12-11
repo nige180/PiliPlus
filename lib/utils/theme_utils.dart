@@ -189,12 +189,6 @@ abstract final class ThemeUtils {
       iconTheme: const WidgetStatePropertyAll(
         IconThemeData(size: 22),
       ),
-      selectedIconTheme: WidgetStatePropertyAll(
-        IconThemeData(size: 22, color: designScheme.primary),
-      ),
-      unselectedIconTheme: WidgetStatePropertyAll(
-        IconThemeData(size: 22, color: designScheme.outline),
-      ),
       labelTextStyle: const WidgetStatePropertyAll(
         TextStyle(fontSize: 10, height: 1.3),
       ),
