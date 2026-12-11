@@ -122,26 +122,46 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                   ],
                 ),
               ),
-              // 官方评论区样式：底部常驻输入条，取代悬浮按钮
-              Obx(() {
-                final (inputDisable, hint) = controller.replyHint;
-                return ReplyInputBar(
-                  enabled: !inputDisable,
-                  hint: hint ?? '发一条友善的评论',
-                  onTap: () {
-                    controller.onReply(
-                      null,
-                      oid: controller.videoCtr.aid,
-                      replyType: controller.replyType,
-                      mentionItem: controller.mentionItem,
-                    );
-                  },
-                );
-              }),
+              // 官方评论区样式：底部常驻输入条，取代悬浮按钮。
+              // 注意：replyHint 内部会在 inputDisable 时调用 showToast，
+              // 不能放进 Obx 的 build 阶段，否则触发副作用导致整块渲染失败。
+              // subjectControl 也不是 Rx，无需响应式包裹。
+              _buildInputBar(),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildInputBar() {
+    // 只读 subjectControl，不调用 replyHint——
+    // replyHint 在 inputDisable 时会执行 showToast，放在 build 里会引发副作用。
+    bool inputDisable = false;
+    String? hint;
+    try {
+      final subjectControl = controller.subjectControl;
+      if (subjectControl != null) {
+        inputDisable = subjectControl.inputDisable;
+        if (subjectControl.hasRootText()) {
+          final rootText = subjectControl.rootText;
+          if (rootText.contains('可发') || rootText.contains('可见')) {
+            hint = rootText;
+          }
+        }
+      }
+    } catch (_) {}
+    return ReplyInputBar(
+      enabled: !inputDisable,
+      hint: hint ?? '发一条友善的评论',
+      onTap: () {
+        controller.onReply(
+          null,
+          oid: controller.videoCtr.aid,
+          replyType: controller.replyType,
+          mentionItem: controller.mentionItem,
+        );
+      },
     );
   }
 

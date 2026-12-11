@@ -711,9 +711,11 @@ abstract final class Pref {
     defaultValue: PlatformUtils.isMobile,
   );
 
+  /// 底部导航栏常驻：官方 App 的底部导航不随滚动隐藏，
+  /// 因此默认改为 false（原值为 PlatformUtils.isMobile）。
   static bool get hideBottomBar => _setting.get(
     SettingBoxKey.hideBottomBar,
-    defaultValue: PlatformUtils.isMobile,
+    defaultValue: false,
   );
 
   static BarHideType get barHideType =>

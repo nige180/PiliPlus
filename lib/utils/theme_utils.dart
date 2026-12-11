@@ -160,12 +160,21 @@ abstract final class ThemeUtils {
         },
       ),
     );
-    // ===== 官方对齐配色：取自 bilibili 9.23.0 安装包 resources.arsc =====
-    // Brand_pink  = #FFFF6699 (light) / #FFD44E7D (night)
-    // 中性灰阶：ink #17181A / sub #61666D / meta #9499A0 / line #E3E5E7 / page #F6F7F8
+    // ===== 官方中性灰阶（取自 bilibili 9.23.0 resources.arsc 的 Ga* 令牌）=====
+    // Ga0  #F6F7F8 页面底   / night #101011
+    // Ga1  #F1F2F3 卡片浮层 / night #0A0B0C
+    // Ga2  #E3E5E7 分割线   / night #2F3134
+    // Ga4  #AEB3B9 禁用文字 / night #5E6267
+    // Ga5  #9499A0 三级文字 / night #757A81
+    // Ga6  #797F87 次级文字 / night #8B9097
+    // Ga7  #61666D 二级文字 / night #A2A7AE
+    // Ga9  #2F3238 主文字   / night #D0D3D7
+    // Ga10 #18191C 标题     / night #E7E9EB
     final brandPink = isDark
         ? const Color(0xFFD44E7D)
         : const Color(0xFFFF6699);
+    final pageBg = isDark ? const Color(0xFF101011) : const Color(0xFFF6F7F8);
+    final cardBg = isDark ? const Color(0xFF1E2022) : const Color(0xFFFFFFFF);
     final designScheme = colorScheme.copyWith(
       primary: brandPink,
       onPrimary: Colors.white,
@@ -177,27 +186,33 @@ abstract final class ThemeUtils {
           : const Color(0xFFD4467A),
       secondary: brandPink,
       onSecondary: Colors.white,
-      // outline：官方次级文字色，未选中图标 / 标签使用
-      outline: isDark ? const Color(0xFF9CA3AD) : const Color(0xFF61666D),
+      // 二级文字（官方 Ga7）
+      outline: isDark ? const Color(0xFFA2A7AE) : const Color(0xFF61666D),
+      // 三级文字（官方 Ga5）
       onSurfaceVariant: isDark
-          ? const Color(0xFF9CA3AD)
+          ? const Color(0xFF757A81)
           : const Color(0xFF9499A0),
+      // 分割线（官方 Ga2）
       outlineVariant: isDark
-          ? const Color(0xFF26292E)
+          ? const Color(0xFF2F3134)
           : const Color(0xFFE3E5E7),
-      onSurface: isDark ? const Color(0xFFE9EBEE) : const Color(0xFF17181A),
-      surface: isDark ? const Color(0xFF17181A) : const Color(0xFFFFFFFF),
-      surfaceContainerLowest: isDark
-          ? const Color(0xFF121316)
-          : const Color(0xFFFFFFFF),
+      // 主文字（官方 Ga10 / Ga9）
+      onSurface: isDark ? const Color(0xFFE7E9EB) : const Color(0xFF18191C),
+      // 页面底色：官方首页是 #F6F7F8，不是纯白
+      surface: pageBg,
+      surfaceContainerLowest: cardBg,
+      // 卡片浮层（官方 Ga1 / night #1E2022）
       surfaceContainerHighest: isDark
-          ? const Color(0xFF1F2226)
-          : const Color(0xFFF6F7F8),
+          ? const Color(0xFF1E2022)
+          : const Color(0xFFF1F2F3),
+      // 卡片本身用白底，与灰色页面形成层次
+      surfaceContainer: cardBg,
+      surfaceContainerHigh: cardBg,
     );
 
     final navigationBarTheme = NavigationBarThemeData(
       height: 52,
-      backgroundColor: designScheme.surface,
+      backgroundColor: cardBg,
       indicatorColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
@@ -221,7 +236,7 @@ abstract final class ThemeUtils {
     );
 
     final bottomNavigationBarTheme = BottomNavigationBarThemeData(
-      backgroundColor: designScheme.surface,
+      backgroundColor: cardBg,
       elevation: 0,
       selectedItemColor: designScheme.primary,
       unselectedItemColor: designScheme.outline,
@@ -242,7 +257,7 @@ abstract final class ThemeUtils {
 
     final result = theme.copyWith(
       colorScheme: designScheme,
-      scaffoldBackgroundColor: designScheme.surface,
+      scaffoldBackgroundColor: pageBg,
       navigationBarTheme: navigationBarTheme,
       bottomNavigationBarTheme: bottomNavigationBarTheme,
     );

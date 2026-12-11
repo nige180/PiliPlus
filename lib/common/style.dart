@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart'
 
 abstract final class Style {
   static const cardSpace = 12.0;
+  /// 首页双列视频流间距（对齐官方：上下左右 4px）
+  static const homeGridSpace = 4.0;
   static const safeSpace = 12.0;
   static const mdRadius = BorderRadius.all(imgRadius);
   static const imgRadius = Radius.circular(10);

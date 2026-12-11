@@ -3,6 +3,7 @@ import 'dart:convert' show utf8;
 import 'dart:io' show Platform;
 import 'dart:typed_data' show Uint8List;
 
+import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
@@ -1938,6 +1939,7 @@ class HeaderControlState extends State<HeaderControl>
                         color: Colors.white,
                       ),
                       selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+                      toolbarIcon: ToolbarIconType.like,
                       selectStatus: introController.hasLike.value,
                       semanticsLabel: '点赞',
                       animation: introController.tripleAnimation,
@@ -1962,10 +1964,11 @@ class HeaderControlState extends State<HeaderControl>
                       expand: false,
                       animation: introController.tripleAnimation,
                       icon: const Icon(
-                        FontAwesomeIcons.b,
+                        FontAwesomeIcons.coins,
                         color: Colors.white,
                       ),
-                      selectIcon: const Icon(FontAwesomeIcons.b),
+                      selectIcon: const Icon(FontAwesomeIcons.coins),
+                      toolbarIcon: ToolbarIconType.coin,
                       onTap: introController.actionCoinVideo,
                       selectStatus: introController.hasCoin,
                       semanticsLabel: '投币',
@@ -1984,6 +1987,7 @@ class HeaderControlState extends State<HeaderControl>
                         color: Colors.white,
                       ),
                       selectIcon: const Icon(FontAwesomeIcons.solidStar),
+                      toolbarIcon: ToolbarIconType.fav,
                       onTap: () => introController.showFavBottomSheet(context),
                       onLongPress: () => introController.showFavBottomSheet(
                         context,
@@ -2014,6 +2018,7 @@ class HeaderControlState extends State<HeaderControl>
                       FontAwesomeIcons.shareFromSquare,
                       color: Colors.white,
                     ),
+                    toolbarIcon: ToolbarIconType.share,
                     onTap: () => introController.actionShareVideo(context),
                     semanticsLabel: '分享',
                   ),

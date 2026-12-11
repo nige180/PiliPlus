@@ -45,7 +45,8 @@ class ActionItem extends StatelessWidget {
     late final primary = !expand && colorScheme.isLight
         ? colorScheme.inversePrimary
         : colorScheme.primary;
-    // 图标恒定 20：三连行属于"计数级"操作，视觉尺寸不得盖过标题
+    // 详情页三连行 20px（计数级）；全屏播放控件更醒目，用 24px
+    final iconSize = expand ? 20.0 : 24.0;
     final iconColor = selectStatus
         ? primary
         : icon.color ?? colorScheme.outline.withValues(alpha: 0.72);
@@ -54,13 +55,13 @@ class ActionItem extends StatelessWidget {
     Widget child = toolbarIcon != null
         ? ToolbarIcon(
             toolbarIcon!,
-            size: 20,
+            size: iconSize,
             color: iconColor,
             semanticLabel: semanticsLabel,
           )
         : Icon(
             selectStatus ? selectIcon!.icon! : icon.icon,
-            size: 20,
+            size: iconSize,
             color: iconColor,
             semanticLabel: semanticsLabel,
           );
@@ -79,7 +80,7 @@ class ActionItem extends StatelessWidget {
         ],
       );
     } else {
-      child = SizedBox.square(dimension: 24, child: child);
+      child = SizedBox.square(dimension: expand ? 24 : 30, child: child);
     }
 
     child = Material(
