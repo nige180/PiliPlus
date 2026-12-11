@@ -49,6 +49,8 @@ abstract final class ThemeUtils {
       scaffoldBackgroundColor: isDark
           ? colorScheme.surface
           : Style.pageBackground,
+      // 裸 Material / 路由底层都吃这一项，不设就是白
+      canvasColor: isDark ? colorScheme.surface : Style.pageBackground,
       fontFamily: fontFamily,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
@@ -58,7 +60,8 @@ abstract final class ThemeUtils {
         scrolledUnderElevation: 0,
         backgroundColor: colorScheme.surface,
         titleTextStyle: TextStyle(
-          fontSize: 16, height: 1.4,
+          fontSize: 16,
+          height: 1.4,
           fontWeight: fontWeight,
           fontFamily: fontFamily,
           color: colorScheme.onSurface,
@@ -98,7 +101,8 @@ abstract final class ThemeUtils {
           : const ProgressIndicatorThemeData(year2023: false),
       dialogTheme: DialogThemeData(
         titleTextStyle: TextStyle(
-          fontSize: 16, height: 1.4,
+          fontSize: 16,
+          height: 1.4,
           fontWeight: fontWeight,
           fontFamily: fontFamily,
           color: colorScheme.onSurface,
@@ -116,7 +120,8 @@ abstract final class ThemeUtils {
       sliderTheme: const SliderThemeData(year2023: false),
       tooltipTheme: TooltipThemeData(
         textStyle: TextStyle(
-          fontSize: 14, height: 1.5,
+          fontSize: 14,
+          height: 1.5,
           color: Colors.white,
           fontFamily: fontFamily,
           fontWeight: fontWeight,

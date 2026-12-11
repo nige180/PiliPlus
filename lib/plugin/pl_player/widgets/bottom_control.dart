@@ -151,15 +151,16 @@ class BottomControl extends StatelessWidget {
           // 官方：全屏时底部居中的「发个友善的弹幕见证当下」输入条
           Obx(
             () => Offstage(
-              offstage: !(controller.isFullScreen.value &&
-                  controller.showControls.value),
+              offstage:
+                  !(controller.isFullScreen.value &&
+                      controller.showControls.value),
               child: Padding(
-                padding: const .only(top: 6, bottom: 2),
+                padding: const .fromLTRB(16, 6, 16, 2),
                 child: GestureDetector(
                   onTap: videoDetailController.showShootDanmakuSheet,
                   child: Container(
                     height: 30,
-                    constraints: const BoxConstraints(maxWidth: 420),
+                    width: double.infinity,
                     padding: const .symmetric(horizontal: 16),
                     alignment: Alignment.center,
                     decoration: const BoxDecoration(

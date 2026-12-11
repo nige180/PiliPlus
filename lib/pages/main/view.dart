@@ -294,7 +294,10 @@ class _MainAppState extends PopScopeState<MainApp>
       padding = .only(top: _padding.top, right: _padding.right);
     }
 
+    // 页面底色：Material 不显式给色时会吃 canvasColor（默认白），
+    // 主题里的 scaffoldBackgroundColor 就永远不生效
     child = Material(
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: MainLayout(
         sideBar: sideBar,
         bottomNav: bottomNav,
