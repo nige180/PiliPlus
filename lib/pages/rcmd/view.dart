@@ -33,9 +33,8 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
-    final child = Container(
-      clipBehavior: .hardEdge,
-      child: refreshIndicator(
+    final child = Builder(
+      builder: (_) => refreshIndicator(
         key: controller.refreshKey,
         onRefresh: controller.onRefresh,
         child: CustomScrollView(

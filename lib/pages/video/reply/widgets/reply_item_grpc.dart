@@ -154,7 +154,7 @@ Widget _replyContentLayout({
 }) {
   final EdgeInsets padding = noPad
       ? const .symmetric(horizontal: 6)
-      : const .only(left: 45, right: 6);
+      : const .only(left: 46, right: 6);
 
   return Column(
     mainAxisSize: MainAxisSize.min,
@@ -321,7 +321,7 @@ Widget _replyActionBarLayout({
   return Row(
     spacing: 2,
     children: [
-      if (!noPad) const SizedBox(width: 36),
+      if (!noPad) const SizedBox(width: 46),
       ...leftButtons,
       if (rightButton != null) ...[
         const Spacer(),
@@ -552,7 +552,8 @@ class ReplyItemGrpc extends StatelessWidget {
             },
       avatar: PendantAvatar(
         member.face,
-        size: 46,
+        // 40 + 间距 6 = 内容起点 46，加页面 12 的内边距正好落在官方导轨 58 上
+        size: 40,
         badgeSize: 14,
         vipStatus: member.vipStatus.toInt(),
         officialType: member.hasOfficialVerifyType()

@@ -1607,8 +1607,9 @@ class HeaderControlState extends State<HeaderControl>
 
   late final isFileSource = videoDetailCtr.isFileSource;
 
-  static const btnWidth = 42.0;
-  static const btnHeight = 34.0;
+  // 官方全屏右上操作：按钮 46×36，图标 24，相邻间隔均匀
+  static const btnWidth = 46.0;
+  static const btnHeight = 36.0;
   static const btnStyle = ButtonStyle(padding: WidgetStatePropertyAll(.zero));
 
   @override
@@ -1906,7 +1907,7 @@ class HeaderControlState extends State<HeaderControl>
                     onPressed: showSettingSheet,
                     icon: const Icon(
                       Icons.more_vert_outlined,
-                      size: 19,
+                      size: 22,
                       color: Colors.white,
                     ),
                   ),
@@ -1983,7 +1984,11 @@ class HeaderControlState extends State<HeaderControl>
                   height: btnHeight,
                   child: ActionItem(
                     expand: false,
-                    icon: const Icon(CustomIcons.download, color: Colors.white),
+                    icon: const Icon(
+                      CustomIcons.download,
+                      size: 24,
+                      color: Colors.white,
+                    ),
                     onTap: () => videoDetailCtr.onDownload(context),
                     text: '缓存',
                     semanticsLabel: '缓存',

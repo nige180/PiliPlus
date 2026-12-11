@@ -42,7 +42,8 @@ class ActionItem extends StatelessWidget {
         : colorScheme.primary;
     Widget child = IconTheme(
       data: IconThemeData(
-        size: 18,
+        // 官方详情页/全屏操作图标统一 24
+        size: 24,
         color: selectStatus ? primary : colorScheme.outline,
       ),
       child: MediaQuery.withClampedTextScaling(
@@ -59,13 +60,13 @@ class ActionItem extends StatelessWidget {
           AnimatedBuilder(
             animation: animation!,
             builder: (context, child) =>
-                Arc(size: 28, color: primary, progress: -animation!.value),
+                Arc(size: 32, color: primary, progress: -animation!.value),
           ),
           child,
         ],
       );
     } else {
-      child = SizedBox.square(dimension: 28, child: child);
+      child = SizedBox.square(dimension: 32, child: child);
     }
 
     child = Material(
