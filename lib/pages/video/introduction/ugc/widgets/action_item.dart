@@ -20,8 +20,8 @@ class ActionItem extends StatelessWidget {
   }) : assert(!selectStatus || selectIcon != null),
        _isThumbsUp = onStartTriple != null;
 
-  final Icon icon;
-  final Icon? selectIcon;
+  final Widget icon;
+  final Widget? selectIcon;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final String? text;
@@ -40,11 +40,15 @@ class ActionItem extends StatelessWidget {
     late final primary = !expand && colorScheme.isLight
         ? colorScheme.inversePrimary
         : colorScheme.primary;
-    Widget child = Icon(
-      selectStatus ? selectIcon!.icon! : icon.icon,
-      size: 18,
-      color: selectStatus ? primary : icon.color ?? colorScheme.outline,
-      semanticLabel: semanticsLabel,
+    Widget child = IconTheme(
+      data: IconThemeData(
+        size: 18,
+        color: selectStatus ? primary : colorScheme.outline,
+      ),
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1,
+        child: selectStatus ? selectIcon! : icon,
+      ),
     );
 
     if (animation != null) {
