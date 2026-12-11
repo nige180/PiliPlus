@@ -1,5 +1,6 @@
 import 'dart:math' show min;
 
+import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -685,8 +686,9 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.b),
-              selectIcon: const Icon(FontAwesomeIcons.b),
+              icon: const Icon(FontAwesomeIcons.coins),
+              selectIcon: const Icon(FontAwesomeIcons.coins),
+              toolbarIcon: ToolbarIconType.coin,
               onTap: _controller.actionCoinVideo,
               selectStatus: _controller.hasCoin,
               semanticsLabel: '投币',

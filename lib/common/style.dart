@@ -2,14 +2,16 @@ import 'package:material_ui/material_ui.dart'
     show BorderRadius, Radius, BoxConstraints, ButtonStyle, VisualDensity;
 
 abstract final class Style {
-  static const cardSpace = 12.0;
-  /// 首页双列视频流间距（对齐官方：上下左右 4px）
-  static const homeGridSpace = 4.0;
+  /// 列表卡片的通用间距，对齐官方首页双列：上下左右均 4px
+  static const cardSpace = 4.0;
+  /// 首页双列视频流间距（与 cardSpace 一致）
+  static const homeGridSpace = cardSpace;
   static const safeSpace = 12.0;
   static const mdRadius = BorderRadius.all(imgRadius);
   static const imgRadius = Radius.circular(10);
   static const borderRadius6 = BorderRadius.all(.circular(6));
-  static const aspectRatio = 16 / 10;
+  /// 首页双列封面比例。官方实测 559:420 ≈ 4:3（封面更高、信息区更矮）
+  static const aspectRatio = 4 / 3;
   static const aspectRatio16x9 = 16 / 9;
   static const aspectRatio3x4 = 3 / 4;
   static const imgMaxRatio = 2.6;

@@ -35,7 +35,10 @@ class _RcmdPageState extends State<RcmdPage>
       clipBehavior: .hardEdge,
       // 首页双列左右留白 4px，与网格间距一致
       margin: const .symmetric(horizontal: Style.homeGridSpace),
+      // 不设背景色，让页面底色（官方 #F6F7F8）透上来；
+      // 原来的圆角 rect 会形成一块白色底，与官方灰底不符。
       decoration: const BoxDecoration(borderRadius: Style.mdRadius),
+      color: Colors.transparent,
       child: refreshIndicator(
         key: controller.refreshKey,
         onRefresh: controller.onRefresh,
@@ -80,7 +83,8 @@ class _RcmdPageState extends State<RcmdPage>
     crossAxisSpacing: Style.homeGridSpace,
     maxCrossAxisExtent: Pref.recommendCardWidth,
     childAspectRatio: Style.aspectRatio,
-    mainAxisExtent: MediaQuery.textScalerOf(context).scale(90),
+    // 官方实测文字区约 87dp，配合封面 4:3 与行高收紧取 84
+    mainAxisExtent: MediaQuery.textScalerOf(context).scale(84),
   );
 
   Widget _buildBody(

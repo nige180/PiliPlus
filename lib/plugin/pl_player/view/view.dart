@@ -94,6 +94,7 @@ class PLVideoPlayer extends StatefulWidget {
     this.introController,
     required this.headerControl,
     this.bottomControl,
+    this.danmakuInputBar,
     this.danmuWidget,
     this.showEpisodes,
     this.showViewPoints,
@@ -109,6 +110,9 @@ class PLVideoPlayer extends StatefulWidget {
   final CommonIntroController? introController;
   final Widget headerControl;
   final Widget? bottomControl;
+
+  /// 全屏底部中间的弹幕输入条（官方样式，撑满剩余宽度）
+  final Widget? danmakuInputBar;
   final Widget? danmuWidget;
   final ugc.ShowEpisodes? showEpisodes;
   final VoidCallback? showViewPoints;
@@ -861,22 +865,21 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     };
 
     final isNotFileSource = !plPlayerController.isFileSource;
-
-    // 对齐官方播放器底部布局：
-    // 左侧  [播放/暂停] [上一集] [下一集] [时间]
-    // 右侧  [弹幕开关][选集][画质/适配][倍速][全屏]
-    // 官方把「时间」紧跟在播放控制之后、左对齐；全屏恒定在最右端。
-    // 官方全屏横屏下按钮水平间距更宽松
-    List<BottomControlType> userSpecifyItemLeft = [
-      .playOrPause,
-      if (!isNotFileSource || anySeason) ...[.pre, .next],
-      .time,
-    ];
-
     final flag =
         isFullScreen || plPlayerController.isDesktopPip || maxWidth >= 500;
-    final List<BottomControlType> userSpecifyItemRight = [
-      // 官方右侧最左是弹幕相关（高能进度条在这里承载），随后是选集
+
+    // ===== 对齐官方全屏底部（见官方截图）=====
+    // 官方底部只有一行：
+    //   [播放/暂停] [弹幕开关] [弹幕设置] [弹幕输入条 —— 占满剩余宽度] [字幕] [倍速] [画质]
+    // 时间戳（00:09/02:29）不在这一行，官方把它放在进度条正上方，见 BottomControl。
+    // 三连（点赞/投币/收藏/分享）不在底部，在 top bar 右侧。
+    // 注意：时间戳不在此行，官方放在进度条正上方（见 BottomControl）
+    final List<BottomControlType> leftItems = [
+      .playOrPause,
+      if (!isNotFileSource || anySeason) ...[.pre, .next],
+    ];
+
+    final List<BottomControlType> rightItems = [
       if (isNotFileSource && plPlayerController.showDmChart) .dmChart,
       if (isNotFileSource && anySeason) .episode,
       if (plPlayerController.showViewPoints) .viewPoints,
@@ -888,15 +891,30 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       if (isNotFileSource && flag) .qa,
       if (!plPlayerController.isDesktopPip) .fullscreen,
     ];
-    return PlayerBar(
-      left: Row(
-        mainAxisSize: .min,
-        children: userSpecifyItemLeft.map(progressWidget).toList(),
-      ),
-      right: Row(
-        mainAxisSize: .min,
-        children: userSpecifyItemRight.map(progressWidget).toList(),
-      ),
+
+    final leftRow = Row(
+      mainAxisSize: .min,
+      children: leftItems.map(progressWidget).toList(),
+    );
+    final rightRow = Row(
+      mainAxisSize: .min,
+      children: rightItems.map(progressWidget).toList(),
+    );
+
+    // 官方全屏：底部一行中间嵌一条弹幕输入条，撑满剩余宽度
+    final danmakuBar = widget.danmakuInputBar;
+    if (!isFullScreen || danmakuBar == null) {
+      return PlayerBar(left: leftRow, right: rightRow);
+    }
+
+    return Row(
+      children: [
+        leftRow,
+        const SizedBox(width: 4),
+        Expanded(child: danmakuBar),
+        const SizedBox(width: 4),
+        rightRow,
+      ],
     );
   }
 

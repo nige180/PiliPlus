@@ -211,7 +211,8 @@ abstract final class ThemeUtils {
     );
 
     final navigationBarTheme = NavigationBarThemeData(
-      height: 52,
+      // 官方底部导航更紧凑：图标 22 + 文字 10 + 极小留白，内容区取 48
+      height: 48,
       backgroundColor: cardBg,
       indicatorColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
@@ -220,7 +221,7 @@ abstract final class ThemeUtils {
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          size: 24,
+          size: 22,
           color: selected ? designScheme.primary : designScheme.outline,
         );
       }),
@@ -240,8 +241,8 @@ abstract final class ThemeUtils {
       elevation: 0,
       selectedItemColor: designScheme.primary,
       unselectedItemColor: designScheme.outline,
-      selectedIconTheme: IconThemeData(size: 24, color: designScheme.primary),
-      unselectedIconTheme: IconThemeData(size: 24, color: designScheme.outline),
+      selectedIconTheme: IconThemeData(size: 22, color: designScheme.primary),
+      unselectedIconTheme: IconThemeData(size: 22, color: designScheme.outline),
       selectedLabelStyle: TextStyle(
         fontSize: 10,
         color: designScheme.primary,
@@ -258,6 +259,9 @@ abstract final class ThemeUtils {
     final result = theme.copyWith(
       colorScheme: designScheme,
       scaffoldBackgroundColor: pageBg,
+      // Material 组件默认取 canvasColor，不显式设置会沿用旧的纯白，
+      // 导致首页换灰底后仍显示白色。
+      canvasColor: pageBg,
       navigationBarTheme: navigationBarTheme,
       bottomNavigationBarTheme: bottomNavigationBarTheme,
     );

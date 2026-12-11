@@ -207,7 +207,8 @@ class VideoCardV extends StatelessWidget {
     final theme = Theme.of(context);
     return Expanded(
       child: Padding(
-        padding: const .fromLTRB(6, 5, 6, 5),
+        // 官方文字区更紧凑：上下内边距 5 → 4
+        padding: const .fromLTRB(6, 4, 6, 4),
         child: Column(
           crossAxisAlignment: .start,
           children: [
@@ -216,7 +217,7 @@ class VideoCardV extends StatelessWidget {
                 videoItem.title,
                 maxLines: 2,
                 overflow: .ellipsis,
-                style: const TextStyle(height: 1.42),
+                style: const TextStyle(height: 1.32),
               ),
             ),
             Row(
@@ -260,7 +261,8 @@ class VideoCardV extends StatelessWidget {
                     overflow: .ellipsis,
                     semanticsLabel: 'UP：${videoItem.owner.name}',
                     style: TextStyle(
-                      height: 1.5,
+                      // 官方 UP 主行更紧凑
+                      height: 1.25,
                       fontSize: theme.textTheme.labelMedium!.fontSize,
                       color: theme.colorScheme.outline,
                     ),

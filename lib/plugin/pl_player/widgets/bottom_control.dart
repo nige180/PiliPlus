@@ -4,6 +4,7 @@ import 'package:PiliPlus/pages/video/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/view/view.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:get/get.dart';
@@ -91,6 +92,29 @@ class BottomControl extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // 官方：时间戳显示在进度条正上方（左侧），如 00:09/02:29
+          if (isFullScreen)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 2),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Obx(
+                  () => Text(
+                    '${DurationUtils.formatDuration(controller.position.value)}/'
+                    '${DurationUtils.formatDuration(controller.duration.value)}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      height: 1.2,
+                      fontWeight: FontWeight.w400,
+                      shadows: [
+                        Shadow(blurRadius: 4, color: Color(0x99000000)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           Padding(
             padding: EdgeInsets.fromLTRB(
               isFullScreen ? 4 : 12,

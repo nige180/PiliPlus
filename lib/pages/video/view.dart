@@ -53,6 +53,7 @@ import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
 import 'package:PiliPlus/plugin/pl_player/models/play_status.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
 import 'package:PiliPlus/plugin/pl_player/view/view.dart';
+import 'package:PiliPlus/plugin/pl_player/widgets/danmaku_input_bar.dart';
 import 'package:PiliPlus/services/service_locator.dart';
 import 'package:PiliPlus/services/shutdown_timer_service.dart'
     show shutdownTimerService;
@@ -1230,6 +1231,12 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 controller: videoDetailController.plPlayerController,
                 videoDetailCtr: videoDetailController,
                 heroTag: heroTag,
+              ),
+              // 官方全屏底部：弹幕输入条嵌在控制行中间
+              danmakuInputBar: DanmakuInputBar(
+                enabled: !videoDetailController.plPlayerController.dmState
+                    .contains(videoDetailController.cid.value),
+                onTap: () => videoDetailController.showShootDanmakuSheet(),
               ),
               danmuWidget: isPipMode && pipNoDanmaku
                   ? null

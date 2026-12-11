@@ -160,10 +160,15 @@ class _HomePageState extends CommonPageState<HomePage>
         height: 38,
         child: Material(
           borderRadius: borderRadius,
-          color: _colorScheme.surface,
+          // 官方搜索框：白底 + 浅灰描边，在灰页面底上形成清晰边界。
+          // 原实现用 colorScheme.surface，与页面底色同为浅灰，边界消失。
+          color: _colorScheme.surfaceContainerLowest,
           shape: RoundedRectangleBorder(
             borderRadius: borderRadius,
-            side: BorderSide(color: _colorScheme.outlineVariant, width: 1),
+            side: BorderSide(
+              color: _colorScheme.outlineVariant,
+              width: 1.2,
+            ),
           ),
           child: InkWell(
             borderRadius: borderRadius,
