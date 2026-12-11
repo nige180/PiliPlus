@@ -21,7 +21,24 @@ enum BiliIcon {
   charge('charge_bold'),
   floatWindow('floatwindow_bold'),
   listen('listen_bold'),
-  tv('tv_gray');
+  tv('tv_gray'),
+  backArrow('back_arrow'),
+  home('home'),
+  danmakuOn('danmaku_on'),
+  danmakuOff('danmaku_off'),
+  danmakuSetting('danmaku_setting'),
+  danmakuBig('danmaku_big'),
+  danmakuSmall('danmaku_small'),
+  danmakuCount('danmaku_count'),
+  playCount('play_count'),
+  lock('lock'),
+  pip('pip'),
+  miniplayer('miniplayer'),
+  flip('flip'),
+  subtitle('subtitle'),
+  quality('quality'),
+  speed('speed'),
+  fullscreen('fullscreen');
 
   const BiliIcon(this.file);
 
