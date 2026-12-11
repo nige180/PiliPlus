@@ -74,14 +74,12 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
         onRefresh: controller.onRefresh,
         isClampingScrollPhysics: widget.isNested,
         child: ScaffoldLayout(
-          body: widget.isNested
-              ? _scrollView(context)
-              : Column(
-                  children: [
-                    Expanded(child: _scrollView(context)),
-                    _buildCommentBar(context),
-                  ],
-                ),
+          body: Column(
+            children: [
+              Expanded(child: _scrollView(context)),
+              _buildCommentBar(context),
+            ],
+          ),
         ),
       ),
     );

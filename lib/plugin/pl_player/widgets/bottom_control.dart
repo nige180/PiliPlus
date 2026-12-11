@@ -148,6 +148,37 @@ class BottomControl extends StatelessWidget {
             ),
           ),
           buildBottomControl(),
+          // 官方：全屏时底部居中的「发个友善的弹幕见证当下」输入条
+          Obx(
+            () => Offstage(
+              offstage: !(controller.isFullScreen.value &&
+                  controller.showControls.value),
+              child: Padding(
+                padding: const .only(top: 6, bottom: 2),
+                child: GestureDetector(
+                  onTap: videoDetailController.showShootDanmakuSheet,
+                  child: Container(
+                    height: 30,
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    padding: const .symmetric(horizontal: 16),
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: Color(0xE6FFFFFF),
+                      borderRadius: BorderRadius.all(Radius.circular(15)),
+                    ),
+                    child: const Text(
+                      '发个友善的弹幕见证当下',
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.3,
+                        color: Color(0xFF7A7E85),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

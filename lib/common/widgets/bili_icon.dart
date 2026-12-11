@@ -53,30 +53,30 @@ class BiliIconWidget extends StatelessWidget {
   const BiliIconWidget(
     this.icon, {
     super.key,
-    this.size = 20,
+    this.size,
     this.color,
     this.opacity,
   });
 
   final BiliIcon icon;
-  final double size;
+  final double? size;
   final Color? color;
   final double? opacity;
 
   @override
   Widget build(BuildContext context) {
     final tint = color ?? Theme.of(context).colorScheme.onSurface;
+    // 未显式指定时跟随 IconTheme，避免同一排里 20 / 22 / 24 混着
+    final side = size ?? IconTheme.of(context).size ?? 22;
     final img = Image.asset(
       icon.asset,
-      width: size,
-      height: size,
+      width: side,
+      height: side,
       color: tint,
       colorBlendMode: BlendMode.srcIn,
       filterQuality: FilterQuality.medium,
       isAntiAlias: true,
     );
-    return opacity == null
-        ? img
-        : Opacity(opacity: opacity!, child: img);
+    return opacity == null ? img : Opacity(opacity: opacity!, child: img);
   }
 }
