@@ -76,6 +76,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 
 class VideoDetailPageV extends StatefulWidget {
   const VideoDetailPageV({super.key});
@@ -656,11 +657,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       height: 34,
                       child: IconButton(
                         tooltip: '返回',
-                        icon: Icon(
-                          FontAwesomeIcons.arrowLeft,
-                          size: 15,
-                          color: colorScheme.onSurface,
-                        ),
+                        icon: BiliIconWidget(BiliIcon.backArrow, size: 15,
+                          color: colorScheme.onSurface),
                         onPressed: Get.back,
                       ),
                     ),
@@ -669,11 +667,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       height: 34,
                       child: IconButton(
                         tooltip: '返回主页',
-                        icon: Icon(
-                          FontAwesomeIcons.house,
-                          size: 15,
-                          color: colorScheme.onSurface,
-                        ),
+                        icon: BiliIconWidget(BiliIcon.home, size: 15,
+                          color: colorScheme.onSurface),
                         onPressed:
                             videoDetailController.plPlayerController.onCloseAll,
                       ),

@@ -60,13 +60,13 @@ import 'package:easy_debounce/easy_throttle.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide showBottomSheet;
 import 'package:media_kit/media_kit.dart' show NativePlayer;
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 
 mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
   PlPlayerController get plPlayerController;
@@ -1690,11 +1690,8 @@ class HeaderControlState extends State<HeaderControl>
                   child: IconButton(
                     tooltip: '返回',
                     style: btnStyle,
-                    icon: const Icon(
-                      FontAwesomeIcons.arrowLeft,
-                      size: 15,
-                      color: Colors.white,
-                    ),
+                    icon: const BiliIconWidget(BiliIcon.backArrow, size: 15,
+                      color: Colors.white),
                     onPressed: () =>
                         plPlayerController.onPopInvokedWithResult(false, null),
                   ),
@@ -1707,11 +1704,8 @@ class HeaderControlState extends State<HeaderControl>
                     child: IconButton(
                       tooltip: '返回主页',
                       style: btnStyle,
-                      icon: const Icon(
-                        FontAwesomeIcons.house,
-                        size: 15,
-                        color: Colors.white,
-                      ),
+                      icon: const BiliIconWidget(BiliIcon.home, size: 15,
+                        color: Colors.white),
                       onPressed: plPlayerController.onCloseAll,
                     ),
                   ),
@@ -1932,11 +1926,8 @@ class HeaderControlState extends State<HeaderControl>
                   child: Obx(
                     () => ActionItem(
                       expand: false,
-                      icon: const Icon(
-                        FontAwesomeIcons.thumbsUp,
-                        color: Colors.white,
-                      ),
-                      selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+                      icon: const BiliIconWidget(BiliIcon.like, color: Colors.white),
+                      selectIcon: const BiliIconWidget(BiliIcon.liked),
                       selectStatus: introController.hasLike.value,
                       semanticsLabel: '点赞',
                       animation: introController.tripleAnimation,
@@ -1960,11 +1951,8 @@ class HeaderControlState extends State<HeaderControl>
                     () => ActionItem(
                       expand: false,
                       animation: introController.tripleAnimation,
-                      icon: const Icon(
-                        FontAwesomeIcons.b,
-                        color: Colors.white,
-                      ),
-                      selectIcon: const Icon(FontAwesomeIcons.b),
+                      icon: const BiliIconWidget(BiliIcon.coin, color: Colors.white),
+                      selectIcon: const BiliIconWidget(BiliIcon.coin),
                       onTap: introController.actionCoinVideo,
                       selectStatus: introController.hasCoin,
                       semanticsLabel: '投币',
@@ -1978,11 +1966,8 @@ class HeaderControlState extends State<HeaderControl>
                     () => ActionItem(
                       expand: false,
                       animation: introController.tripleAnimation,
-                      icon: const Icon(
-                        FontAwesomeIcons.star,
-                        color: Colors.white,
-                      ),
-                      selectIcon: const Icon(FontAwesomeIcons.solidStar),
+                      icon: const BiliIconWidget(BiliIcon.favorite, color: Colors.white),
+                      selectIcon: const BiliIconWidget(BiliIcon.favorited),
                       onTap: () => introController.showFavBottomSheet(context),
                       onLongPress: () => introController.showFavBottomSheet(
                         context,
@@ -2009,10 +1994,7 @@ class HeaderControlState extends State<HeaderControl>
                   height: btnHeight,
                   child: ActionItem(
                     expand: false,
-                    icon: const Icon(
-                      FontAwesomeIcons.shareFromSquare,
-                      color: Colors.white,
-                    ),
+                    icon: const BiliIconWidget(BiliIcon.share, color: Colors.white),
                     onTap: () => introController.actionShareVideo(context),
                     semanticsLabel: '分享',
                   ),

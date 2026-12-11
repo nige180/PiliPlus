@@ -5,6 +5,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 
 class ActionPanel extends StatelessWidget {
   const ActionPanel({
@@ -51,12 +52,8 @@ class ActionPanel extends StatelessWidget {
                     mentionItem: item.modules.moduleAuthor?.mentionItem,
                   ),
                 ),
-                icon: Icon(
-                  FontAwesomeIcons.shareFromSquare,
-                  size: 16,
-                  color: outline,
-                  semanticLabel: "转发",
-                ),
+                icon: BiliIconWidget(BiliIcon.share, size: 16,
+                  color: outline),
                 style: btnStyle,
                 label: Text(
                   forward.count != null
@@ -74,12 +71,8 @@ class ActionPanel extends StatelessWidget {
               isPush: true,
               viewComment: true,
             ),
-            icon: Icon(
-              FontAwesomeIcons.comment,
-              size: 16,
-              color: outline,
-              semanticLabel: "评论",
-            ),
+            icon: BiliIconWidget(BiliIcon.comment, size: 16,
+              color: outline),
             style: btnStyle,
             label: Text(
               comment.count != null ? NumUtils.numFormat(comment.count) : '评论',

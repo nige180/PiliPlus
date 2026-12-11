@@ -38,7 +38,8 @@ enum BiliIcon {
   subtitle('subtitle'),
   quality('quality'),
   speed('speed'),
-  fullscreen('fullscreen');
+  fullscreen('fullscreen'),
+  comment('comment');
 
   const BiliIcon(this.file);
 

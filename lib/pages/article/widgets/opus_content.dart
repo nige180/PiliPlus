@@ -25,7 +25,6 @@ import 'package:PiliPlus/utils/parse_string.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -34,6 +33,7 @@ import 'package:re_highlight/languages/all.dart';
 import 'package:re_highlight/re_highlight.dart';
 import 'package:re_highlight/styles/github-dark.dart';
 import 'package:re_highlight/styles/github.dart';
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 
 class OpusContent extends StatelessWidget {
   final List<ArticleContentModel> opus;
@@ -135,11 +135,8 @@ class OpusContent extends StatelessWidget {
               case 'RICH_TEXT_NODE_TYPE_COMMENT':
                 icon = WidgetSpan(
                   alignment: .middle,
-                  child: Icon(
-                    FontAwesomeIcons.comment,
-                    color: color,
-                    size: 16,
-                  ),
+                  child: BiliIconWidget(BiliIcon.comment, color: color,
+                    size: 16),
                 );
               case 'RICH_TEXT_NODE_TYPE_GAME':
                 icon = WidgetSpan(

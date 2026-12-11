@@ -37,10 +37,10 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 
 class AudioPage extends StatefulWidget {
   const AudioPage({super.key});
@@ -671,10 +671,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.thumbsUp),
-              selectIcon: const Icon(
-                FontAwesomeIcons.solidThumbsUp,
-              ),
+              icon: const BiliIconWidget(BiliIcon.like),
+              selectIcon: const BiliIconWidget(BiliIcon.liked),
               selectStatus: _controller.hasLike.value,
               semanticsLabel: '点赞',
               text: NumUtils.numFormat(audioItem.stat.like),
@@ -685,8 +683,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.b),
-              selectIcon: const Icon(FontAwesomeIcons.b),
+              icon: const BiliIconWidget(BiliIcon.coin),
+              selectIcon: const BiliIconWidget(BiliIcon.coin),
               onTap: _controller.actionCoinVideo,
               selectStatus: _controller.hasCoin,
               semanticsLabel: '投币',
@@ -698,10 +696,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.star),
-              selectIcon: const Icon(
-                FontAwesomeIcons.solidStar,
-              ),
+              icon: const BiliIconWidget(BiliIcon.favorite),
+              selectIcon: const BiliIconWidget(BiliIcon.favorited),
               onTap: () => _controller.showFavBottomSheet(context),
               onLongPress: () => _controller.showFavBottomSheet(
                 context,
@@ -715,7 +711,7 @@ class _AudioPageState extends State<AudioPage> {
             ),
           ),
           ActionItem(
-            icon: const Icon(FontAwesomeIcons.comment),
+            icon: const BiliIconWidget(BiliIcon.comment),
             onTap: _controller.showReply,
             semanticsLabel: '评论',
             text: NumUtils.numFormat(
@@ -723,9 +719,7 @@ class _AudioPageState extends State<AudioPage> {
             ),
           ),
           ActionItem(
-            icon: const Icon(
-              FontAwesomeIcons.shareFromSquare,
-            ),
+            icon: const BiliIconWidget(BiliIcon.share),
             onTap: () => _controller.actionShareVideo(context),
             selectStatus: false,
             semanticsLabel: '分享',
@@ -736,7 +730,7 @@ class _AudioPageState extends State<AudioPage> {
           if (audioItem.associatedItem.hasOid() &&
               audioItem.associatedItem.subId.isNotEmpty)
             ActionItem(
-              icon: const Icon(FontAwesomeIcons.circlePlay),
+              icon: const BiliIconWidget(BiliIcon.playCount),
               onTap: () {
                 _controller.onPause();
                 PageUtils.toVideoPage(
