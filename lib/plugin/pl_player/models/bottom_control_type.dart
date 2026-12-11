@@ -1,5 +1,6 @@
 enum BottomControlType {
   playOrPause,
+  danmaku,
   pre,
   next,
   time,

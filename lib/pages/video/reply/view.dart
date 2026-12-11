@@ -74,68 +74,109 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
         onRefresh: controller.onRefresh,
         isClampingScrollPhysics: widget.isNested,
         child: ScaffoldLayout(
-          body: CustomScrollView(
-            controller: widget.isNested ? null : controller.scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
-            key: const PageStorageKey(_VideoReplyPanelState),
-            slivers: [
-              SliverFloatingHeaderWidget(
-                backgroundColor: colorScheme.surface,
-                child: Padding(
-                  padding: const .fromLTRB(12, 2.5, 6, 2.5),
-                  child: Obx(() {
-                    final sortType = controller.sortType.value;
-                    return Row(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Text(
-                          sortType.desc,
-                          style: const TextStyle(fontSize: 13, height: 1.5),
-                        ),
-                        TextButton.icon(
-                          style: Style.buttonStyle,
-                          onPressed: controller.queryBySort,
-                          icon: Icon(
-                            Icons.sort,
-                            size: 16,
-                            color: colorScheme.secondary,
-                          ),
-                          label: Text(
-                            sortType.descShort,
-                            style: TextStyle(
-                              fontSize: 13, height: 1.5,
-                              color: colorScheme.secondary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  }),
+          body: widget.isNested
+              ? _scrollView(context)
+              : Column(
+                  children: [
+                    Expanded(child: _scrollView(context)),
+                    _buildCommentBar(context),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _scrollView(BuildContext context) {
+    return CustomScrollView(
+      controller: widget.isNested ? null : controller.scrollController,
+      physics: const AlwaysScrollableScrollPhysics(),
+      key: const PageStorageKey(_VideoReplyPanelState),
+      slivers: [
+        SliverFloatingHeaderWidget(
+          backgroundColor: colorScheme.surface,
+          child: Padding(
+            padding: const .fromLTRB(12, 2.5, 6, 2.5),
+            child: Obx(() {
+              final sortType = controller.sortType.value;
+              return Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  Text(
+                    sortType.desc,
+                    style: const TextStyle(fontSize: 13, height: 1.5),
+                  ),
+                  TextButton.icon(
+                    style: Style.buttonStyle,
+                    onPressed: controller.queryBySort,
+                    icon: Icon(
+                      Icons.sort,
+                      size: 16,
+                      color: colorScheme.secondary,
+                    ),
+                    label: Text(
+                      sortType.descShort,
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.5,
+                        color: colorScheme.secondary,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }),
+          ),
+        ),
+        Obx(() => _buildBody(controller.loadingState.value)),
+      ],
+    );
+  }
+
+  /// 官方样式：底部固定的「发一条友善的评论」胶囊输入框
+  Widget _buildCommentBar(BuildContext context) {
+    final colorScheme = ColorScheme.of(context);
+    return Material(
+      color: colorScheme.surface,
+      child: InkWell(
+        onTap: () {
+          feedBack();
+          controller.onReply(
+            null,
+            oid: controller.videoCtr.aid,
+            replyType: controller.replyType,
+            mentionItem: controller.mentionItem,
+          );
+        },
+        child: SafeArea(
+          top: false,
+          child: Container(
+            height: 56,
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: colorScheme.surface,
+              border: Border(
+                top: BorderSide(
+                  width: 0.5,
+                  color: colorScheme.outlineVariant.withValues(alpha: 0.4),
                 ),
               ),
-              Obx(() => _buildBody(controller.loadingState.value)),
-            ],
-          ),
-          fab: SlideTransition(
-            position: fabAnimation,
-            child: Padding(
-              padding: .only(
-                right: kFloatingActionButtonMargin,
-                bottom: kFloatingActionButtonMargin + padding.bottom,
+            ),
+            child: Container(
+              height: 36,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              alignment: Alignment.centerLeft,
+              decoration: BoxDecoration(
+                color: colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(18),
               ),
-              child: FloatingActionButton(
-                heroTag: null,
-                onPressed: () {
-                  feedBack();
-                  controller.onReply(
-                    null,
-                    oid: controller.videoCtr.aid,
-                    replyType: controller.replyType,
-                    mentionItem: controller.mentionItem,
-                  );
-                },
-                tooltip: '发表评论',
-                child: const Icon(Icons.reply),
+              child: Text(
+                '发一条友善的评论',
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.4,
+                  color: colorScheme.outline,
+                ),
               ),
             ),
           ),

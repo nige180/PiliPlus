@@ -451,6 +451,30 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         },
       ),
 
+      /// 弹幕开关（官方放在播放键右侧的「弹」）
+      BottomControlType.danmaku => Obx(
+        () {
+          final on = plPlayerController.enableShowDanmaku.value;
+          return ComBtn(
+            width: widgetWidth,
+            height: 30,
+            tooltip: on ? '关闭弹幕' : '开启弹幕',
+            icon: Icon(
+              on ? CustomIcons.dm_on : CustomIcons.dm_off,
+              size: 22,
+              color: Colors.white,
+            ),
+            onTap: () {
+              final newVal = !on;
+              plPlayerController.enableShowDanmaku.value = newVal;
+              if (!plPlayerController.tempPlayerConf) {
+                GStorage.setting.put(SettingBoxKey.enableShowDanmaku, newVal);
+              }
+            },
+          );
+        },
+      ),
+
       /// 时间进度
       BottomControlType.time => Obx(
         () => _VideoTime(
@@ -860,15 +884,16 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     };
 
     final isNotFileSource = !plPlayerController.isFileSource;
+    final flag =
+        isFullScreen || plPlayerController.isDesktopPip || maxWidth >= 500;
 
     List<BottomControlType> userSpecifyItemLeft = [
       .playOrPause,
+      if (isNotFileSource && flag) .danmaku,
       .time,
       if (!isNotFileSource || anySeason) ...[.pre, .next],
     ];
 
-    final flag =
-        isFullScreen || plPlayerController.isDesktopPip || maxWidth >= 500;
     final List<BottomControlType> userSpecifyItemRight = [
       if (isNotFileSource && plPlayerController.showDmChart) .dmChart,
       if (plPlayerController.isAnim) .superResolution,

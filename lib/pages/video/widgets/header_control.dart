@@ -151,7 +151,8 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
                 '$batteryLevel%',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13, height: 1.5,
+                  fontSize: 13,
+                  height: 1.5,
                 ),
               );
             },
@@ -163,7 +164,8 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
             now.value,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 13, height: 1.5,
+              fontSize: 13,
+              height: 1.5,
             ),
           ),
         ),
@@ -401,7 +403,7 @@ class HeaderControlState extends State<HeaderControl>
                     },
                     leading: const Icon(
                       MdiIcons.folderDownloadOutline,
-                      size: 20,
+                      size: 22,
                     ),
                     title: const Text('离线缓存', style: titleStyle),
                   ),
@@ -450,7 +452,7 @@ class HeaderControlState extends State<HeaderControl>
                     },
                     leading: const Icon(
                       Icons.link,
-                      size: 20,
+                      size: 22,
                     ),
                     title: const Text('播放地址', style: titleStyle),
                   ),
@@ -468,7 +470,7 @@ class HeaderControlState extends State<HeaderControl>
                   dense: true,
                   leading: const Icon(
                     Icons.stay_current_landscape_outlined,
-                    size: 20,
+                    size: 22,
                   ),
                   title: const Text('超分辨率', style: titleStyle),
                   titleStyle: theme.textTheme.bodyLarge,
@@ -1572,7 +1574,8 @@ class HeaderControlState extends State<HeaderControl>
                         child: Text(
                           extra.like.toString(),
                           style: const TextStyle(
-                            fontSize: 10, height: 1.3,
+                            fontSize: 10,
+                            height: 1.3,
                             letterSpacing: 0,
                             // fontWeight: FontWeight.bold,
                           ),
@@ -1650,7 +1653,11 @@ class HeaderControlState extends State<HeaderControl>
               spacing: 30,
               velocity: 30,
               strutStyle: const StrutStyle(fontSize: 16, leading: 0),
-              style: const TextStyle(color: Colors.white, fontSize: 16, height: 1.4),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                height: 1.4,
+              ),
               provider: effectiveProvider,
             );
           },
@@ -1667,7 +1674,8 @@ class HeaderControlState extends State<HeaderControl>
                 '${introController.total.value}人正在看',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 12, height: 1.42,
+                  fontSize: 12,
+                  height: 1.42,
                 ),
               ),
             ),
@@ -1691,8 +1699,11 @@ class HeaderControlState extends State<HeaderControl>
                   child: IconButton(
                     tooltip: '返回',
                     style: btnStyle,
-                    icon: const BiliIconWidget(BiliIcon.backArrow, size: 15,
-                      color: Colors.white),
+                    icon: const BiliIconWidget(
+                      BiliIcon.backArrow,
+                      size: 15,
+                      color: Colors.white,
+                    ),
                     onPressed: () =>
                         plPlayerController.onPopInvokedWithResult(false, null),
                   ),
@@ -1705,8 +1716,11 @@ class HeaderControlState extends State<HeaderControl>
                     child: IconButton(
                       tooltip: '返回主页',
                       style: btnStyle,
-                      icon: const BiliIconWidget(BiliIcon.home, size: 15,
-                        color: Colors.white),
+                      icon: const BiliIconWidget(
+                        BiliIcon.home,
+                        size: 15,
+                        color: Colors.white,
+                      ),
                       onPressed: plPlayerController.onCloseAll,
                     ),
                   ),
@@ -1731,12 +1745,12 @@ class HeaderControlState extends State<HeaderControl>
                             plPlayerController.setAlwaysOnTop(!isAlwaysOnTop),
                         icon: isAlwaysOnTop
                             ? const Icon(
-                                size: 19,
+                                size: 22,
                                 Icons.push_pin,
                                 color: Colors.white,
                               )
                             : const Icon(
-                                size: 19,
+                                size: 22,
                                 Icons.push_pin_outlined,
                                 color: Colors.white,
                               ),
@@ -1755,7 +1769,7 @@ class HeaderControlState extends State<HeaderControl>
                           onPressed: videoDetailCtr.toAudioPage,
                           icon: const Icon(
                             Icons.headphones_outlined,
-                            size: 19,
+                            size: 22,
                             color: Colors.white,
                           ),
                         ),
@@ -1769,7 +1783,7 @@ class HeaderControlState extends State<HeaderControl>
                         onPressed: videoDetailCtr.onCast,
                         icon: const Icon(
                           Icons.cast,
-                          size: 19,
+                          size: 22,
                           color: Colors.white,
                         ),
                       ),
@@ -1785,7 +1799,7 @@ class HeaderControlState extends State<HeaderControl>
                         onPressed: () => videoDetailCtr.onBlock(context),
                         icon: const Icon(
                           CustomIcons.shield_play_arrow,
-                          size: 20,
+                          size: 22,
                           color: Colors.white,
                         ),
                       ),
@@ -1803,14 +1817,15 @@ class HeaderControlState extends State<HeaderControl>
                               onPressed: videoDetailCtr.showSBDetail,
                               icon: const Icon(
                                 MdiIcons.advertisements,
-                                size: 19,
+                                size: 22,
                                 color: Colors.white,
                               ),
                             ),
                           )
                         : const SizedBox.shrink(),
                   ),
-                if (!isPortrait || isFullScreen || PlatformUtils.isDesktop) ...[
+                // 全屏时弹幕开关移交底部控制条（官方位置）
+                if (!isFSOrPip && (!isPortrait || PlatformUtils.isDesktop)) ...[
                   SizedBox(
                     width: btnWidth,
                     height: btnHeight,
@@ -1820,7 +1835,7 @@ class HeaderControlState extends State<HeaderControl>
                       onPressed: videoDetailCtr.showShootDanmakuSheet,
                       icon: const Icon(
                         Icons.comment_outlined,
-                        size: 19,
+                        size: 22,
                         color: Colors.white,
                       ),
                     ),
@@ -1847,12 +1862,12 @@ class HeaderControlState extends State<HeaderControl>
                           },
                           icon: enableShowDanmaku
                               ? const Icon(
-                                  size: 20,
+                                  size: 22,
                                   CustomIcons.dm_on,
                                   color: Colors.white,
                                 )
                               : const Icon(
-                                  size: 20,
+                                  size: 22,
                                   CustomIcons.dm_off,
                                   color: Colors.white,
                                 ),
@@ -1861,20 +1876,21 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                   ),
                 ],
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: IconButton(
-                    tooltip: '弹幕设置',
-                    style: btnStyle,
-                    onPressed: showSetDanmaku,
-                    icon: const Icon(
-                      size: 20,
-                      CustomIcons.dm_settings,
-                      color: Colors.white,
+                if (!isFSOrPip)
+                  SizedBox(
+                    width: btnWidth,
+                    height: btnHeight,
+                    child: IconButton(
+                      tooltip: '弹幕设置',
+                      style: btnStyle,
+                      onPressed: showSetDanmaku,
+                      icon: const Icon(
+                        size: 22,
+                        CustomIcons.dm_settings,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
-                ),
                 if ((Platform.isAndroid && PiliAndroidHelper.isPipAvailable) ||
                     (Platform.isIOS && IOSPipHelper.isAvailable) ||
                     (PlatformUtils.isDesktop && !isFullScreen))
@@ -1893,10 +1909,117 @@ class HeaderControlState extends State<HeaderControl>
                       },
                       icon: const Icon(
                         Icons.picture_in_picture_outlined,
-                        size: 19,
+                        size: 22,
                         color: Colors.white,
                       ),
                     ),
+                  ),
+                if (showFSActionItem)
+                  Row(
+                    mainAxisSize: .min,
+                    crossAxisAlignment: .center,
+                    children: [
+                      SizedBox(
+                        width: btnWidth,
+                        height: btnHeight,
+                        child: Obx(
+                          () => ActionItem(
+                            expand: false,
+                            icon: const BiliIconWidget(
+                              BiliIcon.like,
+                              color: Colors.white,
+                            ),
+                            selectIcon: const BiliIconWidget(BiliIcon.liked),
+                            selectStatus: introController.hasLike.value,
+                            semanticsLabel: '点赞',
+                            animation: introController.tripleAnimation,
+                            onStartTriple: () {
+                              plPlayerController.tripling = true;
+                              introController.onStartTriple();
+                            },
+                            onCancelTriple: ([bool isTapUp = false]) {
+                              plPlayerController
+                                ..tripling = false
+                                ..hideTaskControls();
+                              introController.onCancelTriple(isTapUp);
+                            },
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: btnWidth,
+                        height: btnHeight,
+                        child: Obx(
+                          () => ActionItem(
+                            expand: false,
+                            animation: introController.tripleAnimation,
+                            icon: const BiliIconWidget(
+                              BiliIcon.coin,
+                              color: Colors.white,
+                            ),
+                            selectIcon: const BiliIconWidget(BiliIcon.coin),
+                            onTap: introController.actionCoinVideo,
+                            selectStatus: introController.hasCoin,
+                            semanticsLabel: '投币',
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: btnWidth,
+                        height: btnHeight,
+                        child: Obx(
+                          () => ActionItem(
+                            expand: false,
+                            animation: introController.tripleAnimation,
+                            icon: const BiliIconWidget(
+                              BiliIcon.favorite,
+                              color: Colors.white,
+                            ),
+                            selectIcon: const BiliIconWidget(
+                              BiliIcon.favorited,
+                            ),
+                            onTap: () =>
+                                introController.showFavBottomSheet(context),
+                            onLongPress: () =>
+                                introController.showFavBottomSheet(
+                                  context,
+                                  isLongPress: true,
+                                ),
+                            selectStatus: introController.hasFav.value,
+                            semanticsLabel: '收藏',
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: btnWidth,
+                        height: btnHeight,
+                        child: ActionItem(
+                          expand: false,
+                          icon: const Icon(
+                            CustomIcons.download,
+                            size: 24,
+                            color: Colors.white,
+                          ),
+                          onTap: () => videoDetailCtr.onDownload(context),
+                          text: '缓存',
+                          semanticsLabel: '缓存',
+                        ),
+                      ),
+                      SizedBox(
+                        width: btnWidth,
+                        height: btnHeight,
+                        child: ActionItem(
+                          expand: false,
+                          icon: const BiliIconWidget(
+                            BiliIcon.share,
+                            color: Colors.white,
+                          ),
+                          onTap: () =>
+                              introController.actionShareVideo(context),
+                          semanticsLabel: '分享',
+                        ),
+                      ),
+                    ],
                   ),
                 SizedBox(
                   width: btnWidth,
@@ -1916,96 +2039,6 @@ class HeaderControlState extends State<HeaderControl>
             ),
             title: title,
           ),
-          if (showFSActionItem)
-            Row(
-              mainAxisAlignment: .end,
-              crossAxisAlignment: .start,
-              children: [
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: Obx(
-                    () => ActionItem(
-                      expand: false,
-                      icon: const BiliIconWidget(BiliIcon.like, color: Colors.white),
-                      selectIcon: const BiliIconWidget(BiliIcon.liked),
-                      selectStatus: introController.hasLike.value,
-                      semanticsLabel: '点赞',
-                      animation: introController.tripleAnimation,
-                      onStartTriple: () {
-                        plPlayerController.tripling = true;
-                        introController.onStartTriple();
-                      },
-                      onCancelTriple: ([bool isTapUp = false]) {
-                        plPlayerController
-                          ..tripling = false
-                          ..hideTaskControls();
-                        introController.onCancelTriple(isTapUp);
-                      },
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: Obx(
-                    () => ActionItem(
-                      expand: false,
-                      animation: introController.tripleAnimation,
-                      icon: const BiliIconWidget(BiliIcon.coin, color: Colors.white),
-                      selectIcon: const BiliIconWidget(BiliIcon.coin),
-                      onTap: introController.actionCoinVideo,
-                      selectStatus: introController.hasCoin,
-                      semanticsLabel: '投币',
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: Obx(
-                    () => ActionItem(
-                      expand: false,
-                      animation: introController.tripleAnimation,
-                      icon: const BiliIconWidget(BiliIcon.favorite, color: Colors.white),
-                      selectIcon: const BiliIconWidget(BiliIcon.favorited),
-                      onTap: () => introController.showFavBottomSheet(context),
-                      onLongPress: () => introController.showFavBottomSheet(
-                        context,
-                        isLongPress: true,
-                      ),
-                      selectStatus: introController.hasFav.value,
-                      semanticsLabel: '收藏',
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: ActionItem(
-                    expand: false,
-                    icon: const Icon(
-                      CustomIcons.download,
-                      size: 24,
-                      color: Colors.white,
-                    ),
-                    onTap: () => videoDetailCtr.onDownload(context),
-                    text: '缓存',
-                    semanticsLabel: '缓存',
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: ActionItem(
-                    expand: false,
-                    icon: const BiliIconWidget(BiliIcon.share, color: Colors.white),
-                    onTap: () => introController.actionShareVideo(context),
-                    semanticsLabel: '分享',
-                  ),
-                ),
-              ],
-            ),
         ],
       ),
     );
