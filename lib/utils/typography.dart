@@ -13,16 +13,20 @@ import 'package:material_ui/material_ui.dart';
 ///    按钮/标签 500，形成"粗细即层级"的视觉秩序。
 abstract final class AppTypography {
   // ---------- 字号阶梯 ----------
-  static const double sizeCaption2 = 10; // 极小标识
+  // 计数类（播放量 / 弹幕数 / 时长）：最低一层，永远不加粗
+  static const double sizeCover = 9.5; // 封面角标、时长
+  static const double sizeMicro = 10.5; // 三连行计数、卡片计数
+  static const double sizeMeta = 11; // 元信息、日期、粉丝数
   static const double sizeCaption = 12; // 辅助说明、时间戳
   static const double sizeBodySmall = 13; // 次要正文
-  static const double sizeBody = 15; // 正文
-  static const double sizeBodyLarge = 16; // 大正文、输入框
+  static const double sizeBody = 14; // 正文
+  static const double sizeName = 14.5; // UP 主名、列表主名
+  static const double sizeBodyLarge = 15; // 大正文、输入框
   static const double sizeTitleSmall = 15; // 小标题
-  static const double sizeTitle = 17; // 标题
-  static const double sizeTitleLarge = 20; // 页面标题
-  static const double sizeHeadline = 22; // 大标题
-  static const double sizeDisplay = 26; // 展示型数字/标题
+  static const double sizeTitle = 17; // AppBar 标题
+  static const double sizeTitleLarge = 19; // 详情页标题 / 页面标题
+  static const double sizeHeadline = 20; // 大标题
+  static const double sizeDisplay = 22; // 展示型数字/标题
 
   // ---------- 行高倍数 ----------
   static const double heightBody = 1.5; // 长段落正文
@@ -83,14 +87,14 @@ abstract final class AppTypography {
       headlineSmall: s(size: sizeTitleLarge, height: heightTitle, weight: FontWeight.w600),
 
       // 区块标题 / 列表主标题
-      titleLarge: s(size: 18, height: heightTitle, weight: FontWeight.w600),
+      titleLarge: s(size: sizeTitleLarge, height: heightTitle, weight: FontWeight.w600),
       titleMedium: s(size: sizeTitle, height: heightTitle, weight: FontWeight.w600),
       titleSmall: s(size: sizeTitleSmall, height: heightBodyTight, weight: FontWeight.w500),
 
       // 正文
       bodyLarge: s(size: sizeBodyLarge, height: heightBody),
       bodyMedium: s(size: sizeBody, height: heightBody),
-      bodySmall: s(size: sizeBodySmall, height: heightBodyTight),
+      bodySmall: s(size: sizeCaption, height: heightBodyTight),
 
       // 标签 / 按钮 / 辅助信息
       labelLarge: s(size: 14, height: heightBodyTight, weight: FontWeight.w500),
@@ -101,7 +105,7 @@ abstract final class AppTypography {
         color: onSurfaceVariant,
       ),
       labelSmall: s(
-        size: 11,
+        size: sizeMicro,
         height: heightCaption,
         color: onSurfaceVariant,
       ),
@@ -111,7 +115,7 @@ abstract final class AppTypography {
   /// 半像素字号归一到阶梯上，供迁移旧代码时使用
   static double snap(double raw) {
     const ladder = <double>[
-      10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30,
+      9.5, 10.5, 11, 12, 13, 14, 14.5, 15, 17, 19, 20, 22, 24, 26,
     ];
     var best = ladder.first;
     var min = (raw - best).abs();

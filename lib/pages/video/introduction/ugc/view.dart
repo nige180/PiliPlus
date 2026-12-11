@@ -472,10 +472,11 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     UgcIntroController introController,
     VideoStat? stat,
   ) {
+    final colorScheme = Theme.of(context).colorScheme;
     return SizedBox(
       height: 48,
       child: Row(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: .center,
         children: [
           Obx(
             () => ActionItem(
@@ -487,18 +488,6 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               text: !isLoading ? NumUtils.numFormat(stat!.like) : null,
               onStartTriple: introController.onStartTriple,
               onCancelTriple: introController.onCancelTriple,
-            ),
-          ),
-          Obx(
-            () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.thumbsDown),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsDown),
-              onTap: () => introController.handleAction(
-                introController.actionDislikeVideo,
-              ),
-              selectStatus: introController.hasDislike.value,
-              semanticsLabel: '点踩',
-              text: "点踩",
             ),
           ),
           Obx(
@@ -528,28 +517,59 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             ),
           ),
           ActionItem(
-            icon: const Icon(CustomIcons.download),
-            onTap: () => videoDetailCtr.onDownload(context),
-            text: '缓存',
-            semanticsLabel: '缓存',
-          ),
-          Obx(
-            () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.clock),
-              selectIcon: const Icon(FontAwesomeIcons.solidClock),
-              onTap: () =>
-                  introController.handleAction(introController.viewLater),
-              selectStatus: introController.hasLater.value,
-              semanticsLabel: '再看',
-              text: '再看',
-            ),
-          ),
-          ActionItem(
             icon: const Icon(FontAwesomeIcons.shareFromSquare),
             onTap: () => introController.actionShareVideo(context),
             selectStatus: false,
             semanticsLabel: '分享',
             text: !isLoading ? NumUtils.numFormat(stat!.share!) : null,
+          ),
+          // 低频操作收进「⋯」：点踩 / 缓存 / 再看，避免与点赞投币争夺视线
+          SizedBox(
+            width: 34,
+            height: 48,
+            child: PopupMenuButton<int>(
+              padding: EdgeInsets.zero,
+              icon: Icon(
+                Icons.more_horiz,
+                size: 18,
+                color: colorScheme.outline.withValues(alpha: 0.55),
+              ),
+              onSelected: (idx) async {
+                switch (idx) {
+                  case 0:
+                    introController.handleAction(
+                      introController.actionDislikeVideo,
+                    );
+                  case 1:
+                    videoDetailCtr.onDownload(context);
+                  case 2:
+                    introController.handleAction(introController.viewLater);
+                }
+              },
+              itemBuilder: (context) => <PopupMenuEntry<int>>[
+                PopupMenuItem<int>(
+                  value: 0,
+                  height: 42,
+                  child: Text(
+                    introController.hasDislike.value ? '取消点踩' : '点踩',
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                ),
+                const PopupMenuItem<int>(
+                  value: 1,
+                  height: 42,
+                  child: Text('缓存', style: TextStyle(fontSize: 14)),
+                ),
+                PopupMenuItem<int>(
+                  value: 2,
+                  height: 42,
+                  child: Text(
+                    introController.hasLater.value ? '取消稍后再看' : '稍后再看',
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -926,15 +946,19 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
                     color: isVip && userStat.card?.vip?.type == 2
                         ? colorScheme.vipColor
                         : null,
                   ),
                 ),
                 Text(
-                  '${NumUtils.numFormat(userStat.follower)}粉丝    ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
-                  style: TextStyle(fontSize: 13, color: colorScheme.outline),
+                  '${NumUtils.numFormat(userStat.follower)}粉丝 · ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    color: colorScheme.outline.withValues(alpha: 0.78),
+                  ),
                 ),
               ],
             ),
@@ -945,40 +969,36 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   );
 
   Widget _buildInfo(VideoStat? stat, int? pubdate) {
+    final colorScheme = Theme.of(context).colorScheme;
+    // 三级计数：统一 11px、浅灰、点分隔，不加图标不加粗
+    final color = colorScheme.outline.withValues(alpha: 0.78);
+    final style = TextStyle(fontSize: 11, color: color, height: 1.3);
+    final sep = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      child: Text('·', style: TextStyle(fontSize: 11, color: colorScheme.outline.withValues(alpha: 0.4))),
+    );
     return Row(
-      spacing: 10,
       children: [
-        StatWidget(
-          type: .play,
-          value: stat?.view,
-          color: colorScheme.outline,
-        ),
-        StatWidget(
-          type: .danmaku,
-          value: stat?.danmaku,
-          color: colorScheme.outline,
-        ),
-        Text(
-          DateFormatUtils.format(pubdate),
-          style: TextStyle(
-            fontSize: 13,
-            color: colorScheme.outline,
-          ),
-        ),
-        if (MineController.anonymity.value)
+        Text('${NumUtils.numFormat(stat?.view)}播放', style: style),
+        sep,
+        Text('${NumUtils.numFormat(stat?.danmaku)}弹幕', style: style),
+        sep,
+        Text(DateFormatUtils.format(pubdate), style: style),
+        if (MineController.anonymity.value) ...[
+          sep,
           Icon(
             MdiIcons.incognito,
-            size: 15,
-            color: colorScheme.outline,
+            size: 13,
+            color: color,
             semanticLabel: '无痕',
           ),
-        if (introController.isShowOnlineTotal)
+        ],
+        if (introController.isShowOnlineTotal) ...[
+          sep,
           Obx(
-            () => Text(
-              '${introController.total.value}人在看',
-              style: TextStyle(fontSize: 13, color: colorScheme.outline),
-            ),
+            () => Text('${introController.total.value}人在看', style: style),
           ),
+        ],
       ],
     );
   }

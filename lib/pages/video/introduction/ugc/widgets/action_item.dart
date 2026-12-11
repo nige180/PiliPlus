@@ -40,10 +40,13 @@ class ActionItem extends StatelessWidget {
     late final primary = !expand && colorScheme.isLight
         ? colorScheme.inversePrimary
         : colorScheme.primary;
+    // 图标恒定 20：三连行属于"计数级"操作，视觉尺寸不得盖过标题
     Widget child = Icon(
       selectStatus ? selectIcon!.icon! : icon.icon,
-      size: 18,
-      color: selectStatus ? primary : icon.color ?? colorScheme.outline,
+      size: 20,
+      color: selectStatus
+          ? primary
+          : icon.color ?? colorScheme.outline.withValues(alpha: 0.72),
       semanticLabel: semanticsLabel,
     );
 
@@ -55,13 +58,13 @@ class ActionItem extends StatelessWidget {
           AnimatedBuilder(
             animation: animation!,
             builder: (context, child) =>
-                Arc(size: 28, color: primary, progress: -animation!.value),
+                Arc(size: 26, color: primary, progress: -animation!.value),
           ),
           child,
         ],
       );
     } else {
-      child = SizedBox.square(dimension: 28, child: child);
+      child = SizedBox.square(dimension: 24, child: child);
     }
 
     child = Material(
@@ -95,8 +98,11 @@ class ActionItem extends StatelessWidget {
       style: TextStyle(
         color: selectStatus
             ? theme.colorScheme.primary
-            : theme.colorScheme.outline,
-        fontSize: theme.textTheme.labelSmall!.fontSize,
+            : theme.colorScheme.outline.withValues(alpha: 0.72),
+        fontSize: 10.5,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0,
+        height: 1.3,
       ),
     );
     if (hasText) {

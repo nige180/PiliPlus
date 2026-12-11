@@ -13,14 +13,15 @@ class StatWidget extends StatelessWidget {
     required this.type,
     required this.value,
     this.color,
-    this.iconSize = 13,
+    this.iconSize = 10.5,
   });
 
   @override
   Widget build(BuildContext context) {
+    // 计数属于三级信息：浅灰、11px、不加粗
     Color color =
         this.color ??
-        Theme.of(context).colorScheme.outline.withValues(alpha: 0.8);
+        Theme.of(context).colorScheme.outline.withValues(alpha: 0.66);
     return Row(
       spacing: 2,
       mainAxisSize: MainAxisSize.min,
@@ -33,7 +34,7 @@ class StatWidget extends StatelessWidget {
         ),
         Text(
           NumUtils.numFormat(value),
-          style: TextStyle(fontSize: 13, color: color),
+          style: TextStyle(fontSize: 11, color: color, height: 1.3),
         ),
       ],
     );
