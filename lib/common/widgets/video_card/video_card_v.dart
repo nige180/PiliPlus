@@ -113,6 +113,59 @@ class VideoCardV extends StatelessWidget {
                             height: maxHeight,
                             borderRadius: const .vertical(top: .circular(12)),
                           ),
+                          // 底部渐变：让悬浮统计可读，不压在标题区
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            height: 56,
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  borderRadius: const .vertical(
+                                    bottom: .circular(12),
+                                  ),
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.transparent,
+                                      Colors.black.withValues(alpha: .38),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          // 播放 / 弹幕：悬浮在封面左下，三级信息量级
+                          Positioned(
+                            left: 7,
+                            right: 7,
+                            bottom: 5,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                StatWidget(
+                                  type: .play,
+                                  value: videoItem.stat.view,
+                                  color: Colors.white.withValues(alpha: .88),
+                                  iconSize: 10,
+                                  fontSize: 9.5,
+                                ),
+                                const SizedBox(width: 8),
+                                if (videoItem.goto != 'picture')
+                                  StatWidget(
+                                    type: .danmaku,
+                                    value: videoItem.stat.danmu,
+                                    color: Colors.white.withValues(
+                                      alpha: .88,
+                                    ),
+                                    iconSize: 10,
+                                    fontSize: 9.5,
+                                  ),
+                              ],
+                            ),
+                          ),
                           if (videoItem.duration > 0)
                             PBadge(
                               bottom: 5,
@@ -166,7 +219,6 @@ class VideoCardV extends StatelessWidget {
                 style: const TextStyle(height: 1.42),
               ),
             ),
-            videoStat(theme),
             Row(
               spacing: 2,
               children: [

@@ -160,10 +160,77 @@ abstract final class ThemeUtils {
         },
       ),
     );
+    // ===== v7 设计稿配色：品牌粉 + 中性灰阶 =====
+    final designScheme = colorScheme.copyWith(
+      primary: const Color(0xFFFB7299),
+      onPrimary: Colors.white,
+      primaryContainer: const Color(0xFFFFE9F0),
+      onPrimaryContainer: const Color(0xFFE8628F),
+      outline: isDark ? const Color(0xFFB7BCC4) : const Color(0xFF61666D),
+      onSurfaceVariant: const Color(0xFF9499A0),
+      outlineVariant: isDark
+          ? const Color(0xFF2A2C31)
+          : const Color(0xFFE5E8EC),
+      onSurface: isDark
+          ? const Color(0xFFE8EAED)
+          : const Color(0xFF18191C),
+      surfaceContainerHighest: isDark
+          ? const Color(0xFF1E2025)
+          : const Color(0xFFF4F5F7),
+    );
+
+    final navigationBarTheme = NavigationBarThemeData(
+      height: 58,
+      backgroundColor: designScheme.surface,
+      indicatorColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      iconTheme: const WidgetStatePropertyAll(
+        IconThemeData(size: 22),
+      ),
+      selectedIconTheme: WidgetStatePropertyAll(
+        IconThemeData(size: 22, color: designScheme.primary),
+      ),
+      unselectedIconTheme: WidgetStatePropertyAll(
+        IconThemeData(size: 22, color: designScheme.outline),
+      ),
+      labelTextStyle: const WidgetStatePropertyAll(
+        TextStyle(fontSize: 10, height: 1.3),
+      ),
+    );
+
+    final bottomNavigationBarTheme = BottomNavigationBarThemeData(
+      backgroundColor: designScheme.surface,
+      elevation: 0,
+      selectedItemColor: designScheme.primary,
+      unselectedItemColor: designScheme.outline,
+      selectedIconTheme: IconThemeData(size: 22, color: designScheme.primary),
+      unselectedIconTheme: IconThemeData(size: 22, color: designScheme.outline),
+      selectedLabelStyle: TextStyle(
+        fontSize: 10,
+        color: designScheme.primary,
+        height: 1.3,
+      ),
+      unselectedLabelStyle: TextStyle(
+        fontSize: 10,
+        color: designScheme.outline,
+        height: 1.3,
+      ),
+      type: BottomNavigationBarType.fixed,
+    );
+
+    final result = theme.copyWith(
+      colorScheme: designScheme,
+      scaffoldBackgroundColor: designScheme.surface,
+      navigationBarTheme: navigationBarTheme,
+      bottomNavigationBarTheme: bottomNavigationBarTheme,
+    );
+
     if (isDark && Pref.isPureBlackTheme) {
-      return darkenTheme(theme);
+      return darkenTheme(result);
     }
-    return theme;
+    return result;
   }
 
   static ThemeData darkenTheme(ThemeData theme) {

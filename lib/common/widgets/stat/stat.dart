@@ -7,6 +7,7 @@ class StatWidget extends StatelessWidget {
   final dynamic value;
   final Color? color;
   final double iconSize;
+  final double? fontSize;
 
   const StatWidget({
     super.key,
@@ -14,6 +15,7 @@ class StatWidget extends StatelessWidget {
     required this.value,
     this.color,
     this.iconSize = 10.5,
+    this.fontSize,
   });
 
   @override
@@ -34,7 +36,7 @@ class StatWidget extends StatelessWidget {
         ),
         Text(
           NumUtils.numFormat(value),
-          style: TextStyle(fontSize: 11, color: color, height: 1.3),
+          style: TextStyle(fontSize: fontSize ?? 11, color: color, height: 1.3),
         ),
       ],
     );

@@ -171,6 +171,12 @@ class _MainAppState extends PopScopeState<MainApp>
         bottomNav = Obx(
           () => NavigationBar(
             maintainBottomViewPadding: true,
+            height: 58,
+            backgroundColor: _colorScheme.surface,
+            indicatorColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            elevation: 0,
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
             onDestinationSelected: _mainController.setIndex,
             selectedIndex: _mainController.selectedIndex.value,
             destinations: _mainController.navigationBars
@@ -189,9 +195,13 @@ class _MainAppState extends PopScopeState<MainApp>
           () => BottomNavigationBar(
             currentIndex: _mainController.selectedIndex.value,
             onTap: _mainController.setIndex,
-            iconSize: 16,
-            selectedFontSize: 12,
-            unselectedFontSize: 12,
+            iconSize: 22,
+            selectedFontSize: 10,
+            unselectedFontSize: 10,
+            selectedItemColor: _colorScheme.primary,
+            unselectedItemColor: _colorScheme.outline,
+            backgroundColor: _colorScheme.surface,
+            elevation: 0,
             type: .fixed,
             items: _mainController.navigationBars
                 .map(

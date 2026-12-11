@@ -55,6 +55,17 @@ class _HomePageState extends CommonPageState<HomePage>
             dividerHeight: 0,
             splashBorderRadius: Style.mdRadius,
             tabAlignment: TabAlignment.center,
+            labelColor: _colorScheme.primary,
+            unselectedLabelColor: _colorScheme.outline,
+            indicatorColor: _colorScheme.primary,
+            indicatorWeight: 3,
+            indicatorSize: TabBarIndicatorSize.label,
+            labelStyle: const TextStyle(
+              fontSize: 16,
+              height: 1.3,
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelStyle: const TextStyle(fontSize: 15, height: 1.3),
             onTap: (_) {
               feedBack();
               if (!_homeController.tabController.indexIsChanging) {
@@ -95,11 +106,11 @@ class _HomePageState extends CommonPageState<HomePage>
     const padding = EdgeInsets.fromLTRB(16, 8, 16, 0);
     final child = Row(
       children: [
+        userAvatar(colorScheme: _colorScheme, mainController: _mainController),
+        const SizedBox(width: 8),
         searchBar(),
         const SizedBox(width: 4),
         msgBadge(_mainController),
-        const SizedBox(width: 8),
-        userAvatar(colorScheme: _colorScheme, mainController: _mainController),
       ],
     );
     if (_homeController.hideTopBar) {
@@ -143,13 +154,17 @@ class _HomePageState extends CommonPageState<HomePage>
   }
 
   Widget searchBar() {
-    const borderRadius = BorderRadius.all(Radius.circular(25));
+    const borderRadius = BorderRadius.all(Radius.circular(19));
     return Expanded(
       child: SizedBox(
-        height: 44,
+        height: 38,
         child: Material(
           borderRadius: borderRadius,
-          color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
+          color: _colorScheme.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: borderRadius,
+            side: BorderSide(color: _colorScheme.outlineVariant, width: 1),
+          ),
           child: InkWell(
             borderRadius: borderRadius,
             splashColor: _colorScheme.primaryContainer.withValues(
@@ -166,7 +181,8 @@ class _HomePageState extends CommonPageState<HomePage>
                 const SizedBox(width: 14),
                 Icon(
                   Icons.search_outlined,
-                  color: _colorScheme.onSecondaryContainer,
+                  size: 17,
+                  color: _colorScheme.outline,
                   semanticLabel: '搜索',
                 ),
                 const SizedBox(width: 10),
@@ -176,7 +192,11 @@ class _HomePageState extends CommonPageState<HomePage>
                       _homeController.defaultSearch.value,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: _colorScheme.outline),
+                      style: TextStyle(
+                        color: _colorScheme.outline,
+                        fontSize: 12.5,
+                        height: 1.3,
+                      ),
                     ),
                   ),
                 ),
