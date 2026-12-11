@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/typography.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
@@ -45,12 +46,18 @@ class _HomePageState extends CommonPageState<HomePage>
       tabBar = Padding(
         padding: const EdgeInsets.only(top: 4),
         child: SizedBox(
-          height: 42,
+          height: 36,
           width: double.infinity,
           child: TabBar(
             controller: _homeController.tabController,
             tabs: _homeController.tabs.map((e) => Tab(text: e.label)).toList(),
             isScrollable: true,
+            // 官方 space_tab_text_size 16sp / homepage_pager_sliding_tab_height 36dp
+            labelStyle: AppTypography.section,
+            unselectedLabelStyle: AppTypography.section.copyWith(
+              fontWeight: .w400,
+              color: _colorScheme.onSurfaceVariant,
+            ),
             dividerColor: Colors.transparent,
             dividerHeight: 0,
             splashBorderRadius: Style.mdRadius,
