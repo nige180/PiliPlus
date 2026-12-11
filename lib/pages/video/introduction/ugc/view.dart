@@ -961,7 +961,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: isVip && userStat.card?.vip?.type == 2
                         ? colorScheme.vipColor
@@ -971,7 +971,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 Text(
                   '${NumUtils.numFormat(userStat.follower)}粉丝 · ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 11,
                     color: colorScheme.outline.withValues(alpha: 0.78),
                   ),
                 ),

@@ -616,7 +616,7 @@ class ReplyItemGrpc extends StatelessWidget {
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
-        style: TextStyle(fontSize: 10.5, color: colorScheme.outline),
+        style: TextStyle(fontSize: 11, color: colorScheme.outline),
         TextSpan(
           text: replyLevel == 0
               ? DateFormatUtils.format(

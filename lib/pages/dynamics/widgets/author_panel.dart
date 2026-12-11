@@ -75,7 +75,7 @@ class AuthorPanel extends StatelessWidget {
         '$pubTime${moduleAuthor.pubAction != null ? ' ${moduleAuthor.pubAction}' : ''}',
         style: TextStyle(
           color: theme.colorScheme.outline,
-          fontSize: 10.5,
+          fontSize: 11,
         ),
       );
       if (moduleAuthor.badgeText case final badgeText?) {

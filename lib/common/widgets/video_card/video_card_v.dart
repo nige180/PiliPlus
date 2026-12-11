@@ -150,7 +150,7 @@ class VideoCardV extends StatelessWidget {
                                   value: videoItem.stat.view,
                                   color: Colors.white.withValues(alpha: .88),
                                   iconSize: 10,
-                                  fontSize: 9.5,
+                                  fontSize: 10,
                                 ),
                                 const SizedBox(width: 8),
                                 if (videoItem.goto != 'picture')
@@ -161,7 +161,7 @@ class VideoCardV extends StatelessWidget {
                                       alpha: .88,
                                     ),
                                     iconSize: 10,
-                                    fontSize: 9.5,
+                                    fontSize: 10,
                                   ),
                               ],
                             ),
@@ -172,7 +172,7 @@ class VideoCardV extends StatelessWidget {
                               right: 6,
                               size: .small,
                               type: .gray,
-                              fontSize: 9.5,
+                              fontSize: 10,
                               text: DurationUtils.formatDuration(
                                 videoItem.duration,
                               ),

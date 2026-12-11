@@ -160,33 +160,43 @@ abstract final class ThemeUtils {
         },
       ),
     );
-    // ===== v9 设计稿配色：品牌粉只表状态 + 三档中性灰阶 =====
-    // ink #1A1C1F / sub #4E535A / meta #8C929B / line #ECEEF1 / page #F4F5F7
-    const brandPink = Color(0xFFFB7299);
+    // ===== 官方对齐配色：取自 bilibili 9.23.0 安装包 resources.arsc =====
+    // Brand_pink  = #FFFF6699 (light) / #FFD44E7D (night)
+    // 中性灰阶：ink #17181A / sub #61666D / meta #9499A0 / line #E3E5E7 / page #F6F7F8
+    final brandPink = isDark
+        ? const Color(0xFFD44E7D)
+        : const Color(0xFFFF6699);
     final designScheme = colorScheme.copyWith(
       primary: brandPink,
       onPrimary: Colors.white,
-      primaryContainer: const Color(0xFFFFE9F0),
-      onPrimaryContainer: const Color(0xFFD94F7B),
-      // outline 供未选中的图标与标签使用，压深到 4.5:1 以上保证 10px 文字可读
-      outline: isDark ? const Color(0xFFB7BCC4) : const Color(0xFF6B7078),
+      primaryContainer: isDark
+          ? const Color(0xFF3D1A26)
+          : const Color(0xFFFFE6EF),
+      onPrimaryContainer: isDark
+          ? const Color(0xFFFFB7CD)
+          : const Color(0xFFD4467A),
+      secondary: brandPink,
+      onSecondary: Colors.white,
+      // outline：官方次级文字色，未选中图标 / 标签使用
+      outline: isDark ? const Color(0xFF9CA3AD) : const Color(0xFF61666D),
       onSurfaceVariant: isDark
-          ? const Color(0xFF9AA0A8)
-          : const Color(0xFF8C929B),
+          ? const Color(0xFF9CA3AD)
+          : const Color(0xFF9499A0),
       outlineVariant: isDark
-          ? const Color(0xFF2A2C31)
-          : const Color(0xFFECEEF1),
-      onSurface: isDark
-          ? const Color(0xFFE8EAED)
-          : const Color(0xFF1A1C1F),
+          ? const Color(0xFF26292E)
+          : const Color(0xFFE3E5E7),
+      onSurface: isDark ? const Color(0xFFE9EBEE) : const Color(0xFF17181A),
+      surface: isDark ? const Color(0xFF17181A) : const Color(0xFFFFFFFF),
+      surfaceContainerLowest: isDark
+          ? const Color(0xFF121316)
+          : const Color(0xFFFFFFFF),
       surfaceContainerHighest: isDark
-          ? const Color(0xFF1E2025)
-          : const Color(0xFFF4F5F7),
+          ? const Color(0xFF1F2226)
+          : const Color(0xFFF6F7F8),
     );
 
-    // 底部导航：60 高、无胶囊底、选中粉 / 未选中灰、图标 22 + 文字 10
     final navigationBarTheme = NavigationBarThemeData(
-      height: 60,
+      height: 52,
       backgroundColor: designScheme.surface,
       indicatorColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
@@ -195,7 +205,7 @@ abstract final class ThemeUtils {
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          size: 22,
+          size: 24,
           color: selected ? designScheme.primary : designScheme.outline,
         );
       }),
@@ -215,8 +225,8 @@ abstract final class ThemeUtils {
       elevation: 0,
       selectedItemColor: designScheme.primary,
       unselectedItemColor: designScheme.outline,
-      selectedIconTheme: IconThemeData(size: 22, color: designScheme.primary),
-      unselectedIconTheme: IconThemeData(size: 22, color: designScheme.outline),
+      selectedIconTheme: IconThemeData(size: 24, color: designScheme.primary),
+      unselectedIconTheme: IconThemeData(size: 24, color: designScheme.outline),
       selectedLabelStyle: TextStyle(
         fontSize: 10,
         color: designScheme.primary,

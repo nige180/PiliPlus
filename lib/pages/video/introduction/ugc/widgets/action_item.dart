@@ -99,7 +99,7 @@ class ActionItem extends StatelessWidget {
         color: selectStatus
             ? theme.colorScheme.primary
             : theme.colorScheme.outline.withValues(alpha: 0.72),
-        fontSize: 10.5,
+        fontSize: 11,
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
         height: 1.3,

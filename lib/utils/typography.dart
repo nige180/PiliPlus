@@ -12,26 +12,26 @@ import 'package:material_ui/material_ui.dart';
 /// 4. 字重（Font Weight）：正文 400，次级信息 400，标题 600，
 ///    按钮/标签 500，形成"粗细即层级"的视觉秩序。
 abstract final class AppTypography {
-  // ---------- 字号阶梯 ----------
+  // ---------- 字号阶梯（对齐官方 B 站 9.23.0 视觉度量） ----------
   // 计数类（播放量 / 弹幕数 / 时长）：最低一层，永远不加粗
-  static const double sizeCover = 9.5; // 封面角标、时长
-  static const double sizeMicro = 10.5; // 三连行计数、卡片计数
-  static const double sizeMeta = 11; // 元信息、日期、粉丝数
+  static const double sizeCover = 10; // 封面角标、时长
+  static const double sizeMicro = 11; // 三连行计数、卡片计数
+  static const double sizeMeta = 12; // 元信息、日期、粉丝数
   static const double sizeCaption = 12; // 辅助说明、时间戳
   static const double sizeBodySmall = 13; // 次要正文
   static const double sizeBody = 14; // 正文
-  static const double sizeName = 14.5; // UP 主名、列表主名
+  static const double sizeName = 14; // UP 主名、列表主名
   static const double sizeBodyLarge = 15; // 大正文、输入框
-  static const double sizeTitleSmall = 15; // 小标题
-  static const double sizeTitle = 17; // AppBar 标题
-  static const double sizeTitleLarge = 18; // 详情页标题 / 页面标题
-  static const double sizeHeadline = 20; // 大标题
-  static const double sizeDisplay = 22; // 展示型数字/标题
+  static const double sizeTitleSmall = 16; // 小标题 / 卡片标题
+  static const double sizeTitle = 18; // AppBar 标题
+  static const double sizeTitleLarge = 20; // 详情页标题 / 页面标题
+  static const double sizeHeadline = 22; // 大标题
+  static const double sizeDisplay = 24; // 展示型数字/标题
 
   // ---------- 行高倍数 ----------
   static const double heightBody = 1.5; // 长段落正文
   static const double heightBodyTight = 1.35; // 列表项正文
-  static const double heightTitle = 1.3; // 标题
+  static const double heightTitle = 1.25; // 标题
   static const double heightCaption = 1.35; // 辅助信息
 
   // ---------- 字间距 ----------
