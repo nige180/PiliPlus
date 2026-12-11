@@ -562,7 +562,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                 children: [
                   TextSpan(
                     text: '${tab.label}  ',
-                    style: const TextStyle(fontSize: 17, fontWeight: .bold),
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                   ),
                   if (tabCtr.count != null)
                     TextSpan(
@@ -572,7 +572,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                   WidgetSpan(
                     child: Icon(
                       Icons.arrow_forward_ios,
-                      size: 18,
+                      size: 14,
                       color: secondary,
                     ),
                   ),

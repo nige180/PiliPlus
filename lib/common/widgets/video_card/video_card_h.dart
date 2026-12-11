@@ -188,8 +188,8 @@ class VideoCardH extends StatelessWidget {
             "$pubdate${videoItem.owner.name}",
             maxLines: 1,
             style: TextStyle(
-              fontSize: 13,
-              height: 1,
+              fontSize: 11.5,
+              height: 1.3,
               color: theme.colorScheme.outline,
               overflow: .ellipsis,
             ),
@@ -202,10 +202,14 @@ class VideoCardH extends StatelessWidget {
                 StatWidget(
                   type: .play,
                   value: videoItem.stat.view,
+                  iconSize: 10,
+                  fontSize: 10.5,
                 ),
                 StatWidget(
                   type: .danmaku,
                   value: videoItem.stat.danmu,
+                  iconSize: 10,
+                  fontSize: 10.5,
                 ),
               ],
             ),

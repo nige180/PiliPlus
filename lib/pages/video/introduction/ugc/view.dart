@@ -418,7 +418,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         return SelectionText.rich(
           textSpan,
           style: const TextStyle(
-            fontSize: 19,
+            fontSize: 18,
             height: 1.4,
             fontWeight: FontWeight.w600,
           ),
@@ -429,7 +429,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,
         style: const TextStyle(
-          fontSize: 19,
+          fontSize: 18,
           height: 1.4,
           fontWeight: FontWeight.w600,
         ),

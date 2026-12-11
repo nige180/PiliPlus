@@ -75,7 +75,7 @@ class AuthorPanel extends StatelessWidget {
         '$pubTime${moduleAuthor.pubAction != null ? ' ${moduleAuthor.pubAction}' : ''}',
         style: TextStyle(
           color: theme.colorScheme.outline,
-          fontSize: theme.textTheme.labelSmall!.fontSize,
+          fontSize: 10.5,
         ),
       );
       if (moduleAuthor.badgeText case final badgeText?) {
@@ -97,7 +97,7 @@ class AuthorPanel extends StatelessWidget {
     }
     final children = [
       PendantAvatar(
-        size: 40,
+        size: 36,
         moduleAuthor.face,
         pendantImage: moduleAuthor.pendant?.image,
       ),

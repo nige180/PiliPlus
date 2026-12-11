@@ -160,38 +160,54 @@ abstract final class ThemeUtils {
         },
       ),
     );
-    // ===== v7 设计稿配色：品牌粉 + 中性灰阶 =====
+    // ===== v9 设计稿配色：品牌粉只表状态 + 三档中性灰阶 =====
+    // ink #1A1C1F / sub #4E535A / meta #8C929B / line #ECEEF1 / page #F4F5F7
+    const brandPink = Color(0xFFFB7299);
     final designScheme = colorScheme.copyWith(
-      primary: const Color(0xFFFB7299),
+      primary: brandPink,
       onPrimary: Colors.white,
       primaryContainer: const Color(0xFFFFE9F0),
-      onPrimaryContainer: const Color(0xFFE8628F),
-      outline: isDark ? const Color(0xFFB7BCC4) : const Color(0xFF61666D),
-      onSurfaceVariant: const Color(0xFF9499A0),
+      onPrimaryContainer: const Color(0xFFD94F7B),
+      // outline 供未选中的图标与标签使用，压深到 4.5:1 以上保证 10px 文字可读
+      outline: isDark ? const Color(0xFFB7BCC4) : const Color(0xFF6B7078),
+      onSurfaceVariant: isDark
+          ? const Color(0xFF9AA0A8)
+          : const Color(0xFF8C929B),
       outlineVariant: isDark
           ? const Color(0xFF2A2C31)
-          : const Color(0xFFE5E8EC),
+          : const Color(0xFFECEEF1),
       onSurface: isDark
           ? const Color(0xFFE8EAED)
-          : const Color(0xFF18191C),
+          : const Color(0xFF1A1C1F),
       surfaceContainerHighest: isDark
           ? const Color(0xFF1E2025)
           : const Color(0xFFF4F5F7),
     );
 
+    // 底部导航：60 高、无胶囊底、选中粉 / 未选中灰、图标 22 + 文字 10
     final navigationBarTheme = NavigationBarThemeData(
-      height: 58,
+      height: 60,
       backgroundColor: designScheme.surface,
       indicatorColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-      iconTheme: const WidgetStatePropertyAll(
-        IconThemeData(size: 22),
-      ),
-      labelTextStyle: const WidgetStatePropertyAll(
-        TextStyle(fontSize: 10, height: 1.3),
-      ),
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return IconThemeData(
+          size: 22,
+          color: selected ? designScheme.primary : designScheme.outline,
+        );
+      }),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return TextStyle(
+          fontSize: 10,
+          height: 1.3,
+          fontWeight: selected ? FontWeight.w500 : FontWeight.w400,
+          color: selected ? designScheme.primary : designScheme.outline,
+        );
+      }),
     );
 
     final bottomNavigationBarTheme = BottomNavigationBarThemeData(

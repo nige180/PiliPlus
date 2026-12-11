@@ -24,7 +24,7 @@ abstract final class AppTypography {
   static const double sizeBodyLarge = 15; // 大正文、输入框
   static const double sizeTitleSmall = 15; // 小标题
   static const double sizeTitle = 17; // AppBar 标题
-  static const double sizeTitleLarge = 19; // 详情页标题 / 页面标题
+  static const double sizeTitleLarge = 18; // 详情页标题 / 页面标题
   static const double sizeHeadline = 20; // 大标题
   static const double sizeDisplay = 22; // 展示型数字/标题
 
@@ -115,7 +115,7 @@ abstract final class AppTypography {
   /// 半像素字号归一到阶梯上，供迁移旧代码时使用
   static double snap(double raw) {
     const ladder = <double>[
-      9.5, 10.5, 11, 12, 13, 14, 14.5, 15, 17, 19, 20, 22, 24, 26,
+      9.5, 10.5, 11, 12, 13, 14, 14.5, 15, 17, 18, 20, 22, 24, 26,
     ];
     var best = ladder.first;
     var min = (raw - best).abs();

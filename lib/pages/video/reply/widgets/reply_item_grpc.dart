@@ -603,7 +603,7 @@ class ReplyItemGrpc extends StatelessWidget {
           overflow: .ellipsis,
           style: TextStyle(
             color: isVip ? colorScheme.vipColor : colorScheme.outline,
-            fontSize: 14,
+            fontSize: 11.5,
           ),
         ),
         level: BiliUtils.levelPicture(
@@ -616,7 +616,7 @@ class ReplyItemGrpc extends StatelessWidget {
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
-        style: TextStyle(fontSize: 12, color: colorScheme.outline),
+        style: TextStyle(fontSize: 10.5, color: colorScheme.outline),
         TextSpan(
           text: replyLevel == 0
               ? DateFormatUtils.format(
@@ -675,7 +675,7 @@ class ReplyItemGrpc extends StatelessWidget {
   ) {
     return TextMore.rich(
       primary: colorScheme.primary,
-      style: const TextStyle(height: 1.75, fontSize: 15),
+      style: const TextStyle(height: 1.55, fontSize: 14),
       maxLines: replyLevel == 1 ? replyLengthLimit : null,
       TextSpan(
         children: [
@@ -776,7 +776,7 @@ class ReplyItemGrpc extends StatelessWidget {
 
   TextStyle _getActionStyle(ColorScheme colorScheme) => TextStyle(
     height: 1,
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: .normal,
     color: colorScheme.outline,
   );
@@ -906,8 +906,8 @@ class ReplyItemGrpc extends StatelessWidget {
         padding: padding,
         child: TextEllipsis.rich(
           style: TextStyle(
-            height: 1.6,
-            fontSize: 15,
+            height: 1.55,
+            fontSize: 13.5,
             color: colorScheme.onSurface.withValues(alpha: 0.85),
           ),
           overflow: TextOverflow.ellipsis,

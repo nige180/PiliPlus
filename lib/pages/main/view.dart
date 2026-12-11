@@ -171,7 +171,7 @@ class _MainAppState extends PopScopeState<MainApp>
         bottomNav = Obx(
           () => NavigationBar(
             maintainBottomViewPadding: true,
-            height: 58,
+            height: 60,
             backgroundColor: _colorScheme.surface,
             indicatorColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
