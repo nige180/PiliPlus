@@ -15,6 +15,7 @@ import 'package:PiliPlus/utils/id_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:intl/intl.dart';
 import 'package:PiliPlus/common/widgets/bili_icon.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -236,6 +237,10 @@ class VideoCardV extends StatelessWidget {
       ),
     );
   }
+
+  /// 供横向卡片复用的日期格式
+  static final shortFormat = DateFormat('M-d');
+  static final longFormat = DateFormat('yy-M-d');
 
   Widget _coverMeta() {
     String fmt(num? v) => NumUtils.numFormat(v ?? 0);

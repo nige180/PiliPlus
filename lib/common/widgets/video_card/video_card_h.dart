@@ -1,15 +1,17 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/typography.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/progress_bar/video_progress_indicator.dart';
-import 'package:PiliPlus/common/widgets/stat/stat.dart';
 import 'package:PiliPlus/common/widgets/video_popup_menu.dart';
 import 'package:PiliPlus/http/search.dart';
 import 'package:PiliPlus/models/horizontal_video_model.dart';
 import 'package:PiliPlus/models_new/video/video_detail/dimension.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
+import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -112,6 +114,35 @@ class VideoCardH extends StatelessWidget {
                                 bottom: 6.0,
                                 type: .gray,
                               ),
+                            if (videoItem.isLive != true)
+                              Positioned(
+                                left: 0,
+                                bottom: 0,
+                                child: Container(
+                                  padding: const .fromLTRB(6, 10, 10, 4),
+                                  decoration: const BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: .centerLeft,
+                                      end: .centerRight,
+                                      colors: [Color(0x8C000000), Color(0x00000000)],
+                                    ),
+                                  ),
+                                  child: Row(
+                                    spacing: 3,
+                                    children: [
+                                      const BiliIconWidget(
+                                        BiliIcon.playCount,
+                                        size: 12,
+                                        color: Color(0xFFFFFFFF),
+                                      ),
+                                      Text(
+                                        NumUtils.numFormat(videoItem.stat.view),
+                                        style: AppTypography.coverMeta,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                           ],
                         );
                       },
@@ -194,22 +225,6 @@ class VideoCardH extends StatelessWidget {
               overflow: .ellipsis,
             ),
           ),
-          if (videoItem.isLive != true) ...[
-            const SizedBox(height: 3),
-            Row(
-              spacing: 8,
-              children: [
-                StatWidget(
-                  type: .play,
-                  value: videoItem.stat.view,
-                ),
-                StatWidget(
-                  type: .danmaku,
-                  value: videoItem.stat.danmu,
-                ),
-              ],
-            ),
-          ],
         ],
       ),
     );
