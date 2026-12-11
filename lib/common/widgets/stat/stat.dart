@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/typography.dart';
 import 'package:PiliPlus/models/common/stat_type.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +14,7 @@ class StatWidget extends StatelessWidget {
     required this.type,
     required this.value,
     this.color,
-    this.iconSize = 13,
+    this.iconSize = 14,
   });
 
   @override
@@ -33,7 +34,7 @@ class StatWidget extends StatelessWidget {
         ),
         Text(
           NumUtils.numFormat(value),
-          style: TextStyle(fontSize: 12, color: color),
+          style: AppTypography.caption.copyWith(color: color),
         ),
       ],
     );

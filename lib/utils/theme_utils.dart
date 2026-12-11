@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/typography.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/font_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
@@ -35,27 +36,11 @@ abstract final class ThemeUtils {
     final fontWeight = Pref.appFontWeight;
     final fontFamily = FontUtils.fontFamily;
 
-    TextTheme? textTheme;
-    if (fontWeight != .normal) {
-      final textStyle = TextStyle(fontWeight: fontWeight);
-      textTheme = TextTheme(
-        displayLarge: textStyle,
-        displayMedium: textStyle,
-        displaySmall: textStyle,
-        headlineLarge: textStyle,
-        headlineMedium: textStyle,
-        headlineSmall: textStyle,
-        titleLarge: textStyle,
-        titleMedium: textStyle,
-        titleSmall: textStyle,
-        bodyLarge: textStyle,
-        bodyMedium: textStyle,
-        bodySmall: textStyle,
-        labelLarge: textStyle,
-        labelMedium: textStyle,
-        labelSmall: textStyle,
-      );
-    }
+    // 统一字号阶梯：见 lib/common/typography.dart
+    // 未设置全局字重偏好时保留各角色的设计字重。
+    final textTheme = AppTypography.textTheme(
+      fontWeight: fontWeight == .normal ? null : fontWeight,
+    );
 
     final theme = ThemeData(
       useMaterial3: true,

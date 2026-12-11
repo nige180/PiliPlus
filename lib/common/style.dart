@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart'
     show BorderRadius, Radius, BoxConstraints, ButtonStyle, VisualDensity;
 
 abstract final class Style {
-  static const cardSpace = 8.0;
-  static const safeSpace = 12.0;
+  static const cardSpace = 12.0;
+  static const safeSpace = 16.0;
   static const mdRadius = BorderRadius.all(imgRadius);
   static const imgRadius = Radius.circular(10);
   static const borderRadius6 = BorderRadius.all(.circular(6));

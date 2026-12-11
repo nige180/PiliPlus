@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/typography.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -153,7 +154,7 @@ class VideoCardV extends StatelessWidget {
     final theme = Theme.of(context);
     return Expanded(
       child: Padding(
-        padding: const .fromLTRB(6, 5, 6, 5),
+        padding: AppSpace.cardText,
         child: Column(
           crossAxisAlignment: .start,
           children: [
@@ -162,7 +163,9 @@ class VideoCardV extends StatelessWidget {
                 videoItem.title,
                 maxLines: 2,
                 overflow: .ellipsis,
-                style: const TextStyle(height: 1.38),
+                style: AppTypography.title.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
               ),
             ),
             videoStat(theme),
@@ -175,7 +178,7 @@ class VideoCardV extends StatelessWidget {
                     isStack: false,
                     size: .small,
                     type: .line_primary,
-                    fontSize: 9,
+                    fontSize: AppTypography.microSize,
                   ),
                 if (videoItem.rcmdReason != null)
                   PBadge(
@@ -190,7 +193,7 @@ class VideoCardV extends StatelessWidget {
                     isStack: false,
                     size: .small,
                     type: .line_primary,
-                    fontSize: 9,
+                    fontSize: AppTypography.microSize,
                   ),
                 if (videoItem.isFollowed)
                   const PBadge(
@@ -206,9 +209,7 @@ class VideoCardV extends StatelessWidget {
                     maxLines: 1,
                     overflow: .ellipsis,
                     semanticsLabel: 'UP：${videoItem.owner.name}',
-                    style: TextStyle(
-                      height: 1.5,
-                      fontSize: theme.textTheme.labelMedium!.fontSize,
+                    style: AppTypography.caption.copyWith(
                       color: theme.colorScheme.outline,
                     ),
                   ),
@@ -244,8 +245,7 @@ class VideoCardV extends StatelessWidget {
           Text.rich(
             maxLines: 1,
             TextSpan(
-              style: TextStyle(
-                fontSize: theme.textTheme.labelSmall!.fontSize,
+              style: AppTypography.caption.copyWith(
                 color: theme.colorScheme.outline.withValues(alpha: 0.8),
               ),
               text: DateFormatUtils.dateFormat(
