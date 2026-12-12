@@ -1381,9 +1381,14 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
     return DecoratedBox(
       decoration: BoxDecoration(
+        // 官方「简介 / 评论 / 发弹幕」这一条是白底，压在灰色视频区下方；
+        // 原来没有底色，会透出页面灰，看起来发脏。
+        color: theme.colorScheme.surface,
         border: Border(
           bottom: BorderSide(
-            color: theme.dividerColor.withValues(alpha: 0.1),
+            // 细线用统一的 outlineVariant，比原来的 10% 透明更清晰
+            color: theme.colorScheme.outlineVariant,
+            width: 0.5,
           ),
         ),
       ),

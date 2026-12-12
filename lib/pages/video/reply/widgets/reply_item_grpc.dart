@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -341,7 +342,11 @@ Widget _replySubReplyListLayout({
     padding: const EdgeInsets.only(left: 42, right: 4),
     child: Material(
       animationDuration: Duration.zero,
-      color: colorScheme.onInverseSurface,
+      // 官方嵌套回复是中性浅灰；原来用 onInverseSurface，
+      // 在粉色种子主题下会带紫调，看起来发紫。
+      color: colorScheme.isDark
+          ? AppPalette.nestedDark
+          : AppPalette.nestedLight,
       borderRadius: const BorderRadius.all(Radius.circular(6)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

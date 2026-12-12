@@ -173,9 +173,17 @@ class _MainAppState extends PopScopeState<MainApp>
         // BottomNavigationBar 没有 height 参数（之前改主题里的 height 对它无效）。
         bottomNav = Obx(
           () => Container(
-            // 手势区留白由外层容器补，NavigationBar 本身高度固定 48，
-            // 这样导航区视觉高度可控，又不会被系统手势条压住。
-            color: _colorScheme.surface,
+            // Container 不能同时给 color 和 decoration，底色并入 decoration
+            decoration: BoxDecoration(
+              color: _colorScheme.surface,
+              // 官方底部导航顶部有一条细线，与列表区分开
+              border: Border(
+                top: BorderSide(
+                  color: _colorScheme.outlineVariant,
+                  width: 0.5,
+                ),
+              ),
+            ),
             padding: EdgeInsets.only(
               bottom: MediaQuery.viewPaddingOf(context).bottom,
             ),

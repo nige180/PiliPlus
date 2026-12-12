@@ -13,9 +13,9 @@ abstract final class AppPalette {
   static const brandDark = Color(0xFFD44E7D);
 
   // ---------- 页面 / 卡片 / 导航 三层 ----------
-  /// 页面底色（官方 Ga0）：灰，卡片浮在上面
-  static const pageLight = Color(0xFFF6F7F8);
-  static const pageDark = Color(0xFF101011);
+  /// 页面底色：比官方 #F6F7F9 再深一档，让白卡片能浮起来
+  static const pageLight = Color(0xFFF1F2F3);
+  static const pageDark = Color(0xFF0E0F10);
 
   /// 卡片、导航栏、搜索框底色：纯白（夜间为深灰）
   static const cardLight = Color(0xFFFFFFFF);
@@ -34,9 +34,17 @@ abstract final class AppPalette {
   static const text3Light = Color(0xFF9499A0);
   static const text3Dark = Color(0xFF757A81);
 
-  /// 分割线 / 描边（官方 Ga2）
-  static const lineLight = Color(0xFFE3E5E7);
-  static const lineDark = Color(0xFF2F3134);
+  /// 分割线 / 描边：比官方 Ga2 #E3E5E7 加深，保证在浅灰底上看得见
+  static const lineLight = Color(0xFFDBDEE3);
+  static const lineDark = Color(0xFF33363B);
+
+  /// 嵌套区块（评论回复、引用块）的背景，官方是中性浅灰，不能带任何色相
+  static const nestedLight = Color(0xFFF4F5F7);
+  static const nestedDark = Color(0xFF24262A);
+
+  /// 输入条 / 搜索框底
+  static const fieldLight = Color(0xFFF1F2F4);
+  static const fieldDark = Color(0xFF26282C);
 
   /// 封面上的半透明黑底（时长、播放量的压暗衬底）
   static const coverScrim = Color(0x66000000);
@@ -53,11 +61,11 @@ abstract final class AppTypographyIconSize {
 
 abstract final class AppMetric {
   // ---------- 通用间距 ----------
-  /// 列表网格间距（上下左右统一 4px）
-  static const gridGap = 4.0;
+  /// 列表网格间距：4px 太窄导致背景灰看不出来，放宽到 6
+  static const gridGap = 6.0;
 
-  /// 卡片圆角（官方 12）
-  static const cardRadius = 12.0;
+  /// 卡片圆角：官方观感比 12 更收敛，取 8
+  static const cardRadius = 8.0;
 
   // ---------- 首页双列卡片 ----------
   /// 封面比例。官方实测 559:420 ≈ 4:3
@@ -74,16 +82,16 @@ abstract final class AppMetric {
 
   // ---------- 底部导航 ----------
   /// 导航栏内容区高度（不含系统手势区）
-  static const navBarHeight = 48.0;
+  static const navBarHeight = 44.0;
 
   /// 导航图标尺寸
-  static const navIconSize = 22.0;
+  static const navIconSize = 20.0;
 
   /// 导航文字尺寸
   static const navLabelSize = 10.0;
 
   // ---------- 顶部栏 ----------
-  static const topBarHeight = 52.0;
+  static const topBarHeight = 44.0;
 
   /// 顶栏头像直径
   static const topAvatarSize = 34.0;

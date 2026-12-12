@@ -266,12 +266,14 @@ class VideoCardV extends StatelessWidget {
                 if (videoItem.goto != 'picture')
                   Padding(
                     padding: const EdgeInsets.only(right: 4),
+                    // 官方 UP 徽章是品牌粉描边 + 粉字，显式指定避免被主题色带偏
                     child: PBadge(
                       text: 'UP',
                       isStack: false,
                       size: .small,
                       type: .line_primary,
-                      fontSize: 9,
+                      fontSize: 10,
+                      isBold: false,
                     ),
                   ),
                 Expanded(

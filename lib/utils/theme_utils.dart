@@ -194,21 +194,27 @@ abstract final class ThemeUtils {
       onSurfaceVariant: isDark
           ? const Color(0xFF757A81)
           : const Color(0xFF9499A0),
-      // 分割线（官方 Ga2）
+      // 分割线：加深，保证在浅灰底上可见
       outlineVariant: isDark
-          ? const Color(0xFF2F3134)
-          : const Color(0xFFE3E5E7),
+          ? AppPalette.lineDark
+          : AppPalette.lineLight,
       // 主文字（官方 Ga10 / Ga9）
       onSurface: isDark ? const Color(0xFFE7E9EB) : const Color(0xFF18191C),
+      // 全 App 有 20 多处把 onInverseSurface 当「浅色背景」用，
+      // 而它在粉色种子方案下会带紫调，导致评论区/引用块发紫。
+      // 这里统一改成中性灰：当背景是浅灰，当反色文字也足够亮。
+      onInverseSurface: isDark ? AppPalette.nestedDark : AppPalette.nestedLight,
+      // 反色容器保持深色，保证上面的文字对比度
+      inverseSurface: isDark ? const Color(0xFFE7E9EB) : const Color(0xFF2B2E33),
       // surface 语义是「表面」= 卡片/导航栏/弹窗的底色，必须是白。
       // 页面底色走 scaffoldBackgroundColor，两者不能混用——
       // 之前把 surface 设成页面灰，导致卡片和导航栏一起变灰。
       surface: cardBg,
       surfaceContainerLowest: cardBg,
-      // 卡片浮层（官方 Ga1 / night #1E2022）
+      // 嵌套区块 / 输入条底色（中性灰，不带色相）
       surfaceContainerHighest: isDark
-          ? const Color(0xFF1E2022)
-          : const Color(0xFFF1F2F3),
+          ? AppPalette.nestedDark
+          : AppPalette.nestedLight,
       // 卡片本身用白底，与灰色页面形成层次
       surfaceContainer: cardBg,
       surfaceContainerHigh: cardBg,
