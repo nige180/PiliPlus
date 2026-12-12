@@ -66,6 +66,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/plugin/pl_player/widgets/danmaku_input_bar.dart';
 import 'package:canvas_danmaku/canvas_danmaku.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_throttle.dart';
@@ -752,20 +753,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   }),
                 ];
               },
-              child: SizedBox(
-                width: widgetWidth,
-                height: 30,
-                child: val == 0
-                    ? const Icon(
-                        Icons.closed_caption_off_outlined,
-                        size: 22,
-                        color: Colors.white,
-                      )
-                    : const Icon(
-                        Icons.closed_caption_off_rounded,
-                        size: 22,
-                        color: Colors.white,
-                      ),
+              // 官方底栏的「字幕」是纯文字按钮，不是图标。
+              // 原来这里放了 closed_caption 图标，和官方样式不一致。
+              child: DanmakuTextAction(
+                label: '字幕',
               ),
             );
           }
@@ -797,13 +788,9 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 )
                 .toList();
           },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Text(
-              "${plPlayerController.playbackSpeed}X",
-              style: const TextStyle(color: Colors.white, fontSize: 14),
-              semanticsLabel: "${plPlayerController.playbackSpeed}倍速",
-            ),
+          // 官方是「倍速」两个字，不是「1.0X」。
+          child: DanmakuTextAction(
+            label: '倍速',
           ),
         ),
       ),
@@ -873,12 +860,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 },
               );
             },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Text(
-                currentVideoQa.shortDesc,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
-              ),
+            child: DanmakuTextAction(
+              label: currentVideoQa.shortDesc,
             ),
           );
         },
@@ -2461,3 +2444,4 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     );
   }
 }
+

@@ -535,6 +535,19 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               text: !isLoading ? NumUtils.numFormat(stat!.favorite) : null,
             ),
           ),
+          // 官方详情页按钮行是「点赞 / 不喜欢 / 投币 / 收藏 / 分享」五个。
+          // 不喜欢原先藏在「⋯」里，这里提到正位（功能本身早就有，
+          // 走后端 x/v2/view/dislike，不需要新写任何网络代码）。
+          Obx(
+            () => ActionItem(
+              icon: const Icon(FontAwesomeIcons.thumbsDown),
+              selectIcon: const Icon(FontAwesomeIcons.solidThumbsDown),
+              selectStatus: introController.hasDislike.value,
+              semanticsLabel: introController.hasDislike.value ? '取消不喜欢' : '不喜欢',
+              text: introController.hasDislike.value ? null : '不喜欢',
+              onTap: introController.actionDislikeVideo,
+            ),
+          ),
           ActionItem(
             icon: const Icon(FontAwesomeIcons.shareFromSquare),
             toolbarIcon: ToolbarIconType.share,
@@ -543,7 +556,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             semanticsLabel: '分享',
             text: !isLoading ? NumUtils.numFormat(stat!.share!) : null,
           ),
-          // 低频操作收进「⋯」：点踩 / 缓存 / 再看，避免与点赞投币争夺视线
+          // 剩下的低频操作继续收在「⋯」：缓存 / 再看
           SizedBox(
             width: 34,
             height: 48,
@@ -557,31 +570,19 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               onSelected: (idx) async {
                 switch (idx) {
                   case 0:
-                    introController.handleAction(
-                      introController.actionDislikeVideo,
-                    );
-                  case 1:
                     videoDetailCtr.onDownload(context);
-                  case 2:
+                  case 1:
                     introController.handleAction(introController.viewLater);
                 }
               },
               itemBuilder: (context) => <PopupMenuEntry<int>>[
-                PopupMenuItem<int>(
-                  value: 0,
-                  height: 42,
-                  child: Text(
-                    introController.hasDislike.value ? '取消点踩' : '点踩',
-                    style: const TextStyle(fontSize: 14),
-                  ),
-                ),
                 const PopupMenuItem<int>(
-                  value: 1,
+                  value: 0,
                   height: 42,
                   child: Text('缓存', style: TextStyle(fontSize: 14)),
                 ),
                 PopupMenuItem<int>(
-                  value: 2,
+                  value: 1,
                   height: 42,
                   child: Text(
                     introController.hasLater.value ? '取消稍后再看' : '稍后再看',

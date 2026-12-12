@@ -107,6 +107,10 @@ class SliverGridDelegateWithExtentAndRatio extends SliverGridDelegate {
       constraints.crossAxisExtent - crossAxisSpacing * (crossAxisCount - 1),
     );
     final double childCrossAxisExtent = usableCrossAxisExtent / crossAxisCount;
+    // 官方首页卡片的真实结构是「封面(按比例) + 文字区(固定高)」。
+    // 这里的 mainAxisExtent 语义就是**文字区高度**，叠加在封面高度之上。
+    // 早前把它当成「卡片总高」传了 118，导致每行多出 53dp 空白，
+    // 右上角的「⋮」菜单悬在空白带里 —— 这就是「卡片之间一条空行」的元凶。
     final double childMainAxisExtent =
         childCrossAxisExtent / childAspectRatio + mainAxisExtent;
     return layoutCache = SliverGridRegularTileLayout(

@@ -79,13 +79,14 @@ class _RcmdPageState extends State<RcmdPage>
   }
 
   late final gridDelegate = SliverGridDelegateWithExtentAndRatio(
-    // 首页双列：间距与页边距统一走令牌（官方实测 ≈4dp）
+    // 首页双列：间距与页边距统一走令牌（官方原生截图实测 15px/4 ≈ 3.75dp）
     mainAxisSpacing: Style.homeGridSpace,
     crossAxisSpacing: Style.homeGridSpace,
     maxCrossAxisExtent: Pref.recommendCardWidth,
+    // 封面比例走令牌（官方实测 1.29:1，不是 3:1 也不是 4:3）
     childAspectRatio: Style.aspectRatio,
-    // 文字区高度走统一令牌（官方实测 324px/2.75 ≈ 118dp），
-    // 之前写死 84 导致标题与 UP 行之间被 Expanded 撑出大块空白
+    // 这里是**文字区高度**，会叠加在封面高度之上（见 lib/utils/grid.dart）。
+    // 官方实测 322px/4 = 80.5dp。
     mainAxisExtent: MediaQuery.textScalerOf(context).scale(
       AppMetric.cardTextArea,
     ),

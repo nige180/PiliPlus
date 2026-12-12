@@ -1,6 +1,8 @@
 // dart format width=120
-import 'dart:ui';
+import 'dart:ui' as ui;
 
+import 'package:PiliPlus/common/widgets/bili_icon.dart'
+    show BiliLevelPath, parseSvgPath;
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,6 +35,11 @@ class UserLevel extends LeafRenderObjectWidget {
   }
 }
 
+/// 官方等级牌渲染。
+///
+/// 直接画官方 `ic_user_level_*.xml` 的矢量路径（viewBox 1024），
+/// 不再手绘 LED 分段数字——原来的造型和官方对不上
+/// （官方是一整块带 LV 字样和数字的扁牌）。
 class RenderLevel extends RenderBox {
   RenderLevel(this._height, this._level, this._flash);
 
@@ -46,7 +53,6 @@ class RenderLevel extends RenderBox {
   int _level;
   set level(int value) {
     if (_level == value) return;
-    _level = value;
     markNeedsPaint();
     markNeedsSemanticsUpdate();
   }
@@ -58,13 +64,20 @@ class RenderLevel extends RenderBox {
     markNeedsLayout();
   }
 
+  static final Map<String, ui.Path> _paths = <String, ui.Path>{};
+
+  /// 官方等级牌在 1024 网格里的实际占位：x 64~960，y 291~730。
+  static const double _artLeft = 64;
+  static const double _artRight = 960;
+  static const double _artTop = 291;
+  static const double _artBottom = 730;
+  static const double _artW = _artRight - _artLeft;
+  static const double _artH = _artBottom - _artTop;
+
   @override
   Size computeDryLayout(covariant BoxConstraints constraints) {
     return constraints.constrainSizeAndAttemptToPreserveAspectRatio(
-      Size(
-        (_flash ? LevelCanvas._extendR : LevelCanvas._totalR) * _height / LevelCanvas._totalB,
-        _height,
-      ),
+      Size(_artW / _artH * _height, _height),
     );
   }
 
@@ -75,15 +88,22 @@ class RenderLevel extends RenderBox {
 
   @override
   void paint(PaintingContext context, Offset offset) {
-    final paint = Paint()..color = lookupBackgroundColor(_level);
-    LevelCanvas(context.canvas)
-      ..save()
-      ..translate(offset.dx, offset.dy)
-      ..scale(size.height / LevelCanvas._totalB)
-      ..drawLevelBack(paint, bolt: _flash)
-      ..drawLevelLv()
-      ..drawLEDigit(_level, paint..color = Colors.white)
-      ..restore();
+    final d = BiliLevelPath.path(_level);
+    final p = _paths.putIfAbsent(d, () => parseSvgPath(d));
+    final scale = size.height / _artH;
+    final canvas = context.canvas;
+    canvas.save();
+    canvas.translate(offset.dx, offset.dy);
+    canvas.scale(scale);
+    canvas.translate(-_artLeft, -_artTop);
+    canvas.drawPath(
+      p,
+      Paint()
+        ..color = BiliLevelPath.color(_level)
+        ..isAntiAlias = true
+        ..style = PaintingStyle.fill,
+    );
+    canvas.restore();
   }
 
   @override
@@ -94,18 +114,11 @@ class RenderLevel extends RenderBox {
       ..label = '${_flash ? "硬核" : ""}$_level级';
   }
 
-  static Color lookupBackgroundColor(int level) {
-    return switch (level) {
-      0 || 1 => const Color(0xFFC0C0C0),
-      2 => const Color(0xFF8BD29B),
-      3 => const Color(0xFF7BCDEF),
-      4 => const Color(0xFFFEBB8B),
-      5 => const Color(0xFFEE672A),
-      _ => const Color(0xFFF04C49),
-    };
-  }
+  static Color lookupBackgroundColor(int level) => BiliLevelPath.color(level);
 }
 
+// 下面这套 LED 造型已不再被 RenderLevel 使用（官方是整块扁牌），
+// 暂时保留以免其它地方引用报错。
 extension type LevelCanvas(Canvas _) implements Canvas {
   // ========== 布局常量 ==========
   static const _r = Radius.circular(20);

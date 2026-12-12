@@ -8,6 +8,36 @@ abstract final class DateFormatUtils {
   static final longFormatDs = DateFormat('yyyy-MM-dd HH:mm:ss');
   static final only0_9 = DateFormat('yyyyMMddHHmmss');
 
+  /// 官方视频详情页的评论时间：满一天也继续用相对时间
+  /// （官方实测「19小时前」「2天前」「11-23」都只按天数走，
+  /// 不会补时分）。这里保留 dateFormat 的分钟/小时分支，
+  /// 但 1 天以上统一 天前 / 日期，不输出「昨天 08:32」。
+  static String replyDateFormat(
+    int? time, {
+    DateFormat? short,
+    DateFormat? long,
+  }) {
+    if (time == null || time == 0) {
+      return '';
+    }
+    final now = DateTime.now();
+    final date = DateTime.fromMillisecondsSinceEpoch(time * 1000);
+    final diff = now.difference(date);
+    final diffInMins = diff.inMinutes;
+    if (diffInMins < 1) return '刚刚';
+    if (diffInMins < 60) return '$diffInMins分钟前';
+    final diffInHours = diff.inHours;
+    if (diffInHours < 24) return '$diffInHours小时前';
+    final today = DateTime(now.year, now.month, now.day);
+    final dateDay = DateTime(date.year, date.month, date.day);
+    final dayDiff = today.difference(dateDay).inDays;
+    if (dayDiff < 30) return '$dayDiff天前';
+    final DateFormat sdf = now.year == date.year
+        ? short ?? shortFormat
+        : long ?? longFormat;
+    return sdf.format(date);
+  }
+
   static String dateFormat(
     int? time, {
     DateFormat? short,

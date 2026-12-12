@@ -618,21 +618,18 @@ class ReplyItemGrpc extends StatelessWidget {
         ),
         trailing: trailing,
       ),
+      // 官方格式：「19小时前 广东」——相对时间 + 空格 + 属地，
+      // 没有「•」也没有「IP属地：」前缀。
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
         style: TextStyle(fontSize: 11, color: colorScheme.outline),
         TextSpan(
-          text: replyLevel == 0
-              ? DateFormatUtils.format(
-                  replyItem.ctime.toInt(),
-                  format: DateFormatUtils.longFormatDs,
-                )
-              : DateFormatUtils.dateFormat(replyItem.ctime.toInt()),
+          text: DateFormatUtils.replyDateFormat(replyItem.ctime.toInt()),
           children: replyItem.replyControl.hasLocation()
               ? [
                   TextSpan(
-                    text: ' • ${replyItem.replyControl.location}',
+                    text: ' ${replyItem.replyControl.location}',
                   ),
                 ]
               : null,

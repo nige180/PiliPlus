@@ -46,6 +46,8 @@ import 'package:PiliPlus/utils/connectivity_utils.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/ios/pip_helper.dart';
+import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -1630,6 +1632,9 @@ class HeaderControlState extends State<HeaderControl>
     final isFSOrPip = isFullScreen || plPlayerController.isDesktopPip;
     final showFSActionItem =
         !isFileSource && plPlayerController.showFSActionItem && isFSOrPip;
+    // 官方全屏顶栏左侧的 UP 头像 + 关注：只在横屏全屏出现，
+    // 竖屏播放时顶栏空间被标题占满，不显示以免挤压。
+    final showFsOwner = !isFileSource && isFSOrPip && !isPortrait;
     showCurrTimeIfNeeded(isFullScreen);
 
     Widget? title;
@@ -1689,7 +1694,7 @@ class HeaderControlState extends State<HeaderControl>
     }
 
     return Padding(
-      padding: const .symmetric(vertical: 12),
+      padding: const .symmetric(vertical: 16),
       child: Column(
         mainAxisSize: .min,
         children: [
@@ -1712,6 +1717,8 @@ class HeaderControlState extends State<HeaderControl>
                         plPlayerController.onPopInvokedWithResult(false, null),
                   ),
                 ),
+                // 官方全屏：返回键右侧是 UP 头像 + 昵称，再往右是标题
+                if (showFsOwner) _buildFsOwner(context),
               ],
             ),
             right: Row(
@@ -1851,6 +1858,68 @@ class HeaderControlState extends State<HeaderControl>
                       ),
                     ),
                   ),
+                // 官方全屏顶栏：三连 + 分享与「更多」同排，带计数
+                if (showFSActionItem) ...[
+                  _fsCountAction(
+                    toolbarIcon: ToolbarIconType.likeLine,
+                    selectStatus: introController.hasLike.value,
+                    count: introController.stat?.like,
+                    label: '点赞',
+                    onTap: null,
+                    animation: introController.tripleAnimation,
+                    onStartTriple: () {
+                      plPlayerController.tripling = true;
+                      introController.onStartTriple();
+                    },
+                    onCancelTriple: ([bool isTapUp = false]) {
+                      plPlayerController
+                        ..tripling = false
+                        ..hideTaskControls();
+                      introController.onCancelTriple(isTapUp);
+                    },
+                  ),
+                  _fsCountAction(
+                    toolbarIcon: ToolbarIconType.commentLine,
+                    selectStatus: false,
+                    count: introController.stat?.reply,
+                    label: '评论',
+                    onTap: () async {
+                      // 官方点评论是看评论：先退出全屏，再切到评论 tab
+                      if (plPlayerController.isFullScreen.value) {
+                        await plPlayerController.triggerFullScreen(
+                          status: false,
+                          isManualFS: false,
+                        );
+                      }
+                      final ctr = videoDetailCtr.tabCtr;
+                      if (ctr.length > 1) ctr.animateTo(1);
+                    },
+                  ),
+                  _fsCountAction(
+                    toolbarIcon: ToolbarIconType.starLine,
+                    selectStatus: introController.hasFav.value,
+                    count: introController.stat?.favorite,
+                    label: '收藏',
+                    onTap: () => introController.showFavBottomSheet(context),
+                    onLongPress: () =>
+                        introController.showFavBottomSheet(context, isLongPress: true),
+                  ),
+                  _fsCountAction(
+                    toolbarIcon: ToolbarIconType.coinLine,
+                    selectStatus: introController.hasCoin,
+                    count: null,
+                    label: '投币',
+                    onTap: introController.actionCoinVideo,
+                    animation: introController.tripleAnimation,
+                  ),
+                  _fsCountAction(
+                    toolbarIcon: ToolbarIconType.shareLine,
+                    selectStatus: false,
+                    count: null,
+                    label: '分享',
+                    onTap: () => introController.actionShareVideo(context),
+                  ),
+                ],
                 SizedBox(
                   width: btnWidth,
                   height: btnHeight,
@@ -1869,114 +1938,150 @@ class HeaderControlState extends State<HeaderControl>
             ),
             title: title,
           ),
-          if (showFSActionItem)
-            Row(
-              mainAxisAlignment: .end,
-              crossAxisAlignment: .start,
-              children: [
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: Obx(
-                    () => ActionItem(
-                      expand: false,
-                      icon: const Icon(
-                        FontAwesomeIcons.thumbsUp,
-                        color: Colors.white,
-                      ),
-                      selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
-                      toolbarIcon: ToolbarIconType.like,
-                      selectStatus: introController.hasLike.value,
-                      semanticsLabel: '点赞',
-                      animation: introController.tripleAnimation,
-                      onStartTriple: () {
-                        plPlayerController.tripling = true;
-                        introController.onStartTriple();
-                      },
-                      onCancelTriple: ([bool isTapUp = false]) {
-                        plPlayerController
-                          ..tripling = false
-                          ..hideTaskControls();
-                        introController.onCancelTriple(isTapUp);
-                      },
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: Obx(
-                    () => ActionItem(
-                      expand: false,
-                      animation: introController.tripleAnimation,
-                      icon: const Icon(
-                        FontAwesomeIcons.coins,
-                        color: Colors.white,
-                      ),
-                      selectIcon: const Icon(FontAwesomeIcons.coins),
-                      toolbarIcon: ToolbarIconType.coin,
-                      onTap: introController.actionCoinVideo,
-                      selectStatus: introController.hasCoin,
-                      semanticsLabel: '投币',
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: Obx(
-                    () => ActionItem(
-                      expand: false,
-                      animation: introController.tripleAnimation,
-                      icon: const Icon(
-                        FontAwesomeIcons.star,
-                        color: Colors.white,
-                      ),
-                      selectIcon: const Icon(FontAwesomeIcons.solidStar),
-                      toolbarIcon: ToolbarIconType.fav,
-                      onTap: () => introController.showFavBottomSheet(context),
-                      onLongPress: () => introController.showFavBottomSheet(
-                        context,
-                        isLongPress: true,
-                      ),
-                      selectStatus: introController.hasFav.value,
-                      semanticsLabel: '收藏',
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: ActionItem(
-                    expand: false,
-                    icon: const Icon(
-                      CustomIcons.download,
-                      size: AppMetric.fsActionIconSize,
-                      color: Colors.white,
-                    ),
-                    onTap: () => videoDetailCtr.onDownload(context),
-                    text: '缓存',
-                    semanticsLabel: '缓存',
-                  ),
-                ),
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: ActionItem(
-                    expand: false,
-                    icon: const Icon(
-                      FontAwesomeIcons.shareFromSquare,
-                      color: Colors.white,
-                    ),
-                    toolbarIcon: ToolbarIconType.share,
-                    onTap: () => introController.actionShareVideo(context),
-                    semanticsLabel: '分享',
-                  ),
-                ),
-              ],
-            ),
         ],
       ),
     );
+  /// 官方全屏顶栏左侧的 UP 头像 + 昵称 + 关注按钮。
+  /// 头像点进空间，关注按钮走已有的 introController.actionRelationMod。
+  Widget _buildFsOwner(BuildContext context) {
+    // followStatus / actionRelationMod 只存在于 UGC 控制器（番剧没有关注概念）
+    final ugc = introController is UgcIntroController
+        ? introController as UgcIntroController
+        : null;
+    return Obx(() {
+      final owner = introController.videoDetail.value.owner;
+      if (owner == null) return const SizedBox.shrink();
+      final isFollowed =
+          ugc != null && (ugc.followStatus.value.attribute ?? 0) != 0;
+      return Row(
+        mainAxisSize: .min,
+        children: [
+          GestureDetector(
+            onTap: () {
+              if (owner.mid != null) {
+                Get.toNamed('/member?mid=${owner.mid}');
+              }
+            },
+            child: SizedBox(
+              width: 30,
+              height: 30,
+              child: ClipOval(
+                child: NetworkImgLayer(
+                  src: owner.face,
+                  width: 30,
+                  height: 30,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 96),
+            child: Text(
+              owner.name ?? '',
+              maxLines: 1,
+              overflow: .ellipsis,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                height: 1.2,
+                shadows: [Shadow(blurRadius: 3, color: Color(0x99000000))],
+              ),
+            ),
+          ),
+          if (ugc != null) ...[
+            const SizedBox(width: 8),
+            GestureDetector(
+              onTap: () => ugc.actionRelationMod(context),
+              child: Container(
+                height: 24,
+                padding: const .symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  // 官方未关注是品牌粉胶囊，已关注是半透明描边
+                  color: isFollowed
+                      ? Colors.white.withValues(alpha: .18)
+                      : Theme.of(context).colorScheme.primary,
+                  borderRadius: const .all(.circular(12)),
+                  border: isFollowed
+                      ? Border.all(color: Colors.white.withValues(alpha: .5))
+                      : null,
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  isFollowed ? '已关注' : '关注',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    height: 1,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      );
+    });
+  }
+
+  /// 官方全屏顶栏的动作按钮：线条图标 + 右上角计数。
+  /// 计数为 null 时不显示（投币/分享官方就没有计数）。
+  Widget _fsCountAction({
+    required ToolbarIconType toolbarIcon,
+    required bool selectStatus,
+    required int? count,
+    required String label,
+    VoidCallback? onTap,
+    VoidCallback? onLongPress,
+    Animation<double>? animation,
+    VoidCallback? onStartTriple,
+    void Function([bool])? onCancelTriple,
+  }) {
+    final base = SizedBox(
+      width: AppMetric.fsBtnWidth,
+      height: AppMetric.fsBtnHeight,
+      child: ActionItem(
+        expand: false,
+        icon: const Icon(FontAwesomeIcons.thumbsUp, color: Colors.white),
+        selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+        // 官方：未选中线条、选中实心
+        toolbarIcon: toolbarIcon.resolve(selectStatus),
+        selectStatus: selectStatus,
+        semanticsLabel: label,
+        animation: animation,
+        onTap: onTap,
+        onLongPress: onLongPress,
+        onStartTriple: onStartTriple,
+        onCancelTriple: onCancelTriple,
+      ),
+    );
+    if (count == null || count <= 0) {
+      return Semantics(label: label, child: base);
+    }
+    return SizedBox(
+      width: AppMetric.fsBtnWidth + 10,
+      height: AppMetric.fsBtnHeight,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(child: base),
+          // 官方计数在图标右上角，字号很小
+          Positioned(
+            top: -2,
+            right: 0,
+            child: Text(
+              NumUtils.numFormat(count),
+              style: const TextStyle(
+                fontSize: 10,
+                height: 1,
+                color: Colors.white,
+                shadows: [Shadow(blurRadius: 3, color: Color(0x99000000))],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   }
 }

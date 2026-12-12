@@ -303,25 +303,50 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
               color: colorScheme.outline,
               tooltip: '线程化展示',
             ),
-            Expanded(
-              child: Obx(
-                () => LinearProgressIndicator(
-                  // ignore: deprecated_member_use
-                  year2023: true,
-                  borderRadius: const .all(.circular(4)),
-                  value: controller.progress.value,
-                  stopIndicatorColor: Colors.transparent,
-                ),
-              ),
+            // 官方这一行中间没有进度条：只有左侧「相关回复共N条」、
+            // 中间一个「线程化展示」图标、右侧「按时间」文字。
+            // 原来这里塞了 Expanded + LinearProgressIndicator，
+            // 在粉色种子主题下就是用户看到的那个粉色长条。
+            const Spacer(),
+            // 线程化进行中时用图标颜色提示，不占用横向空间。
+            Obx(
+              () => controller.progress.value > 0 &&
+                      controller.progress.value < 1
+                  ? Padding(
+                      padding: const .only(right: 4),
+                      child: SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 1.6,
+                          color: colorScheme.primary,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
             ),
-            TextButton.icon(
-              style: Style.buttonStyle,
-              onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: colorScheme.secondary),
-              label: Obx(
-                () => Text(
-                  controller.sortType.value.label,
-                  style: TextStyle(fontSize: 14, color: colorScheme.secondary),
+            // 官方排序入口是纯文字 + 三条横线图标，不是 TextButton 胶囊。
+            InkWell(
+              onTap: controller.queryBySort,
+              borderRadius: const .all(.circular(4)),
+              child: Padding(
+                padding: const .symmetric(horizontal: 8, vertical: 6),
+                child: Row(
+                  mainAxisSize: .min,
+                  spacing: 4,
+                  children: [
+                    Icon(
+                      Icons.menu,
+                      size: 16,
+                      color: colorScheme.outline,
+                    ),
+                    Obx(
+                      () => Text(
+                        controller.sortType.value.label,
+                        style: const TextStyle(fontSize: 14),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

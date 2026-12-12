@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -54,8 +55,14 @@ class VideoCardH extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: .start,
                 children: [
-                  AspectRatio(
-                    aspectRatio: Style.aspectRatio,
+                  // 官方横卡封面是**固定尺寸**，不是按比例自适应。
+                  // resources.arsc: detail_recommend_cover_width = 128dip,
+                  // detail_recommend_cover_height = 72dip。
+                  // 之前用 AspectRatio 且不给宽度约束，封面会吃掉整行宽度，
+                  // 右侧标题被裁成「何以…」「20…」—— 就是「相关推荐文字被切」的元凶。
+                  SizedBox(
+                    width: AppMetric.hCardCoverWidth,
+                    height: AppMetric.hCardCoverHeight,
                     child: LayoutBuilder(
                       builder: (context, boxConstraints) {
                         final double maxWidth = boxConstraints.maxWidth;

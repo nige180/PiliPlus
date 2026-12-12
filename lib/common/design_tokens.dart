@@ -68,38 +68,65 @@ abstract final class AppTypographyIconSize {
   static const detailBox = 24.0;
 }
 
+/// 全部尺寸的换算基准（务必牢记，避免再次算错）：
+///
+/// 参考截图 1440x3168，**设备 dpr = 4.0**，逻辑宽 360dp。
+/// 该结论由三处独立测量交叉验证：
+///   卡片列间隙 15px / 4 = 3.75dp ≈ 4dp
+///   页面左右边距 15px / 4 = 3.75dp ≈ 4dp
+///   封面高度 233px / 4 = 58.25dp，且 175dp / 3 = 58.2dp（当时设的 3:1）
+/// 因此：**dp = 截图像素 / 4.0**，不要再乘 1.24、不要再除 4.34。
 abstract final class AppMetric {
   // ---------- 通用间距 ----------
-  /// 列表网格间距。官方截图实测：列间 12px、页边距 13px，
-  /// 按 dpr 2.75 换算 ≈ 4.4dp / 4.7dp，统一取 4
+  /// 列表网格间距。官方实测列间 15px / 4 = 3.75dp，取 4
   static const gridGap = 4.0;
 
-  /// 网格外侧页边距
+  /// 网格外侧页边距（官方实测 15px / 4 = 3.75dp）
   static const gridPadding = 4.0;
 
-  /// 卡片圆角：官方观感比 12 更收敛，取 8
-  static const cardRadius = 8.0;
+  /// 卡片圆角：官方 source 里 ad_cover_round_radius / fav_cover_radius 是 4~6dip
+  static const cardRadius = 6.0;
 
   // ---------- 首页双列卡片 ----------
-  /// 封面比例。官方截图实测 563:185 ≈ 3:1 扁长条（不是 4:3）
-  static const coverAspect = 3 / 1;
+  /// 封面比例。官方实测：卡片宽 692px、封面高 538px，692/538 = **1.286**。
+  /// 注意：早前误判成 3:1（导致封面被压扁、画面裁切严重），也误判过 1.94。
+  /// 官方真实值接近 4:3，取值 1.29。
+  static const coverAspect = 1.29;
 
-  /// 文字区高度（标题 + UP 行）。官方实测 324px / 2.75 ≈ 118dp
-  static const cardTextArea = 118.0;
+  /// 文字区高度（标题 + UP 行）。官方实测 322px / 4 = **80.5dp**。
+  ///
+  /// 重要：这个值在 SliverGridDelegateWithExtentAndRatio 里是
+  /// **叠加在封面高度之上**的，不是卡片总高。详见 lib/utils/grid.dart。
+  static const cardTextArea = 80.5;
 
-  /// 文字区左右/上下内边距
+  /// 文字区左右/上下内边距。
+  /// 官方实测：文字区上留白 49px/4 = 12.25dp，下留白同样 12.25dp。
   static const cardTextPadH = 6.0;
-  static const cardTextPadV = 5.0;
+  static const cardTextPadV = 12.0;
 
-  /// 标题与 UP 行之间的固定间距（不留弹性空白）
-  static const cardTitleGap = 4.0;
+  /// 标题（两行满）与 UP 行之间的间距。
+  /// 官方实测 61px/4 = 15.25dp 减去字形自身留白 ≈ 7.5dp。
+  static const cardTitleGap = 7.5;
+
+  /// 卡片标题字号（官方 resources.arsc text_size_title = 15sp，实测字形 52px/4 = 13dp）
+  static const cardTitleFontSize = 14.0;
+
+  /// 卡片标题行高倍率（官方基线间距 75px/4 = 18.75dp，14sp × 1.34 ≈ 18.8）
+  static const cardTitleHeight = 1.34;
+
+  // ---------- 横卡封面（相关推荐 / 收藏 / 历史 等横向列表）----------
+  /// 官方 resources.arsc：detail_recommend_cover_width = 128dip，
+  /// detail_recommend_cover_height = 72dip。固定尺寸，不随比例变化。
+  static const hCardCoverWidth = 128.0;
+  static const hCardCoverHeight = 72.0;
 
   // ---------- UP 徽章尺寸 ----------
-  /// 官方截图超放大实测 42x27px / 2.75 ≈ 15.3 x 9.8dp，圆角约 3dp，线宽约 1dp
-  static const upBadgeHeight = 15.0;
+  /// 官方截图原生分辨率实测 54x46px / 4 = **13.5 x 11.5dp**，
+  /// 圆角约 3dp、描边 1dp。灰色空心框 + 灰字，框内透明。
+  static const upBadgeHeight = 11.5;
   static const upBadgeRadius = 3.0;
   static const upBadgeBorderWidth = 1.0;
-  static const upBadgeFontSize = 8.0;
+  static const upBadgeFontSize = 7.0;
   static const upBadgePadH = 3.0;
   static const upBadgePadV = 0.0;
 
@@ -110,13 +137,15 @@ abstract final class AppMetric {
   static const coverStatInset = 5.0;
 
   // ---------- 底部导航 ----------
-  /// 导航栏内容区高度（不含系统手势区）
-  static const navBarHeight = 44.0;
+  /// 导航栏内容区高度（不含系统手势区）。
+  /// 官方 resources.arsc：bottom_navigation_height / bottom_tab_height = **48dip**
+  static const navBarHeight = 48.0;
 
-  /// 导航图标尺寸
-  static const navIconSize = 20.0;
+  /// 导航图标尺寸。官方 arsc design_bottom_navigation_icon_size = **24dip**，
+  /// 实测字形 76x67px / 4 = 19 x 16.75dp（占 24dp 盒的 79%，Material 图标典型填充率）
+  static const navIconSize = 24.0;
 
-  /// 导航文字尺寸
+  /// 导航文字尺寸。官方 arsc 是 12sp，但实测字形高 38px / 4 = 9.5dp ≈ 10sp
   static const navLabelSize = 10.0;
 
   // ---------- 顶部栏 ----------
@@ -132,6 +161,26 @@ abstract final class AppMetric {
 
   /// 三连等功能图标在全屏下的大小（统一，不允许各写各的）
   static const fsActionIconSize = 24.0;
+
+  // ---------- 全屏底栏：弹幕输入胶囊 ----------
+  /// 官方弹幕胶囊高 36dp（截图实测 ~144px / dpr4）
+  static const fsDanmakuBarHeight = 36.0;
+
+  /// 胶囊内左右内边距（官方文字距胶囊左边缘约 14dp）
+  static const fsDanmakuBarPadH = 14.0;
+
+  /// 胶囊内提示文字字号
+  static const fsDanmakuBarFontSize = 13.0;
+
+  // ---------- 全屏底栏：字幕 / 倍速 / 清晰度 纯文字按钮 ----------
+  /// 官方这三个是纯文字，字号约 13dp、字重常规
+  static const fsTextActionFontSize = 13.0;
+
+  /// 文字按钮水平内边距（官方按钮之间间距较紧）
+  static const fsTextActionPadH = 8.0;
+
+  /// 文字按钮垂直内边距，撑到可点击高度又不撑高底部栏
+  static const fsTextActionPadV = 8.0;
 
   /// 播放器控制栏图标大小
   static const fsBarIconSize = 20.0;

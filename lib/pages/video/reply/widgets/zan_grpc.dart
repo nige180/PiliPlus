@@ -136,11 +136,13 @@ class ZanButtonGrpc extends StatelessWidget {
             onPressed: isLogin
                 ? () => wrapProcessing(onHateReply)
                 : _toastNotLogin,
+            // 官方点踩：16 网格实心图标（cmt3_ic_thumb_down.xml）
             child: BiliIcon(
-              BiliPath.like,
-              viewBox: BiliViewBox.like,
+              isDislike ? BiliPath.thumbDownFill : BiliPath.thumbDownLine,
+              viewBox: isDislike
+                  ? BiliViewBox.thumb16
+                  : BiliViewBox.thumb22,
               size: 18,
-              flipY: true,
               color: isDislike ? primary : outline,
               semanticLabel: isDislike ? '已踩' : '点踩',
             ),
@@ -156,9 +158,12 @@ class ZanButtonGrpc extends StatelessWidget {
             child: Row(
               spacing: 4,
               children: [
+                // 官方点赞：16 网格实心图标（cmt3_ic_thumb_up.xml）
                 BiliIcon(
-                  BiliPath.like,
-                  viewBox: BiliViewBox.like,
+                  isLike ? BiliPath.thumbUpFill : BiliPath.thumbUpLine,
+                  viewBox: isLike
+                      ? BiliViewBox.thumb16
+                      : BiliViewBox.thumb22,
                   size: 18,
                   color: isLike ? primary : outline,
                   semanticLabel: isLike ? '已赞' : '点赞',
