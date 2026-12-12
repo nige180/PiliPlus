@@ -1863,7 +1863,7 @@ class HeaderControlState extends State<HeaderControl>
                   _fsCountAction(
                     toolbarIcon: ToolbarIconType.likeLine,
                     selectStatus: introController.hasLike.value,
-                    count: introController.stat?.like,
+                    count: introController.getStat()?.like,
                     label: '点赞',
                     onTap: null,
                     animation: introController.tripleAnimation,
@@ -1881,7 +1881,7 @@ class HeaderControlState extends State<HeaderControl>
                   _fsCountAction(
                     toolbarIcon: ToolbarIconType.commentLine,
                     selectStatus: false,
-                    count: introController.stat?.reply,
+                    count: introController.getStat()?.reply,
                     label: '评论',
                     onTap: () async {
                       // 官方点评论是看评论：先退出全屏，再切到评论 tab
@@ -1898,7 +1898,7 @@ class HeaderControlState extends State<HeaderControl>
                   _fsCountAction(
                     toolbarIcon: ToolbarIconType.starLine,
                     selectStatus: introController.hasFav.value,
-                    count: introController.stat?.favorite,
+                    count: introController.getStat()?.favorite,
                     label: '收藏',
                     onTap: () => introController.showFavBottomSheet(context),
                     onLongPress: () =>
@@ -1941,6 +1941,8 @@ class HeaderControlState extends State<HeaderControl>
         ],
       ),
     );
+  }
+
   /// 官方全屏顶栏左侧的 UP 头像 + 昵称 + 关注按钮。
   /// 头像点进空间，关注按钮走已有的 introController.actionRelationMod。
   Widget _buildFsOwner(BuildContext context) {
@@ -2081,7 +2083,5 @@ class HeaderControlState extends State<HeaderControl>
         ],
       ),
     );
-  }
-
   }
 }

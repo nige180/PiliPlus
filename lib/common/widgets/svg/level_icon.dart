@@ -1,5 +1,8 @@
 // dart format width=120
 import 'dart:ui' as ui;
+// 下面的 LevelCanvas 仍在用无前缀的 ui 类型（ParagraphBuilder/PictureRecorder 等），
+// 所以需要同时保留不带前缀的导入，否则这些类解析不到。
+import 'dart:ui';
 
 import 'package:PiliPlus/common/widgets/bili_icon.dart'
     show BiliLevelPath, parseSvgPath;
