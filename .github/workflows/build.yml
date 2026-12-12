@@ -1,14 +1,12 @@
 name: Build
 
 on:
-    # pull_request:
-    #     types:
-    #         - opened
-    #         - synchronize
-    #         - reopened
-    #         - ready_for_review
-    #     paths-ignore:
-    #         - "**.md"
+    # 允许 push 到对齐分支时自动构建（等价于手动 dispatch）
+    push:
+        branches:
+            - feat/official-align
+        paths-ignore:
+            - "**.md"
     workflow_dispatch:
         inputs:
             build_android:
