@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -78,13 +79,16 @@ class _RcmdPageState extends State<RcmdPage>
   }
 
   late final gridDelegate = SliverGridDelegateWithExtentAndRatio(
-    // 首页双列：上下左右均 4px，贴合官方留白
+    // 首页双列：间距与页边距统一走令牌（官方实测 ≈4dp）
     mainAxisSpacing: Style.homeGridSpace,
     crossAxisSpacing: Style.homeGridSpace,
     maxCrossAxisExtent: Pref.recommendCardWidth,
     childAspectRatio: Style.aspectRatio,
-    // 官方实测文字区约 87dp，配合封面 4:3 与行高收紧取 84
-    mainAxisExtent: MediaQuery.textScalerOf(context).scale(84),
+    // 文字区高度走统一令牌（官方实测 324px/2.75 ≈ 118dp），
+    // 之前写死 84 导致标题与 UP 行之间被 Expanded 撑出大块空白
+    mainAxisExtent: MediaQuery.textScalerOf(context).scale(
+      AppMetric.cardTextArea,
+    ),
   );
 
   Widget _buildBody(

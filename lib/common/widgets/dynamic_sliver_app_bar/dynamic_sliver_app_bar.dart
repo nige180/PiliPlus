@@ -15,6 +15,7 @@
  * along with PiliPlus.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
@@ -304,7 +305,7 @@ class DynamicSliverAppBar extends StatelessWidget {
         ? MediaQuery.viewPaddingOf(context).top
         : 0.0;
     final double effectiveCollapsedHeight =
-        topPadding + kToolbarHeight + bottomHeight + 1;
+        topPadding + AppMetric.topBarHeight + bottomHeight + 1;
 
     return SliverPinnedHeader(
       onPerformLayout: onPerformLayout,
@@ -332,7 +333,7 @@ class DynamicSliverAppBar extends StatelessWidget {
         collapsedHeight: effectiveCollapsedHeight,
         topPadding: topPadding,
         shape: shape,
-        toolbarHeight: kToolbarHeight,
+        toolbarHeight: AppMetric.topBarHeight,
         leadingWidth: leadingWidth,
         toolbarTextStyle: toolbarTextStyle,
         titleTextStyle: titleTextStyle,
@@ -400,7 +401,7 @@ class DynamicFlexibleSpaceBar extends StatelessWidget {
 
       final double fadeStart = math.max(
         0.0,
-        1.0 - kToolbarHeight / deltaExtent,
+        1.0 - AppMetric.topBarHeight / deltaExtent,
       );
       const fadeEnd = 1.0;
       assert(fadeStart <= fadeEnd);

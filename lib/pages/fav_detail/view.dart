@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -154,7 +155,7 @@ class _FavDetailPageState extends State<FavDetailPage>
               ],
             )
           : null,
-      expandedHeight: kToolbarHeight + 127,
+      expandedHeight: AppMetric.topBarHeight + 127,
       pinned: true,
       title: enableMultiSelect
           ? null
@@ -363,7 +364,7 @@ class _FavDetailPageState extends State<FavDetailPage>
     return FlexibleSpaceBar(
       background: Padding(
         padding: EdgeInsets.only(
-          top: kToolbarHeight + padding.top + 12,
+          top: AppMetric.topBarHeight + padding.top + 12,
           left: 12 + padding.left,
           right: 12,
           bottom: 8,

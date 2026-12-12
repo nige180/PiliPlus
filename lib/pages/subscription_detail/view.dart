@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -140,7 +141,7 @@ class _SubDetailPageState extends State<SubDetailPage>
       );
     }
     return SliverAppBar.medium(
-      expandedHeight: kToolbarHeight + 132,
+      expandedHeight: AppMetric.topBarHeight + 132,
       pinned: true,
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +168,7 @@ class _SubDetailPageState extends State<SubDetailPage>
             ),
           ),
           padding: EdgeInsets.only(
-            top: kToolbarHeight + padding.top + 12,
+            top: AppMetric.topBarHeight + padding.top + 12,
             left: 12 + padding.left,
             right: 12,
             bottom: 12,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/sliver/sliver_pinned_dynamic_header.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:flutter/foundation.dart' show clampDouble;
@@ -54,7 +55,7 @@ class RenderVideoHeader extends RenderSliverPinnedDynamicHeader {
     final scrollOffset = constraints.scrollOffset;
     final offset = scrollOffset - (maxExtent - minVideoHeight);
     final scrollRatio = clampDouble(
-      offset.toPrecision(2) / (minVideoHeight - kToolbarHeight).toPrecision(2),
+      offset.toPrecision(2) / (minVideoHeight - AppMetric.topBarHeight).toPrecision(2),
       0.0,
       1.0,
     );

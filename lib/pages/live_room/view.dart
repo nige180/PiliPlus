@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui';
@@ -487,7 +488,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     final videoHeight = isFullScreen
         ? maxHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
         : height;
-    final bottomHeight = maxHeight - padding.top - height - kToolbarHeight;
+    final bottomHeight = maxHeight - padding.top - height - AppMetric.topBarHeight;
     return Column(
       children: [
         SizedBox(
@@ -775,7 +776,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         clampDouble(maxHeight / maxWidth * 1.08, 0.56, 0.7) * maxWidth;
     final rightWidth = min(400.0, maxWidth - videoWidth - padding.horizontal);
     videoWidth = maxWidth - rightWidth - padding.horizontal;
-    final videoHeight = maxHeight - padding.top - kToolbarHeight;
+    final videoHeight = maxHeight - padding.top - AppMetric.topBarHeight;
     final width = isFullScreen ? maxWidth : videoWidth;
     final height = isFullScreen
         ? maxHeight - (isWindowMode && !isPortrait ? 0 : padding.top)

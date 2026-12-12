@@ -588,7 +588,7 @@ class ReplyItemGrpc extends StatelessWidget {
         text: 'UP',
         size: .small,
         isStack: false,
-        fontSize: 10,
+        type: .up,
       );
     } else if (GlobalData().showMedal && member.hasFansMedalLevel()) {
       trailing = MedalWidget(
@@ -938,7 +938,7 @@ class ReplyItemGrpc extends StatelessWidget {
                     text: 'UP',
                     size: .small,
                     isStack: false,
-                    fontSize: 10,
+                    type: .up,
                     textScaleFactor: 1,
                   ),
                 ),

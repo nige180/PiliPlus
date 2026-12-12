@@ -48,6 +48,15 @@ abstract final class AppPalette {
 
   /// 封面上的半透明黑底（时长、播放量的压暗衬底）
   static const coverScrim = Color(0x66000000);
+
+  // ---------- UP 徽章 ----------
+  /// 官方截图超放大取样：**灰色圆角空心框 + 灰字，框内透明**。
+  /// 描边/字色 #969799（与作者名同阶灰），不是粉色。
+  /// 全站 UP 标只用这一组，不允许任何页面自己写颜色。
+  static const upBorderLight = Color(0xFF969799);
+  static const upTextLight = Color(0xFF969799);
+  static const upBorderDark = Color(0xFF9A9DA2);
+  static const upTextDark = Color(0xFF9A9DA2);
 }
 
 /// 三连图标的尺寸，详情页与全屏各一档，统一定义避免各写各的。
@@ -61,18 +70,38 @@ abstract final class AppTypographyIconSize {
 
 abstract final class AppMetric {
   // ---------- 通用间距 ----------
-  /// 列表网格间距：4px 太窄导致背景灰看不出来，放宽到 6
-  static const gridGap = 6.0;
+  /// 列表网格间距。官方截图实测：列间 12px、页边距 13px，
+  /// 按 dpr 2.75 换算 ≈ 4.4dp / 4.7dp，统一取 4
+  static const gridGap = 4.0;
+
+  /// 网格外侧页边距
+  static const gridPadding = 4.0;
 
   /// 卡片圆角：官方观感比 12 更收敛，取 8
   static const cardRadius = 8.0;
 
   // ---------- 首页双列卡片 ----------
-  /// 封面比例。官方实测 559:420 ≈ 4:3
-  static const coverAspect = 4 / 3;
+  /// 封面比例。官方截图实测 563:185 ≈ 3:1 扁长条（不是 4:3）
+  static const coverAspect = 3 / 1;
 
-  /// 文字区高度（标题 + UP 行）
-  static const cardTextArea = 84.0;
+  /// 文字区高度（标题 + UP 行）。官方实测 324px / 2.75 ≈ 118dp
+  static const cardTextArea = 118.0;
+
+  /// 文字区左右/上下内边距
+  static const cardTextPadH = 6.0;
+  static const cardTextPadV = 5.0;
+
+  /// 标题与 UP 行之间的固定间距（不留弹性空白）
+  static const cardTitleGap = 4.0;
+
+  // ---------- UP 徽章尺寸 ----------
+  /// 官方截图超放大实测 42x27px / 2.75 ≈ 15.3 x 9.8dp，圆角约 3dp，线宽约 1dp
+  static const upBadgeHeight = 15.0;
+  static const upBadgeRadius = 3.0;
+  static const upBadgeBorderWidth = 1.0;
+  static const upBadgeFontSize = 8.0;
+  static const upBadgePadH = 3.0;
+  static const upBadgePadV = 0.0;
 
   /// 封面底部统计行（播放 / 弹幕 / 时长）字号
   static const coverStatFontSize = 10.0;

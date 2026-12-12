@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
@@ -828,7 +829,7 @@ class UserInfoCard extends StatelessWidget {
         crossAxisAlignment: .start,
         children: [
           // _buildHeader(context),
-          const SizedBox(height: kToolbarHeight),
+          const SizedBox(height: AppMetric.topBarHeight),
           Row(
             children: [
               const SizedBox(width: 20),

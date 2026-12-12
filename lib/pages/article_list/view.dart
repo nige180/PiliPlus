@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -70,7 +71,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
   @override
   Widget get gridSkeleton => SliverPadding(
     padding: EdgeInsets.only(
-      top: padding.top + kToolbarHeight + 120,
+      top: padding.top + AppMetric.topBarHeight + 120,
     ),
     sliver: super.gridSkeleton,
   );
@@ -107,14 +108,14 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
     return SliverAppBar.medium(
       title: Text(item.name!),
       pinned: true,
-      expandedHeight: kToolbarHeight + 127,
+      expandedHeight: AppMetric.topBarHeight + 127,
       flexibleSpace: FlexibleSpaceBar(
         background: Container(
           height: 120,
           margin: EdgeInsets.only(
             left: 12 + padding.left,
             right: 12,
-            top: padding.top + kToolbarHeight,
+            top: padding.top + AppMetric.topBarHeight,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

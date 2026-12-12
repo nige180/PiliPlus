@@ -92,6 +92,9 @@ abstract final class ThemeUtils {
         shadowColor: Colors.transparent,
         // 显式给卡片底色，避免 Card 回落到 surface 后与页面同色而不见
         color: cardBg,
+        // 圆角走统一令牌。之前没设 shape，Card 用的是 M3 默认 12，
+        // 所以改 Style.cardRadius 对卡片完全无效。
+        shape: RoundedRectangleBorder(borderRadius: Style.cardRadius),
         surfaceTintColor: isDark ? colorScheme.onSurfaceVariant : null,
       ),
       progressIndicatorTheme: isDark

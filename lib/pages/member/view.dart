@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
@@ -98,7 +99,7 @@ class _MemberPageState extends State<MemberPage> {
             key: _userController.scrollKey,
             scrollBehavior: const NoOverscrollIndicator(),
             pinnedHeaderSliverHeightBuilder: () =>
-                kToolbarHeight + MediaQuery.viewPaddingOf(context).top,
+                AppMetric.topBarHeight + MediaQuery.viewPaddingOf(context).top,
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               if (response != null) {
                 return [

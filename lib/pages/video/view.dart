@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:io' show Platform;
 import 'dart:math';
 
@@ -543,7 +544,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   : videoDetailController.isCollapsing ||
                         (plPlayerController?.playerStatus.isPlaying ?? false)
                   ? videoDetailController.minVideoHeight
-                  : kToolbarHeight;
+                  : AppMetric.topBarHeight;
               if (videoDetailController.isExpanding &&
                   videoDetailController.animationController.value == 1) {
                 videoDetailController.isExpanding = false;
@@ -569,7 +570,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   : videoDetailController.videoHeight;
               return [
                 VideoHeader(
-                  minExtent: kToolbarHeight,
+                  minExtent: AppMetric.topBarHeight,
                   maxExtent: height,
                   minVideoHeight: videoDetailController.minVideoHeight,
                   onScrollRatioChanged: videoDetailController.scrollRatio.call,
@@ -643,7 +644,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         color: colorScheme.surface,
         alignment: .topCenter,
         child: SizedBox(
-          height: kToolbarHeight,
+          height: AppMetric.topBarHeight,
           child: Stack(
             clipBehavior: .none,
             children: [
@@ -1089,7 +1090,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             top: 0,
             left: 0,
             right: 0,
-            height: kToolbarHeight,
+            height: AppMetric.topBarHeight,
             child: Row(
               children: [
                 SizedBox(

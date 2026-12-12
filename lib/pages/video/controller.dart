@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async';
 import 'dart:convert' show utf8, jsonDecode;
 import 'dart:io' show Platform, File;
@@ -223,7 +224,7 @@ class VideoDetailController extends GetxController
     if (isExpanding) {
       animHeight = clampDouble(
         videoHeight * animationController.value,
-        kToolbarHeight,
+        AppMetric.topBarHeight,
         videoHeight,
       );
     } else if (isCollapsing) {

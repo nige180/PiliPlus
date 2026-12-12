@@ -98,6 +98,7 @@ class VideoCardV extends StatelessWidget {
             borderRadius: Style.cardRadius,
             child: Column(
               crossAxisAlignment: .start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 AspectRatio(
                   aspectRatio: Style.aspectRatio,
@@ -214,24 +215,29 @@ class VideoCardV extends StatelessWidget {
 
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
-    return Expanded(
-      child: Padding(
-        // 官方文字区更紧凑：上下内边距 5 → 4
-        padding: const .fromLTRB(6, 4, 6, 4),
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            Expanded(
-              child: Text(
-                videoItem.title,
-                maxLines: 2,
-                overflow: .ellipsis,
-                style: const TextStyle(height: 1.32),
-              ),
-            ),
-            Row(
-              spacing: 2,
-              children: [
+    return Padding(
+      // 内边距走令牌，与网格间距同一套数值来源
+      padding: const .fromLTRB(
+        AppMetric.cardTextPadH,
+        AppMetric.cardTextPadV,
+        AppMetric.cardTextPadH,
+        AppMetric.cardTextPadV,
+      ),
+      child: Column(
+        crossAxisAlignment: .start,
+        children: [
+          // 标题固定贴顶、最多两行；不再用 Expanded 撑开，
+          // 避免标题与 UP 行之间出现大块弹性空白
+          Text(
+            videoItem.title,
+            maxLines: 2,
+            overflow: .ellipsis,
+            style: const TextStyle(height: 1.32),
+          ),
+          const SizedBox(height: AppMetric.cardTitleGap),
+          Row(
+            spacing: 2,
+            children: [
                 if (videoItem.goto == 'bangumi')
                   PBadge(
                     text: videoItem.pgcBadge,
@@ -247,14 +253,6 @@ class VideoCardV extends StatelessWidget {
                     size: .small,
                     type: .secondary,
                   ),
-                if (videoItem.goto == 'picture')
-                  const PBadge(
-                    text: '动态',
-                    isStack: false,
-                    size: .small,
-                    type: .line_primary,
-                    fontSize: 10,
-                  ),
                 if (videoItem.isFollowed)
                   const PBadge(
                     text: '已关注',
@@ -262,20 +260,18 @@ class VideoCardV extends StatelessWidget {
                     size: .small,
                     type: .secondary,
                   ),
-                // 官方 UP 主名前有一个「UP」小标签
-                if (videoItem.goto != 'picture')
-                  Padding(
-                    padding: const EdgeInsets.only(right: 4),
-                    // 官方 UP 徽章是品牌粉描边 + 粉字，显式指定避免被主题色带偏
-                    child: PBadge(
-                      text: 'UP',
-                      isStack: false,
-                      size: .small,
-                      type: .line_primary,
-                      fontSize: 10,
-                      isBold: false,
-                    ),
+                // 官方作者名区域的前缀标签：UP / 图文 / 竖屏 共用同一个
+                // 灰色空心框样式（PBadgeType.up），只换文字。
+                // 之前漏了图文与竖屏两种，导致只有普通视频有前置标。
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: PBadge(
+                    text: _ownerPrefix,
+                    isStack: false,
+                    size: .small,
+                    type: .up,
                   ),
+                ),
                 Expanded(
                   flex: 1,
                   child: Text(
@@ -296,12 +292,21 @@ class VideoCardV extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 
-  static final shortFormat = DateFormat('M-d');
-  static final longFormat = DateFormat('yy-M-d');
+  /// 官方作者名左侧的前缀标签文字：
+  /// 普通视频 → UP，图文 → 图文，竖屏 → 竖屏
+  String get _ownerPrefix {
+    if (videoItem.goto == 'picture') return '图文';
+    if (videoItem is RcmdVideoItemAppModel &&
+        videoItem.uri?.isVerticalFromUri == true) {
+      return '竖屏';
+    }
+    return 'UP';
+  }
+
+  static final shortFormat = DateFormat('M-d');  static final longFormat = DateFormat('yy-M-d');
 
   Widget videoStat(ThemeData theme) {
     return Row(

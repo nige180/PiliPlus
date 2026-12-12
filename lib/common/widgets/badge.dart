@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models/common/badge_type.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
@@ -80,33 +81,55 @@ class PBadge extends StatelessWidget {
       case PBadgeType.shop:
         bgColor = colorScheme.secondaryContainer.withValues(alpha: 0.5);
         color = colorScheme.onSurfaceVariant;
+      case PBadgeType.up:
+        // 官方：灰色空心描边 + 灰字，框内透明
+        color = colorScheme.isDark ? AppPalette.upTextDark : AppPalette.upTextLight;
+        bgColor = Colors.transparent;
+        borderColor = colorScheme.isDark
+            ? AppPalette.upBorderDark
+            : AppPalette.upBorderLight;
     }
 
     const defPaddingStyle = EdgeInsets.symmetric(vertical: 2, horizontal: 4);
-    final BorderRadius br = size == .small
+
+    // UP 徽章：官方是 25.5x17dp 的粉色圆角空心框，尺寸/圆角/描边全部走令牌
+    final bool isUp = type == PBadgeType.up;
+    final BorderRadius br = isUp
+        ? const .all(.circular(AppMetric.upBadgeRadius))
+        : size == .small
         ? const .all(.circular(3))
         : const .all(.circular(4));
 
     Widget content = Container(
-      padding: padding ?? defPaddingStyle,
+      height: isUp ? AppMetric.upBadgeHeight : null,
+      alignment: isUp ? Alignment.center : null,
+      padding: isUp
+          ? const .symmetric(
+              horizontal: AppMetric.upBadgePadH,
+              vertical: 0,
+            )
+          : padding ?? defPaddingStyle,
       decoration: BoxDecoration(
         borderRadius: br,
         color: bgColor,
-        border: .all(color: borderColor),
+        border: .all(
+          color: borderColor,
+          width: isUp ? AppMetric.upBadgeBorderWidth : 1,
+        ),
       ),
       child: Text(
         text!,
         textScaler: textScaleFactor != null ? .linear(textScaleFactor!) : null,
         style: TextStyle(
           height: 1,
-          fontSize: fontSize,
+          fontSize: isUp ? AppMetric.upBadgeFontSize : fontSize,
           color: color,
           fontWeight: isBold ? FontWeight.bold : null,
         ),
         strutStyle: StrutStyle(
           leading: 0,
           height: 1,
-          fontSize: fontSize,
+          fontSize: isUp ? AppMetric.upBadgeFontSize : fontSize,
           fontWeight: isBold ? FontWeight.bold : null,
         ),
       ),

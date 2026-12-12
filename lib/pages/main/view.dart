@@ -188,23 +188,25 @@ class _MainAppState extends PopScopeState<MainApp>
               bottom: MediaQuery.viewPaddingOf(context).bottom,
             ),
             child: NavigationBar(
-            height: AppMetric.navBarHeight,
-            backgroundColor: Colors.transparent,
-            indicatorColor: Colors.transparent,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-            onDestinationSelected: _mainController.setIndex,
-            selectedIndex: _mainController.selectedIndex.value,
-            destinations: _mainController.navigationBars
-                .map(
-                  (e) => NavigationDestination(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    selectedIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
+              // 高度走统一令牌（原 80，官方实测约 44 + 文字行）
+              height: AppMetric.navBarHeight,
+              // 底色交给外层 Container，避免它把顶部分隔线盖掉
+              backgroundColor: Colors.transparent,
+              indicatorColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+              onDestinationSelected: _mainController.setIndex,
+              selectedIndex: _mainController.selectedIndex.value,
+              destinations: _mainController.navigationBars
+                  .map(
+                    (e) => NavigationDestination(
+                      label: e.label,
+                      icon: _buildIcon(type: e),
+                      selectedIcon: _buildIcon(type: e, selected: true),
+                    ),
+                  )
+                  .toList(),
             ),
           ),
         );

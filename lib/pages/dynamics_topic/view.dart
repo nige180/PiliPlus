@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dynamic_sliver_app_bar/dynamic_sliver_app_bar.dart';
@@ -178,7 +179,7 @@ class _DynTopicPageState extends State<DynTopicPage>
       Loading() => const SliverAppBar(),
       Success(:final response) when response != null => DynamicSliverAppBar.medium(
         onPerformLayout: (value) => _controller.appbarOffset =
-            value.height - kToolbarHeight - padding.top,
+            value.height - AppMetric.topBarHeight - padding.top,
         title: IgnorePointer(child: Text(response.topicItem!.name)),
         flexibleSpace: Container(
           decoration: BoxDecoration(
@@ -200,7 +201,7 @@ class _DynTopicPageState extends State<DynTopicPage>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                height: kToolbarHeight,
+                height: AppMetric.topBarHeight,
                 alignment: Alignment.centerLeft,
                 margin: const EdgeInsets.only(left: 45, right: 78),
                 child: GestureDetector(
