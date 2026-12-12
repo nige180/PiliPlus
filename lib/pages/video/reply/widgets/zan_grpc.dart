@@ -1,5 +1,6 @@
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo;
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 import 'package:PiliPlus/http/reply.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
@@ -135,11 +136,11 @@ class ZanButtonGrpc extends StatelessWidget {
             onPressed: isLogin
                 ? () => wrapProcessing(onHateReply)
                 : _toastNotLogin,
-            child: Icon(
-              isDislike
-                  ? FontAwesomeIcons.solidThumbsDown
-                  : FontAwesomeIcons.thumbsDown,
-              size: 16,
+            child: BiliIcon(
+              BiliPath.like,
+              viewBox: BiliViewBox.like,
+              size: 18,
+              flipY: true,
               color: isDislike ? primary : outline,
               semanticLabel: isDislike ? '已踩' : '点踩',
             ),
@@ -155,11 +156,10 @@ class ZanButtonGrpc extends StatelessWidget {
             child: Row(
               spacing: 4,
               children: [
-                Icon(
-                  isLike
-                      ? FontAwesomeIcons.solidThumbsUp
-                      : FontAwesomeIcons.thumbsUp,
-                  size: 16,
+                BiliIcon(
+                  BiliPath.like,
+                  viewBox: BiliViewBox.like,
+                  size: 18,
                   color: isLike ? primary : outline,
                   semanticLabel: isLike ? '已赞' : '点赞',
                 ),

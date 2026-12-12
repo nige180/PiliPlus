@@ -270,7 +270,6 @@ flutter:
       platforms: [linux, macos]
     - path: assets/images/live/
     - path: assets/images/paycoins/
-    - path: assets/icons_toolbar/
     - path: assets/shaders/
 
   fonts:

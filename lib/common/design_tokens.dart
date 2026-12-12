@@ -56,8 +56,8 @@ abstract final class AppMetric {
   /// 列表网格间距（上下左右统一 4px）
   static const gridGap = 4.0;
 
-  /// 卡片圆角
-  static const cardRadius = 8.0;
+  /// 卡片圆角（官方 12）
+  static const cardRadius = 12.0;
 
   // ---------- 首页双列卡片 ----------
   /// 封面比例。官方实测 559:420 ≈ 4:3

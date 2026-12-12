@@ -95,7 +95,7 @@ class VideoCardV extends StatelessWidget {
             onTap: onPushDetail,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-            borderRadius: const .all(.circular(12)),
+            borderRadius: Style.cardRadius,
             child: Column(
               crossAxisAlignment: .start,
               children: [
@@ -112,7 +112,7 @@ class VideoCardV extends StatelessWidget {
                             src: videoItem.cover,
                             width: maxWidth,
                             height: maxHeight,
-                            borderRadius: const .vertical(top: .circular(12)),
+                            borderRadius: Style.cardRadius,
                           ),
                           // 底部渐变：让悬浮统计可读，不压在标题区
                           Positioned(
@@ -123,9 +123,7 @@ class VideoCardV extends StatelessWidget {
                             child: IgnorePointer(
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  borderRadius: const .vertical(
-                                    bottom: .circular(12),
-                                  ),
+                                  borderRadius: Style.cardRadius,
                                   gradient: LinearGradient(
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,

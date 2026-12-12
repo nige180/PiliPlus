@@ -90,7 +90,15 @@ class _HomePageState extends CommonPageState<HomePage>
       children: [
         if (!_mainController.useSideBar && MediaQuery.isPortraitOf(context))
           customAppBar(),
-        tabBar,
+        // 官方顶栏与列表之间有一条 0.5dp 的细分隔线
+        Container(
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: _colorScheme.outlineVariant, width: 0.5),
+            ),
+          ),
+          child: tabBar,
+        ),
         Expanded(
           child: onBuild(
             tabBarView(

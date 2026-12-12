@@ -8,8 +8,11 @@ abstract final class Style {
   static const homeGridSpace = cardSpace;
   static const safeSpace = 12.0;
   static const mdRadius = BorderRadius.all(imgRadius);
-  static const imgRadius = Radius.circular(10);
+  /// 图片/卡片统一圆角（官方 12）
+  static const imgRadius = Radius.circular(12);
   static const borderRadius6 = BorderRadius.all(.circular(6));
+  /// 卡片统一圆角
+  static const cardRadius = BorderRadius.all(.circular(12));
   /// 首页双列封面比例。官方实测 559:420 ≈ 4:3（封面更高、信息区更矮）
   static const aspectRatio = 4 / 3;
   static const aspectRatio16x9 = 16 / 9;
