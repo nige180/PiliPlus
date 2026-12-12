@@ -440,7 +440,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             final next = !on;
             plPlayerController.enableShowDanmaku.value = next;
             if (!plPlayerController.tempPlayerConf) {
-              setting.put(SettingBoxKey.enableShowDanmaku, next);
+              GStorage.setting.put(SettingBoxKey.enableShowDanmaku, next);
             }
           },
         );
