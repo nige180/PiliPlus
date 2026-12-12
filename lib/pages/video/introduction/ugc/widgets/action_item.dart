@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
@@ -45,8 +46,10 @@ class ActionItem extends StatelessWidget {
     late final primary = !expand && colorScheme.isLight
         ? colorScheme.inversePrimary
         : colorScheme.primary;
-    // 详情页三连行 20px（计数级）；全屏播放控件更醒目，用 24px
-    final iconSize = expand ? 20.0 : 24.0;
+    // 详情页三连行 20px（计数级）；全屏播放控件统一取令牌 fsActionIconSize
+    final iconSize = expand
+        ? AppTypographyIconSize.detailAction
+        : AppMetric.fsActionIconSize;
     final iconColor = selectStatus
         ? primary
         : icon.color ?? colorScheme.outline.withValues(alpha: 0.72);
@@ -80,7 +83,12 @@ class ActionItem extends StatelessWidget {
         ],
       );
     } else {
-      child = SizedBox.square(dimension: expand ? 24 : 30, child: child);
+      child = SizedBox.square(
+        dimension: expand
+            ? AppTypographyIconSize.detailBox
+            : AppMetric.fsBtnHeight - 10,
+        child: child,
+      );
     }
 
     child = Material(

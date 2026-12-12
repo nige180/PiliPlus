@@ -29,6 +29,7 @@ import 'package:PiliPlus/pages/common/common_intro_controller.dart';
 import 'package:PiliPlus/pages/danmaku/danmaku_model.dart';
 import 'package:PiliPlus/pages/live_room/widgets/bottom_control.dart'
     as live_bottom;
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/pages/video/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
@@ -412,7 +413,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     final anySeason = isSeason || isPart || isPgc || isPlayAll;
     final isFullScreen = this.isFullScreen;
     // 官方全屏横屏按钮区更舒展：48 / 竖屏 40
-    final double widgetWidth = isLandscape && isFullScreen ? 48 : 40;
+    // 底栏按钮宽度统一取令牌，保证每个按钮等宽等距
+    final double widgetWidth = AppMetric.fsBtnWidth;
 
     Widget progressWidget(
       BottomControlType bottomControl,
@@ -420,6 +422,41 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       /// 播放暂停
       BottomControlType.playOrPause => PlayOrPauseButton(
         plPlayerController: plPlayerController,
+      ),
+
+      /// 弹幕开关（官方在底栏）
+      BottomControlType.dmSwitch => Obx(() {
+        final on = plPlayerController.enableShowDanmaku.value;
+        return ComBtn(
+          width: widgetWidth,
+          height: 30,
+          tooltip: on ? '关闭弹幕' : '开启弹幕',
+          icon: Icon(
+            on ? CustomIcons.dm_on : CustomIcons.dm_off,
+            size: AppMetric.fsBarIconSize,
+            color: Colors.white,
+          ),
+          onTap: () {
+            final next = !on;
+            plPlayerController.enableShowDanmaku.value = next;
+            if (!plPlayerController.tempPlayerConf) {
+              setting.put(SettingBoxKey.enableShowDanmaku, next);
+            }
+          },
+        );
+      }),
+
+      /// 弹幕设置（官方在底栏）
+      BottomControlType.dmSetting => ComBtn(
+        width: widgetWidth,
+        height: 30,
+        tooltip: '弹幕设置',
+        icon: const Icon(
+          CustomIcons.dm_settings,
+          size: AppMetric.fsBarIconSize,
+          color: Colors.white,
+        ),
+        onTap: () => videoDetailController.openDanmakuSetting?.call(),
       ),
 
       /// 上一集
@@ -873,9 +910,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     //   [播放/暂停] [弹幕开关] [弹幕设置] [弹幕输入条 —— 占满剩余宽度] [字幕] [倍速] [画质]
     // 时间戳（00:09/02:29）不在这一行，官方把它放在进度条正上方，见 BottomControl。
     // 三连（点赞/投币/收藏/分享）不在底部，在 top bar 右侧。
-    // 注意：时间戳不在此行，官方放在进度条正上方（见 BottomControl）
+    // 官方全屏底栏顺序（对照截图）：
+    //   ⏸  [弹]  [弹]  ［弹幕输入条］  字幕  倍速  画质  全屏
+    // 时间戳不在这一行，官方把它放在进度条正上方（见 BottomControl）。
     final List<BottomControlType> leftItems = [
       .playOrPause,
+      if (isNotFileSource) ...[.dmSwitch, .dmSetting],
       if (!isNotFileSource || anySeason) ...[.pre, .next],
     ];
 

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -167,12 +168,20 @@ class _MainAppState extends PopScopeState<MainApp>
                 .toList(),
           ),
         );
-      } else if (_mainController.enableMYBar) {
+      } else {
+        // 统一走 NavigationBar：它支持显式 height，
+        // BottomNavigationBar 没有 height 参数（之前改主题里的 height 对它无效）。
         bottomNav = Obx(
-          () => NavigationBar(
-            maintainBottomViewPadding: true,
-            height: 60,
-            backgroundColor: _colorScheme.surface,
+          () => Container(
+            // 手势区留白由外层容器补，NavigationBar 本身高度固定 48，
+            // 这样导航区视觉高度可控，又不会被系统手势条压住。
+            color: _colorScheme.surface,
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewPaddingOf(context).bottom,
+            ),
+            child: NavigationBar(
+            height: AppMetric.navBarHeight,
+            backgroundColor: Colors.transparent,
             indicatorColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
             elevation: 0,
@@ -188,30 +197,7 @@ class _MainAppState extends PopScopeState<MainApp>
                   ),
                 )
                 .toList(),
-          ),
-        );
-      } else {
-        bottomNav = Obx(
-          () => BottomNavigationBar(
-            currentIndex: _mainController.selectedIndex.value,
-            onTap: _mainController.setIndex,
-            iconSize: 22,
-            selectedFontSize: 10,
-            unselectedFontSize: 10,
-            selectedItemColor: _colorScheme.primary,
-            unselectedItemColor: _colorScheme.outline,
-            backgroundColor: _colorScheme.surface,
-            elevation: 0,
-            type: .fixed,
-            items: _mainController.navigationBars
-                .map(
-                  (e) => BottomNavigationBarItem(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    activeIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
+            ),
           ),
         );
       }

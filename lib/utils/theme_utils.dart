@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/font_utils.dart';
@@ -33,6 +34,10 @@ abstract final class ThemeUtils {
     required bool isDynamic,
     bool isDark = false,
   }) {
+    final pageBg = isDark ? AppPalette.pageDark : AppPalette.pageLight;
+    final cardBg = isDark ? AppPalette.cardDark : AppPalette.cardLight;
+    final brandPink = isDark ? AppPalette.brandDark : AppPalette.brandLight;
+
     final fontWeight = Pref.appFontWeight;
     final fontFamily = FontUtils.fontFamily;
 
@@ -82,9 +87,11 @@ abstract final class ThemeUtils {
         surfaceTintColor: isDark ? colorScheme.surfaceContainerHighest : null,
       ),
       cardTheme: CardThemeData(
-        elevation: 1,
+        elevation: 0,
         margin: EdgeInsets.zero,
         shadowColor: Colors.transparent,
+        // 显式给卡片底色，避免 Card 回落到 surface 后与页面同色而不见
+        color: cardBg,
         surfaceTintColor: isDark ? colorScheme.onSurfaceVariant : null,
       ),
       progressIndicatorTheme: isDark
@@ -170,11 +177,6 @@ abstract final class ThemeUtils {
     // Ga7  #61666D 二级文字 / night #A2A7AE
     // Ga9  #2F3238 主文字   / night #D0D3D7
     // Ga10 #18191C 标题     / night #E7E9EB
-    final brandPink = isDark
-        ? const Color(0xFFD44E7D)
-        : const Color(0xFFFF6699);
-    final pageBg = isDark ? const Color(0xFF101011) : const Color(0xFFF6F7F8);
-    final cardBg = isDark ? const Color(0xFF1E2022) : const Color(0xFFFFFFFF);
     final designScheme = colorScheme.copyWith(
       primary: brandPink,
       onPrimary: Colors.white,
@@ -198,8 +200,10 @@ abstract final class ThemeUtils {
           : const Color(0xFFE3E5E7),
       // 主文字（官方 Ga10 / Ga9）
       onSurface: isDark ? const Color(0xFFE7E9EB) : const Color(0xFF18191C),
-      // 页面底色：官方首页是 #F6F7F8，不是纯白
-      surface: pageBg,
+      // surface 语义是「表面」= 卡片/导航栏/弹窗的底色，必须是白。
+      // 页面底色走 scaffoldBackgroundColor，两者不能混用——
+      // 之前把 surface 设成页面灰，导致卡片和导航栏一起变灰。
+      surface: cardBg,
       surfaceContainerLowest: cardBg,
       // 卡片浮层（官方 Ga1 / night #1E2022）
       surfaceContainerHighest: isDark
@@ -211,8 +215,7 @@ abstract final class ThemeUtils {
     );
 
     final navigationBarTheme = NavigationBarThemeData(
-      // 官方底部导航更紧凑：图标 22 + 文字 10 + 极小留白，内容区取 48
-      height: 48,
+      height: AppMetric.navBarHeight,
       backgroundColor: cardBg,
       indicatorColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
@@ -221,15 +224,15 @@ abstract final class ThemeUtils {
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          size: 22,
+          size: AppMetric.navIconSize,
           color: selected ? designScheme.primary : designScheme.outline,
         );
       }),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return TextStyle(
-          fontSize: 10,
-          height: 1.3,
+          fontSize: AppMetric.navLabelSize,
+          height: 1.15,
           fontWeight: selected ? FontWeight.w500 : FontWeight.w400,
           color: selected ? designScheme.primary : designScheme.outline,
         );
@@ -241,8 +244,14 @@ abstract final class ThemeUtils {
       elevation: 0,
       selectedItemColor: designScheme.primary,
       unselectedItemColor: designScheme.outline,
-      selectedIconTheme: IconThemeData(size: 22, color: designScheme.primary),
-      unselectedIconTheme: IconThemeData(size: 22, color: designScheme.outline),
+      selectedIconTheme: IconThemeData(
+        size: AppMetric.navIconSize,
+        color: designScheme.primary,
+      ),
+      unselectedIconTheme: IconThemeData(
+        size: AppMetric.navIconSize,
+        color: designScheme.outline,
+      ),
       selectedLabelStyle: TextStyle(
         fontSize: 10,
         color: designScheme.primary,
@@ -259,8 +268,8 @@ abstract final class ThemeUtils {
     final result = theme.copyWith(
       colorScheme: designScheme,
       scaffoldBackgroundColor: pageBg,
-      // Material 组件默认取 canvasColor，不显式设置会沿用旧的纯白，
-      // 导致首页换灰底后仍显示白色。
+      // 页面底层的 Material 取 canvasColor，这里必须是页面灰，
+      // 否则页面底色永远是白的（Card 已单独指定白色，不受影响）。
       canvasColor: pageBg,
       navigationBarTheme: navigationBarTheme,
       bottomNavigationBarTheme: bottomNavigationBarTheme,

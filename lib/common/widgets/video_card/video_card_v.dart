@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -137,46 +138,56 @@ class VideoCardV extends StatelessWidget {
                               ),
                             ),
                           ),
-                          // 播放 / 弹幕：悬浮在封面左下，三级信息量级
+                          // 播放 / 弹幕 / 时长：同一行、同一字号、同一颜色，
+                          // 官方样式是三个计数平铺在封面底部（时长不再单独做角标）
                           Positioned(
-                            left: 7,
-                            right: 7,
-                            bottom: 5,
+                            left: AppMetric.coverStatInset + 2,
+                            right: AppMetric.coverStatInset + 2,
+                            bottom: AppMetric.coverStatInset,
                             child: Row(
-                              mainAxisSize: MainAxisSize.min,
+                              mainAxisSize: MainAxisSize.max,
                               children: [
                                 StatWidget(
                                   type: .play,
                                   value: videoItem.stat.view,
-                                  color: Colors.white.withValues(alpha: .88),
-                                  iconSize: 10,
-                                  fontSize: 10,
+                                  color: Colors.white.withValues(alpha: .92),
+                                  iconSize: AppMetric.coverStatFontSize,
+                                  fontSize: AppMetric.coverStatFontSize,
                                 ),
-                                const SizedBox(width: 8),
+                                const SizedBox(width: 7),
                                 if (videoItem.goto != 'picture')
                                   StatWidget(
                                     type: .danmaku,
                                     value: videoItem.stat.danmu,
-                                    color: Colors.white.withValues(
-                                      alpha: .88,
+                                    color: Colors.white.withValues(alpha: .92),
+                                    iconSize: AppMetric.coverStatFontSize,
+                                    fontSize: AppMetric.coverStatFontSize,
+                                  ),
+                                const Spacer(),
+                                if (videoItem.duration > 0)
+                                  Text(
+                                    DurationUtils.formatDuration(
+                                      videoItem.duration,
                                     ),
-                                    iconSize: 10,
-                                    fontSize: 10,
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      fontSize: AppMetric.coverStatFontSize,
+                                      height: 1.2,
+                                      fontWeight: FontWeight.w400,
+                                      color: Colors.white.withValues(
+                                        alpha: .92,
+                                      ),
+                                      shadows: const [
+                                        Shadow(
+                                          blurRadius: 3,
+                                          color: Color(0x99000000),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                               ],
                             ),
                           ),
-                          if (videoItem.duration > 0)
-                            PBadge(
-                              bottom: 5,
-                              right: 6,
-                              size: .small,
-                              type: .gray,
-                              fontSize: 10,
-                              text: DurationUtils.formatDuration(
-                                videoItem.duration,
-                              ),
-                            ),
                         ],
                       );
                     },
@@ -252,6 +263,18 @@ class VideoCardV extends StatelessWidget {
                     isStack: false,
                     size: .small,
                     type: .secondary,
+                  ),
+                // 官方 UP 主名前有一个「UP」小标签
+                if (videoItem.goto != 'picture')
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: PBadge(
+                      text: 'UP',
+                      isStack: false,
+                      size: .small,
+                      type: .line_primary,
+                      fontSize: 9,
+                    ),
                   ),
                 Expanded(
                   flex: 1,

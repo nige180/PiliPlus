@@ -3,6 +3,7 @@ import 'dart:convert' show utf8;
 import 'dart:io' show Platform;
 import 'dart:typed_data' show Uint8List;
 
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -357,6 +358,16 @@ class HeaderControlState extends State<HeaderControl>
     } else {
       introController = Get.find<PgcIntroController>(tag: heroTag);
     }
+    // 注册给全屏底栏使用（底栏的「弹幕设置」按钮需要打开顶栏的面板）
+    videoDetailCtr.openDanmakuSetting = showSetDanmaku;
+  }
+
+  @override
+  void dispose() {
+    if (videoDetailCtr.openDanmakuSetting == showSetDanmaku) {
+      videoDetailCtr.openDanmakuSetting = null;
+    }
+    super.dispose();
   }
 
   /// 设置面板
@@ -1608,9 +1619,9 @@ class HeaderControlState extends State<HeaderControl>
 
   late final isFileSource = videoDetailCtr.isFileSource;
 
-  // 对齐官方播放器顶栏：按钮 46×38，触摸区更宽松，图标居中
-  static const btnWidth = 46.0;
-  static const btnHeight = 38.0;
+  // 顶栏 / 点赞排按钮统一取令牌，保证所有按钮等宽等高
+  static const btnWidth = AppMetric.fsBtnWidth;
+  static const btnHeight = AppMetric.fsBtnHeight;
   static const btnStyle = ButtonStyle(padding: WidgetStatePropertyAll(.zero));
 
   @override
@@ -1701,22 +1712,6 @@ class HeaderControlState extends State<HeaderControl>
                         plPlayerController.onPopInvokedWithResult(false, null),
                   ),
                 ),
-                if (!plPlayerController.isDesktopPip &&
-                    (!isFullScreen || !isPortrait))
-                  SizedBox(
-                    width: btnWidth,
-                    height: btnHeight,
-                    child: IconButton(
-                      tooltip: '返回主页',
-                      style: btnStyle,
-                      icon: const Icon(
-                        FontAwesomeIcons.house,
-                        size: 15,
-                        color: Colors.white,
-                      ),
-                      onPressed: plPlayerController.onCloseAll,
-                    ),
-                  ),
               ],
             ),
             right: Row(
@@ -1832,56 +1827,7 @@ class HeaderControlState extends State<HeaderControl>
                       ),
                     ),
                   ),
-                  SizedBox(
-                    width: btnWidth,
-                    height: btnHeight,
-                    child: Obx(
-                      () {
-                        final enableShowDanmaku =
-                            plPlayerController.enableShowDanmaku.value;
-                        return IconButton(
-                          tooltip: "${enableShowDanmaku ? '关闭' : '开启'}弹幕",
-                          style: btnStyle,
-                          onPressed: () {
-                            final newVal = !enableShowDanmaku;
-                            plPlayerController.enableShowDanmaku.value = newVal;
-                            if (!plPlayerController.tempPlayerConf) {
-                              setting.put(
-                                SettingBoxKey.enableShowDanmaku,
-                                newVal,
-                              );
-                            }
-                          },
-                          icon: enableShowDanmaku
-                              ? const Icon(
-                                  size: 20,
-                                  CustomIcons.dm_on,
-                                  color: Colors.white,
-                                )
-                              : const Icon(
-                                  size: 20,
-                                  CustomIcons.dm_off,
-                                  color: Colors.white,
-                                ),
-                        );
-                      },
-                    ),
-                  ),
                 ],
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: IconButton(
-                    tooltip: '弹幕设置',
-                    style: btnStyle,
-                    onPressed: showSetDanmaku,
-                    icon: const Icon(
-                      size: 20,
-                      CustomIcons.dm_settings,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
                 if ((Platform.isAndroid && PiliAndroidHelper.isPipAvailable) ||
                     (Platform.isIOS && IOSPipHelper.isAvailable) ||
                     (PlatformUtils.isDesktop && !isFullScreen))
@@ -2003,7 +1949,11 @@ class HeaderControlState extends State<HeaderControl>
                   height: btnHeight,
                   child: ActionItem(
                     expand: false,
-                    icon: const Icon(CustomIcons.download, color: Colors.white),
+                    icon: const Icon(
+                      CustomIcons.download,
+                      size: AppMetric.fsActionIconSize,
+                      color: Colors.white,
+                    ),
                     onTap: () => videoDetailCtr.onDownload(context),
                     text: '缓存',
                     semanticsLabel: '缓存',

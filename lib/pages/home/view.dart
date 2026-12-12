@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -103,13 +104,14 @@ class _HomePageState extends CommonPageState<HomePage>
   }
 
   Widget customAppBar() {
-    const padding = EdgeInsets.fromLTRB(16, 8, 16, 0);
+    // 官方顶栏：左右 12 内边距，头像与搜索框、搜索框与消息键之间留 10
+    const padding = EdgeInsets.fromLTRB(12, 6, 8, 6);
     final child = Row(
       children: [
         userAvatar(colorScheme: _colorScheme, mainController: _mainController),
-        const SizedBox(width: 8),
+        const SizedBox(width: 10),
         searchBar(),
-        const SizedBox(width: 4),
+        const SizedBox(width: 10),
         msgBadge(_mainController),
       ],
     );
@@ -154,10 +156,10 @@ class _HomePageState extends CommonPageState<HomePage>
   }
 
   Widget searchBar() {
-    const borderRadius = BorderRadius.all(Radius.circular(19));
+    const borderRadius = BorderRadius.all(Radius.circular(18));
     return Expanded(
       child: SizedBox(
-        height: 38,
+        height: 36,
         child: Material(
           borderRadius: borderRadius,
           // 官方搜索框：白底 + 浅灰描边，在灰页面底上形成清晰边界。
@@ -229,8 +231,8 @@ Widget userAvatar({
             children: [
               NetworkImgLayer(
                 type: .avatar,
-                width: 34,
-                height: 34,
+                width: AppMetric.topAvatarSize,
+                height: AppMetric.topAvatarSize,
                 src: mainController.accountService.face.value,
               ),
               Positioned.fill(
@@ -270,19 +272,20 @@ Widget userAvatar({
             ],
           );
         }
-        return SizedBox(
-          width: 38,
-          height: 38,
-          child: IconButton(
-            tooltip: '点击登录',
-            style: IconButton.styleFrom(
-              padding: .zero,
-              backgroundColor: colorScheme.onInverseSurface,
+        // 官方未登录态：粉色实心圆 + 白色人形
+        return GestureDetector(
+          onTap: mainController.toMinePage,
+          child: Container(
+            width: AppMetric.topAvatarSize,
+            height: AppMetric.topAvatarSize,
+            decoration: BoxDecoration(
+              shape: .circle,
+              color: colorScheme.primaryContainer,
             ),
-            onPressed: mainController.toMinePage,
-            icon: Icon(
+            alignment: Alignment.center,
+            child: Icon(
               Icons.person_rounded,
-              size: 22,
+              size: 20,
               color: colorScheme.primary,
             ),
           ),

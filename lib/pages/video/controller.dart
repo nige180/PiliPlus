@@ -163,6 +163,9 @@ class VideoDetailController extends GetxController
 
   late final headerCtrKey = GlobalKey<TimeBatteryMixin>();
 
+  /// 由 HeaderControl 注册，供全屏底栏调用「弹幕设置」面板
+  VoidCallback? openDanmakuSetting;
+
   Box setting = GStorage.setting;
 
   // 预设的解码格式
