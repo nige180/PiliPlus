@@ -88,7 +88,7 @@ class _BiliIconPainter extends CustomPainter {
     final scale = size.shortestSide / viewBox;
     final dx = (size.width - viewBox * scale) / 2;
     final dy = (size.height - viewBox * scale) / 2;
-    final p = _cache.putIfAbsent(path, () => ui.Path.parse(path));
+    final p = _cache.putIfAbsent(path, () => parseSvgPath(path));
 
     canvas.save();
     canvas.translate(dx, dy);
@@ -113,4 +113,80 @@ class _BiliIconPainter extends CustomPainter {
       old.viewBox != viewBox ||
       old.color != color ||
       old.flipY != flipY;
+}
+
+/// 极简 SVG path 解析器。
+///
+/// 只支持 M/L/H/V/C/Z（含相对指令），这正是官方这五个图标用到的全部指令。
+/// 之所以不用 `ui.Path.parse`：当前 Flutter 版本没有该方法；
+/// 之所以不引入第三方 SVG 库：避免依赖解析失败导致图标画不出来。
+ui.Path parseSvgPath(String d) {
+  final path = ui.Path()
+    // 官方这几条路径都用 fill-rule="evenodd"：
+    // 投币图标里「币」字的镂空、点赞图标的内部负形都靠它挖出来。
+    // Flutter 默认是 nonZero，不显式设置会把负形填实，看起来就是个实心块。
+    ..fillType = ui.PathFillType.evenOdd;
+  final tokenRe = RegExp(r'[MmLlHhVvCcZz]|-?\d*\.?\d+(?:[eE][-+]?\d+)?');
+  final tokens = <String>[];
+  for (final m in tokenRe.allMatches(d)) {
+    tokens.add(m.group(0)!);
+  }
+
+  double cx = 0, cy = 0, sx = 0, sy = 0;
+  var i = 0;
+  String cmd = '';
+
+  bool isNum(String t) => double.tryParse(t) != null;
+  double num() => double.parse(tokens[i++]);
+
+  while (i < tokens.length) {
+    if (!isNum(tokens[i])) {
+      cmd = tokens[i];
+      i++;
+    }
+    if (i >= tokens.length) break;
+    final isRel = cmd == cmd.toLowerCase();
+
+    if (cmd.toUpperCase() == 'M') {
+      final x = num(), y = num();
+      cx = isRel ? cx + x : x;
+      cy = isRel ? cy + y : y;
+      path.moveTo(cx, cy);
+      sx = cx;
+      sy = cy;
+      // M 后续的无指令坐标按 L 处理（SVG 规范）
+      cmd = isRel ? 'l' : 'L';
+    } else if (cmd.toUpperCase() == 'L') {
+      final x = num(), y = num();
+      cx = isRel ? cx + x : x;
+      cy = isRel ? cy + y : y;
+      path.lineTo(cx, cy);
+    } else if (cmd.toUpperCase() == 'H') {
+      final x = num();
+      cx = isRel ? cx + x : x;
+      path.lineTo(cx, cy);
+    } else if (cmd.toUpperCase() == 'V') {
+      final y = num();
+      cy = isRel ? cy + y : y;
+      path.lineTo(cx, cy);
+    } else if (cmd.toUpperCase() == 'C') {
+      final x1 = isRel ? cx + num() : num();
+      final y1 = isRel ? cy + num() : num();
+      final x2 = isRel ? cx + num() : num();
+      final y2 = isRel ? cy + num() : num();
+      final x = isRel ? cx + num() : num();
+      final y = isRel ? cy + num() : num();
+      path.cubicTo(x1, y1, x2, y2, x, y);
+      cx = x;
+      cy = y;
+    } else if (cmd.toUpperCase() == 'Z') {
+      path.close();
+      cx = sx;
+      cy = sy;
+    } else {
+      // 不认识的指令，跳过当前 token 防止死循环
+      i++;
+    }
+  }
+  return path;
 }
