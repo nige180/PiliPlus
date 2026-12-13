@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/skeleton/skeleton.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,12 +12,13 @@ class VideoCardHSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = ColorScheme.of(context).onInverseSurface;
     final child = Padding(
-      padding: const .symmetric(horizontal: Style.safeSpace, vertical: 5),
+      padding: const .symmetric(horizontal: Style.safeSpace, vertical: 8),
       child: Row(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: .center,
         children: [
-          AspectRatio(
-            aspectRatio: Style.aspectRatio,
+          SizedBox(
+            width: AppMetric.hCardCoverWidth,
+            height: AppMetric.hCardCoverHeight,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: color,
@@ -26,7 +28,7 @@ class VideoCardHSkeleton extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const .fromLTRB(10, 4, 6, 4),
+              padding: const .fromLTRB(12, 0, 0, 0),
               child: Column(
                 crossAxisAlignment: .start,
                 children: [
@@ -36,11 +38,7 @@ class VideoCardHSkeleton extends StatelessWidget {
                     height: 13,
                     margin: const .only(bottom: 5),
                   ),
-                  Container(
-                    color: color,
-                    width: 150,
-                    height: 13,
-                  ),
+                  Container(color: color, width: 150, height: 13),
                   const Spacer(),
                   Container(
                     color: color,
@@ -51,16 +49,8 @@ class VideoCardHSkeleton extends StatelessWidget {
                   Row(
                     spacing: 8,
                     children: [
-                      Container(
-                        color: color,
-                        width: 40,
-                        height: 13,
-                      ),
-                      Container(
-                        color: color,
-                        width: 40,
-                        height: 13,
-                      ),
+                      Container(color: color, width: 32, height: 13),
+                      Container(color: color, width: 32, height: 13),
                     ],
                   ),
                 ],

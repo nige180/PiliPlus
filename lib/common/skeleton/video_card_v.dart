@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/skeleton/skeleton.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,7 +25,10 @@ class VideoCardVSkeleton extends StatelessWidget {
         ),
         Expanded(
           child: Padding(
-            padding: const .fromLTRB(4, 5, 6, 6),
+            padding: const .symmetric(
+              horizontal: AppMetric.cardTextPadH,
+              vertical: AppMetric.cardTextPadV,
+            ),
             child: Column(
               crossAxisAlignment: .start,
               mainAxisAlignment: .spaceBetween,
@@ -38,25 +42,17 @@ class VideoCardVSkeleton extends StatelessWidget {
                 ),
                 const Spacer(),
                 Row(
-                  spacing: 8,
+                  spacing: 6,
                   children: [
                     Container(
-                      height: 11,
+                      height: AppMetric.upBadgeHeight,
                       color: color,
-                      width: 40,
+                      width: 20,
                     ),
-                    Container(
-                      height: 11,
-                      color: color,
-                      width: 40,
+                    Flexible(
+                      child: Container(height: 12, color: color, width: 75),
                     ),
                   ],
-                ),
-                Container(
-                  height: 11,
-                  width: 75,
-                  color: color,
-                  margin: const .only(top: 5),
                 ),
               ],
             ),

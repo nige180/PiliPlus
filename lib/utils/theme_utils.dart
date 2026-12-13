@@ -69,7 +69,9 @@ abstract final class ThemeUtils {
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
         elevation: 0,
-        titleSpacing: 0,
+        titleSpacing: 8,
+        iconTheme: IconThemeData(size: 24, color: colorScheme.onSurface),
+        actionsIconTheme: IconThemeData(size: 24, color: colorScheme.onSurface),
         centerTitle: false,
         scrolledUnderElevation: 0,
         backgroundColor: colorScheme.surface,
@@ -101,6 +103,8 @@ abstract final class ThemeUtils {
       ),
       popupMenuTheme: PopupMenuThemeData(
         elevation: 3,
+        textStyle: textTheme.bodyLarge,
+        iconSize: 20,
         color: cardBg,
         shape: RoundedRectangleBorder(borderRadius: Style.cardRadius),
       ),
@@ -125,7 +129,7 @@ abstract final class ThemeUtils {
           : const ProgressIndicatorThemeData(year2023: false),
       dialogTheme: DialogThemeData(
         titleTextStyle: TextStyle(
-          fontSize: 22,
+          fontSize: 20,
           height: AppTypography.heightTitle,
           letterSpacing: AppTypography.tracking,
           fontWeight: fontWeight == FontWeight.w400
@@ -135,6 +139,10 @@ abstract final class ThemeUtils {
           color: colorScheme.onSurface,
         ),
         backgroundColor: cardBg,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
+        ),
+        contentTextStyle: textTheme.bodyLarge,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -176,10 +184,31 @@ abstract final class ThemeUtils {
         shape: Border(),
         collapsedShape: Border(),
       ),
-      listTileTheme: const ListTileThemeData(controlAffinity: .leading),
+      listTileTheme: ListTileThemeData(
+        controlAffinity: .leading,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        minLeadingWidth: 24,
+        horizontalTitleGap: 12,
+        titleTextStyle: textTheme.titleSmall,
+        subtitleTextStyle: textTheme.bodySmall?.copyWith(
+          color: colorScheme.outline,
+        ),
+      ),
+      outlinedButtonTheme: const OutlinedButtonThemeData(
+        style: ButtonStyle(
+          iconSize: WidgetStatePropertyAll(18.0),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: Style.mdRadius),
+          ),
+        ),
+      ),
       filledButtonTheme: const FilledButtonThemeData(
         style: ButtonStyle(
           shadowColor: WidgetStatePropertyAll(Colors.transparent),
+          iconSize: WidgetStatePropertyAll(18.0),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: Style.mdRadius),
+          ),
         ),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
