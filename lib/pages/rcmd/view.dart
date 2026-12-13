@@ -32,14 +32,8 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
-    final child = Container(
-      clipBehavior: .hardEdge,
-      // 首页双列左右留白 4px，与网格间距一致
-      margin: const .symmetric(horizontal: Style.homeGridSpace),
-      // 不设背景色，让页面底色（官方 #F6F7F8）透上来；
-      // 原来的圆角 rect 会形成一块白色底，与官方灰底不符。
-      decoration: const BoxDecoration(borderRadius: Style.mdRadius),
-      color: Colors.transparent,
+    final child = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Style.homeGridPadding),
       child: refreshIndicator(
         key: controller.refreshKey,
         onRefresh: controller.onRefresh,
@@ -78,19 +72,17 @@ class _RcmdPageState extends State<RcmdPage>
     return child;
   }
 
-  late final gridDelegate = SliverGridDelegateWithExtentAndRatio(
-    // 首页双列：间距与页边距统一走令牌（官方原生截图实测 15px/4 ≈ 3.75dp）
-    mainAxisSpacing: Style.homeGridSpace,
-    crossAxisSpacing: Style.homeGridSpace,
-    maxCrossAxisExtent: Pref.recommendCardWidth,
-    // 封面比例走令牌（官方实测 1.29:1，不是 3:1 也不是 4:3）
-    childAspectRatio: Style.aspectRatio,
-    // 这里是**文字区高度**，会叠加在封面高度之上（见 lib/utils/grid.dart）。
-    // 官方实测 322px/4 = 80.5dp。
-    mainAxisExtent: MediaQuery.textScalerOf(context).scale(
-      AppMetric.cardTextArea,
-    ),
-  );
+  SliverGridDelegateWithExtentAndRatio get gridDelegate =>
+      SliverGridDelegateWithExtentAndRatio(
+        mainAxisSpacing: Style.homeGridSpace,
+        crossAxisSpacing: Style.homeGridSpace,
+        maxCrossAxisExtent: Pref.recommendCardWidth,
+        // 封面比例走令牌（官方实测 1.29:1，不是 3:1 也不是 4:3）
+        childAspectRatio: Style.aspectRatio,
+        mainAxisExtent: AppMetric.cardTextExtent(
+          MediaQuery.textScalerOf(context).scale,
+        ),
+      );
 
   Widget _buildBody(
     ColorScheme colorScheme,

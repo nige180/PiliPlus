@@ -31,8 +31,8 @@ abstract final class AppPalette {
   static const text2Dark = Color(0xFFA2A7AE);
 
   /// 三级：播放量、弹幕数、时长等计数
-  static const text3Light = Color(0xFF9499A0);
-  static const text3Dark = Color(0xFF757A81);
+  static const text3Light = Color(0xFF696F79);
+  static const text3Dark = Color(0xFFA6ADB8);
 
   /// 分割线 / 描边：比官方 Ga2 #E3E5E7 加深，保证在浅灰底上看得见
   static const lineLight = Color(0xFFDBDEE3);
@@ -68,51 +68,28 @@ abstract final class AppTypographyIconSize {
   static const detailBox = 24.0;
 }
 
-/// 全部尺寸的换算基准（务必牢记，避免再次算错）：
-///
-/// 参考截图 1440x3168，**设备 dpr = 4.0**，逻辑宽 360dp。
-/// 该结论由三处独立测量交叉验证：
-///   卡片列间隙 15px / 4 = 3.75dp ≈ 4dp
-///   页面左右边距 15px / 4 = 3.75dp ≈ 4dp
-///   封面高度 233px / 4 = 58.25dp，且 175dp / 3 = 58.2dp（当时设的 3:1）
-/// 因此：**dp = 截图像素 / 4.0**，不要再乘 1.24、不要再除 4.34。
+/// 以 4dp 为基线，固定留白不随系统字号放大。
 abstract final class AppMetric {
-  // ---------- 通用间距 ----------
-  /// 列表网格间距。官方实测列间 15px / 4 = 3.75dp，取 4
-  static const gridGap = 4.0;
-
-  /// 网格外侧页边距（官方实测 15px / 4 = 3.75dp）
-  static const gridPadding = 4.0;
-
-  /// 卡片圆角：官方 source 里 ad_cover_round_radius / fav_cover_radius 是 4~6dip
-  static const cardRadius = 6.0;
-
-  // ---------- 首页双列卡片 ----------
-  /// 封面比例。官方实测：卡片宽 692px、封面高 538px，692/538 = **1.286**。
-  /// 注意：早前误判成 3:1（导致封面被压扁、画面裁切严重），也误判过 1.94。
-  /// 官方真实值接近 4:3，取值 1.29。
+  static const gridGap = 8.0;
+  static const gridPadding = 12.0;
+  static const cardRadius = 12.0;
   static const coverAspect = 1.29;
-
-  /// 文字区高度（标题 + UP 行）。官方实测 322px / 4 = **80.5dp**。
-  ///
-  /// 重要：这个值在 SliverGridDelegateWithExtentAndRatio 里是
-  /// **叠加在封面高度之上**的，不是卡片总高。详见 lib/utils/grid.dart。
-  static const cardTextArea = 80.5;
-
-  /// 文字区左右/上下内边距。
-  /// 官方实测：文字区上留白 49px/4 = 12.25dp，下留白同样 12.25dp。
-  static const cardTextPadH = 6.0;
-  static const cardTextPadV = 12.0;
-
-  /// 标题（两行满）与 UP 行之间的间距。
-  /// 官方实测 61px/4 = 15.25dp 减去字形自身留白 ≈ 7.5dp。
-  static const cardTitleGap = 7.5;
-
-  /// 卡片标题字号（官方 resources.arsc text_size_title = 15sp，实测字形 52px/4 = 13dp）
+  static const cardTextPadH = 8.0;
+  static const cardTextPadV = 8.0;
+  static const cardTitleGap = 8.0;
   static const cardTitleFontSize = 14.0;
+  static const cardTitleHeight = 1.4;
+  static const authorSize = 12.0;
+  static const authorHeight = 1.35;
 
-  /// 卡片标题行高倍率（官方基线间距 75px/4 = 18.75dp，14sp × 1.34 ≈ 18.8）
-  static const cardTitleHeight = 1.34;
+  static double cardTextExtent(double Function(double) scale) {
+    final title = (scale(cardTitleFontSize) * cardTitleHeight).ceilToDouble();
+    final author = (scale(authorSize) * authorHeight).ceilToDouble();
+    return 2 * cardTextPadV +
+        2 * title +
+        cardTitleGap +
+        author.clamp(18.0, double.infinity);
+  }
 
   // ---------- 横卡封面（相关推荐 / 收藏 / 历史 等横向列表）----------
   /// 官方 resources.arsc：detail_recommend_cover_width = 128dip，
@@ -137,19 +114,12 @@ abstract final class AppMetric {
   static const coverStatInset = 5.0;
 
   // ---------- 底部导航 ----------
-  /// 导航栏内容区高度（不含系统手势区）。
-  /// 官方 resources.arsc：bottom_navigation_height / bottom_tab_height = **48dip**
-  static const navBarHeight = 48.0;
-
-  /// 导航图标尺寸。官方 arsc design_bottom_navigation_icon_size = **24dip**，
-  /// 实测字形 76x67px / 4 = 19 x 16.75dp（占 24dp 盒的 79%，Material 图标典型填充率）
+  static const navBarHeight = 64.0;
   static const navIconSize = 24.0;
-
-  /// 导航文字尺寸。官方 arsc 是 12sp，但实测字形高 38px / 4 = 9.5dp ≈ 10sp
-  static const navLabelSize = 10.0;
+  static const navLabelSize = 12.0;
 
   // ---------- 顶部栏 ----------
-  static const topBarHeight = 44.0;
+  static const topBarHeight = 48.0;
 
   /// 顶栏头像直径
   static const topAvatarSize = 34.0;

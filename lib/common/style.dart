@@ -16,7 +16,7 @@ abstract final class Style {
   static const borderRadius6 = BorderRadius.all(.circular(6));
   /// 卡片统一圆角
   static const cardRadius = BorderRadius.all(.circular(AppMetric.cardRadius));
-  /// 首页双列封面比例：官方实测 563:185 ≈ 3:1 扁长条，走统一令牌
+  /// 首页双列封面比例：与推荐页网格使用同一比例
   static const aspectRatio = AppMetric.coverAspect;
   static const aspectRatio16x9 = 16 / 9;
   static const aspectRatio3x4 = 3 / 4;

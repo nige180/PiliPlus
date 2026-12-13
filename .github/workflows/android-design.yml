@@ -1,0 +1,75 @@
+name: Official Align Android APK
+on:
+  push:
+    branches: [android-official-ui]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Prepare Android dependencies
+        shell: pwsh
+        run: lib/scripts/patch.ps1 android
+      - name: Install host libraries for Flutter tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libx11-dev libxi-dev
+      - name: Test reading themes
+        run: flutter test --no-pub test/utils/reading_theme_test.dart
+      - name: Set version
+        shell: pwsh
+        run: lib/scripts/build.ps1 android
+      - name: Configure existing Android signing key if present
+        env:
+          KEYSTORE: ${{ secrets.SIGN_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [[ -n "$KEYSTORE" ]]; then
+            umask 077
+            printf '%s' "$KEYSTORE" | base64 -d > android/app/key.jks
+            printf 'storeFile=key.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+          else
+            echo '::warning::Using the project fallback debug signature. Updates may require reinstalling.'
+          fi
+      - name: Build Android release
+        run: flutter build apk --release --split-per-abi --dart-define-from-file=pili_release.json --no-pub
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Android-arm64-v8a
+          archive: false
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Android-armeabi-v7a
+          archive: false
+          path: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Android-x86_64
+          archive: false
+          path: build/app/outputs/flutter-apk/app-x86_64-release.apk
+          if-no-files-found: error

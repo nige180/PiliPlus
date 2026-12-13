@@ -31,7 +31,7 @@ abstract final class AppTypography {
   // ---------- 行高倍数 ----------
   static const double heightBody = 1.5; // 长段落正文
   static const double heightBodyTight = 1.35; // 列表项正文
-  static const double heightTitle = 1.25; // 标题
+  static const double heightTitle = 1.3; // 标题
   static const double heightCaption = 1.35; // 辅助信息
 
   // ---------- 字间距 ----------
@@ -52,8 +52,10 @@ abstract final class AppTypography {
   static TextTheme textTheme({
     required ColorScheme colorScheme,
     String? fontFamily,
+    bool relaxedReading = false,
     FontWeight globalWeight = FontWeight.w400,
   }) {
+    final lineHeight = relaxedReading ? 1.7 : heightBody;
     final onSurface = colorScheme.onSurface;
     final onSurfaceVariant = colorScheme.onSurfaceVariant;
     final overrideWeight = globalWeight != FontWeight.w400;
@@ -83,18 +85,34 @@ abstract final class AppTypography {
 
       // 标题型：页面大标题
       headlineLarge: s(size: 24, height: heightTitle, weight: FontWeight.w600),
-      headlineMedium: s(size: sizeHeadline, height: heightTitle, weight: FontWeight.w600),
-      headlineSmall: s(size: sizeTitleLarge, height: heightTitle, weight: FontWeight.w600),
+      headlineMedium: s(
+        size: sizeHeadline,
+        height: heightTitle,
+        weight: FontWeight.w600,
+      ),
+      headlineSmall: s(
+        size: sizeTitleLarge,
+        height: heightTitle,
+        weight: FontWeight.w600,
+      ),
 
       // 区块标题 / 列表主标题
-      titleLarge: s(size: sizeTitleLarge, height: heightTitle, weight: FontWeight.w600),
-      titleMedium: s(size: sizeTitle, height: heightTitle, weight: FontWeight.w600),
-      titleSmall: s(size: sizeTitleSmall, height: heightBodyTight, weight: FontWeight.w500),
+      titleLarge: s(
+        size: sizeTitleLarge,
+        height: heightTitle,
+        weight: FontWeight.w600,
+      ),
+      titleMedium: s(
+        size: 16,
+        height: heightBodyTight,
+        weight: FontWeight.w500,
+      ),
+      titleSmall: s(size: 15, height: heightBodyTight, weight: FontWeight.w500),
 
       // 正文
-      bodyLarge: s(size: sizeBodyLarge, height: heightBody),
-      bodyMedium: s(size: sizeBody, height: heightBody),
-      bodySmall: s(size: sizeCaption, height: heightBodyTight),
+      bodyLarge: s(size: sizeBodyLarge, height: lineHeight),
+      bodyMedium: s(size: sizeBody, height: lineHeight),
+      bodySmall: s(size: sizeBodySmall, height: heightBodyTight),
 
       // 标签 / 按钮 / 辅助信息
       labelLarge: s(size: 14, height: heightBodyTight, weight: FontWeight.w500),
@@ -114,9 +132,7 @@ abstract final class AppTypography {
 
   /// 半像素字号归一到阶梯上，供迁移旧代码时使用
   static double snap(double raw) {
-    const ladder = <double>[
-      9.5, 10.5, 11, 12, 13, 14, 14.5, 15, 17, 18, 20, 22, 24, 26,
-    ];
+    const ladder = <double>[10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26];
     var best = ladder.first;
     var min = (raw - best).abs();
     for (final step in ladder.skip(1)) {

@@ -531,6 +531,15 @@ abstract final class Pref {
   static bool get coinWithLike =>
       _setting.get(SettingBoxKey.coinWithLike, defaultValue: false);
 
+  static bool get strongText =>
+      _setting.get(SettingBoxKey.strongText, defaultValue: false);
+
+  static bool get relaxedReading =>
+      _setting.get(SettingBoxKey.relaxedReading, defaultValue: false);
+
+  static bool get quietSurfaces =>
+      _setting.get(SettingBoxKey.quietSurfaces, defaultValue: true);
+
   static bool get isPureBlackTheme =>
       _setting.get(SettingBoxKey.isPureBlackTheme, defaultValue: false);
 

@@ -184,11 +184,9 @@ class _MainAppState extends PopScopeState<MainApp>
                 ),
               ),
             ),
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.viewPaddingOf(context).bottom,
-            ),
             child: NavigationBar(
-              // 高度走统一令牌（原 80，官方实测约 44 + 文字行）
+              // NavigationBar 自行处理手势安全区，避免底边重复留白。
+              maintainBottomViewPadding: true,
               height: AppMetric.navBarHeight,
               // 底色交给外层 Container，避免它把顶部分隔线盖掉
               backgroundColor: Colors.transparent,

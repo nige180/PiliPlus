@@ -51,6 +51,50 @@ import 'package:material_ui/material_ui.dart' hide StatefulBuilder;
 import 'package:path/path.dart' as path;
 
 List<SettingsModel> get styleSettings => [
+  PopupModel(
+    leading: const Icon(Icons.flashlight_on_outlined),
+    title: '主题模式',
+    value: () => Pref.themeType,
+    items: ThemeType.values,
+    onSelected: _setThemeType,
+  ),
+  SwitchModel(
+    leading: const Icon(Icons.invert_colors),
+    title: '纯黑主题',
+    setKey: SettingBoxKey.isPureBlackTheme,
+    defaultVal: false,
+    subtitle: '深色模式下使用纯黑底色，保留卡片层次',
+    onChanged: (_) => Get.updateMyAppTheme(),
+  ),
+  NormalModel(
+    onTap: (context, setState) => Get.toNamed('/colorSetting'),
+    leading: const Icon(Icons.color_lens_outlined),
+    title: '应用主题',
+    getSubtitle: () => '当前主题：${Pref.dynamicColor ? '动态取色' : '指定颜色'}',
+    getTrailing: _themeTrailing,
+  ),
+  SwitchModel(
+    title: '增强文字对比度',
+    subtitle: '加深浅色模式的辅助文字，在深色模式下提亮',
+    leading: const Icon(Icons.contrast),
+    setKey: SettingBoxKey.strongText,
+    onChanged: (_) => Get.updateMyAppTheme(),
+  ),
+  SwitchModel(
+    title: '宽松正文行距',
+    subtitle: '拉开多行正文间距，保留紧凑的列表和标题',
+    leading: const Icon(Icons.format_line_spacing),
+    setKey: SettingBoxKey.relaxedReading,
+    onChanged: (_) => Get.updateMyAppTheme(),
+  ),
+  SwitchModel(
+    title: '中性背景',
+    subtitle: '减少卡片与面板的色偏，保留主题强调色',
+    leading: const Icon(Icons.layers_outlined),
+    setKey: SettingBoxKey.quietSurfaces,
+    defaultVal: true,
+    onChanged: (_) => Get.updateMyAppTheme(),
+  ),
   if (PlatformUtils.isDesktop) ...[
     const SwitchModel(
       title: '显示窗口标题栏',
@@ -280,7 +324,7 @@ List<SettingsModel> get styleSettings => [
     subtitle: '首页列表滑动时，收起底栏',
     leading: const Icon(Icons.vertical_align_bottom_outlined),
     setKey: SettingBoxKey.hideBottomBar,
-    defaultVal: PlatformUtils.isMobile,
+    defaultVal: false,
     needReboot: true,
   ),
   NormalModel(
@@ -343,31 +387,6 @@ List<SettingsModel> get styleSettings => [
       style: theme.textTheme.titleSmall,
     ),
     onTap: _showToastDialog,
-  ),
-  PopupModel(
-    leading: const Icon(Icons.flashlight_on_outlined),
-    title: '主题模式',
-    value: () => Pref.themeType,
-    items: ThemeType.values,
-    onSelected: _setThemeType,
-  ),
-  SwitchModel(
-    leading: const Icon(Icons.invert_colors),
-    title: '纯黑主题',
-    setKey: SettingBoxKey.isPureBlackTheme,
-    defaultVal: false,
-    onChanged: (value) {
-      if (ThemeUtils.isDarkMode || Pref.darkVideoPage) {
-        Get.updateMyAppTheme();
-      }
-    },
-  ),
-  NormalModel(
-    onTap: (context, setState) => Get.toNamed('/colorSetting'),
-    leading: const Icon(Icons.color_lens_outlined),
-    title: '应用主题',
-    getSubtitle: () => '当前主题：${Pref.dynamicColor ? '动态取色' : '指定颜色'}',
-    getTrailing: _themeTrailing,
   ),
   NormalModel(
     onTap: _showMineTabsDialog,

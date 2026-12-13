@@ -25,11 +25,7 @@ class VideoCardV extends StatelessWidget {
   final BaseRcmdVideoItemModel videoItem;
   final VoidCallback? onRemove;
 
-  const VideoCardV({
-    super.key,
-    required this.videoItem,
-    this.onRemove,
-  });
+  const VideoCardV({super.key, required this.videoItem, this.onRemove});
 
   Future<void> onPushDetail() async {
     switch (videoItem.goto) {
@@ -192,17 +188,17 @@ class VideoCardV extends StatelessWidget {
                     },
                   ),
                 ),
-                content(context),
+                Expanded(child: content(context)),
               ],
             ),
           ),
         ),
         if (videoItem.goto == 'av')
           Positioned(
-            right: -5,
-            bottom: -2,
-            width: 29,
-            height: 29,
+            right: 0,
+            bottom: 0,
+            width: 32,
+            height: 34,
             child: VideoPopupMenu(
               iconSize: 17,
               videoItem: videoItem,
@@ -232,74 +228,72 @@ class VideoCardV extends StatelessWidget {
             maxLines: 2,
             overflow: .ellipsis,
             style: const TextStyle(
+              fontWeight: FontWeight.w500,
               fontSize: AppMetric.cardTitleFontSize,
               height: AppMetric.cardTitleHeight,
             ),
           ),
-          // 用 Spacer 把 UP 行压到底部：单行标题时自动补足，
-          // 两行标题时正好是官方那 7.5dp 间距。
-          // 之前出现「大空白」不是 Spacer 的错，是网格单元格高度算错了。
           const Spacer(),
           Row(
             spacing: 2,
             children: [
-                if (videoItem.goto == 'bangumi')
-                  PBadge(
-                    text: videoItem.pgcBadge,
-                    isStack: false,
-                    size: .small,
-                    type: .line_primary,
-                    fontSize: 10,
-                  ),
-                if (videoItem.rcmdReason != null)
-                  PBadge(
+              if (videoItem.goto == 'bangumi')
+                PBadge(
+                  text: videoItem.pgcBadge,
+                  isStack: false,
+                  size: .small,
+                  type: .line_primary,
+                  fontSize: 10,
+                )
+              else if (videoItem.rcmdReason != null)
+                Flexible(
+                  child: PBadge(
                     text: videoItem.rcmdReason,
                     isStack: false,
                     size: .small,
                     type: .secondary,
                   ),
-                if (videoItem.isFollowed)
-                  const PBadge(
-                    text: '已关注',
-                    isStack: false,
-                    size: .small,
-                    type: .secondary,
-                  ),
-                // 官方作者名区域的前缀标签：UP / 图文 / 竖屏 共用同一个
-                // 灰色空心框样式（PBadgeType.up），只换文字。
-                // 之前漏了图文与竖屏两种，导致只有普通视频有前置标。
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child: PBadge(
-                    text: _ownerPrefix,
-                    isStack: false,
-                    size: .small,
-                    type: .up,
+                )
+              else if (videoItem.isFollowed)
+                const PBadge(
+                  text: '已关注',
+                  isStack: false,
+                  size: .small,
+                  type: .secondary,
+                ),
+              // 官方作者名区域的前缀标签：UP / 图文 / 竖屏 共用同一个
+              // 灰色空心框样式（PBadgeType.up），只换文字。
+              // 之前漏了图文与竖屏两种，导致只有普通视频有前置标。
+              Padding(
+                padding: const EdgeInsets.only(right: 4),
+                child: PBadge(
+                  text: _ownerPrefix,
+                  isStack: false,
+                  size: .small,
+                  type: .up,
+                ),
+              ),
+              Expanded(
+                flex: 1,
+                child: Text(
+                  videoItem.owner.name.toString(),
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  semanticsLabel: 'UP：${videoItem.owner.name}',
+                  style: TextStyle(
+                    height: AppMetric.authorHeight,
+                    fontSize: AppMetric.authorSize,
+                    color: theme.colorScheme.outline,
                   ),
                 ),
-                Expanded(
-                  flex: 1,
-                  child: Text(
-                    videoItem.owner.name.toString(),
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                    semanticsLabel: 'UP：${videoItem.owner.name}',
-                    style: TextStyle(
-                      // 官方 UP 主行：12sp / 行高 1.25（实测字形 38px/4 = 9.5dp）
-                      height: 1.25,
-                      fontSize: 12,
-                      color: theme.colorScheme.outline,
-                    ),
-                  ),
-                ),
-                if (videoItem.goto == 'av') const SizedBox(width: 10),
+              ),
+              if (videoItem.goto == 'av') const SizedBox(width: 22),
             ],
           ),
         ],
       ),
     );
   }
-
 
   /// 官方作者名左侧的前缀标签文字：
   /// 普通视频 → UP，图文 → 图文，竖屏 → 竖屏
@@ -312,21 +306,16 @@ class VideoCardV extends StatelessWidget {
     return 'UP';
   }
 
-  static final shortFormat = DateFormat('M-d');  static final longFormat = DateFormat('yy-M-d');
+  static final shortFormat = DateFormat('M-d');
+  static final longFormat = DateFormat('yy-M-d');
 
   Widget videoStat(ThemeData theme) {
     return Row(
       children: [
-        StatWidget(
-          type: .play,
-          value: videoItem.stat.view,
-        ),
+        StatWidget(type: .play, value: videoItem.stat.view),
         if (videoItem.goto != 'picture') ...[
           const SizedBox(width: 4),
-          StatWidget(
-            type: .danmaku,
-            value: videoItem.stat.danmu,
-          ),
+          StatWidget(type: .danmaku, value: videoItem.stat.danmu),
         ],
         if (videoItem is RcmdVideoItemModel) ...[
           const Spacer(),
