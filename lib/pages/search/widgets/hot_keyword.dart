@@ -23,7 +23,7 @@ class SliverHotKeyword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     late final style = TextStyle(
-      fontSize: 15,
+      fontSize: 12,
       color: ColorScheme.of(context).outline,
     );
 
@@ -32,16 +32,16 @@ class SliverHotKeyword extends StatelessWidget {
 
     return SliverToBoxAdapter(
       child: _HotKeywordGrid(
-        mainAxisSpacing: 5,
-        crossAxisSpacing: 0.4,
-        crossAxisCount: 2,
+        mainAxisSpacing: 0,
+        crossAxisSpacing: 8,
+        crossAxisCount: MediaQuery.textScalerOf(context).scale(15) > 20 ? 1 : 2,
         children: hotSearchList
             .map(
               (i) => Material(
                 type: .transparency,
-                borderRadius: const .all(.circular(3)),
+                borderRadius: const .all(.circular(10)),
                 child: InkWell(
-                  borderRadius: const .all(.circular(3)),
+                  borderRadius: const .all(.circular(10)),
                   onTap: () => onClick?.call(i.keyword),
                   child: Padding(
                     padding: const .only(left: 2, right: 10),
@@ -51,7 +51,7 @@ class SliverHotKeyword extends StatelessWidget {
                         children: [
                           Flexible(
                             child: Padding(
-                              padding: const .fromLTRB(6, 5, 0, 5),
+                              padding: const .fromLTRB(6, 12, 0, 12),
                               child: Text(
                                 i.showName,
                                 overflow: TextOverflow.ellipsis,
@@ -63,11 +63,16 @@ class SliverHotKeyword extends StatelessWidget {
                           if (!i.icon.isNullOrEmpty)
                             Padding(
                               padding: const .only(left: 4),
-                              child: CachedNetworkImage(
-                                height: 15,
-                                memCacheHeight: cacheHeight,
-                                imageUrl: ImageUtils.thumbnailUrl(i.icon!),
-                                placeholder: (_, _) => const SizedBox.shrink(),
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 48),
+                                child: CachedNetworkImage(
+                                  fit: BoxFit.contain,
+                                  height: 15,
+                                  memCacheHeight: cacheHeight,
+                                  imageUrl: ImageUtils.thumbnailUrl(i.icon!),
+                                  placeholder: (_, _) =>
+                                      const SizedBox.shrink(),
+                                ),
                               ),
                             )
                           else if (i.showLiveIcon == true)
@@ -81,7 +86,14 @@ class SliverHotKeyword extends StatelessWidget {
                               ),
                             )
                           else if (i.recommendReason?.isNotEmpty == true)
-                            Text(i.recommendReason!, style: style),
+                            Flexible(
+                              child: Text(
+                                i.recommendReason!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: style,
+                              ),
+                            ),
                         ],
                       ),
                     ),

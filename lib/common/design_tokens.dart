@@ -53,8 +53,8 @@ abstract final class AppPalette {
   /// 官方截图超放大取样：**灰色圆角空心框 + 灰字，框内透明**。
   /// 描边/字色 #969799（与作者名同阶灰），不是粉色。
   /// 全站 UP 标只用这一组，不允许任何页面自己写颜色。
-  static const upBorderLight = Color(0xFF969799);
-  static const upTextLight = Color(0xFF969799);
+  static const upBorderLight = Color(0xFF666D78);
+  static const upTextLight = Color(0xFF666D78);
   static const upBorderDark = Color(0xFF9A9DA2);
   static const upTextDark = Color(0xFF9A9DA2);
 }
@@ -62,7 +62,7 @@ abstract final class AppPalette {
 /// 三连图标的尺寸，详情页与全屏各一档，统一定义避免各写各的。
 abstract final class AppTypographyIconSize {
   /// 详情页三连行图标（计数级，不抢标题视线）
-  static const detailAction = 20.0;
+  static const detailAction = 24.0;
 
   /// 详情页图标的方形占位
   static const detailBox = 24.0;
@@ -100,15 +100,15 @@ abstract final class AppMetric {
   // ---------- UP 徽章尺寸 ----------
   /// 官方截图原生分辨率实测 54x46px / 4 = **13.5 x 11.5dp**，
   /// 圆角约 3dp、描边 1dp。灰色空心框 + 灰字，框内透明。
-  static const upBadgeHeight = 11.5;
+  static const upBadgeHeight = 14.0;
   static const upBadgeRadius = 3.0;
   static const upBadgeBorderWidth = 1.0;
-  static const upBadgeFontSize = 7.0;
+  static const upBadgeFontSize = 9.0;
   static const upBadgePadH = 3.0;
   static const upBadgePadV = 0.0;
 
   /// 封面底部统计行（播放 / 弹幕 / 时长）字号
-  static const coverStatFontSize = 10.0;
+  static const coverStatFontSize = 11.0;
 
   /// 封面底部统计行距封面底边、左右边的内缩
   static const coverStatInset = 5.0;
@@ -122,7 +122,7 @@ abstract final class AppMetric {
   static const topBarHeight = 48.0;
 
   /// 顶栏头像直径
-  static const topAvatarSize = 34.0;
+  static const topAvatarSize = 36.0;
 
   // ---------- 全屏播放器 ----------
   /// 顶栏 / 底栏按钮的点击区

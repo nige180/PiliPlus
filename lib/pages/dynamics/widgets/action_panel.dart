@@ -7,10 +7,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ActionPanel extends StatelessWidget {
-  const ActionPanel({
-    super.key,
-    required this.item,
-  });
+  const ActionPanel({super.key, required this.item});
   final DynamicItemModel item;
 
   @override
@@ -24,7 +21,12 @@ class ActionPanel extends StatelessWidget {
     final like = moduleStat.like!;
     final btnStyle = TextButton.styleFrom(
       tapTargetSize: .padded,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      minimumSize: const Size(48, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      textStyle: theme.textTheme.labelMedium!.copyWith(
+        fontSize: 13,
+        height: 1.35,
+      ),
       foregroundColor: outline,
     );
     return Row(
@@ -53,7 +55,7 @@ class ActionPanel extends StatelessWidget {
                 ),
                 icon: Icon(
                   FontAwesomeIcons.shareFromSquare,
-                  size: 16,
+                  size: 24,
                   color: outline,
                   semanticLabel: "转发",
                 ),
@@ -62,6 +64,8 @@ class ActionPanel extends StatelessWidget {
                   forward.count != null
                       ? NumUtils.numFormat(forward.count)
                       : '转发',
+                  maxLines: 1,
+                  overflow: .ellipsis,
                 ),
               );
             },
@@ -69,20 +73,19 @@ class ActionPanel extends StatelessWidget {
         ),
         Expanded(
           child: TextButton.icon(
-            onPressed: () => PageUtils.pushDynDetail(
-              item,
-              isPush: true,
-              viewComment: true,
-            ),
+            onPressed: () =>
+                PageUtils.pushDynDetail(item, isPush: true, viewComment: true),
             icon: Icon(
               FontAwesomeIcons.comment,
-              size: 16,
+              size: 24,
               color: outline,
               semanticLabel: "评论",
             ),
             style: btnStyle,
             label: Text(
               comment.count != null ? NumUtils.numFormat(comment.count) : '评论',
+              maxLines: 1,
+              overflow: .ellipsis,
             ),
           ),
         ),
@@ -103,20 +106,17 @@ class ActionPanel extends StatelessWidget {
               }
               final likeIcon = Icon(
                 icon,
-                size: 16,
+                size: 24,
                 color: color,
                 semanticLabel: label,
               );
               return TextButton.icon(
-                onPressed: () => RequestUtils.onLikeDynamic(
-                  item,
-                  likeIcon.color == primary,
-                  () {
-                    if (context.mounted) {
-                      (context as Element?)?.markNeedsBuild();
-                    }
-                  },
-                ),
+                onPressed: () =>
+                    RequestUtils.onLikeDynamic(item, like.status ?? false, () {
+                      if (context.mounted) {
+                        (context as Element?)?.markNeedsBuild();
+                      }
+                    }),
                 icon: likeIcon,
                 style: btnStyle,
                 label: AnimatedSwitcher(
@@ -125,8 +125,10 @@ class ActionPanel extends StatelessWidget {
                       ScaleTransition(scale: animation, child: child),
                   child: Text(
                     like.count != null ? NumUtils.numFormat(like.count) : '点赞',
+                    maxLines: 1,
+                    overflow: .ellipsis,
                     key: ValueKey<int?>(like.count),
-                    style: TextStyle(color: like.status! ? primary : outline),
+                    style: TextStyle(color: color),
                   ),
                 ),
               );

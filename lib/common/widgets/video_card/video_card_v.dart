@@ -109,7 +109,9 @@ class VideoCardV extends StatelessWidget {
                             src: videoItem.cover,
                             width: maxWidth,
                             height: maxHeight,
-                            borderRadius: Style.cardRadius,
+                            borderRadius: const BorderRadius.vertical(
+                              top: Style.imgRadius,
+                            ),
                           ),
                           // 底部渐变：让悬浮统计可读，不压在标题区
                           Positioned(
@@ -120,13 +122,12 @@ class VideoCardV extends StatelessWidget {
                             child: IgnorePointer(
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  borderRadius: Style.cardRadius,
                                   gradient: LinearGradient(
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                     colors: [
                                       Colors.transparent,
-                                      Colors.black.withValues(alpha: .38),
+                                      Colors.black.withValues(alpha: .72),
                                     ],
                                   ),
                                 ),
@@ -140,46 +141,49 @@ class VideoCardV extends StatelessWidget {
                             right: AppMetric.coverStatInset + 2,
                             bottom: AppMetric.coverStatInset,
                             child: Row(
-                              mainAxisSize: MainAxisSize.max,
                               children: [
-                                StatWidget(
-                                  type: .play,
-                                  value: videoItem.stat.view,
-                                  color: Colors.white.withValues(alpha: .92),
-                                  iconSize: AppMetric.coverStatFontSize,
-                                  fontSize: AppMetric.coverStatFontSize,
-                                ),
-                                const SizedBox(width: 7),
-                                if (videoItem.goto != 'picture')
-                                  StatWidget(
-                                    type: .danmaku,
-                                    value: videoItem.stat.danmu,
-                                    color: Colors.white.withValues(alpha: .92),
-                                    iconSize: AppMetric.coverStatFontSize,
-                                    fontSize: AppMetric.coverStatFontSize,
+                                Expanded(
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Row(
+                                        children: [
+                                          StatWidget(
+                                            type: .play,
+                                            value: videoItem.stat.view,
+                                            color: Colors.white,
+                                            iconSize: 14,
+                                          ),
+                                          if (videoItem.goto != 'picture') ...[
+                                            const SizedBox(width: 8),
+                                            StatWidget(
+                                              type: .danmaku,
+                                              value: videoItem.stat.danmu,
+                                              color: Colors.white,
+                                              iconSize: 14,
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
                                   ),
-                                const Spacer(),
-                                if (videoItem.duration > 0)
+                                ),
+                                if (videoItem.duration > 0) ...[
+                                  const SizedBox(width: 4),
                                   Text(
                                     DurationUtils.formatDuration(
                                       videoItem.duration,
                                     ),
                                     maxLines: 1,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontSize: AppMetric.coverStatFontSize,
-                                      height: 1.2,
-                                      fontWeight: FontWeight.w400,
-                                      color: Colors.white.withValues(
-                                        alpha: .92,
-                                      ),
-                                      shadows: const [
-                                        Shadow(
-                                          blurRadius: 3,
-                                          color: Color(0x99000000),
-                                        ),
-                                      ],
+                                      height: 1.25,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.white,
                                     ),
                                   ),
+                                ],
                               ],
                             ),
                           ),
@@ -197,10 +201,10 @@ class VideoCardV extends StatelessWidget {
           Positioned(
             right: 0,
             bottom: 0,
-            width: 32,
-            height: 34,
+            width: 36,
+            height: 36,
             child: VideoPopupMenu(
-              iconSize: 17,
+              iconSize: 20,
               videoItem: videoItem,
               onRemove: onRemove,
             ),
@@ -238,12 +242,14 @@ class VideoCardV extends StatelessWidget {
             spacing: 2,
             children: [
               if (videoItem.goto == 'bangumi')
-                PBadge(
-                  text: videoItem.pgcBadge,
-                  isStack: false,
-                  size: .small,
-                  type: .line_primary,
-                  fontSize: 10,
+                Flexible(
+                  child: PBadge(
+                    text: videoItem.pgcBadge,
+                    isStack: false,
+                    size: .small,
+                    type: .line_primary,
+                    fontSize: 10,
+                  ),
                 )
               else if (videoItem.rcmdReason != null)
                 Flexible(
@@ -287,7 +293,7 @@ class VideoCardV extends StatelessWidget {
                   ),
                 ),
               ),
-              if (videoItem.goto == 'av') const SizedBox(width: 22),
+              if (videoItem.goto == 'av') const SizedBox(width: 26),
             ],
           ),
         ],

@@ -209,9 +209,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
               }),
             _sortWidget(theme.colorScheme),
           ],
-          Obx(
-            () => _buildBody(controller.loadingState.value),
-          ),
+          Obx(() => _buildBody(controller.loadingState.value)),
         ],
       ),
     );
@@ -249,17 +247,15 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
         child: Row(
           spacing: 6,
           children: [
-            Obx(
-              () {
-                final count = controller.count.value;
-                return count != -1
-                    ? Text(
-                        '相关回复共${NumUtils.numFormat(count)}条',
-                        style: const TextStyle(fontSize: 14),
-                      )
-                    : const SizedBox.shrink();
-              },
-            ),
+            Obx(() {
+              final count = controller.count.value;
+              return count != -1
+                  ? Text(
+                      '相关回复共${NumUtils.numFormat(count)}条',
+                      style: const TextStyle(fontSize: 14),
+                    )
+                  : const SizedBox.shrink();
+            }),
             IconButton(
               visualDensity: .compact,
               onPressed: () {
@@ -296,10 +292,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                   );
                 }
               },
-              icon: const Icon(
-                Icons.view_comfortable_outlined,
-                size: 22,
-              ),
+              icon: const Icon(Icons.view_comfortable_outlined, size: 22),
               color: colorScheme.outline,
               tooltip: '线程化展示',
             ),
@@ -310,8 +303,8 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
             const Spacer(),
             // 线程化进行中时用图标颜色提示，不占用横向空间。
             Obx(
-              () => controller.progress.value > 0 &&
-                      controller.progress.value < 1
+              () =>
+                  controller.progress.value > 0 && controller.progress.value < 1
                   ? Padding(
                       padding: const .only(right: 4),
                       child: SizedBox(
@@ -335,15 +328,20 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                   mainAxisSize: .min,
                   spacing: 4,
                   children: [
-                    Icon(
-                      Icons.menu,
-                      size: 16,
-                      color: colorScheme.outline,
-                    ),
-                    Obx(
-                      () => Text(
-                        controller.sortType.value.label,
-                        style: const TextStyle(fontSize: 14),
+                    Icon(Icons.menu, size: 16, color: colorScheme.outline),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 76),
+                      child: Obx(
+                        () => Text(
+                          controller.sortType.value.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14,
+                            height: 1.3,
+                            color: colorScheme.outline,
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -422,10 +420,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
           );
         }
       case Error(:final errMsg):
-        return HttpError(
-          errMsg: errMsg,
-          onReload: controller.onReload,
-        );
+        return HttpError(errMsg: errMsg, onReload: controller.onReload);
     }
   }
 

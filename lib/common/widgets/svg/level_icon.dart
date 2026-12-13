@@ -56,6 +56,7 @@ class RenderLevel extends RenderBox {
   int _level;
   set level(int value) {
     if (_level == value) return;
+    _level = value;
     markNeedsPaint();
     markNeedsSemanticsUpdate();
   }
@@ -93,10 +94,10 @@ class RenderLevel extends RenderBox {
   void paint(PaintingContext context, Offset offset) {
     final d = BiliLevelPath.path(_level);
     final p = _paths.putIfAbsent(d, () => parseSvgPath(d));
-    final scale = size.height / _artH;
+    final scale = (size.height / _artH).clamp(0.0, size.width / _artW).toDouble();
     final canvas = context.canvas;
     canvas.save();
-    canvas.translate(offset.dx, offset.dy);
+    canvas.translate(offset.dx + (size.width - _artW * scale) / 2, offset.dy + (size.height - _artH * scale) / 2);
     canvas.scale(scale);
     canvas.translate(-_artLeft, -_artTop);
     canvas.drawPath(

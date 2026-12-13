@@ -113,43 +113,56 @@ class _MediaPageState extends CommonPageState<MinePage>
   }
 
   Widget _buildActions(Color primary) {
-    return Row(
-      mainAxisAlignment: .spaceEvenly,
-      children: controller.list
-          .map(
-            (e) => Flexible(
-              child: InkWell(
-                onTap: e.onTap,
-                borderRadius: Style.mdRadius,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 80),
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: Column(
-                      spacing: 6,
-                      mainAxisSize: .min,
-                      mainAxisAlignment: .center,
-                      children: [
-                        Icon(e.icon, color: primary),
-                        Text(
-                          e.title,
-                          style: const TextStyle(fontSize: 14),
-                        ),
-                      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final entries = controller.list;
+          if (entries.isEmpty) return const SizedBox.shrink();
+          final minWidth = MediaQuery.textScalerOf(context).scale(13) * 4 + 16;
+          final columns = (box.maxWidth / minWidth).floor().clamp(
+            1,
+            entries.length,
+          );
+          return Wrap(
+            runSpacing: 8,
+            children: [
+              for (final e in entries)
+                SizedBox(
+                  width: box.maxWidth / columns,
+                  child: InkWell(
+                    onTap: e.onTap,
+                    borderRadius: Style.mdRadius,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Column(
+                        mainAxisSize: .min,
+                        spacing: 8,
+                        children: [
+                          Icon(e.icon, size: 24, color: primary),
+                          Text(
+                            e.title,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 13, height: 1.35),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-          )
-          .toList(),
+            ],
+          );
+        },
+      ),
     );
   }
 
   Widget get _buildHeaderActions {
-    const iconSize = 22.0;
+    const iconSize = 24.0;
     const padding = EdgeInsets.all(8);
-    const style = ButtonStyle(tapTargetSize: .shrinkWrap);
+    const style = ButtonStyle(
+      minimumSize: WidgetStatePropertyAll(Size.square(48)),
+    );
     return PlayerBar(
       left: widget.showBackBtn
           ? const Padding(
@@ -158,7 +171,6 @@ class _MediaPageState extends CommonPageState<MinePage>
             )
           : const SizedBox.shrink(),
       right: Row(
-        spacing: 5,
         mainAxisSize: .min,
         children: [
           if (!_mainController.hasHome) ...[
@@ -181,21 +193,19 @@ class _MediaPageState extends CommonPageState<MinePage>
               onPressed: () => Get.toNamed('/myReply'),
               icon: const Icon(Icons.message_outlined),
             ),
-          Obx(
-            () {
-              final anonymity = MineController.anonymity.value;
-              return IconButton(
-                iconSize: iconSize,
-                padding: padding,
-                style: style,
-                tooltip: "${anonymity ? '退出' : '进入'}无痕模式",
-                onPressed: MineController.onChangeAnonymity,
-                icon: anonymity
-                    ? const Icon(MdiIcons.incognito)
-                    : const Icon(MdiIcons.incognitoOff),
-              );
-            },
-          ),
+          Obx(() {
+            final anonymity = MineController.anonymity.value;
+            return IconButton(
+              iconSize: iconSize,
+              padding: padding,
+              style: style,
+              tooltip: "${anonymity ? '退出' : '进入'}无痕模式",
+              onPressed: MineController.onChangeAnonymity,
+              icon: anonymity
+                  ? const Icon(MdiIcons.incognito)
+                  : const Icon(MdiIcons.incognitoOff),
+            );
+          }),
           IconButton(
             iconSize: iconSize,
             padding: padding,
@@ -267,7 +277,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             child: Row(
               mainAxisSize: .min,
               children: [
-                const SizedBox(width: 20),
+                const SizedBox(width: 16),
                 userInfo.face != null
                     ? Stack(
                         clipBehavior: .none,
@@ -333,18 +343,12 @@ class _MediaPageState extends CommonPageState<MinePage>
                       Text.rich(
                         TextSpan(
                           children: [
-                            TextSpan(
-                              text: '硬币 ',
-                              style: coinLabelStyle,
-                            ),
+                            TextSpan(text: '硬币 ', style: coinLabelStyle),
                             TextSpan(
                               text: userInfo.money?.toString() ?? '-',
                               style: coinValStyle,
                             ),
-                            TextSpan(
-                              text: "      经验 ",
-                              style: coinLabelStyle,
-                            ),
+                            TextSpan(text: "      经验 ", style: coinLabelStyle),
                             TextSpan(
                               text: levelInfo?.currentExp?.toString() ?? '-',
                               style: coinValStyle,
@@ -374,7 +378,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                     ],
                   ),
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 16),
               ],
             ),
           ),
@@ -422,22 +426,16 @@ class _MediaPageState extends CommonPageState<MinePage>
         onTap: onTap,
         borderRadius: Style.mdRadius,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 80),
-          child: AspectRatio(
-            aspectRatio: 1,
+          constraints: const BoxConstraints(minWidth: 64, minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Column(
               spacing: 4,
               mainAxisSize: .min,
               mainAxisAlignment: .center,
               children: [
-                Text(
-                  count?.toString() ?? '-',
-                  style: countStyle,
-                ),
-                Text(
-                  name,
-                  style: labelStyle,
-                ),
+                Text(count?.toString() ?? '-', style: countStyle),
+                Text(name, style: labelStyle),
               ],
             ),
           ),
@@ -459,9 +457,9 @@ class _MediaPageState extends CommonPageState<MinePage>
         item: element,
         onPop: () => _autoRefresh(controller.favCtr!),
       ),
-      onPushDetail: () => Get.toNamed(
-        '/fav',
-      )?.whenComplete(() => _autoRefresh(controller.favCtr!)),
+      onPushDetail: () =>
+          Get.toNamed('/fav')
+              ?.whenComplete(() => _autoRefresh(controller.favCtr!)),
     );
   }
 
@@ -473,9 +471,9 @@ class _MediaPageState extends CommonPageState<MinePage>
         item: element,
         onPop: () => _autoRefresh(controller.historyCtr!),
       ),
-      onPushDetail: () => Get.toNamed(
-        '/history',
-      )?.whenComplete(() => _autoRefresh(controller.historyCtr!)),
+      onPushDetail: () =>
+          Get.toNamed('/history')
+              ?.whenComplete(() => _autoRefresh(controller.historyCtr!)),
     );
   }
 
@@ -487,9 +485,9 @@ class _MediaPageState extends CommonPageState<MinePage>
         item: element,
         onPop: () => _autoRefresh(controller.laterCtr!),
       ),
-      onPushDetail: () => Get.toNamed(
-        '/later',
-      )?.whenComplete(() => _autoRefresh(controller.laterCtr!)),
+      onPushDetail: () =>
+          Get.toNamed('/later')
+              ?.whenComplete(() => _autoRefresh(controller.laterCtr!)),
     );
   }
 
@@ -501,9 +499,9 @@ class _MediaPageState extends CommonPageState<MinePage>
         item: element,
         onPop: () => _autoRefresh(controller.subCtr!),
       ),
-      onPushDetail: () => Get.toNamed(
-        '/subscription',
-      )?.whenComplete(() => _autoRefresh(controller.subCtr!)),
+      onPushDetail: () =>
+          Get.toNamed('/subscription')
+              ?.whenComplete(() => _autoRefresh(controller.subCtr!)),
     );
   }
 
@@ -527,7 +525,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             itemCount: response.length,
             controller: tabCtr.scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const .only(left: 20, top: 10, right: 20),
+            padding: const .only(left: 16, top: 8, right: 16),
             itemBuilder: (context, index) {
               if (index == response.length - 1) {
                 tabCtr.onLoadMore();
@@ -553,37 +551,39 @@ class _MediaPageState extends CommonPageState<MinePage>
           color: theme.colorScheme.outline.withValues(alpha: 0.1),
         ),
         ListTile(
-          dense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           onTap: onPushDetail,
-          title: Padding(
-            padding: const EdgeInsets.only(left: 12),
-            child: Text.rich(
-              TextSpan(
-                children: [
+          title: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: '${tab.label}  ',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    height: 1.4,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                if (tabCtr.count != null)
                   TextSpan(
-                    text: '${tab.label}  ',
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                    text: '${tabCtr.count}  ',
+                    style: TextStyle(color: secondary),
                   ),
-                  if (tabCtr.count != null)
-                    TextSpan(
-                      text: '${tabCtr.count}  ',
-                      style: TextStyle(color: secondary),
-                    ),
-                  WidgetSpan(
-                    child: Icon(
-                      Icons.arrow_forward_ios,
-                      size: 14,
-                      color: secondary,
-                    ),
+                WidgetSpan(
+                  child: Icon(
+                    Icons.arrow_forward_ios,
+                    size: 14,
+                    color: secondary,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
           trailing: IconButton(
+            constraints: const BoxConstraints.tightFor(width: 48, height: 48),
             tooltip: '刷新',
             onPressed: tabCtr.onRefresh,
-            icon: const Icon(Icons.refresh, size: 20),
+            icon: const Icon(Icons.refresh, size: 24),
           ),
         ),
         child,

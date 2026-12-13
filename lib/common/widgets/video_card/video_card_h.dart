@@ -50,16 +50,11 @@ class VideoCardH extends StatelessWidget {
             child: Padding(
               padding: const .symmetric(
                 horizontal: Style.safeSpace,
-                vertical: 5,
+                vertical: 8,
               ),
               child: Row(
-                crossAxisAlignment: .start,
+                crossAxisAlignment: .center,
                 children: [
-                  // 官方横卡封面是**固定尺寸**，不是按比例自适应。
-                  // resources.arsc: detail_recommend_cover_width = 128dip,
-                  // detail_recommend_cover_height = 72dip。
-                  // 之前用 AspectRatio 且不给宽度约束，封面会吃掉整行宽度，
-                  // 右侧标题被裁成「何以…」「20…」—— 就是「相关推荐文字被切」的元凶。
                   SizedBox(
                     width: AppMetric.hCardCoverWidth,
                     height: AppMetric.hCardCoverHeight,
@@ -124,7 +119,7 @@ class VideoCardH extends StatelessWidget {
                       },
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   content(theme),
                 ],
               ),
@@ -132,11 +127,11 @@ class VideoCardH extends StatelessWidget {
           ),
           Positioned(
             bottom: 0,
-            right: 12,
-            width: 29,
-            height: 29,
+            right: 4,
+            width: 40,
+            height: 40,
             child: VideoPopupMenu(
-              iconSize: 17,
+              iconSize: 20,
               videoItem: videoItem,
               onRemove: onRemove,
             ),
@@ -164,9 +159,10 @@ class VideoCardH extends StatelessWidget {
                         (e) => TextSpan(
                           text: e.text,
                           style: TextStyle(
-                            fontSize: theme.textTheme.bodyMedium!.fontSize,
-                            height: 1.42,
-                            letterSpacing: 0.3,
+                            fontSize: 14,
+                            height: 1.35,
+                            letterSpacing: 0,
+                            fontWeight: FontWeight.w500,
                             color: e.isEm
                                 ? theme.colorScheme.primary
                                 : theme.colorScheme.onSurface,
@@ -183,42 +179,53 @@ class VideoCardH extends StatelessWidget {
                 videoItem.title,
                 textAlign: .start,
                 style: TextStyle(
-                  fontSize: theme.textTheme.bodyMedium!.fontSize,
-                  height: 1.42,
-                  letterSpacing: 0.3,
+                  fontSize: 14,
+                  height: 1.35,
+                  letterSpacing: 0,
+                  fontWeight: FontWeight.w500,
                 ),
                 maxLines: 2,
                 overflow: .ellipsis,
               ),
             ),
-          Text(
-            "$pubdate${videoItem.owner.name}",
-            maxLines: 1,
-            style: TextStyle(
-              fontSize: 11.5,
-              height: 1.3,
-              color: theme.colorScheme.outline,
-              overflow: .ellipsis,
+          Padding(
+            padding: const EdgeInsets.only(right: 32),
+            child: Text(
+              "$pubdate${videoItem.owner.name}",
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.3,
+                color: theme.colorScheme.outline,
+                overflow: .ellipsis,
+              ),
             ),
           ),
           if (videoItem.isLive != true) ...[
-            const SizedBox(height: 3),
-            Row(
-              spacing: 8,
-              children: [
-                StatWidget(
-                  type: .play,
-                  value: videoItem.stat.view,
-                  iconSize: 10,
-                  fontSize: 11,
+            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.only(right: 32),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 8,
+                  children: [
+                    StatWidget(
+                      type: .play,
+                      value: videoItem.stat.view,
+                      iconSize: 14,
+                      fontSize: 11,
+                    ),
+                    StatWidget(
+                      type: .danmaku,
+                      value: videoItem.stat.danmu,
+                      iconSize: 14,
+                      fontSize: 11,
+                    ),
+                  ],
                 ),
-                StatWidget(
-                  type: .danmaku,
-                  value: videoItem.stat.danmu,
-                  iconSize: 10,
-                  fontSize: 11,
-                ),
-              ],
+              ),
             ),
           ],
         ],

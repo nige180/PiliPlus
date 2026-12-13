@@ -178,10 +178,7 @@ class _MainAppState extends PopScopeState<MainApp>
               color: _colorScheme.surface,
               // 官方底部导航顶部有一条细线，与列表区分开
               border: Border(
-                top: BorderSide(
-                  color: _colorScheme.outlineVariant,
-                  width: 0.5,
-                ),
+                top: BorderSide(color: _colorScheme.outlineVariant, width: 0.5),
               ),
             ),
             child: NavigationBar(
@@ -214,10 +211,7 @@ class _MainAppState extends PopScopeState<MainApp>
         if (_mainController.barOffset case final barOffset?) {
           return Obx(
             () => FractionalTranslation(
-              translation: Offset(
-                0.0,
-                barOffset.value / Style.topBarHeight,
-              ),
+              translation: Offset(0.0, barOffset.value / Style.topBarHeight),
               child: bottomNav,
             ),
           );
@@ -278,10 +272,7 @@ class _MainAppState extends PopScopeState<MainApp>
                                 )
                               : Text(e.label),
                           icon: _buildIcon(type: e),
-                          selectedIcon: _buildIcon(
-                            type: e,
-                            selected: true,
-                          ),
+                          selectedIcon: _buildIcon(type: e, selected: true),
                         ),
                       )
                       .toList(),
@@ -389,21 +380,23 @@ class _MainAppState extends PopScopeState<MainApp>
   }
 
   Widget _buildIcon({required NavigationBarType type, bool selected = false}) {
-    final icon = selected ? type.selectIcon : type.icon;
+    final icon = SizedBox.square(
+      dimension: AppMetric.navIconSize,
+      child: Center(child: selected ? type.selectIcon : type.icon),
+    );
     return type == .dynamics
-        ? Obx(
-            () {
-              final dynCount = _mainController.dynCount.value;
-              return Badge(
-                isLabelVisible: dynCount > 0,
-                label: _mainController.dynamicBadgeMode == .number
-                    ? Text(dynCount.toString())
-                    : null,
-                padding: const .symmetric(horizontal: 6),
-                child: icon,
-              );
-            },
-          )
+        ? Obx(() {
+            final dynCount = _mainController.dynCount.value;
+            return Badge(
+              isLabelVisible:
+                  dynCount > 0 && _mainController.dynamicBadgeMode != .hidden,
+              label: _mainController.dynamicBadgeMode == .number
+                  ? Text(dynCount > 99 ? '99+' : dynCount.toString())
+                  : null,
+              padding: const .symmetric(horizontal: 4),
+              child: icon,
+            );
+          })
         : icon;
   }
 
@@ -415,10 +408,7 @@ class _MainAppState extends PopScopeState<MainApp>
         msgBadge(_mainController),
         IconButton(
           tooltip: '搜索',
-          icon: const Icon(
-            Icons.search_outlined,
-            semanticLabel: '搜索',
-          ),
+          icon: const Icon(Icons.search_outlined, semanticLabel: '搜索'),
           onPressed: () => Get.toNamed('/search'),
         ),
       ],

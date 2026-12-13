@@ -57,7 +57,7 @@ class PBadge extends StatelessWidget {
         bgColor = colorScheme.secondaryContainer.withValues(alpha: 0.5);
         color = colorScheme.onSecondaryContainer;
       case PBadgeType.gray:
-        bgColor = Colors.black45;
+        bgColor = const Color(0xA6000000);
         color = Colors.white;
       case PBadgeType.error:
         if (colorScheme.isDark) {
@@ -92,7 +92,7 @@ class PBadge extends StatelessWidget {
 
     const defPaddingStyle = EdgeInsets.symmetric(vertical: 2, horizontal: 4);
 
-    // UP 徽章：官方是 25.5x17dp 的粉色圆角空心框，尺寸/圆角/描边全部走令牌
+    // 灰框身份标与作者名共用一条中心线。
     final bool isUp = type == PBadgeType.up;
     final BorderRadius br = isUp
         ? const .all(.circular(AppMetric.upBadgeRadius))
@@ -119,18 +119,20 @@ class PBadge extends StatelessWidget {
       ),
       child: Text(
         text!,
-        textScaler: textScaleFactor != null ? .linear(textScaleFactor!) : null,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textScaler: textScaleFactor != null ? .linear(textScaleFactor!) : isUp ? TextScaler.noScaling : null,
         style: TextStyle(
           height: 1,
           fontSize: isUp ? AppMetric.upBadgeFontSize : fontSize,
           color: color,
-          fontWeight: isBold ? FontWeight.bold : null,
+          fontWeight: isBold ? FontWeight.w600 : null,
         ),
         strutStyle: StrutStyle(
           leading: 0,
           height: 1,
           fontSize: isUp ? AppMetric.upBadgeFontSize : fontSize,
-          fontWeight: isBold ? FontWeight.bold : null,
+          fontWeight: isBold ? FontWeight.w600 : null,
         ),
       ),
     );

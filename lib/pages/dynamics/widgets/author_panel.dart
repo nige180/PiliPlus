@@ -75,12 +75,12 @@ class AuthorPanel extends StatelessWidget {
         '$pubTime${moduleAuthor.pubAction != null ? ' ${moduleAuthor.pubAction}' : ''}',
         style: TextStyle(
           color: theme.colorScheme.outline,
-          fontSize: 11,
+          fontSize: 13,
+          height: 1.35,
         ),
       );
       if (moduleAuthor.badgeText case final badgeText?) {
-        pubTs = Row(
-          mainAxisSize: .min,
+        pubTs = Wrap(
           spacing: 5,
           children: [
             pubTs,
@@ -88,7 +88,7 @@ class AuthorPanel extends StatelessWidget {
               badgeText,
               style: TextStyle(
                 color: theme.colorScheme.secondary,
-                fontSize: theme.textTheme.labelSmall!.fontSize,
+                fontSize: 13,
               ),
             ),
           ],
@@ -97,7 +97,7 @@ class AuthorPanel extends StatelessWidget {
     }
     final children = [
       PendantAvatar(
-        size: 36,
+        size: 48,
         moduleAuthor.face,
         pendantImage: moduleAuthor.pendant?.image,
       ),
@@ -116,7 +116,9 @@ class AuthorPanel extends StatelessWidget {
                         moduleAuthor.vip!.type == 2
                     ? theme.colorScheme.vipColor
                     : theme.colorScheme.onSurface,
-                fontSize: theme.textTheme.titleSmall!.fontSize,
+                fontSize: 15,
+                height: 1.4,
+                fontWeight: FontWeight.w500,
               ),
             ),
             ?pubTs,
@@ -131,11 +133,7 @@ class AuthorPanel extends StatelessWidget {
           feedBack(),
           Get.toNamed('/member?mid=${moduleAuthor.mid}'),
         },
-        child: TranslucentRow(
-          spacing: 10,
-          extraWidth: 50,
-          children: children,
-        ),
+        child: TranslucentRow(spacing: 10, extraWidth: 50, children: children),
       );
     } else {
       header = Row(spacing: 10, children: children);
@@ -143,15 +141,15 @@ class AuthorPanel extends StatelessWidget {
     Widget? moreBtn = isSave
         ? null
         : SizedBox(
-            width: 32,
-            height: 32,
+            width: 48,
+            height: 48,
             child: IconButton(
               tooltip: '更多',
               style: const ButtonStyle(
                 padding: WidgetStatePropertyAll(EdgeInsets.zero),
               ),
               onPressed: () => morePanel(context),
-              icon: const Icon(Icons.more_vert_outlined, size: 18),
+              icon: const Icon(Icons.more_vert_outlined, size: 24),
             ),
           );
     final moduleTagText = !isDetail ? item.modules.moduleTag?.text : null;
@@ -217,10 +215,7 @@ class AuthorPanel extends StatelessWidget {
                 ),
               ),
             ),
-          Padding(
-            padding: const .only(right: 80),
-            child: header,
-          ),
+          Padding(padding: const .only(right: 80), child: header),
         ],
       );
       if (moreBtn != null) {
@@ -302,10 +297,7 @@ class AuthorPanel extends StatelessWidget {
                   },
                   minLeadingWidth: 0,
                   leading: const Icon(Icons.watch_later_outlined, size: 19),
-                  title: Text(
-                    '稍后再看',
-                    style: theme.textTheme.titleSmall,
-                  ),
+                  title: Text('稍后再看', style: theme.textTheme.titleSmall),
                 ),
               ListTile(
                 onTap: () {
@@ -317,10 +309,7 @@ class AuthorPanel extends StatelessWidget {
                 title: Text('保存动态', style: theme.textTheme.titleSmall!),
               ),
               ListTile(
-                title: Text(
-                  '分享动态',
-                  style: theme.textTheme.titleSmall,
-                ),
+                title: Text('分享动态', style: theme.textTheme.titleSmall),
                 leading: const Icon(Icons.share_outlined, size: 19),
                 onTap: () {
                   Get.back();
@@ -480,10 +469,7 @@ class AuthorPanel extends StatelessWidget {
                       Icons.mark_unread_chat_alt_outlined,
                       size: 19,
                     ),
-                    title: Text(
-                      '互动设置',
-                      style: theme.textTheme.titleSmall!,
-                    ),
+                    title: Text('互动设置', style: theme.textTheme.titleSmall!),
                   ),
                 if (onSetPubSetting != null)
                   ListTile(

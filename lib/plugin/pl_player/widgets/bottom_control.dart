@@ -1,3 +1,5 @@
+import 'dart:ui' show FontFeature;
+
 import 'package:PiliPlus/common/widgets/progress_bar/audio_video_progress_bar.dart';
 import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
 import 'package:PiliPlus/pages/video/controller.dart';
@@ -95,14 +97,17 @@ class BottomControl extends StatelessWidget {
           // 官方：时间戳显示在进度条正上方（左侧），如 00:09/02:29
           if (isFullScreen)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 2),
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Obx(
                   () => Text(
-                    '${DurationUtils.formatDuration(controller.position.value)}/'
+                    '${DurationUtils.formatDuration(controller.position.value)} / '
                     '${DurationUtils.formatDuration(controller.duration.value)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
+                      fontFeatures: [FontFeature.tabularFigures()],
                       color: Colors.white,
                       fontSize: 13,
                       height: 1.2,

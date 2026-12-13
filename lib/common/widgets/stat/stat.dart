@@ -14,7 +14,7 @@ class StatWidget extends StatelessWidget {
     required this.type,
     required this.value,
     this.color,
-    this.iconSize = 10.5,
+    this.iconSize = 13,
     this.fontSize,
   });
 
@@ -23,9 +23,9 @@ class StatWidget extends StatelessWidget {
     // 计数属于三级信息：浅灰、11px、不加粗
     Color color =
         this.color ??
-        Theme.of(context).colorScheme.outline.withValues(alpha: 0.66);
+        Theme.of(context).colorScheme.onSurfaceVariant;
     return Row(
-      spacing: 2,
+      spacing: 3,
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
@@ -36,7 +36,8 @@ class StatWidget extends StatelessWidget {
         ),
         Text(
           NumUtils.numFormat(value),
-          style: TextStyle(fontSize: fontSize ?? 11, color: color, height: 1.3),
+          maxLines: 1,
+          style: TextStyle(fontSize: fontSize ?? 11, color: color, height: 1.25),
         ),
       ],
     );

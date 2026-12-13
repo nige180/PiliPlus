@@ -102,115 +102,113 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         right: Style.safeSpace,
         top: 10,
       ),
-      sliver: Obx(
-        () {
-          final videoDetail = introController.videoDetail.value;
-          final isLoading = videoDetail.bvid == null;
-          return SliverToBoxAdapter(
-            child: GestureDetector(
-              onTap: () {
-                if (isLoading) return;
-                feedBack();
-                introController.expand.toggle();
-              },
-              child: TranslucentColumn(
-                crossAxisAlignment: .start,
-                children: [
-                  NoTranslucentArea(
-                    child: _buildOwnerInfo(
-                      isLoading,
-                      isPortrait,
-                      isHorizontal,
-                      videoDetail,
-                    ),
+      sliver: Obx(() {
+        final videoDetail = introController.videoDetail.value;
+        final isLoading = videoDetail.bvid == null;
+        return SliverToBoxAdapter(
+          child: GestureDetector(
+            onTap: () {
+              if (isLoading) return;
+              feedBack();
+              introController.expand.toggle();
+            },
+            child: TranslucentColumn(
+              crossAxisAlignment: .start,
+              children: [
+                NoTranslucentArea(
+                  child: _buildOwnerInfo(
+                    isLoading,
+                    isPortrait,
+                    isHorizontal,
+                    videoDetail,
                   ),
-                  const SizedBox(height: 8),
-                  _buildTitle(isLoading, isHorizontal, videoDetail),
-                  const SizedBox(height: 8),
-                  Stack(
-                    clipBehavior: .none,
-                    children: [
-                      _buildInfo(videoDetail.stat, videoDetail.pubdate),
-                      if (introController.enableAi) _aiBtn,
-                    ],
-                  ),
-                  if (introController.showArgueMsg)
-                    if (videoDetail.argueInfo?.argueMsg case final argueMsg?
-                        when argueMsg.isNotEmpty) ...[
-                      const SizedBox(height: 2),
-                      _buildArgueInfo(argueMsg),
-                    ],
-                  if (isHorizontal && PlatformUtils.isDesktop)
-                    ..._infos(videoDetail)
-                  else
-                    Obx(
-                      () => AnimatedHeightWidgetExt(
-                        expand: introController.expand.value,
-                        duration: const Duration(milliseconds: 300),
-                        child: TranslucentColumn(
-                          mainAxisSize: .min,
-                          crossAxisAlignment: .start,
-                          children: _infos(videoDetail),
-                        ),
-                      ),
-                    ),
+                ),
+                const SizedBox(height: 8),
+                _buildTitle(isLoading, isHorizontal, videoDetail),
+                const SizedBox(height: 8),
+                Stack(
+                  clipBehavior: .none,
+                  children: [
+                    _buildInfo(videoDetail.stat, videoDetail.pubdate),
+                    if (introController.enableAi) _aiBtn,
+                  ],
+                ),
+                if (introController.showArgueMsg)
+                  if (videoDetail.argueInfo?.argueMsg case final argueMsg?
+                      when argueMsg.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    _buildArgueInfo(argueMsg),
+                  ],
+                if (isHorizontal && PlatformUtils.isDesktop)
+                  ..._infos(videoDetail)
+                else
                   Obx(
-                    () => introController.status.value
-                        ? const SizedBox.shrink()
-                        : Center(
-                            child: TextButton.icon(
-                              icon: const Icon(Icons.refresh),
-                              onPressed: () {
-                                introController
-                                  ..status.value = true
-                                  ..queryVideoIntro();
-                                if (videoDetailCtr.videoUrl.isNullOrEmpty &&
-                                    !videoDetailCtr.isQuerying) {
-                                  videoDetailCtr.queryVideoUrl();
-                                }
-                              },
-                              label: const Text("点此重新加载"),
-                            ),
-                          ),
-                  ),
-                  // 点赞收藏转发 布局样式2
-                  if (!isHorizontal) ...[
-                    const SizedBox(height: 8),
-                    actionGrid(
-                      context,
-                      isLoading,
-                      introController,
-                      videoDetail.stat,
+                    () => AnimatedHeightWidgetExt(
+                      expand: introController.expand.value,
+                      duration: const Duration(milliseconds: 300),
+                      child: TranslucentColumn(
+                        mainAxisSize: .min,
+                        crossAxisAlignment: .start,
+                        children: _infos(videoDetail),
+                      ),
                     ),
-                  ],
-                  // 合集
-                  if (!isLoading &&
-                      (isPortrait ||
-                          !videoDetailCtr
-                              .plPlayerController
-                              .horizontalSeasonPanel)) ...[
-                    if (videoDetail.hasSeason)
-                      NoTranslucentArea(
-                        child: SeasonPanel(
-                          showEpisodes: widget.showEpisodes,
-                          ugcIntroController: introController,
+                  ),
+                Obx(
+                  () => introController.status.value
+                      ? const SizedBox.shrink()
+                      : Center(
+                          child: TextButton.icon(
+                            icon: const Icon(Icons.refresh),
+                            onPressed: () {
+                              introController
+                                ..status.value = true
+                                ..queryVideoIntro();
+                              if (videoDetailCtr.videoUrl.isNullOrEmpty &&
+                                  !videoDetailCtr.isQuerying) {
+                                videoDetailCtr.queryVideoUrl();
+                              }
+                            },
+                            label: const Text("点此重新加载"),
+                          ),
                         ),
-                      ),
-                    if (videoDetail.hasParts)
-                      NoTranslucentArea(
-                        child: PagePanel(
-                          ugcIntroController: introController,
-                          bvid: introController.bvid,
-                          showEpisodes: widget.showEpisodes,
-                        ),
-                      ),
-                  ],
+                ),
+                // 点赞收藏转发 布局样式2
+                if (!isHorizontal) ...[
+                  const SizedBox(height: 8),
+                  actionGrid(
+                    context,
+                    isLoading,
+                    introController,
+                    videoDetail.stat,
+                  ),
                 ],
-              ),
+                // 合集
+                if (!isLoading &&
+                    (isPortrait ||
+                        !videoDetailCtr
+                            .plPlayerController
+                            .horizontalSeasonPanel)) ...[
+                  if (videoDetail.hasSeason)
+                    NoTranslucentArea(
+                      child: SeasonPanel(
+                        showEpisodes: widget.showEpisodes,
+                        ugcIntroController: introController,
+                      ),
+                    ),
+                  if (videoDetail.hasParts)
+                    NoTranslucentArea(
+                      child: PagePanel(
+                        ugcIntroController: introController,
+                        bvid: introController.bvid,
+                        showEpisodes: widget.showEpisodes,
+                      ),
+                    ),
+                ],
+              ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      }),
     );
   }
 
@@ -320,11 +318,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         child: Text(
           text,
           textScaler: TextScaler.noScaling,
-          strutStyle: const StrutStyle(
-            leading: 0,
-            height: 1,
-            fontSize: 13,
-          ),
+          strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: 13),
           style: TextStyle(
             height: 1,
             fontSize: 13,
@@ -415,25 +409,21 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           TextSpan(text: videoDetail.title),
         ],
       );
+      final titleStyle = TextStyle(
+        color: colorScheme.onSurface,
+        fontSize: 18,
+        height: 1.4,
+        letterSpacing: 0,
+        fontWeight: FontWeight.w600,
+      );
       if (isSelectable) {
-        return SelectionText.rich(
-          textSpan,
-          style: const TextStyle(
-            fontSize: 18,
-            height: 1.4,
-            fontWeight: FontWeight.w600,
-          ),
-        );
+        return SelectionText.rich(textSpan, style: titleStyle);
       }
       return Text.rich(
         textSpan,
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,
-        style: const TextStyle(
-          fontSize: 18,
-          height: 1.4,
-          fontWeight: FontWeight.w600,
-        ),
+        style: titleStyle,
       );
     }
 
@@ -444,42 +434,34 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   }
 
   Widget followButton(BuildContext context) {
-    return Obx(
-      () {
-        int attr = introController.followStatus.value.attribute ?? 0;
-        return TextButton(
-          onPressed: () => introController.actionRelationMod(context),
-          style: TextButton.styleFrom(
-            tapTargetSize: .shrinkWrap,
-            fixedSize: const Size.fromHeight(34),
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(17),
-            ),
-            foregroundColor: attr != 0
-                ? colorScheme.outline
-                : Colors.white,
-            backgroundColor: attr != 0
-                ? colorScheme.onInverseSurface
-                : colorScheme.primary,
+    return Obx(() {
+      int attr = introController.followStatus.value.attribute ?? 0;
+      return TextButton(
+        onPressed: () => introController.actionRelationMod(context),
+        style: TextButton.styleFrom(
+          tapTargetSize: .shrinkWrap,
+          fixedSize: const Size.fromHeight(34),
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(17),
           ),
-          child: Text(
-            switch (attr) {
-              1 => '悄悄关注',
-              2 => '已关注',
-              4 || 6 => '已互关',
-              128 => '已拉黑',
-              -10 => '特别关注',
-              _ => '关注',
-            },
-            style: const TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        );
-      },
-    );
+          foregroundColor: attr != 0
+              ? colorScheme.outline
+              : colorScheme.onPrimary,
+          backgroundColor: attr != 0
+              ? colorScheme.onInverseSurface
+              : colorScheme.primary,
+        ),
+        child: Text(switch (attr) {
+          1 => '悄悄关注',
+          2 => '已关注',
+          4 || 6 => '已互关',
+          128 => '已拉黑',
+          -10 => '特别关注',
+          _ => '关注',
+        }, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500)),
+      );
+    });
   }
 
   Widget actionGrid(
@@ -543,8 +525,10 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               icon: const Icon(FontAwesomeIcons.thumbsDown),
               selectIcon: const Icon(FontAwesomeIcons.solidThumbsDown),
               selectStatus: introController.hasDislike.value,
-              semanticsLabel: introController.hasDislike.value ? '取消不喜欢' : '不喜欢',
-              text: introController.hasDislike.value ? null : '不喜欢',
+              semanticsLabel: introController.hasDislike.value
+                  ? '取消不喜欢'
+                  : '不喜欢',
+              text: '不喜欢',
               onTap: introController.actionDislikeVideo,
             ),
           ),
@@ -778,20 +762,18 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Expanded(
             child: Align(
               alignment: .centerLeft,
-              child: _buildAvatar(
-                () {
-                  if (mid != null) {
-                    feedBack();
-                    if (!isPortrait && introController.horizontalMemberPage) {
-                      widget.onShowMemberPage(mid);
-                    } else {
-                      Get.toNamed(
-                        '/member?mid=$mid&from_view_aid=${videoDetailCtr.aid}',
-                      );
-                    }
+              child: _buildAvatar(() {
+                if (mid != null) {
+                  feedBack();
+                  if (!isPortrait && introController.horizontalMemberPage) {
+                    widget.onShowMemberPage(mid);
+                  } else {
+                    Get.toNamed(
+                      '/member?mid=$mid&from_view_aid=${videoDetailCtr.aid}',
+                    );
                   }
-                },
-              ),
+                }
+              }),
             ),
           ),
           followButton(context),
@@ -811,11 +793,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     );
   }
 
-  Widget _buildStaff(
-    bool isPortrait,
-    int? ownerMid,
-    Staff item,
-  ) {
+  Widget _buildStaff(bool isPortrait, int? ownerMid, Staff item) {
     void onTap() => Get.toNamed(
       '/member?mid=${item.mid}&from_view_aid=${videoDetailCtr.aid}',
     );
@@ -872,37 +850,35 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               Positioned(
                 top: 0,
                 right: -6,
-                child: Obx(
-                  () {
-                    if (introController.staffRelations['status'] == true &&
-                        introController.staffRelations['${item.mid}'] == null) {
-                      return Material(
-                        type: .circle,
-                        color: colorScheme.secondaryContainer,
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: () => RequestUtils.actionRelationMod(
-                            context: context,
-                            mid: item.mid,
-                            isFollow: false,
-                            afterMod: (val) =>
-                                introController.staffRelations['${item.mid}'] =
-                                    true,
-                          ),
-                          child: Padding(
-                            padding: const .all(2),
-                            child: Icon(
-                              MdiIcons.plus,
-                              size: 16,
-                              color: colorScheme.onSecondaryContainer,
-                            ),
+                child: Obx(() {
+                  if (introController.staffRelations['status'] == true &&
+                      introController.staffRelations['${item.mid}'] == null) {
+                    return Material(
+                      type: .circle,
+                      color: colorScheme.secondaryContainer,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () => RequestUtils.actionRelationMod(
+                          context: context,
+                          mid: item.mid,
+                          isFollow: false,
+                          afterMod: (val) =>
+                              introController.staffRelations['${item.mid}'] =
+                                  true,
+                        ),
+                        child: Padding(
+                          padding: const .all(2),
+                          child: Icon(
+                            MdiIcons.plus,
+                            size: 16,
+                            color: colorScheme.onSecondaryContainer,
                           ),
                         ),
-                      );
-                    }
-                    return const SizedBox.shrink();
-                  },
-                ),
+                      ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                }),
               ),
             ],
           ),
@@ -933,9 +909,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     );
   }
 
-  Widget _buildAvatar(
-    VoidCallback onPushMember,
-  ) => GestureDetector(
+  Widget _buildAvatar(VoidCallback onPushMember) => GestureDetector(
     onTap: onPushMember,
     behavior: .opaque,
     onSecondaryTap:
@@ -944,49 +918,47 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             '/member?mid=${introController.userStat.value.card?.mid}&from_view_aid=${videoDetailCtr.aid}',
           )
         : null,
-    child: Obx(
-      () {
-        final userStat = introController.userStat.value;
-        final isVip = (userStat.card?.vip?.status ?? 0) > 0;
-        return Row(
-          spacing: 10,
-          mainAxisSize: .min,
-          children: [
-            PendantAvatar(
-              userStat.card?.face,
-              size: 35,
-              badgeSize: 14,
-              vipStatus: userStat.card?.vip?.status,
-              officialType: userStat.card?.official?.type,
-            ),
-            Column(
-              crossAxisAlignment: .start,
-              children: [
-                Text(
-                  userStat.card?.name ?? "",
-                  maxLines: 1,
-                  overflow: .ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: isVip && userStat.card?.vip?.type == 2
-                        ? colorScheme.vipColor
-                        : null,
-                  ),
+    child: Obx(() {
+      final userStat = introController.userStat.value;
+      final isVip = (userStat.card?.vip?.status ?? 0) > 0;
+      return Row(
+        spacing: 10,
+        mainAxisSize: .min,
+        children: [
+          PendantAvatar(
+            userStat.card?.face,
+            size: 35,
+            badgeSize: 14,
+            vipStatus: userStat.card?.vip?.status,
+            officialType: userStat.card?.official?.type,
+          ),
+          Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                userStat.card?.name ?? "",
+                maxLines: 1,
+                overflow: .ellipsis,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: isVip && userStat.card?.vip?.type == 2
+                      ? colorScheme.vipColor
+                      : null,
                 ),
-                Text(
-                  '${NumUtils.numFormat(userStat.follower)}粉丝 · ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: colorScheme.outline.withValues(alpha: 0.78),
-                  ),
+              ),
+              Text(
+                '${NumUtils.numFormat(userStat.follower)}粉丝 · ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
+                style: TextStyle(
+                  fontSize: 11,
+                  color: colorScheme.outline.withValues(alpha: 0.78),
                 ),
-              ],
-            ),
-          ],
-        );
-      },
-    ),
+              ),
+            ],
+          ),
+        ],
+      );
+    }),
   );
 
   Widget _buildInfo(VideoStat? stat, int? pubdate) {
@@ -996,7 +968,13 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     final style = TextStyle(fontSize: 11, color: color, height: 1.3);
     final sep = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
-      child: Text('·', style: TextStyle(fontSize: 11, color: colorScheme.outline.withValues(alpha: 0.4))),
+      child: Text(
+        '·',
+        style: TextStyle(
+          fontSize: 11,
+          color: colorScheme.outline.withValues(alpha: 0.4),
+        ),
+      ),
     );
     return Row(
       children: [
@@ -1007,18 +985,11 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         Text(DateFormatUtils.format(pubdate), style: style),
         if (MineController.anonymity.value) ...[
           sep,
-          Icon(
-            MdiIcons.incognito,
-            size: 13,
-            color: color,
-            semanticLabel: '无痕',
-          ),
+          Icon(MdiIcons.incognito, size: 13, color: color, semanticLabel: '无痕'),
         ],
         if (introController.isShowOnlineTotal) ...[
           sep,
-          Obx(
-            () => Text('${introController.total.value}人在看', style: style),
-          ),
+          Obx(() => Text('${introController.total.value}人在看', style: style)),
         ],
       ],
     );

@@ -167,18 +167,15 @@ class _BiliIconPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.shortestSide / viewBox;
-    final dx = (size.width - viewBox * scale) / 2;
-    final dy = (size.height - viewBox * scale) / 2;
     final p = _cache.putIfAbsent(path, () => parseSvgPath(path));
-
+    // Centre the visible ink, not the inconsistent padding in the source artwork.
+    final bounds = p.getBounds();
+    if (bounds.isEmpty || size.isEmpty) return;
+    final scale = size.shortestSide * .84 / bounds.longestSide;
     canvas.save();
-    canvas.translate(dx, dy);
-    if (flipY) {
-      canvas.translate(0, viewBox * scale);
-      canvas.scale(1, -1);
-    }
-    canvas.scale(scale);
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.scale(scale, flipY ? -scale : scale);
+    canvas.translate(-bounds.center.dx, -bounds.center.dy);
     canvas.drawPath(
       p,
       Paint()
@@ -199,7 +196,7 @@ class _BiliIconPainter extends CustomPainter {
 
 /// 极简 SVG path 解析器。
 ///
-/// 只支持 M/L/H/V/C/Z（含相对指令），这正是官方这五个图标用到的全部指令。
+/// 只支持 M/L/H/V/C/S/Z（含相对指令），这正是官方这五个图标用到的全部指令。
 /// 之所以不用 `ui.Path.parse`：当前 Flutter 版本没有该方法；
 /// 之所以不引入第三方 SVG 库：避免依赖解析失败导致图标画不出来。
 ui.Path parseSvgPath(String d) {
@@ -208,7 +205,7 @@ ui.Path parseSvgPath(String d) {
     // 投币图标里「币」字的镂空、点赞图标的内部负形都靠它挖出来。
     // Flutter 默认是 nonZero，不显式设置会把负形填实，看起来就是个实心块。
     ..fillType = ui.PathFillType.evenOdd;
-  final tokenRe = RegExp(r'[MmLlHhVvCcZz]|-?\d*\.?\d+(?:[eE][-+]?\d+)?');
+  final tokenRe = RegExp(r'[MmLlHhVvCcSsZz]|-?\d*\.?\d+(?:[eE][-+]?\d+)?');
   final tokens = <String>[];
   for (final m in tokenRe.allMatches(d)) {
     tokens.add(m.group(0)!);
@@ -217,6 +214,7 @@ ui.Path parseSvgPath(String d) {
   double cx = 0, cy = 0, sx = 0, sy = 0;
   var i = 0;
   String cmd = '';
+  ui.Offset? lastControl;
 
   bool isNum(String t) => double.tryParse(t) != null;
   double num() => double.parse(tokens[i++]);
@@ -226,7 +224,9 @@ ui.Path parseSvgPath(String d) {
       cmd = tokens[i];
       i++;
     }
-    if (i >= tokens.length) break;
+    if (i >= tokens.length && cmd.toUpperCase() != 'Z') break;
+    final smooth = cmd.toUpperCase() == 'S';
+    if (!smooth && cmd.toUpperCase() != 'C') lastControl = null;
     final isRel = cmd == cmd.toLowerCase();
 
     if (cmd.toUpperCase() == 'M') {
@@ -251,13 +251,14 @@ ui.Path parseSvgPath(String d) {
       final y = num();
       cy = isRel ? cy + y : y;
       path.lineTo(cx, cy);
-    } else if (cmd.toUpperCase() == 'C') {
-      final x1 = isRel ? cx + num() : num();
-      final y1 = isRel ? cy + num() : num();
+    } else if (cmd.toUpperCase() == 'C' || smooth) {
+      final x1 = smooth ? 2 * cx - (lastControl?.dx ?? cx) : isRel ? cx + num() : num();
+      final y1 = smooth ? 2 * cy - (lastControl?.dy ?? cy) : isRel ? cy + num() : num();
       final x2 = isRel ? cx + num() : num();
       final y2 = isRel ? cy + num() : num();
       final x = isRel ? cx + num() : num();
       final y = isRel ? cy + num() : num();
+      lastControl = ui.Offset(x2, y2);
       path.cubicTo(x1, y1, x2, y2, x, y);
       cx = x;
       cy = y;

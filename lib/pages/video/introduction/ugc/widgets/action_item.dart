@@ -46,13 +46,13 @@ class ActionItem extends StatelessWidget {
     late final primary = !expand && colorScheme.isLight
         ? colorScheme.inversePrimary
         : colorScheme.primary;
-    // 详情页三连行 20px（计数级）；全屏播放控件统一取令牌 fsActionIconSize
+    // 详情页三连行 24dp（计数级）；全屏播放控件统一取令牌 fsActionIconSize
     final iconSize = expand
         ? AppTypographyIconSize.detailAction
         : AppMetric.fsActionIconSize;
     final iconColor = selectStatus
         ? primary
-        : icon.color ?? colorScheme.outline.withValues(alpha: 0.72);
+        : icon.color ?? (expand ? colorScheme.outline : Colors.white);
     // 官方矢量图标（点赞/投币/收藏/分享）优先；
     // 官方三连图标本身即为实心 + 负形，激活态同样使用同一图形，仅换色。
     Widget child = toolbarIcon != null
@@ -82,14 +82,13 @@ class ActionItem extends StatelessWidget {
           child,
         ],
       );
-    } else {
-      child = SizedBox.square(
-        dimension: expand
-            ? AppTypographyIconSize.detailBox
-            : AppMetric.fsBtnHeight - 10,
-        child: child,
-      );
     }
+    child = SizedBox.square(
+      dimension: expand
+          ? AppTypographyIconSize.detailBox
+          : AppMetric.fsBtnHeight - 10,
+      child: Center(child: child),
+    );
 
     child = Material(
       type: .transparency,
@@ -106,7 +105,16 @@ class ActionItem extends StatelessWidget {
         child: expand
             ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [child, _buildText(theme)],
+                children: [
+                  child,
+                  const SizedBox(height: 2),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: _buildText(theme),
+                    ),
+                  ),
+                ],
               )
             : child,
       ),
@@ -119,12 +127,14 @@ class ActionItem extends StatelessWidget {
     final child = Text(
       hasText ? text! : '-',
       key: hasText ? ValueKey(text!) : null,
+      maxLines: 1,
+      softWrap: false,
       style: TextStyle(
         color: selectStatus
             ? theme.colorScheme.primary
-            : theme.colorScheme.outline.withValues(alpha: 0.72),
-        fontSize: 11,
-        fontWeight: FontWeight.w400,
+            : theme.colorScheme.outline,
+        fontSize: 12,
+        fontWeight: selectStatus ? FontWeight.w500 : FontWeight.w400,
         letterSpacing: 0,
         height: 1.3,
       ),

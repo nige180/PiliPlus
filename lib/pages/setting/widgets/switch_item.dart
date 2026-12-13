@@ -83,32 +83,38 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
     final titleStyle =
         widget.titleStyle ??
         theme.textTheme.titleMedium!.copyWith(
+          fontSize: 15,
+          height: 1.4,
           color: widget.onTap != null && !val
               ? theme.colorScheme.outline
               : null,
         );
     final subTitleStyle = theme.textTheme.labelMedium!.copyWith(
+      fontSize: 13,
+      height: 1.4,
       color: theme.colorScheme.outline,
     );
 
-    final switchBtn = Transform.scale(
-      scale: 0.8,
-      alignment: .centerRight,
-      child: Switch(
-        value: val,
-        onChanged: switchChange,
-      ),
+    final switchBtn = SizedBox(
+      height: 48,
+      child: Switch(value: val, onChanged: switchChange),
     );
 
     Widget child(Widget? trailing) => ListTile(
-      contentPadding: widget.contentPadding,
+      contentPadding:
+          widget.contentPadding ?? const EdgeInsets.symmetric(horizontal: 16),
       enabled: widget.onTap == null ? true : val,
       onTap: widget.onTap == null ? switchChange : () => widget.onTap!(context),
       title: Text(widget.title, style: titleStyle),
       subtitle: widget.subtitle != null
           ? Text(widget.subtitle!, style: subTitleStyle)
           : null,
-      leading: widget.leading,
+      leading: widget.leading == null
+          ? null
+          : IconTheme.merge(
+              data: const IconThemeData(size: 24),
+              child: widget.leading!,
+            ),
       trailing: trailing,
     );
 
@@ -123,10 +129,7 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
               color: theme.colorScheme.outline.withValues(alpha: .3),
             ),
           ),
-          Padding(
-            padding: const .only(left: 4, right: 24),
-            child: switchBtn,
-          ),
+          Padding(padding: const .only(left: 4, right: 24), child: switchBtn),
         ],
       );
     }

@@ -25,17 +25,18 @@ class ReplyInputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final barBg = isDark ? const Color(0xFF1F2226) : const Color(0xFFF6F7F8);
-    final hintColor = isDark ? const Color(0xFF9CA3AD) : const Color(0xFF9499A0);
+    final barBg = colorScheme.surfaceContainerHighest;
+    final hintColor = enabled
+        ? colorScheme.onSurfaceVariant
+        : Theme.of(context).disabledColor;
 
     return Material(
       color: colorScheme.surface,
       child: SafeArea(
         top: false,
         child: Container(
-          height: 52,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
           alignment: Alignment.center,
           child: Row(
             children: [
@@ -52,35 +53,36 @@ class ReplyInputBar extends StatelessWidget {
                           onTap();
                         }
                       : null,
-                  child: Container(
-                    height: 40,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: barBg,
-                      borderRadius: const BorderRadius.all(Radius.circular(20)),
-                    ),
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.edit_outlined,
-                          size: 16,
-                          color: hintColor,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 40),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      decoration: BoxDecoration(
+                        color: barBg,
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(20),
                         ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            enabled ? hint : '当前无法评论',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 13,
-                              height: 1.3,
-                              color: hintColor,
+                      ),
+                      alignment: Alignment.centerLeft,
+                      child: Row(
+                        children: [
+                          Icon(Icons.edit_outlined, size: 18, color: hintColor),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              enabled ? hint : '当前无法评论',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14,
+                                height: 1.3,
+                                color: hintColor,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

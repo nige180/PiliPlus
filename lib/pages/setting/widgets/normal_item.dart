@@ -38,21 +38,31 @@ class _NormalItemState extends State<NormalItem> {
       subtitle = Text(
         text,
         style: theme.textTheme.labelMedium!.copyWith(
+          fontSize: 13,
+          height: 1.4,
           color: theme.colorScheme.outline,
         ),
       );
     }
     return ListTile(
-      contentPadding: widget.contentPadding,
+      contentPadding:
+          widget.contentPadding ?? const EdgeInsets.symmetric(horizontal: 16),
       onTap: widget.onTap == null
           ? null
           : () => widget.onTap!(context, refresh),
       title: Text(
         widget.title ?? widget.getTitle!(),
-        style: widget.titleStyle ?? theme.textTheme.titleMedium!,
+        style:
+            widget.titleStyle ??
+            theme.textTheme.titleMedium!.copyWith(fontSize: 15, height: 1.4),
       ),
       subtitle: subtitle,
-      leading: widget.leading,
+      leading: widget.leading == null
+          ? null
+          : IconTheme.merge(
+              data: const IconThemeData(size: 24),
+              child: widget.leading!,
+            ),
       trailing: widget.getTrailing?.call(theme),
     );
   }
