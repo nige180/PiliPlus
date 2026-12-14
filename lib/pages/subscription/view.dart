@@ -1,5 +1,5 @@
+import 'package:PiliPlus/atlas/feed.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -59,10 +59,14 @@ class _SubPageState extends State<SubPage> with GridMixin {
                 },
                 itemCount: response.length,
               )
-            : HttpError(onReload: _subController.onReload),
-      Error(:final errMsg) => HttpError(
-        errMsg: errMsg,
-        onReload: _subController.onReload,
+            : AtlasFeedNotice(
+                title: '还没有订阅任何内容',
+                reload: _subController.onReload,
+              ),
+      Error(:final errMsg) => AtlasFeedNotice(
+        title: '订阅列表加载失败',
+        error: errMsg?.toString() ?? '',
+        reload: _subController.onReload,
       ),
     };
   }
