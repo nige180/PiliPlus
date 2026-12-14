@@ -1,3 +1,4 @@
+import 'package:PiliPlus/atlas/inbox.dart';
 import 'package:PiliPlus/common/skeleton/whisper_item.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -30,7 +31,7 @@ class _WhisperPageState extends State<WhisperPage> {
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('消息'),
+        title: const AtlasInboxTitle(),
         actions: [
           IconButton(
             tooltip: '新增粉丝',
@@ -46,8 +47,7 @@ class _WhisperPageState extends State<WhisperPage> {
           Obx(() {
             final outsideItem = _controller.outsideItem.value;
             if (outsideItem != null && outsideItem.isNotEmpty) {
-              return Row(
-                mainAxisSize: .min,
+              return AtlasInboxTools(
                 children: outsideItem.map((e) {
                   return IconButton(
                     tooltip: e.hasTitle() ? e.title : null,
