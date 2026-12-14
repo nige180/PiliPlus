@@ -1,7 +1,7 @@
-name: Jade Android APK
+name: Atlas Android APK
 on:
   push:
-    branches: [android-jade]
+    branches: [android-atlas]
   workflow_dispatch:
 permissions:
   contents: read

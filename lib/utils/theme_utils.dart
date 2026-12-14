@@ -39,7 +39,7 @@ abstract final class ThemeUtils {
     final neutral = Pref.quietSurfaces;
     if (!isDynamic && Pref.customColor == 1) {
       colorScheme = ColorScheme.fromSeed(
-        seedColor: const Color(0xFF007A68),
+        seedColor: const Color(0xFFBA164F),
         brightness: colorScheme.brightness,
       );
     }
@@ -73,9 +73,38 @@ abstract final class ThemeUtils {
       colorScheme: colorScheme,
       fontFamily: fontFamily,
       textTheme: textTheme,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colorScheme.surfaceContainerHighest,
+        hintStyle: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16,vertical: 14),
+        border: const OutlineInputBorder(borderRadius: Style.mdRadius,borderSide: BorderSide.none),
+        focusedBorder: OutlineInputBorder(borderRadius: Style.mdRadius,borderSide: BorderSide(color:colorScheme.primary,width:1.5)),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor:colorScheme.primary,
+        unselectedLabelColor:colorScheme.onSurfaceVariant,
+        labelStyle:textTheme.titleSmall?.copyWith(fontWeight:FontWeight.w600),
+        unselectedLabelStyle:textTheme.titleSmall,
+        indicatorSize:TabBarIndicatorSize.label,
+        dividerColor:colorScheme.outlineVariant,
+        indicator:UnderlineTabIndicator(borderSide:BorderSide(width:3,color:colorScheme.primary)),
+      ),
+      floatingActionButtonTheme:FloatingActionButtonThemeData(
+        backgroundColor:colorScheme.primary,foregroundColor:colorScheme.onPrimary,
+        elevation: 2,shape:const RoundedRectangleBorder(borderRadius:Style.mdRadius),
+      ),
+      chipTheme:ChipThemeData(
+        backgroundColor:colorScheme.surfaceContainerHighest,
+        selectedColor:colorScheme.primaryContainer,
+        shape:const RoundedRectangleBorder(borderRadius:Style.mdRadius),
+        side:BorderSide.none,labelStyle:textTheme.bodySmall,
+      ),
       appBarTheme: AppBarTheme(
         elevation: 0,
-        titleSpacing: 8,
+        titleSpacing: 12,
+        toolbarHeight: 56,
+        surfaceTintColor: Colors.transparent,
         iconTheme: IconThemeData(size: 24, color: colorScheme.onSurface),
         actionsIconTheme: IconThemeData(size: 24, color: colorScheme.onSurface),
         centerTitle: false,
@@ -97,6 +126,8 @@ abstract final class ThemeUtils {
         thickness: 0.6,
       ),
       snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: const RoundedRectangleBorder(borderRadius:Style.mdRadius),
         elevation: 2,
         actionTextColor: colorScheme.inversePrimary,
         closeIconColor: colorScheme.onInverseSurface,

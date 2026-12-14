@@ -98,9 +98,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     final isHorizontal = !isPortrait && widget.isHorizontal;
     return SliverPadding(
       padding: const .only(
-        left: Style.safeSpace,
-        right: Style.safeSpace,
-        top: 10,
+        left: 16, right: 16, top: 16,
       ),
       sliver: Obx(() {
         final videoDetail = introController.videoDetail.value;
@@ -115,24 +113,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             child: TranslucentColumn(
               crossAxisAlignment: .start,
               children: [
-                NoTranslucentArea(
-                  child: _buildOwnerInfo(
-                    isLoading,
-                    isPortrait,
-                    isHorizontal,
-                    videoDetail,
-                  ),
-                ),
-                const SizedBox(height: 8),
                 _buildTitle(isLoading, isHorizontal, videoDetail),
-                const SizedBox(height: 8),
-                Stack(
-                  clipBehavior: .none,
-                  children: [
-                    _buildInfo(videoDetail.stat, videoDetail.pubdate),
-                    if (introController.enableAi) _aiBtn,
-                  ],
-                ),
+                const SizedBox(height: 6),
+                Row(children:[Expanded(child:_buildInfo(videoDetail.stat, videoDetail.pubdate)),if(introController.enableAi)_aiBtn]),
                 if (introController.showArgueMsg)
                   if (videoDetail.argueInfo?.argueMsg case final argueMsg?
                       when argueMsg.isNotEmpty) ...[
@@ -172,7 +155,18 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                           ),
                         ),
                 ),
-                // 点赞收藏转发 布局样式2
+                const SizedBox(height:12),
+                const Divider(height:1),
+                const SizedBox(height:12),
+                NoTranslucentArea(
+                  child: _buildOwnerInfo(
+                    isLoading,
+                    isPortrait,
+                    isHorizontal,
+                    videoDetail,
+                  ),
+                ),
+
                 if (!isHorizontal) ...[
                   const SizedBox(height: 8),
                   actionGrid(
@@ -443,7 +437,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           fixedSize: const Size.fromHeight(34),
           padding: const EdgeInsets.symmetric(horizontal: 15),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(6),
           ),
           foregroundColor: attr != 0
               ? colorScheme.outline
@@ -472,9 +466,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   ) {
     final colorScheme = Theme.of(context).colorScheme;
     return SizedBox(
-      height: 48,
+      height: 64,
       child: Row(
-        crossAxisAlignment: .center,
+        crossAxisAlignment: .stretch,
         children: [
           Obx(
             () => ActionItem(
@@ -542,14 +536,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           ),
           // 剩下的低频操作继续收在「⋯」：缓存 / 再看
           SizedBox(
-            width: 34,
+            width: 44,
             height: 48,
             child: PopupMenuButton<int>(
               padding: EdgeInsets.zero,
               icon: Icon(
                 Icons.more_horiz,
-                size: 18,
-                color: colorScheme.outline.withValues(alpha: 0.55),
+                size: 22,
+                color: colorScheme.onSurfaceVariant,
               ),
               onSelected: (idx) async {
                 switch (idx) {
@@ -562,12 +556,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               itemBuilder: (context) => <PopupMenuEntry<int>>[
                 const PopupMenuItem<int>(
                   value: 0,
-                  height: 42,
+                  height: 48,
                   child: Text('缓存', style: TextStyle(fontSize: 14)),
                 ),
                 PopupMenuItem<int>(
                   value: 1,
-                  height: 42,
+                  height: 48,
                   child: Text(
                     introController.hasLater.value ? '取消稍后再看' : '稍后再看',
                     style: const TextStyle(fontSize: 14),
@@ -963,40 +957,24 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
 
   Widget _buildInfo(VideoStat? stat, int? pubdate) {
     final colorScheme = Theme.of(context).colorScheme;
-    // 三级计数：统一 11px、浅灰、点分隔，不加图标不加粗
-    final color = colorScheme.outline.withValues(alpha: 0.78);
-    final style = TextStyle(fontSize: 11, color: color, height: 1.3);
-    final sep = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 5),
-      child: Text(
-        '·',
-        style: TextStyle(
-          fontSize: 11,
-          color: colorScheme.outline.withValues(alpha: 0.4),
-        ),
-      ),
-    );
-    return Row(
-      children: [
+    final color = colorScheme.onSurfaceVariant;
+    final style=TextStyle(color:color,fontSize:12,height:1.4);
+    return Wrap(spacing:12,runSpacing:4,crossAxisAlignment:WrapCrossAlignment.center,children:[
         Text('${NumUtils.numFormat(stat?.view)}播放', style: style),
-        sep,
         Text('${NumUtils.numFormat(stat?.danmaku)}弹幕', style: style),
-        sep,
         Text(DateFormatUtils.format(pubdate), style: style),
         if (MineController.anonymity.value) ...[
-          sep,
-          Icon(MdiIcons.incognito, size: 13, color: color, semanticLabel: '无痕'),
+            Icon(MdiIcons.incognito, size: 13, color: color, semanticLabel: '无痕'),
         ],
         if (introController.isShowOnlineTotal) ...[
-          sep,
-          Obx(() => Text('${introController.total.value}人在看', style: style)),
+            Obx(() => Text('${introController.total.value}人在看', style: style)),
         ],
       ],
     );
   }
 
-  Widget get _aiBtn => Positioned(
-    right: 8,
+  Widget get _aiBtn => SizedBox.square(
+    dimension: 44,
     child: Center(
       child: GestureDetector(
         behavior: .opaque,
@@ -1015,13 +993,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             }
           }
         },
-        child: Image.asset(
-          semanticLabel: 'AI总结',
-          Assets.ai,
-          height: 18,
-          width: 18,
-          cacheHeight: 18.cacheSize(context),
-        ),
+        child: SizedBox.square(dimension:44,child:Center(child:Image.asset(Assets.ai,semanticLabel:'AI总结',height:22,width:22,cacheHeight:22.cacheSize(context)))),
       ),
     ),
   );

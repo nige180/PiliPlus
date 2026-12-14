@@ -243,21 +243,13 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
     return SliverPinnedHeader(
       backgroundColor: colorScheme.surface,
       child: Padding(
-        padding: const .fromLTRB(12, 2.5, 6, 2.5),
-        child: Row(
-          spacing: 6,
-          children: [
-            Obx(() {
-              final count = controller.count.value;
-              return count != -1
-                  ? Text(
-                      '相关回复共${NumUtils.numFormat(count)}条',
-                      style: const TextStyle(fontSize: 14),
-                    )
-                  : const SizedBox.shrink();
-            }),
-            IconButton(
-              visualDensity: .compact,
+        padding: const EdgeInsets.symmetric(horizontal:16),
+        child: Row(children:[
+          Expanded(child:Obx(() {
+            final count=controller.count.value;
+            return Text(count<0?'回复':'回复  ${NumUtils.numFormat(count)}',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:16,fontWeight:FontWeight.w600,color:colorScheme.onSurface));
+          })),
+          IconButton(
               onPressed: () {
                 if (controller.replyTree.rawValue != null) {
                   controller
@@ -296,12 +288,6 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
               color: colorScheme.outline,
               tooltip: '线程化展示',
             ),
-            // 官方这一行中间没有进度条：只有左侧「相关回复共N条」、
-            // 中间一个「线程化展示」图标、右侧「按时间」文字。
-            // 原来这里塞了 Expanded + LinearProgressIndicator，
-            // 在粉色种子主题下就是用户看到的那个粉色长条。
-            const Spacer(),
-            // 线程化进行中时用图标颜色提示，不占用横向空间。
             Obx(
               () =>
                   controller.progress.value > 0 && controller.progress.value < 1
@@ -323,12 +309,12 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
               onTap: controller.queryBySort,
               borderRadius: const .all(.circular(4)),
               child: Padding(
-                padding: const .symmetric(horizontal: 8, vertical: 6),
+                padding: const .symmetric(horizontal: 4, vertical: 14),
                 child: Row(
                   mainAxisSize: .min,
                   spacing: 4,
                   children: [
-                    Icon(Icons.menu, size: 16, color: colorScheme.outline),
+                    Icon(Icons.sort_rounded, size: 20, color: colorScheme.primary),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 76),
                       child: Obx(

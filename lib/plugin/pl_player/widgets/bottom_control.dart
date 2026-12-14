@@ -1,3 +1,4 @@
+import 'package:PiliPlus/atlas/player/controls.dart';
 import 'dart:ui' show FontFeature;
 
 import 'package:PiliPlus/common/widgets/progress_bar/audio_video_progress_bar.dart';
@@ -85,49 +86,8 @@ class BottomControl extends StatelessWidget {
         controller.showSeekPreview &&
         !controller.isFileSource;
 
-    // 对齐官方：全屏横屏底部内边距收紧，进度条与按钮行更贴近
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: isFullScreen ? 16 : 10,
-        vertical: isFullScreen ? 8 : 12,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // 官方：时间戳显示在进度条正上方（左侧），如 00:09/02:29
-          if (isFullScreen)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Obx(
-                  () => Text(
-                    '${DurationUtils.formatDuration(controller.position.value)} / '
-                    '${DurationUtils.formatDuration(controller.duration.value)}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontFeatures: [FontFeature.tabularFigures()],
-                      color: Colors.white,
-                      fontSize: 13,
-                      height: 1.2,
-                      fontWeight: FontWeight.w400,
-                      shadows: [
-                        Shadow(blurRadius: 4, color: Color(0x99000000)),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              isFullScreen ? 4 : 12,
-              0,
-              isFullScreen ? 4 : 12,
-              isFullScreen ? 6 : 8,
-            ),
-            child: Obx(
+    Widget clock(bool total)=>Obx(()=>Text(DurationUtils.formatDuration(total?controller.duration.value:controller.isSeeking.value?controller.seekPosition.value:controller.position.value),maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(fontFeatures:[FontFeature.tabularFigures()],fontSize:12,height:1.3,color:Colors.white,shadows:[Shadow(blurRadius:4,color:Colors.black)])));
+    return AtlasTimeline(elapsed:isFullScreen?clock(false):null,total:isFullScreen?clock(true):null,buttons:buildBottomControl(),track:Obx(
               () => Offstage(
                 offstage: !controller.showControls.value,
                 child: Stack(
@@ -184,10 +144,6 @@ class BottomControl extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-          buildBottomControl(),
-        ],
-      ),
-    );
+          );
   }
 }

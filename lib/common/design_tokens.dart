@@ -14,12 +14,12 @@ abstract final class AppPalette {
 
   // ---------- 页面 / 卡片 / 导航 三层 ----------
   /// 页面底色：比官方 #F6F7F9 再深一档，让白卡片能浮起来
-  static const pageLight = Color(0xFFF1F2F3);
-  static const pageDark = Color(0xFF0E0F10);
+  static const pageLight = Color(0xFFF6F6F6);
+  static const pageDark = Color(0xFF101012);
 
   /// 卡片、导航栏、搜索框底色：纯白（夜间为深灰）
   static const cardLight = Color(0xFFFFFFFF);
-  static const cardDark = Color(0xFF1E2022);
+  static const cardDark = Color(0xFF19191B);
 
   // ---------- 文字（官方 Ga 阶）----------
   /// 一级：标题、正文
@@ -72,7 +72,7 @@ abstract final class AppTypographyIconSize {
 abstract final class AppMetric {
   static const gridGap = 8.0;
   static const gridPadding = 12.0;
-  static const cardRadius = 12.0;
+  static const cardRadius = 8.0;
   static const coverAspect = 1.29;
   static const cardTextPadH = 8.0;
   static const cardTextPadV = 8.0;

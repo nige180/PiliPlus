@@ -1,4 +1,4 @@
-import 'package:PiliPlus/jade/surfaces.dart';
+import 'package:PiliPlus/atlas/player/controls.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
@@ -104,7 +104,7 @@ class ActionItem extends StatelessWidget {
         onTapUp: _isThumbsUp ? (_) => onCancelTriple!(true) : null,
         onTapCancel: _isThumbsUp ? onCancelTriple : null,
         child: expand
-            ? JadeAction(
+            ? AtlasReaction(
                 art: child,
                 label: _buildText(theme),
                 active: selectStatus,
