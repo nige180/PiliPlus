@@ -1,3 +1,4 @@
+import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -101,45 +102,17 @@ class _SearchResultPageState extends State<SearchResultPage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            TabBar(
-              overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-              splashFactory: NoSplash.splashFactory,
-              padding: const EdgeInsets.only(top: 4, left: 8, right: 8),
+            Obx(() => AtlasLibraryFilter(
               controller: _tabController,
-              tabs: SearchType.actives
-                  .map(
-                    (item) => Obx(
-                      () {
-                        int count = _searchResultController.count[item.index];
-                        return Tab(
-                          text:
-                              '${item.label}${count != -1 ? ' ${count > 99 ? '99+' : count}' : ''}',
-                        );
-                      },
-                    ),
-                  )
-                  .toList(),
-              isScrollable: true,
-              indicatorWeight: 0,
-              indicatorPadding: const EdgeInsets.symmetric(
-                horizontal: 4,
-                vertical: 8,
-              ),
-              indicator: BoxDecoration(
-                color: theme.colorScheme.secondaryContainer,
-                borderRadius: const BorderRadius.all(Radius.circular(20)),
-              ),
-              indicatorSize: TabBarIndicatorSize.tab,
-              labelColor: theme.colorScheme.onSecondaryContainer,
-              labelStyle:
-                  TabBarTheme.of(
-                    context,
-                  ).labelStyle?.copyWith(fontSize: 14) ??
-                  const TextStyle(fontSize: 14),
-              dividerColor: Colors.transparent,
-              dividerHeight: 0,
-              unselectedLabelColor: theme.colorScheme.outline,
-              tabAlignment: TabAlignment.start,
+              labels: [
+                for (final item in SearchType.actives)
+                  '${item.label}'
+                      '${_searchResultController.count[item.index] != -1
+                          ? ' ${_searchResultController.count[item.index] > 99
+                                  ? '99+'
+                                  : _searchResultController.count[item.index]}'
+                          : ''}',
+              ],
               onTap: (index) {
                 if (!_tabController.indexIsChanging) {
                   if (_searchResultController.toTopIndex.value == index) {
@@ -149,7 +122,7 @@ class _SearchResultPageState extends State<SearchResultPage>
                   }
                 }
               },
-            ),
+            )),
             Expanded(
               child: tabBarView(
                 controller: _tabController,
