@@ -6,10 +6,12 @@ class AtlasLibraryFilter extends StatelessWidget {
     required this.controller,
     required this.labels,
     required this.onTap,
+    this.onLongTap,
   });
   final TabController? controller;
   final List<String> labels;
   final ValueChanged<int> onTap;
+  final void Function(int index)? onLongTap;
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
@@ -52,7 +54,16 @@ class AtlasLibraryFilter extends StatelessWidget {
             letterSpacing: 0,
           ),
           tabs: [
-            for (final label in labels) Tab(height: height + 12, text: label),
+            for (var index = 0; index < labels.length; index++)
+              GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onLongPress:
+                    onLongTap == null ? null : () => onLongTap!(index),
+                child: Tab(
+                  height: height + 12,
+                  text: labels[index],
+                ),
+              ),
           ],
         ),
       ),

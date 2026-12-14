@@ -57,8 +57,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    const bar = tester.getRect(find.byType(TabBar));
-    const first = tester.getRect(find.text('全部'));
+    final bar = tester.getRect(find.byType(TabBar));
+    final first = tester.getRect(find.text('全部'));
     expect(bar.height, lessThanOrEqualTo(48));
     expect(bar.width, greaterThanOrEqualTo(first.width - 8));
     expect(controller.index, 0);

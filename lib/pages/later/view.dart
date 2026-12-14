@@ -1,3 +1,4 @@
+import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
@@ -113,16 +114,15 @@ class _LaterPageState extends State<LaterPage>
             body: ViewSafeArea(
               child: Column(
                 children: [
-                  TabBar(
-                    // isScrollable: true,
-                    // tabAlignment: TabAlignment.start,
+                  AtlasLibraryFilter(
                     controller: _tabController,
-                    tabs: LaterViewType.values.map((item) {
-                      final count = _baseCtr.counts[item.index];
-                      return Tab(
-                        text: '${item.title}${count != -1 ? '($count)' : ''}',
-                      );
-                    }).toList(),
+                    labels: [
+                      for (final item in LaterViewType.values) {
+                        final count = _baseCtr.counts[item.index];
+                        return '${item.title}'
+                            '${count != -1 ? '($count)' : ''}';
+                      },
+                    ],
                     onTap: (_) {
                       if (!_tabController.indexIsChanging) {
                         currCtr().scrollController.animToTop();
