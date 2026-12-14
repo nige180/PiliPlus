@@ -1,3 +1,4 @@
+import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -110,7 +111,7 @@ class _HistoryPageState extends State<HistoryPage>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ?_buildPauseTip,
-                    TabBar(
+                    AtlasLibraryFilter(
                       controller: _historyController.tabController,
                       onTap: (index) {
                         if (!_historyController
@@ -125,10 +126,7 @@ class _HistoryPageState extends State<HistoryPage>
                           }
                         }
                       },
-                      tabs: [
-                        const Tab(text: '全部'),
-                        ...tabs.map((item) => Tab(text: item.name)),
-                      ],
+                      labels: ['全部', for(final item in tabs) item.name ?? ''],
                     ),
                     Expanded(
                       child: TabBarView(
