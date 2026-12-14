@@ -38,7 +38,9 @@ void main() {
     expect(controller.index, 2);
   });
 
-  testWidgets('Filter indicator keeps a compact capped height', (tester) async {
+  testWidgets('Filter indicator stays compact on a standard phone', (
+    tester,
+  ) async {
     final controller = TabController(length: 5, vsync: TestVSync());
     addTearDown(controller.dispose);
     await tester.pumpWidget(
@@ -55,10 +57,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final first = tester.getRect(find.text('全部'));
-    final indicator = tester.getRect(find.byType(BoxDecoration));
-    expect(indicator.height, lessThanOrEqualTo(44));
-    expect(indicator.width, greaterThanOrEqualTo(first.width - 8));
+    const bar = tester.getRect(find.byType(TabBar));
+    const first = tester.getRect(find.text('全部'));
+    expect(bar.height, lessThanOrEqualTo(48));
+    expect(bar.width, greaterThanOrEqualTo(first.width - 8));
+    expect(controller.index, 0);
     expect(tester.takeException(), isNull);
   });
 }

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
@@ -31,23 +32,28 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
 
   Widget _createDynamicBtn(ColorScheme colorScheme, {bool isRight = true}) =>
       Container(
-        width: 34,
-        height: 34,
+        width: 40,
+        height: 40,
         margin: isRight ? const .only(right: 16) : const .only(left: 16),
+        decoration: BoxDecoration(
+          color: colorScheme.primary,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x1F000000),
+              blurRadius: 8,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
         child: IconButton(
           tooltip: '发布动态',
+          visualDensity: .compact,
           style: ButtonStyle(
             padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-            backgroundColor: WidgetStatePropertyAll(
-              colorScheme.secondaryContainer,
-            ),
           ),
           onPressed: () => CreateDynPanel.onCreateDyn(context),
-          icon: Icon(
-            Icons.add,
-            size: 18,
-            color: colorScheme.onSecondaryContainer,
-          ),
+          icon: const Icon(Icons.add, size: 22),
         ),
       );
 
@@ -175,22 +181,9 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
           children: [
             ?leading,
             Expanded(
-              child: TabBar(
-                dividerHeight: 0,
-                isScrollable: true,
-                tabAlignment: .start,
-                dividerColor: Colors.transparent,
-                labelColor: colorScheme.primary,
-                indicatorColor: colorScheme.primary,
+              child: AtlasLibraryFilter(
                 controller: _dynamicsController.tabController,
-                unselectedLabelColor: colorScheme.onSurface,
-                labelStyle:
-                    TabBarTheme.of(context).labelStyle
-                        ?.copyWith(fontSize: 14) ??
-                    const TextStyle(fontSize: 14),
-                tabs: DynamicsTabType.values
-                    .map((e) => Tab(text: e.label))
-                    .toList(),
+                labels: [for (final item in DynamicsTabType.values) item.label],
                 onTap: (index) {
                   if (!_dynamicsController.tabController.indexIsChanging) {
                     _dynamicsController.animateToTop();
