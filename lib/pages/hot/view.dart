@@ -1,6 +1,5 @@
+import 'package:PiliPlus/atlas/feed.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/video_card/video_card_h.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -30,29 +29,12 @@ class _HotPageState extends State<HotPage>
   bool get wantKeepAlive => true;
 
   Widget _buildEntranceItem({
-    required String iconUrl,
+    required IconData icon,
     required String title,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        spacing: 4,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          NetworkImgLayer(
-            width: 35,
-            height: 35,
-            type: .emote,
-            src: iconUrl,
-          ),
-          Text(
-            title,
-            style: const TextStyle(fontSize: 13),
-          ),
-        ],
-      ),
+    return Expanded(
+      child: AtlasDestination(icon: icon, title: title, onTap: onTap),
     );
   }
 
@@ -69,12 +51,12 @@ class _HotPageState extends State<HotPage>
           if (Pref.showHotRcmd)
             SliverToBoxAdapter(
               child: Padding(
-                padding: const .only(left: 12, top: 12, right: 12),
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Row(
-                  mainAxisAlignment: .spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildEntranceItem(
-                      iconUrl: 'https://i0.hdslb.com/bfs/archive/a3f11218aaf4521b4967db2ae164ecd3052586b9.png',
+                      icon: Icons.leaderboard_outlined,
                       title: '排行榜',
                       onTap: () {
                         try {
@@ -96,12 +78,12 @@ class _HotPageState extends State<HotPage>
                       },
                     ),
                     _buildEntranceItem(
-                      iconUrl: 'https://i0.hdslb.com/bfs/archive/552ebe8c4794aeef30ebd1568b59ad35f15e21ad.png',
+                      icon: Icons.calendar_today_outlined,
                       title: '每周必看',
                       onTap: () => Get.toNamed('/popularSeries'),
                     ),
                     _buildEntranceItem(
-                      iconUrl: 'https://i0.hdslb.com/bfs/archive/3693ec9335b78ca57353ac0734f36a46f3d179a9.png',
+                      icon: Icons.workspace_premium_outlined,
                       title: '入站必刷',
                       onTap: () => Get.toNamed('/popularPrecious'),
                     ),
@@ -111,9 +93,7 @@ class _HotPageState extends State<HotPage>
             ),
           SliverPadding(
             padding: const EdgeInsets.only(top: 8, bottom: 100),
-            sliver: Obx(
-              () => _buildBody(controller.loadingState.value),
-            ),
+            sliver: Obx(() => _buildBody(controller.loadingState.value)),
           ),
         ],
       ),
@@ -140,10 +120,11 @@ class _HotPageState extends State<HotPage>
                 },
                 itemCount: response.length,
               )
-            : HttpError(onReload: controller.onReload),
-      Error(:final errMsg) => HttpError(
-        errMsg: errMsg,
-        onReload: controller.onReload,
+            : AtlasFeedNotice(title: '暂无热门视频', reload: controller.onReload),
+      Error(:final errMsg) => AtlasFeedNotice(
+        title: '热门视频加载失败',
+        error: errMsg?.toString() ?? '',
+        reload: controller.onReload,
       ),
     };
   }
