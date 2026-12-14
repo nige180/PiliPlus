@@ -9,7 +9,15 @@ class AtlasInboxTools extends StatelessWidget {
     final c = Theme.of(context).colorScheme;
     return ConstrainedBox(
       constraints: BoxConstraints(
-        maxWidth: MediaQuery.sizeOf(context).width * .52,
+        maxWidth:
+            (MediaQuery.sizeOf(context).width -
+                    56 -
+                    24 -
+                    48 -
+                    12 -
+                    2 * MediaQuery.textScalerOf(context).scale(20))
+                .clamp(48.0, 288.0)
+                .toDouble(),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
