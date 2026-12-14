@@ -253,91 +253,64 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   late final mainAxisExtent = 16 + MediaQuery.textScalerOf(context).scale(14);
-  Widget get _buildHistory {
-    return Obx(() {
-      final list = _searchController.historyList;
-      if (list.isEmpty) {
-        return const SliverToBoxAdapter();
-      }
-      final secondary = theme.colorScheme.secondary;
-      return SliverPadding(
-        padding: .fromLTRB(
-          10,
-          !isPortrait
-              ? 25
-              : _searchController.enableTrending
-              ? 0
-              : 6,
-          6,
-          25,
-        ),
-        sliver: SliverMainAxisGroup(
-          slivers: [
-            SliverPadding(
-              padding: const .fromLTRB(6, 0, 6, 6),
-              sliver: SliverToBoxAdapter(
-                child: Row(
+  bool _showAllHistory = false;
+
+  Widget get _buildHistory => Obx(() {
+    final items = _searchController.historyList.toList(growable: false);
+    if (items.isEmpty) return const SliverToBoxAdapter();
+    final count = _showAllHistory || items.length <= 4 ? items.length : 4;
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('搜索历史', style: theme.textTheme.titleMedium),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      '搜索历史',
-                      strutStyle: const StrutStyle(leading: 0, height: 1),
-                      style: theme.textTheme.titleMedium!.copyWith(
-                        height: 1,
-                        fontWeight: .bold,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
                     _recordBtn,
                     _exportBtn,
-                    const Spacer(),
-                    TextButton.icon(
-                      style: const ButtonStyle(
-                        visualDensity: .compact,
-                        tapTargetSize: .shrinkWrap,
-                        padding: WidgetStatePropertyAll(
-                          .symmetric(horizontal: 10),
-                        ),
-                      ),
+                    IconButton(
+                      tooltip: '清空历史',
                       onPressed: _searchController.onClearHistory,
-                      icon: Icon(
-                        Icons.clear_all_outlined,
-                        size: 18,
-                        color: secondary,
-                      ),
-                      label: Text(
-                        '清空',
-                        style: TextStyle(height: 1, color: secondary),
-                      ),
+                      icon: const Icon(Icons.delete_outline_rounded),
                     ),
                   ],
                 ),
-              ),
+              ],
             ),
-            SliverFixedWrap(
-              mainAxisExtent: mainAxisExtent,
-              spacing: 8,
-              runSpacing: 8,
-              delegate: SliverChildBuilderDelegate(
-                addAutomaticKeepAlives: false,
-                addRepaintBoundaries: false,
-                childCount: list.length,
-                (context, index) => SearchText(
-                  text: list[index],
-                  onTap: _searchController.onClickKeyword,
-                  onLongPress: _searchController.onLongSelect,
-                  height: 1,
-                  maxLines: 1,
-                  fontSize: 15,
-                  overflow: .ellipsis,
-                  padding: const .fromLTRB(11, 8, 11, 0),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-      );
-    });
-  }
+        SliverList.builder(
+          itemCount: count,
+          itemBuilder: (context, index) {
+            final term = items[index];
+            return AtlasResultRow(
+              history: true,
+              title: Text(term),
+              onTap: () => _searchController.onClickKeyword(term),
+              onLongPress: () => _searchController.onLongSelect(term),
+            );
+          },
+        ),
+        if (items.length > 4)
+          SliverToBoxAdapter(
+            child: TextButton.icon(
+              onPressed: () =>
+                  setState(() => _showAllHistory = !_showAllHistory),
+              icon: Icon(
+                _showAllHistory ? Icons.expand_less : Icons.expand_more,
+              ),
+              label: Text(_showAllHistory ? '收起历史' : '查看全部历史（${items.length}）'),
+            ),
+          ),
+      ],
+    );
+  });
 
   Widget get _recordBtn => Obx(() {
     bool enable = _searchController.recordSearchHistory.value;
