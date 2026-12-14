@@ -55,8 +55,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    const first = tester.getRect(find.text('全部'));
-    const indicator = tester.getRect(find.byType(BoxDecoration));
+    final first = tester.getRect(find.text('全部'));
+    final indicator = tester.getRect(find.byType(BoxDecoration));
     expect(indicator.height, lessThanOrEqualTo(44));
     expect(indicator.width, greaterThanOrEqualTo(first.width - 8));
     expect(tester.takeException(), isNull);
