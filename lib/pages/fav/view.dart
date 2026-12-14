@@ -1,3 +1,4 @@
+import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -52,6 +53,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final labels = [for (final item in FavTabType.values) item.title];
     return SimpleScaffold(
       appBar: AppBar(
         title: const Text('我的收藏'),
@@ -59,20 +61,18 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
           Obx(
             () => _showVideoFavMenu.value
                 ? IconButton(
-                    onPressed: () => Get.toNamed('/createFav')?.then(
-                      (data) {
-                        if (data != null) {
-                          final list =
-                              _favController.loadingState.value.dataOrNull;
-                          if (list != null && list.isNotEmpty) {
-                            list.insert(1, data);
-                            _favController.loadingState.refresh();
-                          } else {
-                            _favController.loadingState.value = Success([data]);
-                          }
+                    onPressed: () => Get.toNamed('/createFav')?.then((data) {
+                      if (data != null) {
+                        final list =
+                            _favController.loadingState.value.dataOrNull;
+                        if (list != null && list.isNotEmpty) {
+                          list.insert(1, data);
+                          _favController.loadingState.refresh();
+                        } else {
+                          _favController.loadingState.value = Success([data]);
                         }
-                      },
-                    ),
+                      }
+                    }),
                     icon: const Icon(Icons.add),
                     tooltip: '新建收藏夹',
                   )
@@ -130,13 +130,9 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
       body: ViewSafeArea(
         child: Column(
           children: [
-            TabBar(
+            AtlasLibraryFilter(
               controller: _tabController,
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              tabs: FavTabType.values
-                  .map((item) => Tab(text: item.title))
-                  .toList(),
+              labels: labels,
               onTap: (index) {
                 try {
                   if (!_tabController.indexIsChanging) {
