@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:PiliPlus/common/widgets/feed_toolbar.dart';
+import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/widgets/svg/level_icon.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
@@ -67,7 +67,7 @@ void main() {
                         children: [
                           SizedBox(
                             height: 48,
-                            child: FeedToolbar(
+                            child: JadeHeader(
                               avatar: const Icon(Icons.person_rounded),
                               hint: '搜索视频、番剧、UP 主和更多精彩内容',
                               onSearch: () {

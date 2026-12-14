@@ -1,7 +1,8 @@
+import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
-import 'package:PiliPlus/common/widgets/feed_toolbar.dart';
+
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/pages/common/common_page.dart';
@@ -56,7 +57,7 @@ class _HomePageState extends CommonPageState<HomePage>
             dividerColor: Colors.transparent,
             dividerHeight: 0,
             splashBorderRadius: Style.mdRadius,
-            tabAlignment: TabAlignment.center,
+            tabAlignment: TabAlignment.start,
             labelColor: _colorScheme.primary,
             unselectedLabelColor: _colorScheme.outline,
             indicatorColor: _colorScheme.primary,
@@ -116,7 +117,7 @@ class _HomePageState extends CommonPageState<HomePage>
   Widget customAppBar() {
     const padding = EdgeInsets.zero;
     final child = Obx(
-      () => FeedToolbar(
+      () => JadeHeader(
         avatar: userAvatar(
           colorScheme: _colorScheme,
           mainController: _mainController,

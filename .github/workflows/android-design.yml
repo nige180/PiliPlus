@@ -1,7 +1,7 @@
-name: Official Align Android APK
+name: Jade Android APK
 on:
   push:
-    branches: [android-official-ui]
+    branches: [android-jade]
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
@@ -103,18 +104,10 @@ class ActionItem extends StatelessWidget {
         onTapUp: _isThumbsUp ? (_) => onCancelTriple!(true) : null,
         onTapCancel: _isThumbsUp ? onCancelTriple : null,
         child: expand
-            ? Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  child,
-                  const SizedBox(height: 2),
-                  Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: _buildText(theme),
-                    ),
-                  ),
-                ],
+            ? JadeAction(
+                art: child,
+                label: _buildText(theme),
+                active: selectStatus,
               )
             : child,
       ),

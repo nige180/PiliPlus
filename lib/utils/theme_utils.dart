@@ -37,6 +37,12 @@ abstract final class ThemeUtils {
   }) {
     final black = isDark && Pref.isPureBlackTheme;
     final neutral = Pref.quietSurfaces;
+    if (!isDynamic && Pref.customColor == 1) {
+      colorScheme = ColorScheme.fromSeed(
+        seedColor: const Color(0xFF007A68),
+        brightness: colorScheme.brightness,
+      );
+    }
     colorScheme = readingPalette(
       colorScheme,
       pureBlack: black,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/jade/surfaces.dart';
+
 import 'dart:io';
 
 import 'package:PiliPlus/common/design_tokens.dart';
@@ -181,27 +183,23 @@ class _MainAppState extends PopScopeState<MainApp>
                 top: BorderSide(color: _colorScheme.outlineVariant, width: 0.5),
               ),
             ),
-            child: NavigationBar(
-              // NavigationBar 自行处理手势安全区，避免底边重复留白。
-              maintainBottomViewPadding: true,
-              height: AppMetric.navBarHeight,
-              // 底色交给外层 Container，避免它把顶部分隔线盖掉
-              backgroundColor: Colors.transparent,
-              indicatorColor: Colors.transparent,
-              surfaceTintColor: Colors.transparent,
-              elevation: 0,
-              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-              onDestinationSelected: _mainController.setIndex,
-              selectedIndex: _mainController.selectedIndex.value,
-              destinations: _mainController.navigationBars
-                  .map(
-                    (e) => NavigationDestination(
-                      label: e.label,
-                      icon: _buildIcon(type: e),
-                      selectedIcon: _buildIcon(type: e, selected: true),
-                    ),
-                  )
-                  .toList(),
+            child: JadeDock(
+              index: _mainController.selectedIndex.value,
+              labels: [
+                for (final item in _mainController.navigationBars) item.label,
+              ],
+              icons: [
+                for (final item in _mainController.navigationBars)
+                  _buildIcon(
+                    type: item,
+                    selected:
+                        _mainController.navigationBars[_mainController
+                            .selectedIndex
+                            .value] ==
+                        item,
+                  ),
+              ],
+              select: _mainController.setIndex,
             ),
           ),
         );

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -83,221 +84,51 @@ class VideoCardV extends StatelessWidget {
       cover: videoItem.cover,
       bvid: videoItem.bvid,
     );
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Card(
-          child: InkWell(
-            onTap: onPushDetail,
-            onLongPress: onLongPress,
-            onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-            borderRadius: Style.cardRadius,
-            child: Column(
-              crossAxisAlignment: .start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AspectRatio(
-                  aspectRatio: Style.aspectRatio,
-                  child: LayoutBuilder(
-                    builder: (context, boxConstraints) {
-                      double maxWidth = boxConstraints.maxWidth;
-                      double maxHeight = boxConstraints.maxHeight;
-                      return Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          NetworkImgLayer(
-                            src: videoItem.cover,
-                            width: maxWidth,
-                            height: maxHeight,
-                            borderRadius: const BorderRadius.vertical(
-                              top: Style.imgRadius,
-                            ),
-                          ),
-                          // 底部渐变：让悬浮统计可读，不压在标题区
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            height: 56,
-                            child: IgnorePointer(
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [
-                                      Colors.transparent,
-                                      Colors.black.withValues(alpha: .72),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          // 播放 / 弹幕 / 时长：同一行、同一字号、同一颜色，
-                          // 官方样式是三个计数平铺在封面底部（时长不再单独做角标）
-                          Positioned(
-                            left: AppMetric.coverStatInset + 2,
-                            right: AppMetric.coverStatInset + 2,
-                            bottom: AppMetric.coverStatInset,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Row(
-                                        children: [
-                                          StatWidget(
-                                            type: .play,
-                                            value: videoItem.stat.view,
-                                            color: Colors.white,
-                                            iconSize: 14,
-                                          ),
-                                          if (videoItem.goto != 'picture') ...[
-                                            const SizedBox(width: 8),
-                                            StatWidget(
-                                              type: .danmaku,
-                                              value: videoItem.stat.danmu,
-                                              color: Colors.white,
-                                              iconSize: 14,
-                                            ),
-                                          ],
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                if (videoItem.duration > 0) ...[
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    DurationUtils.formatDuration(
-                                      videoItem.duration,
-                                    ),
-                                    maxLines: 1,
-                                    style: const TextStyle(
-                                      fontSize: AppMetric.coverStatFontSize,
-                                      height: 1.25,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-                Expanded(child: content(context)),
-              ],
-            ),
-          ),
+    return JadeStory(
+      title: videoItem.title,
+      author: '$_ownerPrefix · ${videoItem.owner.name}',
+      duration: videoItem.duration > 0
+          ? DurationUtils.formatDuration(videoItem.duration)
+          : '',
+      open: onPushDetail,
+      hold: onLongPress,
+      cover: LayoutBuilder(
+        builder: (context, box) => NetworkImgLayer(
+          src: videoItem.cover,
+          width: box.maxWidth,
+          height: box.maxHeight,
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
         ),
-        if (videoItem.goto == 'av')
-          Positioned(
-            right: 0,
-            bottom: 0,
-            width: 36,
-            height: 36,
-            child: VideoPopupMenu(
-              iconSize: 20,
-              videoItem: videoItem,
-              onRemove: onRemove,
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget content(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      // 内边距走令牌，与网格间距同一套数值来源
-      padding: const .fromLTRB(
-        AppMetric.cardTextPadH,
-        AppMetric.cardTextPadV,
-        AppMetric.cardTextPadH,
-        AppMetric.cardTextPadV,
       ),
-      child: Column(
-        crossAxisAlignment: .start,
+      stats: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 12,
         children: [
-          // 标题贴顶，最多两行
-          Text(
-            videoItem.title,
-            maxLines: 2,
-            overflow: .ellipsis,
-            style: const TextStyle(
-              fontWeight: FontWeight.w500,
-              fontSize: AppMetric.cardTitleFontSize,
-              height: AppMetric.cardTitleHeight,
+          StatWidget(
+            type: .play,
+            value: videoItem.stat.view,
+            iconSize: 16,
+            fontSize: 12,
+          ),
+          if (videoItem.goto != 'picture')
+            StatWidget(
+              type: .danmaku,
+              value: videoItem.stat.danmu,
+              iconSize: 16,
+              fontSize: 12,
             ),
-          ),
-          const Spacer(),
-          Row(
-            spacing: 2,
-            children: [
-              if (videoItem.goto == 'bangumi')
-                Flexible(
-                  child: PBadge(
-                    text: videoItem.pgcBadge,
-                    isStack: false,
-                    size: .small,
-                    type: .line_primary,
-                    fontSize: 10,
-                  ),
-                )
-              else if (videoItem.rcmdReason != null)
-                Flexible(
-                  child: PBadge(
-                    text: videoItem.rcmdReason,
-                    isStack: false,
-                    size: .small,
-                    type: .secondary,
-                  ),
-                )
-              else if (videoItem.isFollowed)
-                const PBadge(
-                  text: '已关注',
-                  isStack: false,
-                  size: .small,
-                  type: .secondary,
-                ),
-              // 官方作者名区域的前缀标签：UP / 图文 / 竖屏 共用同一个
-              // 灰色空心框样式（PBadgeType.up），只换文字。
-              // 之前漏了图文与竖屏两种，导致只有普通视频有前置标。
-              Padding(
-                padding: const EdgeInsets.only(right: 4),
-                child: PBadge(
-                  text: _ownerPrefix,
-                  isStack: false,
-                  size: .small,
-                  type: .up,
-                ),
-              ),
-              Expanded(
-                flex: 1,
-                child: Text(
-                  videoItem.owner.name.toString(),
-                  maxLines: 1,
-                  overflow: .ellipsis,
-                  semanticsLabel: 'UP：${videoItem.owner.name}',
-                  style: TextStyle(
-                    height: AppMetric.authorHeight,
-                    fontSize: AppMetric.authorSize,
-                    color: theme.colorScheme.outline,
-                  ),
-                ),
-              ),
-              if (videoItem.goto == 'av') const SizedBox(width: 26),
-            ],
-          ),
         ],
       ),
+      menu: videoItem.goto == 'av'
+          ? SizedBox.square(
+              dimension: 48,
+              child: VideoPopupMenu(
+                iconSize: 22,
+                videoItem: videoItem,
+                onRemove: onRemove,
+              ),
+            )
+          : const SizedBox.shrink(),
     );
   }
 

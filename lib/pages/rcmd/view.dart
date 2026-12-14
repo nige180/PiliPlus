@@ -32,22 +32,25 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
-    final child = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Style.homeGridPadding),
-      child: refreshIndicator(
-        key: controller.refreshKey,
-        onRefresh: controller.onRefresh,
-        child: CustomScrollView(
-          controller: controller.scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverPadding(
-              padding: const .only(top: Style.homeGridSpace, bottom: 100),
-              sliver: Obx(
-                () => _buildBody(colorScheme, controller.loadingState.value),
+    final child = ColoredBox(
+      color: colorScheme.surface,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Style.homeGridPadding),
+        child: refreshIndicator(
+          key: controller.refreshKey,
+          onRefresh: controller.onRefresh,
+          child: CustomScrollView(
+            controller: controller.scrollController,
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: const .only(top: Style.homeGridSpace, bottom: 100),
+                sliver: Obx(
+                  () => _buildBody(colorScheme, controller.loadingState.value),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -72,17 +75,16 @@ class _RcmdPageState extends State<RcmdPage>
     return child;
   }
 
-  SliverGridDelegateWithExtentAndRatio get gridDelegate =>
-      SliverGridDelegateWithExtentAndRatio(
-        mainAxisSpacing: Style.homeGridSpace,
-        crossAxisSpacing: Style.homeGridSpace,
-        maxCrossAxisExtent: Pref.recommendCardWidth,
-        // 封面比例走令牌（官方实测 1.29:1，不是 3:1 也不是 4:3）
-        childAspectRatio: Style.aspectRatio,
-        mainAxisExtent: AppMetric.cardTextExtent(
-          MediaQuery.textScalerOf(context).scale,
-        ),
-      );
+  SliverGridDelegateWithExtentAndRatio get gridDelegate {
+    final scaler = MediaQuery.textScalerOf(context);
+    return SliverGridDelegateWithExtentAndRatio(
+      mainAxisSpacing: 16,
+      crossAxisSpacing: 16,
+      maxCrossAxisExtent: MediaQuery.sizeOf(context).width < 600 ? 600 : 480,
+      childAspectRatio: 16 / 9,
+      mainAxisExtent: 20 + scaler.scale(17) * 2.8 + scaler.scale(13) * 1.4,
+    );
+  }
 
   Widget _buildBody(
     ColorScheme colorScheme,
@@ -160,7 +162,7 @@ class _RcmdPageState extends State<RcmdPage>
     gridDelegate: gridDelegate,
     delegate: const SliverSingleChildDelegate(
       count: 10,
-      child: VideoCardVSkeleton(),
+      child: ColoredBox(color: Color(0x14838B8A)),
     ),
   );
 }

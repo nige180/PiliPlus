@@ -1,3 +1,5 @@
+import 'package:PiliPlus/jade/surfaces.dart';
+
 import 'dart:async';
 
 import 'package:PiliPlus/common/assets.dart';
@@ -112,50 +114,12 @@ class _MediaPageState extends CommonPageState<MinePage>
     );
   }
 
-  Widget _buildActions(Color primary) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final entries = controller.list;
-          if (entries.isEmpty) return const SizedBox.shrink();
-          final minWidth = MediaQuery.textScalerOf(context).scale(13) * 4 + 16;
-          final columns = (box.maxWidth / minWidth).floor().clamp(
-            1,
-            entries.length,
-          );
-          return Wrap(
-            runSpacing: 8,
-            children: [
-              for (final e in entries)
-                SizedBox(
-                  width: box.maxWidth / columns,
-                  child: InkWell(
-                    onTap: e.onTap,
-                    borderRadius: Style.mdRadius,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Column(
-                        mainAxisSize: .min,
-                        spacing: 8,
-                        children: [
-                          Icon(e.icon, size: 24, color: primary),
-                          Text(
-                            e.title,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 13, height: 1.35),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
+  Widget _buildActions(Color primary) => JadeLibrary(
+    entries: [
+      for (final entry in controller.list)
+        (icon: entry.icon, title: entry.title, tap: entry.onTap),
+    ],
+  );
 
   Widget get _buildHeaderActions {
     const iconSize = 24.0;
