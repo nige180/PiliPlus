@@ -149,7 +149,7 @@ class _MemberPageState extends State<MemberPage> {
                             controller: _userController.tabController,
                             labels: [
                               for (final item in _userController.tab2!)
-                                item.title,
+                                item.title ?? '',
                             ],
                             onTap: _userController.onTapTab,
                           ),

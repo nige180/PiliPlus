@@ -117,11 +117,11 @@ class _LaterPageState extends State<LaterPage>
                   AtlasLibraryFilter(
                     controller: _tabController,
                     labels: [
-                      for (final item in LaterViewType.values) {
-                        final count = _baseCtr.counts[item.index];
-                        return '${item.title}'
-                            '${count != -1 ? '($count)' : ''}';
-                      },
+                      for (final item in LaterViewType.values)
+                        '${item.title}'
+                            '${_baseCtr.counts[item.index] != -1
+                                ? '($_baseCtr.counts[item.index])'
+                                : ''}',
                     ],
                     onTap: (_) {
                       if (!_tabController.indexIsChanging) {
