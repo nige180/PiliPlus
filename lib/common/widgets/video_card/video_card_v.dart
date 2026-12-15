@@ -108,7 +108,7 @@ class VideoCardV extends StatelessWidget {
           src: videoItem.cover,
           width: box.maxWidth,
           height: box.maxHeight,
-          borderRadius: Style.imgRadius,
+          borderRadius: Style.cardRadius,
           animate: false,
         ),
       ),

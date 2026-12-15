@@ -3,6 +3,7 @@ import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/utils/font_utils.dart';
 import 'package:PiliPlus/utils/reading_palette.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/typography.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoThemeData;
 import 'package:flutter/foundation.dart' show PlatformDispatcher;
@@ -237,10 +238,8 @@ abstract final class ThemeUtils {
         selectionHandleColor: colorScheme.primary,
       ),
       switchTheme: SwitchThemeData(
-        padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-        materialTapTargetSize: const WidgetStatePropertyAll(
-          MaterialTapTargetSize.shrinkWrap,
-        ),
+        padding: EdgeInsets.zero,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         trackOutlineColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
               ? Colors.transparent
