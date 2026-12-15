@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -45,12 +46,13 @@ class _RcmdPageState extends State<RcmdPage>
     final child = ColoredBox(
       color: colorScheme.surface,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: const EdgeInsets.symmetric(horizontal: AppMetric.gridPadding),
         child: refreshIndicator(
           key: controller.refreshKey,
           onRefresh: controller.onRefresh,
           child: CustomScrollView(
             controller: controller.scrollController,
+            cacheExtent: 600,
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverPadding(
@@ -98,6 +100,7 @@ class _RcmdPageState extends State<RcmdPage>
     final compact = Pref.homeCompact;
     final lines = Pref.homeSingleTitle ? 1 : 2;
     final stats = Pref.homeShowStats;
+    final colors = Theme.of(context).colorScheme;
     return HomeGrid(
       mode: Pref.homeGridMode,
       maxWidth: Pref.recommendCardWidth,
@@ -109,21 +112,22 @@ class _RcmdPageState extends State<RcmdPage>
       loadMore: items == null ? null : controller.onLoadMore,
       itemBuilder: (context, index) {
         if (items == null) {
-          return const Column(
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               AspectRatio(
                 aspectRatio: 16 / 9,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Color(0x21838B8A),
-                    borderRadius: BorderRadius.all(Radius.circular(8)),
+                    color: colors.surfaceContainerHighest,
+                    borderRadius: Style.cardRadius,
                   ),
                 ),
               ),
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
               ColoredBox(
-                color: Color(0x14838B8A),
-                child: SizedBox(width: double.infinity, height: 12),
+                color: colors.surfaceContainerHighest,
+                child: const SizedBox(width: double.infinity, height: 12),
               ),
             ],
           );

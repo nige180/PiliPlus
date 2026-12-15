@@ -1,12 +1,11 @@
 import 'package:PiliPlus/models/common/enum_with_label.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum ThemeType implements EnumWithLabel {
   light('浅色'),
   dark('深色'),
-  system('跟随系统'),
-  ;
+  system('跟随系统');
 
   @override
   final String label;
@@ -19,8 +18,8 @@ enum ThemeType implements EnumWithLabel {
   };
 
   Icon get icon => switch (this) {
-    ThemeType.light => const Icon(MdiIcons.weatherSunny),
-    ThemeType.dark => const Icon(MdiIcons.weatherNight),
-    ThemeType.system => const Icon(MdiIcons.themeLightDark),
+    ThemeType.light => const Icon(AppIcons.sun),
+    ThemeType.dark => const Icon(AppIcons.moon),
+    ThemeType.system => const Icon(AppIcons.system),
   };
 }

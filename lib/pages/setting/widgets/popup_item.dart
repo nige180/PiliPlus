@@ -3,10 +3,8 @@ import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
-typedef PopupMenuItemSelected<T> = void Function(
-  T value,
-  VoidCallback setState,
-);
+typedef PopupMenuItemSelected<T> =
+    void Function(T value, VoidCallback setState);
 
 List<PopupMenuEntry<T>> enumItemBuilder<T extends EnumWithLabel>(
   Iterable<T> items,
@@ -97,7 +95,7 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
                   ))
               .copyWith(
                 color: widget.enabled
-                    ? theme.colorScheme.secondary
+                    ? theme.colorScheme.onSurfaceVariant
                     : theme.disabledColor,
               ),
     );
@@ -125,7 +123,10 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
       leading: widget.leading == null
           ? null
           : IconTheme.merge(
-              data: const IconThemeData(size: 24),
+              data: IconThemeData(
+                size: 24,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
               child: widget.leading!,
             ),
       title: title,

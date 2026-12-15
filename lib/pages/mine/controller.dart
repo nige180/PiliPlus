@@ -1,4 +1,4 @@
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/http/fav.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/user.dart';
@@ -27,7 +27,6 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MineController extends GetxController with AccountMixin {
@@ -49,27 +48,23 @@ class MineController extends GetxController with AccountMixin {
 
   late final list = <({IconData icon, String title, VoidCallback onTap})>[
     (
-      icon: CustomIcons.folderDownloadOutline,
+      icon: AppIcons.download,
       title: '离线缓存',
       onTap: () => Get.toNamed('/download'),
     ),
     (
-      icon: CustomIcons.history,
+      icon: AppIcons.history,
       title: '观看记录',
       onTap: () => _openLibrary('/history'),
     ),
+    (icon: AppIcons.favorite, title: '我的收藏', onTap: () => _openLibrary('/fav')),
     (
-      icon: Icons.star_border_rounded,
-      title: '我的收藏',
-      onTap: () => _openLibrary('/fav'),
-    ),
-    (
-      icon: CustomIcons.subscriptions_outlined,
+      icon: AppIcons.subscription,
       title: '我的订阅',
       onTap: () => _openLibrary('/subscription'),
     ),
     (
-      icon: CustomIcons.watch_later_outlined,
+      icon: AppIcons.watchLater,
       title: '稍后再看',
       onTap: () => _openLibrary('/later'),
     ),
@@ -195,7 +190,7 @@ class MineController extends GetxController with AccountMixin {
                 children: <Widget>[
                   Row(
                     children: <Widget>[
-                      const Icon(MdiIcons.incognito, size: 20),
+                      const Icon(AppIcons.anonymous, size: 20),
                       const SizedBox(width: 10),
                       Text('已进入无痕模式', style: theme.textTheme.titleMedium),
                     ],
@@ -265,7 +260,7 @@ class MineController extends GetxController with AccountMixin {
               ),
               child: Row(
                 children: [
-                  const Icon(MdiIcons.incognitoOff, size: 20),
+                  const Icon(AppIcons.anonymousOff, size: 20),
                   const SizedBox(width: 10),
                   Text('已退出无痕模式', style: theme.textTheme.titleMedium),
                 ],
@@ -357,11 +352,8 @@ class FavCtr extends CommonListController<FavFolderData, FavFolderInfo>
   }
 
   @override
-  Future<LoadingState<FavFolderData>> customGetData() => FavHttp.userfavFolder(
-    pn: page,
-    ps: _ps,
-    mid: Accounts.main.mid,
-  );
+  Future<LoadingState<FavFolderData>> customGetData() =>
+      FavHttp.userfavFolder(pn: page, ps: _ps, mid: Accounts.main.mid);
 }
 
 class HistoryCtr extends CommonListController<HistoryData, HistoryItemModel>
@@ -409,11 +401,8 @@ class LaterCtr extends CommonListController<LaterData, LaterItemModel>
   }
 
   @override
-  Future<LoadingState<LaterData>> customGetData() => UserHttp.seeYouLater(
-    page: page,
-    ps: _ps,
-    viewed: LaterViewType.all.type,
-  );
+  Future<LoadingState<LaterData>> customGetData() =>
+      UserHttp.seeYouLater(page: page, ps: _ps, viewed: LaterViewType.all.type);
 }
 
 class SubCtr extends CommonListController<SubData, SubItemModel>
@@ -426,9 +415,6 @@ class SubCtr extends CommonListController<SubData, SubItemModel>
   }
 
   @override
-  Future<LoadingState<SubData>> customGetData() => UserHttp.userSubFolder(
-    pn: page,
-    ps: _ps,
-    mid: Accounts.main.mid,
-  );
+  Future<LoadingState<SubData>> customGetData() =>
+      UserHttp.userSubFolder(pn: page, ps: _ps, mid: Accounts.main.mid);
 }

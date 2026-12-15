@@ -1,4 +1,5 @@
 import 'package:PiliPlus/jade/surfaces.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:io';
 
@@ -177,10 +178,10 @@ class _MainAppState extends PopScopeState<MainApp>
           () => Container(
             // Container 不能同时给 color 和 decoration，底色并入 decoration
             decoration: BoxDecoration(
-              color: _colorScheme.surface,
+              color: _colorScheme.surfaceContainerLow,
               // 官方底部导航顶部有一条细线，与列表区分开
               border: Border(
-                top: BorderSide(color: _colorScheme.outlineVariant, width: 0.5),
+                top: BorderSide(color: _colorScheme.outlineVariant, width: 0.6),
               ),
             ),
             child: JadeDock(
@@ -218,7 +219,7 @@ class _MainAppState extends PopScopeState<MainApp>
           return Obx(
             () => AnimatedSlide(
               curve: Curves.easeInOutCubicEmphasized,
-              duration: const Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 220),
               offset: Offset(0, showBottomBar.value ? 0 : 1),
               child: bottomNav,
             ),
@@ -406,7 +407,7 @@ class _MainAppState extends PopScopeState<MainApp>
         msgBadge(_mainController),
         IconButton(
           tooltip: '搜索',
-          icon: const Icon(Icons.search_outlined, semanticLabel: '搜索'),
+          icon: const Icon(AppIcons.search, semanticLabel: '搜索'),
           onPressed: () => Get.toNamed('/search'),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasDestination extends StatelessWidget {
@@ -67,7 +68,7 @@ class AtlasFeedNotice extends StatelessWidget {
           children: [
             Icon(
               error == null ? Icons.inbox_outlined : Icons.cloud_off_outlined,
-              color: error == null ? c.outline : c.error,
+              color: error == null ? c.onSurfaceVariant : c.error,
               size: 36,
             ),
             const SizedBox(height: 16),
@@ -92,7 +93,7 @@ class AtlasFeedNotice extends StatelessWidget {
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: reload,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(AppIcons.refresh),
               label: Text(error == null ? '刷新' : '重试'),
             ),
           ],

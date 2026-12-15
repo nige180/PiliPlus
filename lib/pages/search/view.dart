@@ -1,4 +1,5 @@
 import 'package:PiliPlus/atlas/components.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:convert';
 
@@ -94,7 +95,7 @@ class _SearchPageState extends State<SearchPage> {
         () => _searchController.showUidBtn.value
             ? IconButton(
                 tooltip: 'UID搜索用户',
-                icon: const Icon(Icons.person_outline, size: 22),
+                icon: const Icon(AppIcons.mine),
                 onPressed: () => Get.toNamed(
                   '/member?mid=${_searchController.controller.text}',
                 ),
@@ -157,9 +158,7 @@ class _SearchPageState extends State<SearchPage> {
         fontWeight: .bold,
       ),
     );
-    final outline = theme.colorScheme.outline;
-    final secondary = theme.colorScheme.secondary;
-    final style = TextStyle(height: 1, fontSize: 14, color: outline);
+    final action = theme.colorScheme.primary;
     return SliverPadding(
       padding: .fromLTRB(
         10,
@@ -184,28 +183,15 @@ class _SearchPageState extends State<SearchPage> {
                             text,
                             const SizedBox(width: 14),
                             TextButton(
-                              style: const ButtonStyle(
-                                visualDensity: .compact,
-                                tapTargetSize: .shrinkWrap,
-                                padding: WidgetStatePropertyAll(
-                                  .symmetric(horizontal: 10),
-                                ),
-                              ),
                               onPressed: () => Get.toNamed('/searchTrending'),
                               child: Row(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Text(
-                                    '完整榜单',
-                                    strutStyle: const StrutStyle(
-                                      leading: 0,
-                                      height: 1,
-                                    ),
-                                    style: style,
-                                  ),
+                                  Text('完整榜单', style: TextStyle(color: action)),
                                   Icon(
                                     size: 18,
-                                    Icons.keyboard_arrow_right,
-                                    color: outline,
+                                    AppIcons.chevron,
+                                    color: action,
                                   ),
                                 ],
                               ),
@@ -214,26 +200,11 @@ class _SearchPageState extends State<SearchPage> {
                         )
                       : text,
                   TextButton.icon(
-                    style: const ButtonStyle(
-                      visualDensity: .compact,
-                      tapTargetSize: .shrinkWrap,
-                      padding: WidgetStatePropertyAll(
-                        .symmetric(horizontal: 10),
-                      ),
-                    ),
                     onPressed: isTrending
                         ? _searchController.queryTrendingList
                         : _searchController.queryRecommendList,
-                    icon: Icon(
-                      Icons.refresh_outlined,
-                      size: 18,
-                      color: secondary,
-                    ),
-                    label: Text(
-                      '刷新',
-                      strutStyle: const StrutStyle(leading: 0, height: 1),
-                      style: TextStyle(height: 1, color: secondary),
-                    ),
+                    icon: Icon(AppIcons.refresh, size: 18, color: action),
+                    label: Text('刷新', style: TextStyle(color: action)),
                   ),
                 ],
               ),
@@ -303,7 +274,9 @@ class _SearchPageState extends State<SearchPage> {
               onPressed: () =>
                   setState(() => _showAllHistory = !_showAllHistory),
               icon: Icon(
-                _showAllHistory ? Icons.expand_less : Icons.expand_more,
+                _showAllHistory
+                    ? Icons.expand_less_rounded
+                    : Icons.expand_more_rounded,
               ),
               label: Text(_showAllHistory ? '收起历史' : '查看全部历史（${items.length}）'),
             ),
@@ -315,20 +288,8 @@ class _SearchPageState extends State<SearchPage> {
   Widget get _recordBtn => Obx(() {
     bool enable = _searchController.recordSearchHistory.value;
     return IconButton(
-      iconSize: 22,
       tooltip: enable ? '记录搜索' : '无痕搜索',
-      icon: DisabledIcon(
-        disable: !enable,
-        child: Icon(
-          Icons.history,
-          color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
-        ),
-      ),
-      style: const ButtonStyle(
-        visualDensity: .comfortable,
-        tapTargetSize: .shrinkWrap,
-        padding: WidgetStatePropertyAll(.zero),
-      ),
+      icon: DisabledIcon(disable: !enable, child: Icon(AppIcons.history)),
       onPressed: () {
         enable = !enable;
         _searchController.recordSearchHistory.value = enable;
@@ -338,17 +299,8 @@ class _SearchPageState extends State<SearchPage> {
   });
 
   Widget get _exportBtn => IconButton(
-    iconSize: 22,
     tooltip: '导入/导出历史记录',
-    icon: Icon(
-      Icons.import_export_outlined,
-      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
-    ),
-    style: const ButtonStyle(
-      visualDensity: .comfortable,
-      tapTargetSize: .shrinkWrap,
-      padding: WidgetStatePropertyAll(.zero),
-    ),
+    icon: Icon(Icons.import_export_rounded),
     onPressed: () => showImportExportDialog<List>(
       context,
       title: '历史记录',

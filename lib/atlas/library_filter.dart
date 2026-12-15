@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasLibraryFilter extends StatelessWidget {
@@ -37,7 +38,7 @@ class AtlasLibraryFilter extends StatelessWidget {
           ),
           indicator: BoxDecoration(
             color: c.primaryContainer,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppMetric.controlRadius),
           ),
           labelColor: c.onPrimaryContainer,
           unselectedLabelColor: c.onSurfaceVariant,
@@ -57,12 +58,8 @@ class AtlasLibraryFilter extends StatelessWidget {
             for (var index = 0; index < labels.length; index++)
               GestureDetector(
                 behavior: HitTestBehavior.translucent,
-                onLongPress:
-                    onLongTap == null ? null : () => onLongTap!(index),
-                child: Tab(
-                  height: height + 12,
-                  text: labels[index],
-                ),
+                onLongPress: onLongTap == null ? null : () => onLongTap!(index),
+                child: Tab(height: height + 12, text: labels[index]),
               ),
           ],
         ),

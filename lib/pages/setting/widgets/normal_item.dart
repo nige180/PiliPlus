@@ -40,7 +40,7 @@ class _NormalItemState extends State<NormalItem> {
         style: theme.textTheme.labelMedium!.copyWith(
           fontSize: 13,
           height: 1.4,
-          color: theme.colorScheme.outline,
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       );
     }
@@ -60,7 +60,10 @@ class _NormalItemState extends State<NormalItem> {
       leading: widget.leading == null
           ? null
           : IconTheme.merge(
-              data: const IconThemeData(size: 24),
+              data: IconThemeData(
+                size: 24,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
               child: widget.leading!,
             ),
       trailing: widget.getTrailing?.call(theme),

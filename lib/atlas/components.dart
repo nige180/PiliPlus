@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasQuery extends StatelessWidget {
@@ -49,7 +50,7 @@ class AtlasQuery extends StatelessWidget {
                           clear();
                           focus.requestFocus();
                         },
-                        icon: const Icon(Icons.close_rounded, size: 20),
+                        icon: const Icon(AppIcons.close, size: 20),
                       ),
               ),
             ),
@@ -58,8 +59,12 @@ class AtlasQuery extends StatelessWidget {
         IconButton(
           tooltip: '搜索',
           onPressed: submit,
-          color: colors.primary,
-          icon: const Icon(Icons.search_rounded, size: 24),
+          style: IconButton.styleFrom(
+            backgroundColor: colors.primaryContainer,
+            foregroundColor: colors.onPrimaryContainer,
+            minimumSize: const Size.square(42),
+          ),
+          icon: const Icon(AppIcons.search, size: 22),
         ),
       ],
     );
@@ -93,9 +98,9 @@ class AtlasResultRow extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  history ? Icons.history_rounded : Icons.search_rounded,
+                  history ? AppIcons.history : AppIcons.search,
                   size: 20,
-                  color: c.outline,
+                  color: c.onSurfaceVariant,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -112,7 +117,11 @@ class AtlasResultRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Icon(Icons.north_west_rounded, size: 16, color: c.outline),
+                Icon(
+                  Icons.north_west_rounded,
+                  size: 16,
+                  color: c.onSurfaceVariant,
+                ),
               ],
             ),
           ),

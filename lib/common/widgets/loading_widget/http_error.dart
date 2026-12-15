@@ -1,6 +1,4 @@
-import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HttpError extends StatelessWidget {
@@ -28,7 +26,19 @@ class HttpError extends StatelessWidget {
       crossAxisAlignment: .center,
       children: [
         const SizedBox(height: 40),
-        SvgPicture.asset(Assets.error, height: 200),
+        Container(
+          width: 72,
+          height: 72,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerHigh,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.cloud_off_rounded,
+            size: 36,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
         const SizedBox(height: 30),
         Padding(
           padding: const .symmetric(horizontal: 16, vertical: 5),
@@ -39,16 +49,10 @@ class HttpError extends StatelessWidget {
           ),
         ),
         if (onReload != null)
-          FilledButton.tonal(
+          FilledButton.tonalIcon(
             onPressed: onReload,
-            style: FilledButton.styleFrom(
-              tapTargetSize: .padded,
-              backgroundColor: theme.colorScheme.primary.withAlpha(20),
-            ),
-            child: Text(
-              btnText ?? '点击重试',
-              style: TextStyle(color: theme.colorScheme.primary),
-            ),
+            icon: const Icon(Icons.refresh_rounded, size: 18),
+            label: Text(btnText ?? '点击重试'),
           ),
         if (safeArea)
           SizedBox(height: 40 + MediaQuery.viewPaddingOf(context).bottom),

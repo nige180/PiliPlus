@@ -46,7 +46,6 @@ import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide StatefulBuilder;
 import 'package:path/path.dart' as path;
 
@@ -186,21 +185,21 @@ List<SettingsModel> get styleSettings => [
   ),
   const SwitchModel(
     title: '悬浮底栏',
-    leading: Icon(MdiIcons.soundbar),
+    leading: const Icon(Icons.picture_in_picture_alt_rounded),
     setKey: SettingBoxKey.floatingNavBar,
     defaultVal: false,
     needReboot: true,
   ),
   SwitchModel(
     title: '显示粉丝勋章',
-    leading: const Icon(MdiIcons.medalOutline),
+    leading: const Icon(Icons.military_tech_outlined),
     setKey: SettingBoxKey.showMedal,
     defaultVal: true,
     onChanged: (value) => GlobalData().showMedal = value,
   ),
   SwitchModel(
     title: '展示头像/评论/动态装饰',
-    leading: const Icon(MdiIcons.stickerCircleOutline),
+    leading: const Icon(Icons.emoji_emotions_outlined),
     setKey: SettingBoxKey.showDecorate,
     defaultVal: true,
     onChanged: (value) => PendantAvatar.showDecorate = value,
@@ -274,7 +273,7 @@ List<SettingsModel> get styleSettings => [
   ),
   PopupModel(
     title: '消息未读标记',
-    leading: const Icon(MdiIcons.bellBadgeOutline),
+    leading: const Icon(Icons.notifications_active_outlined),
     value: () => Pref.msgBadgeMode,
     items: DynamicBadgeMode.values,
     onSelected: _setMsgBadge,
@@ -282,13 +281,13 @@ List<SettingsModel> get styleSettings => [
   NormalModel(
     onTap: _showMsgUnReadDialog,
     title: '消息未读类型',
-    leading: const Icon(MdiIcons.bellCogOutline),
+    leading: const Icon(Icons.notifications_outlined),
     getSubtitle: () =>
         '当前消息类型：${Pref.msgUnReadTypeV2.map((item) => item.title).join('、')}',
   ),
   PopupModel(
     title: '顶/底栏收起类型',
-    leading: const Icon(MdiIcons.arrowExpandVertical),
+    leading: const Icon(Icons.unfold_more_rounded),
     value: () => Pref.barHideType,
     items: BarHideType.values,
     onSelected: (value, setState) {
@@ -341,10 +340,8 @@ List<SettingsModel> get styleSettings => [
     title: '图片质量',
     subtitle: '选择合适的图片清晰度，上限100%',
     leading: const Icon(Icons.image_outlined),
-    getTrailing: (theme) => Text(
-      '${Pref.picQuality}%',
-      style: theme.textTheme.titleSmall,
-    ),
+    getTrailing: (theme) =>
+        Text('${Pref.picQuality}%', style: theme.textTheme.titleSmall),
   ),
   NormalModel(
     onTap: (context, setState) => _showQualityDialog(
@@ -359,10 +356,8 @@ List<SettingsModel> get styleSettings => [
     title: '查看大图质量',
     subtitle: '选择合适的图片清晰度，上限100%',
     leading: const Icon(Icons.image_outlined),
-    getTrailing: (theme) => Text(
-      '${Pref.previewQ}%',
-      style: theme.textTheme.titleSmall,
-    ),
+    getTrailing: (theme) =>
+        Text('${Pref.previewQ}%', style: theme.textTheme.titleSmall),
   ),
   NormalModel(
     onTap: _showReduceColorDialog,
@@ -479,10 +474,7 @@ void _showQualityDialog({
   });
 }
 
-void _showUiScaleDialog(
-  BuildContext context,
-  VoidCallback setState,
-) {
+void _showUiScaleDialog(BuildContext context, VoidCallback setState) {
   const minUiScale = 0.5;
   const maxUiScale = 2.0;
 
@@ -804,10 +796,7 @@ Future<void> _showMsgUnReadDialog(
   }
 }
 
-void _showReduceColorDialog(
-  BuildContext context,
-  VoidCallback setState,
-) {
+void _showReduceColorDialog(BuildContext context, VoidCallback setState) {
   final reduceLuxColor = Pref.reduceLuxColor;
   showDialog(
     context: context,

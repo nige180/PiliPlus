@@ -60,7 +60,7 @@ void main() {
                       child: CustomScrollView(
                         slivers: [
                           SliverPadding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                             sliver: HomeGrid(
                               mode: width == 800 ? 0 : 2,
                               maxWidth: 240,
@@ -110,7 +110,7 @@ void main() {
         expect(
           card(0).width,
           closeTo(
-            (width - 20 - (columns - 1) * (compact ? 6 : 8)) / columns,
+            (width - 24 - (columns - 1) * (compact ? 6 : 8)) / columns,
             .01,
           ),
         );

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Uses the actual viewport after horizontal padding, including in split view.
@@ -41,22 +42,29 @@ class HomeGrid extends StatelessWidget {
         final delegate = SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns,
           crossAxisSpacing: gap,
-          mainAxisSpacing: compact ? 4 : 8,
+          mainAxisSpacing: AppMetric.feedRowGap,
           mainAxisExtent:
               tileWidth * 9 / 16 +
-              (compact ? 4 : 7) +
-              (scaler.scale(14) * 1.4).ceil() * titleLines +
-              math.max(40, (scaler.scale(12) * 1.4).ceil()) +
+              (compact ? 5 : 8) +
+              (scaler.scale(AppMetric.cardTitleFontSize) *
+                          AppMetric.cardTitleHeight)
+                      .ceil() *
+                  titleLines +
+              math.max(40, (scaler.scale(AppMetric.authorSize) * 1.4).ceil()) +
               2,
         );
-        Widget section(int start, int end) => SliverGrid.builder(
+        Widget section(int start, int end) => SliverGrid(
           gridDelegate: delegate,
-          itemCount: end - start,
-          itemBuilder: (context, i) {
-            final index = start + i;
-            if (index >= itemCount - 2 * columns) loadMore?.call();
-            return itemBuilder(context, index);
-          },
+          delegate: SliverChildBuilderDelegate(
+            (context, i) {
+              final index = start + i;
+              if (index >= itemCount - 2 * columns) loadMore?.call();
+              return itemBuilder(context, index);
+            },
+            childCount: end - start,
+            addAutomaticKeepAlives: false,
+            addRepaintBoundaries: true,
+          ),
         );
         final split = marker;
         if (split == null || split <= 0 || split >= itemCount) {

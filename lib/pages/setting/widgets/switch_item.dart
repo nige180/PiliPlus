@@ -86,13 +86,13 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
           fontSize: 15,
           height: 1.4,
           color: widget.onTap != null && !val
-              ? theme.colorScheme.outline
+              ? theme.colorScheme.onSurfaceVariant
               : null,
         );
     final subTitleStyle = theme.textTheme.labelMedium!.copyWith(
       fontSize: 13,
       height: 1.4,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
 
     final switchBtn = SizedBox(
@@ -112,7 +112,10 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
       leading: widget.leading == null
           ? null
           : IconTheme.merge(
-              data: const IconThemeData(size: 24),
+              data: IconThemeData(
+                size: 24,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
               child: widget.leading!,
             ),
       trailing: trailing,
@@ -126,7 +129,7 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
             height: 25,
             child: VerticalDivider(
               width: 1,
-              color: theme.colorScheme.outline.withValues(alpha: .3),
+              color: theme.colorScheme.outlineVariant,
             ),
           ),
           Padding(padding: const .only(left: 4, right: 24), child: switchBtn),

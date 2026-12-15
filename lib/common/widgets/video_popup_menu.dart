@@ -1,4 +1,4 @@
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/http/video.dart';
 import 'package:PiliPlus/models/home/rcmd/result.dart';
@@ -13,7 +13,6 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _VideoCustomAction {
@@ -42,8 +41,8 @@ class VideoPopupMenu extends StatelessWidget {
     return PopupMenuButton(
       padding: EdgeInsets.zero,
       icon: Icon(
-        Icons.more_vert_outlined,
-        color: Theme.of(context).colorScheme.outline,
+        AppIcons.more,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
         size: iconSize,
       ),
       position: PopupMenuPosition.under,
@@ -52,19 +51,19 @@ class VideoPopupMenu extends StatelessWidget {
                 if (videoItem.bvid?.isNotEmpty == true) ...[
                   _VideoCustomAction(
                     videoItem.bvid!,
-                    const Icon(CustomIcons.identifier_circle, size: 20),
+                    const Icon(Icons.link_rounded, size: 20),
                     () => Utils.copyText(videoItem.bvid!),
                   ),
                   if (Accounts.main.isLogin)
                     _VideoCustomAction(
                       '稍后再看',
-                      const Icon(MdiIcons.clockTimeEightOutline, size: 20),
+                      const Icon(AppIcons.watchLater, size: 20),
                       () => UserHttp.toViewLater(bvid: videoItem.bvid),
                     ),
                   if (videoItem.cid != null && Pref.enableAi)
                     _VideoCustomAction(
                       'AI总结',
-                      const Icon(CustomIcons.ai_circle, size: 20),
+                      const Icon(Icons.auto_awesome_rounded, size: 20),
                       () async {
                         final res = await UgcIntroController.getAiConclusion(
                           videoItem.bvid!,
@@ -93,12 +92,12 @@ class VideoPopupMenu extends StatelessWidget {
                 if (videoItem is! SpaceArchiveItem) ...[
                   _VideoCustomAction(
                     '访问：${videoItem.owner.name}',
-                    const Icon(MdiIcons.accountCircleOutline, size: 20),
+                    const Icon(Icons.person_rounded, size: 20),
                     () => Get.toNamed('/member?mid=${videoItem.owner.mid}'),
                   ),
                   _VideoCustomAction(
                     '不感兴趣',
-                    const Icon(MdiIcons.thumbDownOutline, size: 20),
+                    const Icon(Icons.thumb_down_rounded, size: 20),
                     () {
                       final rcmd = Accounts.get(.recommend);
                       if (rcmd.accessKey == null || rcmd.accessKey == "") {
@@ -114,9 +113,7 @@ class VideoPopupMenu extends StatelessWidget {
                           return;
                         }
                         if (tp.dislikeReasons == null && tp.feedbacks == null) {
-                          SmartDialog.showToast(
-                            "未能获取dislikeReasons或feedbacks",
-                          );
+                          SmartDialog.showToast("未能获取dislikeReasons或feedbacks");
                           return;
                         }
                         Widget actionButton(Reason? r, Reason? f) {
@@ -133,9 +130,7 @@ class VideoPopupMenu extends StatelessWidget {
                               );
                               SmartDialog.dismiss();
                               if (res.isSuccess) {
-                                SmartDialog.showToast(
-                                  r?.toast ?? f!.toast!,
-                                );
+                                SmartDialog.showToast(r?.toast ?? f!.toast!);
                                 onRemove?.call();
                               } else {
                                 res.toast();
@@ -177,9 +172,7 @@ class VideoPopupMenu extends StatelessWidget {
                                 Center(
                                   child: FilledButton.tonal(
                                     onPressed: () async {
-                                      SmartDialog.showLoading(
-                                        msg: '正在提交',
-                                      );
+                                      SmartDialog.showLoading(msg: '正在提交');
                                       final res =
                                           await VideoHttp.feedDislikeCancel(
                                             id: item.param!,
@@ -263,7 +256,7 @@ class VideoPopupMenu extends StatelessWidget {
                   ),
                   _VideoCustomAction(
                     '拉黑：${videoItem.owner.name}',
-                    const Icon(MdiIcons.cancel, size: 20),
+                    const Icon(Icons.block_rounded, size: 20),
                     () => showDialog(
                       context: context,
                       builder: (context) {
@@ -287,7 +280,9 @@ class VideoPopupMenu extends StatelessWidget {
                               child: Text(
                                 '取消',
                                 style: TextStyle(
-                                  color: ColorScheme.of(context).outline,
+                                  color: ColorScheme.of(
+                                    context,
+                                  ).onSurfaceVariant,
                                 ),
                               ),
                             ),
@@ -316,8 +311,8 @@ class VideoPopupMenu extends StatelessWidget {
                 _VideoCustomAction(
                   "${MineController.anonymity.value ? '退出' : '进入'}无痕模式",
                   MineController.anonymity.value
-                      ? const Icon(MdiIcons.incognitoOff, size: 20)
-                      : const Icon(MdiIcons.incognito, size: 20),
+                      ? const Icon(AppIcons.anonymousOff, size: 20)
+                      : const Icon(AppIcons.anonymous, size: 20),
                   MineController.onChangeAnonymity,
                 ),
               ]
@@ -327,9 +322,19 @@ class VideoPopupMenu extends StatelessWidget {
                   onTap: e.onTap,
                   child: Row(
                     children: [
-                      e.icon,
+                      IconTheme.merge(
+                        data: IconThemeData(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        child: e.icon,
+                      ),
                       const SizedBox(width: 12),
-                      Flexible(child: Text(e.title, style: const TextStyle(fontSize: 15))),
+                      Flexible(
+                        child: Text(
+                          e.title,
+                          style: const TextStyle(fontSize: 15),
+                        ),
+                      ),
                     ],
                   ),
                 ),

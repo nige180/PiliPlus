@@ -54,11 +54,11 @@ class PBadge extends StatelessWidget {
         bgColor = colorScheme.primary;
         color = colorScheme.onPrimary;
       case PBadgeType.secondary:
-        bgColor = colorScheme.secondaryContainer.withValues(alpha: 0.5);
+        bgColor = colorScheme.secondaryContainer;
         color = colorScheme.onSecondaryContainer;
       case PBadgeType.gray:
-        bgColor = const Color(0xA6000000);
-        color = Colors.white;
+        bgColor = colorScheme.inverseSurface;
+        color = colorScheme.onInverseSurface;
       case PBadgeType.error:
         if (colorScheme.isDark) {
           bgColor = colorScheme.errorContainer;
@@ -79,11 +79,13 @@ class PBadge extends StatelessWidget {
         bgColor = colorScheme.freeColor;
         color = Colors.white;
       case PBadgeType.shop:
-        bgColor = colorScheme.secondaryContainer.withValues(alpha: 0.5);
+        bgColor = colorScheme.surfaceContainerHigh;
         color = colorScheme.onSurfaceVariant;
       case PBadgeType.up:
         // 官方：灰色空心描边 + 灰字，框内透明
-        color = colorScheme.isDark ? AppPalette.upTextDark : AppPalette.upTextLight;
+        color = colorScheme.isDark
+            ? AppPalette.upTextDark
+            : AppPalette.upTextLight;
         bgColor = Colors.transparent;
         borderColor = colorScheme.isDark
             ? AppPalette.upBorderDark
@@ -96,18 +98,13 @@ class PBadge extends StatelessWidget {
     final bool isUp = type == PBadgeType.up;
     final BorderRadius br = isUp
         ? const .all(.circular(AppMetric.upBadgeRadius))
-        : size == .small
-        ? const .all(.circular(3))
-        : const .all(.circular(4));
+        : const .all(.circular(6));
 
     Widget content = Container(
       height: isUp ? AppMetric.upBadgeHeight : null,
       alignment: isUp ? Alignment.center : null,
       padding: isUp
-          ? const .symmetric(
-              horizontal: AppMetric.upBadgePadH,
-              vertical: 0,
-            )
+          ? const .symmetric(horizontal: AppMetric.upBadgePadH, vertical: 0)
           : padding ?? defPaddingStyle,
       decoration: BoxDecoration(
         borderRadius: br,
@@ -121,7 +118,11 @@ class PBadge extends StatelessWidget {
         text!,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        textScaler: textScaleFactor != null ? .linear(textScaleFactor!) : isUp ? TextScaler.noScaling : null,
+        textScaler: textScaleFactor != null
+            ? .linear(textScaleFactor!)
+            : isUp
+            ? TextScaler.noScaling
+            : null,
         style: TextStyle(
           height: 1,
           fontSize: isUp ? AppMetric.upBadgeFontSize : fontSize,

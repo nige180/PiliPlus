@@ -1,4 +1,7 @@
 import 'package:PiliPlus/atlas/library_filter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
@@ -32,28 +35,24 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
 
   Widget _createDynamicBtn(ColorScheme colorScheme, {bool isRight = true}) =>
       Container(
-        width: 40,
-        height: 40,
+        width: 44,
+        height: 44,
         margin: isRight ? const .only(right: 16) : const .only(left: 16),
         decoration: BoxDecoration(
-          color: colorScheme.primary,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x1F000000),
-              blurRadius: 8,
-              offset: Offset(0, 4),
-            ),
-          ],
+          color: colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(AppMetric.controlRadius),
         ),
         child: IconButton(
           tooltip: '发布动态',
-          visualDensity: .compact,
-          style: ButtonStyle(
-            padding: const WidgetStatePropertyAll(EdgeInsets.zero),
+          style: IconButton.styleFrom(
+            padding: EdgeInsets.zero,
+            minimumSize: const Size.square(44),
+            foregroundColor: colorScheme.onPrimaryContainer,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            shape: RoundedRectangleBorder(borderRadius: Style.controlRadius),
           ),
           onPressed: () => CreateDynPanel.onCreateDyn(context),
-          icon: const Icon(Icons.add, size: 22),
+          icon: const Icon(AppIcons.add, size: 22),
         ),
       );
 
@@ -91,7 +90,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
       ),
       Error() => Center(
         child: IconButton(
-          icon: const Icon(Icons.refresh),
+          icon: const Icon(AppIcons.refresh),
           onPressed: _dynamicsController.onReload,
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:PiliPlus/jade/surfaces.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
@@ -12,7 +13,6 @@ import 'package:PiliPlus/pages/mine/controller.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatefulWidget {
@@ -59,17 +59,22 @@ class _HomePageState extends CommonPageState<HomePage>
             splashBorderRadius: Style.mdRadius,
             tabAlignment: TabAlignment.start,
             labelColor: _colorScheme.primary,
-            unselectedLabelColor: _colorScheme.outline,
+            unselectedLabelColor: _colorScheme.onSurfaceVariant,
             indicatorColor: _colorScheme.primary,
             labelPadding: const EdgeInsets.symmetric(horizontal: 14),
             indicatorWeight: 3,
             indicatorSize: TabBarIndicatorSize.label,
-            labelStyle: const TextStyle(
-              fontSize: 16,
+            labelStyle: TextStyle(
+              fontSize: 15,
               height: 1.3,
               fontWeight: FontWeight.w600,
+              letterSpacing: 0,
             ),
-            unselectedLabelStyle: const TextStyle(fontSize: 16, height: 1.3),
+            unselectedLabelStyle: const TextStyle(
+              fontSize: 15,
+              height: 1.3,
+              letterSpacing: 0,
+            ),
             onTap: (_) {
               feedBack();
               if (!_homeController.tabController.indexIsChanging) {
@@ -206,7 +211,7 @@ Widget userAvatar({
                                 ),
                                 child: Icon(
                                   size: 14,
-                                  MdiIcons.incognito,
+                                  AppIcons.anonymous,
                                   color: colorScheme.onSecondaryContainer,
                                 ),
                               ),
@@ -243,8 +248,17 @@ Widget msgBadge(MainController mainController) {
     if (mainController.accountService.isLogin.value) {
       final count = mainController.msgUnReadCount.value;
       final isNumBadge = mainController.msgBadgeMode == .number;
+      final colors = Theme.of(Get.context!).colorScheme;
       return IconButton(
-        constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+        style: IconButton.styleFrom(
+          backgroundColor: colors.surfaceContainerHigh,
+          foregroundColor: colors.onSurfaceVariant,
+          minimumSize: const Size.square(44),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppMetric.controlRadius),
+          ),
+        ),
+        constraints: const BoxConstraints.tightFor(width: 44, height: 44),
         tooltip: '消息',
         onPressed: () {
           mainController
@@ -259,7 +273,7 @@ Widget msgBadge(MainController mainController) {
               ? const Alignment(0.0, -0.85)
               : const Alignment(1.0, -0.85),
           label: isNumBadge && count != null ? Text(count) : null,
-          child: const Icon(Icons.notifications_none),
+          child: const Icon(AppIcons.messages),
         ),
       );
     }

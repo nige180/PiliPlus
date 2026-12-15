@@ -1,5 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -15,7 +15,6 @@ import 'package:PiliPlus/utils/accounts/account.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
 class _SettingsModel {
@@ -23,11 +22,7 @@ class _SettingsModel {
   final String? subtitle;
   final Icon icon;
 
-  const _SettingsModel({
-    required this.type,
-    this.subtitle,
-    required this.icon,
-  });
+  const _SettingsModel({required this.type, this.subtitle, required this.icon});
 }
 
 class SettingPage extends StatefulWidget {
@@ -47,56 +42,50 @@ class _SettingPageState extends State<SettingPage> {
     _SettingsModel(
       type: .privacySetting,
       subtitle: '账号、黑名单',
-      icon: Icon(Icons.privacy_tip_outlined),
+      icon: Icon(AppIcons.privacy),
     ),
     _SettingsModel(
       type: .recommendSetting,
       subtitle: '推荐来源（web/app）、刷新保留内容、过滤器',
-      icon: Icon(Icons.explore_outlined),
+      icon: Icon(AppIcons.explore),
     ),
     _SettingsModel(
       type: .videoSetting,
       subtitle: '画质、音质、解码、缓冲、音频输出等',
-      icon: Icon(Icons.video_settings_outlined),
+      icon: Icon(AppIcons.video),
     ),
     _SettingsModel(
       type: .playSetting,
       subtitle: '双击/长按、全屏、后台播放、弹幕、字幕、底部进度条等',
-      icon: Icon(Icons.touch_app_outlined),
+      icon: Icon(AppIcons.gesture),
     ),
     _SettingsModel(
       type: .dmSetting,
       subtitle: '点击弹幕、弹幕行高、彩色弹幕、合并弹幕',
-      icon: Icon(CustomIcons.dm_settings),
+      icon: Icon(AppIcons.subtitles),
     ),
     _SettingsModel(
       type: .replySetting,
       subtitle: '过滤、屏蔽、记录、默认展示等',
-      icon: Icon(Icons.comment_outlined),
+      icon: Icon(AppIcons.comment),
     ),
     _SettingsModel(
       type: .dynSetting,
       subtitle: '过滤、屏蔽、默认展示等',
-      icon: Icon(CustomIcons.motion_photos_on_outlined),
+      icon: Icon(AppIcons.dynamics),
     ),
     _SettingsModel(
       type: .styleSetting,
       subtitle: '横屏适配（平板）、侧栏、列宽、首页、动态红点、主题、字号、图片、帧率等',
-      icon: Icon(Icons.style_outlined),
+      icon: Icon(AppIcons.style),
     ),
     _SettingsModel(
       type: .extraSetting,
       subtitle: '震动、搜索、收藏、ai、评论、动态、代理、更新检查等',
-      icon: Icon(Icons.extension_outlined),
+      icon: Icon(AppIcons.extension),
     ),
-    _SettingsModel(
-      type: .webdavSetting,
-      icon: Icon(MdiIcons.databaseCogOutline),
-    ),
-    _SettingsModel(
-      type: .about,
-      icon: Icon(Icons.info_outline),
-    ),
+    _SettingsModel(type: .webdavSetting, icon: Icon(AppIcons.cloud)),
+    _SettingsModel(type: .about, icon: Icon(AppIcons.info)),
   ];
 
   @override
@@ -109,22 +98,17 @@ class _SettingPageState extends State<SettingPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
-        title: _isPortrait ? const Text('设置') : Text(_type.title),
-      ),
+      appBar: AppBar(title: _isPortrait ? const Text('设置') : Text(_type.title)),
       body: ViewSafeArea(
         child: _isPortrait
             ? _buildList(theme)
             : Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    flex: 4,
-                    child: _buildList(theme),
-                  ),
+                  Expanded(flex: 4, child: _buildList(theme)),
                   VerticalDivider(
                     width: 1,
-                    color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                    color: theme.colorScheme.outlineVariant,
                   ),
                   Expanded(
                     flex: 6,
@@ -166,7 +150,9 @@ class _SettingPageState extends State<SettingPage> {
   Widget _categoryTile(_SettingsModel item) {
     final selected = !_isPortrait && item.type == _type;
     final colors = theme.colorScheme;
-    final foreground = selected ? colors.onSecondaryContainer : colors.onSurface;
+    final foreground = selected
+        ? colors.onSecondaryContainer
+        : colors.onSurface;
     return ListTile(
       selected: selected,
       selectedColor: colors.onSecondaryContainer,
@@ -186,7 +172,7 @@ class _SettingPageState extends State<SettingPage> {
               ),
             ),
       trailing: _isPortrait
-          ? Icon(Icons.chevron_right_rounded, size: 20, color: colors.outline)
+          ? Icon(AppIcons.chevron, size: 20, color: colors.onSurfaceVariant)
           : null,
     );
   }
@@ -240,9 +226,7 @@ class _SettingPageState extends State<SettingPage> {
       builder: (context) => MultiSelectDialog<LoginAccount>(
         title: '选择要登出的账号uid',
         initValues: const Iterable.empty(),
-        values: {
-          for (final i in Accounts.account.values) i: i.mid.toString(),
-        },
+        values: {for (final i in Accounts.account.values) i: i.mid.toString()},
       ),
     );
     if (!context.mounted || result == null || result.isEmpty) return;
@@ -260,7 +244,7 @@ class _SettingPageState extends State<SettingPage> {
               onPressed: Get.back,
               child: Text(
                 '点错了',
-                style: TextStyle(color: theme.colorScheme.outline),
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
             TextButton(
@@ -301,13 +285,9 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildSearchItem(ThemeData theme) => Padding(
-    padding: const EdgeInsets.only(
-      left: 16,
-      right: 16,
-      bottom: 8,
-    ),
+    padding: const EdgeInsets.only(left: 16, right: 16, bottom: 8),
     child: Material(
-      color: theme.colorScheme.surfaceContainerHighest,
+      color: theme.colorScheme.surfaceContainerHigh,
       borderRadius: Style.mdRadius,
       child: InkWell(
         onTap: () => Get.toNamed('/settingsSearch'),
@@ -320,12 +300,10 @@ class _SettingPageState extends State<SettingPage> {
               spacing: 12,
               children: [
                 Icon(
-                  Icons.search_rounded,
+                  AppIcons.search,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
-                Expanded(
-                  child: Text('搜索设置', style: theme.textTheme.bodyLarge),
-                ),
+                Expanded(child: Text('搜索设置', style: theme.textTheme.bodyLarge)),
               ],
             ),
           ),

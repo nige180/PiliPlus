@@ -1,6 +1,8 @@
+import 'dart:async' show unawaited;
 import 'dart:io';
 
 import 'package:PiliPlus/build_config.dart';
+import 'package:PiliPlus/atlas/performance/display_mode_policy.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/widgets/back_detector.dart';
 import 'package:PiliPlus/common/widgets/custom_toast.dart';
@@ -153,18 +155,7 @@ void main() async {
       ),
     );
     if (Platform.isAndroid) {
-      FlutterDisplayMode.supported.then((mode) {
-        final String? storageDisplay = GStorage.setting.get(
-          SettingBoxKey.displayMode,
-        );
-        DisplayMode? displayMode;
-        if (storageDisplay != null) {
-          displayMode = mode.firstWhereOrNull(
-            (e) => e.toString() == storageDisplay,
-          );
-        }
-        FlutterDisplayMode.setPreferredMode(displayMode ?? DisplayMode.auto);
-      });
+      unawaited(_configureDisplayMode());
     } else {
       ScreenBrightnessPlatform.instance.setAutoReset(false);
     }
@@ -310,10 +301,7 @@ class MyApp extends StatelessWidget {
         ),
         builder: _builder,
       ),
-      navigatorObservers: [
-        routeObserver,
-        FlutterSmartDialog.observer,
-      ],
+      navigatorObservers: [routeObserver, FlutterSmartDialog.observer],
       scrollBehavior: PlatformUtils.isDesktop
           ? const CustomScrollBehavior()
           : null,
@@ -354,10 +342,7 @@ class MyApp extends StatelessWidget {
       child: child!,
     );
     if (PlatformUtils.isDesktop) {
-      return BackDetector(
-        onBack: _onBack,
-        child: child,
-      );
+      return BackDetector(onBack: _onBack, child: child);
     }
     return child;
   }
@@ -422,5 +407,26 @@ class _CustomHttpOverrides extends HttpOverrides {
       client.badCertificateCallback = (cert, host, port) => true;
     }
     return client;
+  }
+}
+
+Future<void> _configureDisplayMode() async {
+  try {
+    final modes = await FlutterDisplayMode.supported;
+    final active = await FlutterDisplayMode.active;
+    final saved = GStorage.setting.get(SettingBoxKey.displayMode) as String?;
+    final explicit =
+        GStorage.setting.get(SettingBoxKey.displayModeExplicit) == true;
+    final target = resolveDisplayMode(
+      supported: modes,
+      active: active,
+      saved: saved,
+      explicit: explicit,
+    );
+    await FlutterDisplayMode.setPreferredMode(target);
+  } on PlatformException catch (error) {
+    if (kDebugMode) debugPrint('display mode unavailable: $error');
+  } catch (error) {
+    if (kDebugMode) debugPrint('display mode setup failed: $error');
   }
 }

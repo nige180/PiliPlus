@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 const List<({Color color, String label})> colorThemeTypes = [
-  (color: Color(0xFFFF6699), label: '哔哩粉'),
+  (color: Color(0xFFFB7299), label: '哔哩粉'),
   (color: Color(0xFFFB7299), label: '浅粉色'),
   (color: Colors.red, label: '红色'),
   (color: Colors.orange, label: '橙色'),

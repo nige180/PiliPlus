@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
 
 class JadeHeader extends StatelessWidget {
@@ -17,44 +20,52 @@ class JadeHeader extends StatelessWidget {
     return Material(
       color: c.surface,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Row(
           children: [
             avatar,
             const SizedBox(width: 8),
             Expanded(
-              child: InkWell(
-                onTap: onSearch,
-                borderRadius: BorderRadius.circular(8),
-                child: SizedBox(
-                  height: 48,
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.search_rounded,
-                        size: 22,
-                        color: c.primary,
-                        semanticLabel: '搜索',
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          hint.isEmpty ? '搜索视频、作者或番剧' : hint,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 15,
-                            height: 1.35,
-                            letterSpacing: 0,
+              child: Material(
+                color: c.surfaceContainerHigh,
+                borderRadius: Style.controlRadius,
+                child: InkWell(
+                  onTap: onSearch,
+                  borderRadius: Style.controlRadius,
+                  child: SizedBox(
+                    height: 38,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        children: [
+                          Icon(
+                            AppIcons.search,
+                            size: 20,
                             color: c.onSurfaceVariant,
+                            semanticLabel: '搜索',
                           ),
-                        ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              hint.isEmpty ? '搜索视频、作者或番剧' : hint,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14,
+                                height: 1.35,
+                                letterSpacing: 0,
+                                color: c.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
+            const SizedBox(width: 6),
             messages,
           ],
         ),
@@ -79,7 +90,7 @@ class JadeDock extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
     return Material(
-      color: c.surface,
+      color: c.surfaceContainerLow,
       child: SafeArea(
         top: false,
         maintainBottomViewPadding: true,
@@ -93,25 +104,25 @@ class JadeDock extends StatelessWidget {
                   child: InkWell(
                     onTap: () => select(i),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           AnimatedContainer(
-                            duration: const Duration(milliseconds: 180),
+                            duration: const Duration(milliseconds: 160),
                             curve: Curves.easeOut,
-                            width: 52,
-                            height: 30,
+                            width: 56,
+                            height: 32,
                             decoration: BoxDecoration(
                               color: i == index
                                   ? c.primaryContainer
                                   : Colors.transparent,
-                              borderRadius: BorderRadius.circular(15),
+                              borderRadius: BorderRadius.circular(16),
                             ),
                             alignment: Alignment.center,
                             child: IconTheme(
                               data: IconThemeData(
-                                size: 22,
+                                size: AppMetric.navIconSize,
                                 color: i == index
                                     ? c.onPrimaryContainer
                                     : c.onSurfaceVariant,
@@ -119,14 +130,14 @@ class JadeDock extends StatelessWidget {
                               child: icons[i],
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 2),
                           Text(
                             labels[i],
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12,
-                              height: 1.25,
+                              fontSize: AppMetric.navLabelSize,
+                              height: 1.2,
                               letterSpacing: 0,
                               fontWeight: i == index
                                   ? FontWeight.w600
@@ -171,8 +182,13 @@ class JadeStory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
+    final scaler = MediaQuery.textScalerOf(context);
+    final titleHeight =
+        (scaler.scale(AppMetric.cardTitleFontSize) * AppMetric.cardTitleHeight)
+            .ceilToDouble() *
+        titleLines;
     return Material(
-      color: c.surface,
+      type: MaterialType.transparency,
       child: InkWell(
         onTap: open,
         onLongPress: hold,
@@ -183,7 +199,7 @@ class JadeStory extends StatelessWidget {
             AspectRatio(
               aspectRatio: 16 / 9,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: Style.cardRadius,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -193,15 +209,15 @@ class JadeStory extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          stops: [0.5, 1],
-                          colors: [Colors.transparent, Color(0xC0000000)],
+                          stops: [0.48, 1],
+                          colors: [Colors.transparent, AppPalette.coverScrim],
                         ),
                       ),
                     ),
                     Positioned(
-                      left: 6,
-                      bottom: 5,
-                      right: 6,
+                      left: 8,
+                      bottom: 6,
+                      right: 8,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -223,7 +239,7 @@ class JadeStory extends StatelessWidget {
                                   duration,
                                   style: const TextStyle(
                                     color: Colors.white,
-                                    fontSize: 11,
+                                    fontSize: AppMetric.coverStatFontSize,
                                     height: 1.25,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -238,8 +254,9 @@ class JadeStory extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: compact ? 4 : 7),
-            Expanded(
+            SizedBox(height: compact ? 5 : 8),
+            SizedBox(
+              height: titleHeight,
               child: Text(
                 title,
                 maxLines: titleLines,
@@ -247,8 +264,8 @@ class JadeStory extends StatelessWidget {
                 style: TextStyle(
                   color: c.onSurface,
                   fontWeight: FontWeight.w600,
-                  fontSize: 14,
-                  height: 1.4,
+                  fontSize: AppMetric.cardTitleFontSize,
+                  height: AppMetric.cardTitleHeight,
                   letterSpacing: 0,
                 ),
               ),
@@ -264,8 +281,8 @@ class JadeStory extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: c.onSurfaceVariant,
-                        fontSize: 12,
-                        height: 1.4,
+                        fontSize: AppMetric.authorSize,
+                        height: AppMetric.authorHeight,
                       ),
                     ),
                   ),
@@ -293,24 +310,24 @@ class JadeLibrary extends StatelessWidget {
           for (final item in entries)
             ListTile(
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 20,
+                horizontal: 16,
                 vertical: 2,
               ),
               onTap: item.tap,
-              leading: Icon(item.icon, color: c.primary, size: 22),
+              leading: Icon(item.icon, color: c.onSurfaceVariant, size: 24),
               title: Text(
                 item.title,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 15,
                   letterSpacing: 0,
                   height: 1.4,
                   color: c.onSurface,
                 ),
               ),
               trailing: Icon(
-                Icons.chevron_right_rounded,
+                AppIcons.chevron,
                 size: 20,
-                color: c.outline,
+                color: c.onSurfaceVariant,
               ),
             ),
         ],
@@ -346,7 +363,7 @@ class JadeAction extends StatelessWidget {
                 color: active
                     ? c.primary.withValues(alpha: .1)
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppMetric.controlRadius),
               ),
               child: art,
             ),
