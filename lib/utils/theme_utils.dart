@@ -195,13 +195,13 @@ abstract final class ThemeUtils {
           fontSize: 14,
           height: AppTypography.heightCaption,
           letterSpacing: AppTypography.tracking,
-          color: Colors.white,
+          color: colorScheme.onInverseSurface,
           fontFamily: fontFamily,
           fontWeight: fontWeight,
         ),
-        decoration: const BoxDecoration(
-          color: Color(0xE6616161), // Colors.grey[700]!.withValues(alpha: 0.9)
-          borderRadius: BorderRadius.all(Radius.circular(4)),
+        decoration: BoxDecoration(
+          color: colorScheme.inverseSurface,
+          borderRadius: Style.mdRadius,
         ),
       ),
       cupertinoOverrideTheme: CupertinoThemeData(
@@ -228,7 +228,7 @@ abstract final class ThemeUtils {
         horizontalTitleGap: 12,
         titleTextStyle: textTheme.titleSmall,
         subtitleTextStyle: textTheme.bodySmall?.copyWith(
-          color: colorScheme.outline,
+          color: colorScheme.onSurfaceVariant,
         ),
       ),
       outlinedButtonTheme: const OutlinedButtonThemeData(

@@ -17,7 +17,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:stream_transform/stream_transform.dart';
 
 mixin DebounceStreamMixin<T> {
-  final Duration duration = const Duration(milliseconds: 200);
+  Duration get duration => const Duration(milliseconds: 200);
   StreamController<T>? ctr;
   StreamSubscription<T>? _sub;
   void onValueChanged(T value);
@@ -102,6 +102,10 @@ class SSearchController extends GetxController
   // suggestion
   bool get searchSuggestion => _baseCtr.searchSuggestion;
   late final RxList<SearchSuggestItem> searchSuggestList;
+  int _suggestionVersion = 0;
+
+  @override
+  Duration get duration => const Duration(milliseconds: 300);
 
   // trending
   bool get enableTrending => _baseCtr.enableTrending;
@@ -143,7 +147,8 @@ class SSearchController extends GetxController
   void onChange(String value) {
     validateUid();
     if (searchSuggestion) {
-      if (value.isEmpty) {
+      _suggestionVersion++;
+      if (value.trim().isEmpty) {
         searchSuggestList.clear();
       } else {
         ctr!.add(value);
@@ -152,6 +157,7 @@ class SSearchController extends GetxController
   }
 
   void onClear() {
+    _suggestionVersion++;
     if (controller.value.text != '') {
       controller.clear();
       if (searchSuggestion) searchSuggestList.clear();
@@ -191,8 +197,9 @@ class SSearchController extends GetxController
       parameters: {'tag': tag, 'keyword': text},
       arguments: {'initIndex': initIndex, 'fromSearch': true},
     )?.then((val) {
+      if (isClosed) return;
       searchFocusNode.requestFocus();
-      if (val is bool && val) {
+      if (searchSuggestion && val == true) {
         onValueChanged(text);
       }
     });
@@ -203,6 +210,7 @@ class SSearchController extends GetxController
   }
 
   void onClickKeyword(String keyword, {bool clearSuggest = true}) {
+    _suggestionVersion++;
     controller.text = keyword;
     validateUid();
 
@@ -212,12 +220,18 @@ class SSearchController extends GetxController
 
   @override
   Future<void> onValueChanged(String value) async {
-    final res = await SearchHttp.searchSuggest(term: value);
-    if (res case Success(:final response)) {
-      if (response.tag?.isNotEmpty == true) {
-        searchSuggestList.value = response.tag!;
-      }
+    if (isClosed ||
+        !searchSuggestion ||
+        value != controller.text ||
+        value.trim().isEmpty) {
+      return;
     }
+    final version = ++_suggestionVersion;
+    final res = await SearchHttp.searchSuggest(term: value.trim());
+    if (isClosed || version != _suggestionVersion || value != controller.text) {
+      return;
+    }
+    searchSuggestList.value = res.dataOrNull?.tag ?? <SearchSuggestItem>[];
   }
 
   void onLongSelect(String word) {

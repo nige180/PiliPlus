@@ -56,31 +56,32 @@ class MineController extends GetxController with AccountMixin {
     (
       icon: CustomIcons.history,
       title: '观看记录',
-      onTap: () {
-        if (isLogin) {
-          Get.toNamed('/history');
-        }
-      },
+      onTap: () => _openLibrary('/history'),
+    ),
+    (
+      icon: Icons.star_border_rounded,
+      title: '我的收藏',
+      onTap: () => _openLibrary('/fav'),
     ),
     (
       icon: CustomIcons.subscriptions_outlined,
       title: '我的订阅',
-      onTap: () {
-        if (isLogin) {
-          Get.toNamed('/subscription');
-        }
-      },
+      onTap: () => _openLibrary('/subscription'),
     ),
     (
       icon: CustomIcons.watch_later_outlined,
       title: '稍后再看',
-      onTap: () {
-        if (isLogin) {
-          Get.toNamed('/later');
-        }
-      },
+      onTap: () => _openLibrary('/later'),
     ),
   ];
+
+  void _openLibrary(String route) {
+    if (!isLogin) {
+      SmartDialog.showToast('请先登录');
+      return;
+    }
+    Get.toNamed(route);
+  }
 
   late final Set<MineTabType> mineTabs;
   FavCtr? favCtr;

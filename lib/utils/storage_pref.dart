@@ -189,6 +189,18 @@ abstract final class Pref {
   static double get recommendCardWidth =>
       _setting.get(SettingBoxKey.recommendCardWidth, defaultValue: 240.0);
 
+  static int get homeGridMode {
+    final value = _setting.get(SettingBoxKey.homeGridMode);
+    return value is int && value >= 0 && value <= 2 ? value : 2;
+  }
+
+  static bool get homeCompact =>
+      _setting.get(SettingBoxKey.homeCompact, defaultValue: false);
+  static bool get homeSingleTitle =>
+      _setting.get(SettingBoxKey.homeSingleTitle, defaultValue: false);
+  static bool get homeShowStats =>
+      _setting.get(SettingBoxKey.homeShowStats, defaultValue: true);
+
   static UpPanelPosition get upPanelPosition =>
       UpPanelPosition.values[_setting.get(
         SettingBoxKey.upPanelPosition,

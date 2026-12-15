@@ -26,7 +26,16 @@ class VideoCardV extends StatelessWidget {
   final BaseRcmdVideoItemModel videoItem;
   final VoidCallback? onRemove;
 
-  const VideoCardV({super.key, required this.videoItem, this.onRemove});
+  final bool compact, showStats;
+  final int titleLines;
+  const VideoCardV({
+    super.key,
+    required this.videoItem,
+    this.onRemove,
+    this.compact = false,
+    this.showStats = true,
+    this.titleLines = 2,
+  });
 
   Future<void> onPushDetail() async {
     switch (videoItem.goto) {
@@ -85,6 +94,8 @@ class VideoCardV extends StatelessWidget {
       bvid: videoItem.bvid,
     );
     return JadeStory(
+      compact: compact,
+      titleLines: titleLines,
       title: videoItem.title,
       author: '$_ownerPrefix · ${videoItem.owner.name}',
       duration: videoItem.duration > 0
@@ -100,30 +111,30 @@ class VideoCardV extends StatelessWidget {
           borderRadius: const BorderRadius.all(Radius.circular(8)),
         ),
       ),
-      stats: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 12,
-        children: [
-          StatWidget(
-            type: .play,
-            value: videoItem.stat.view,
-            iconSize: 16,
-            fontSize: 12,
-          ),
-          if (videoItem.goto != 'picture')
-            StatWidget(
-              type: .danmaku,
-              value: videoItem.stat.danmu,
-              iconSize: 16,
-              fontSize: 12,
+      stats: !showStats
+          ? const SizedBox.shrink()
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 6,
+              children: [
+                StatWidget(
+                  type: .play,
+                  value: videoItem.stat.view,
+                  color: Colors.white,
+                ),
+                if (videoItem.goto != 'picture')
+                  StatWidget(
+                    type: .danmaku,
+                    value: videoItem.stat.danmu,
+                    color: Colors.white,
+                  ),
+              ],
             ),
-        ],
-      ),
       menu: videoItem.goto == 'av'
           ? SizedBox.square(
-              dimension: 48,
+              dimension: 40,
               child: VideoPopupMenu(
-                iconSize: 22,
+                iconSize: 18,
                 videoItem: videoItem,
                 onRemove: onRemove,
               ),

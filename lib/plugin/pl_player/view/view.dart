@@ -371,6 +371,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         );
       }
     } catch (_) {}
+    if (!mounted) return;
     _brightnessIndicator.value = true;
     _brightnessTimer?.cancel();
     _brightnessTimer = Timer(const Duration(milliseconds: 200), () {
@@ -384,6 +385,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
   @override
   void dispose() {
     removeObserverMobile(this);
+    _brightnessTimer?.cancel();
     _danmakuListener?.cancel();
     _tapGestureRecognizer.dispose();
     _longPressRecognizer?.dispose();
@@ -2444,4 +2446,3 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     );
   }
 }
-

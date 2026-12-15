@@ -84,6 +84,7 @@ class DynamicsController
   }
 
   Future<void> singleRefresh() {
+    if (isLoading) return Future.value();
     if (_showAllUp) {
       _page = 1;
       _cacheUpList = null;
@@ -191,7 +192,7 @@ class DynamicsController
     if (isRefresh) {
       if (_showAllUp) {
         _offset = '';
-        _cacheUpList = res.upList?.toSet();
+        _cacheUpList = res.upList?.toSet() ?? <UpItem>{};
       }
       loadingState.value = response;
     } else {
@@ -200,8 +201,9 @@ class DynamicsController
       }
 
       if (res.upList case final upList? when upList.isNotEmpty) {
-        if (_showAllUp && _cacheUpList != null) {
-          upList.removeWhere(_cacheUpList!.contains);
+        final seen = _cacheUpList;
+        if (_showAllUp && seen != null) {
+          upList.removeWhere((item) => !seen.add(item));
         }
         loadingState
           ..value.data.addAllUpList(upList)

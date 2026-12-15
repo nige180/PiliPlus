@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:PiliPlus/jade/home_grid.dart';
 import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/widgets/svg/level_icon.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
@@ -35,6 +36,109 @@ void main() {
     }
   });
   for (final brightness in Brightness.values) {
+    for (final width in [320.0, 360.0, 393.0, 430.0, 800.0]) {
+      testWidgets('Home feed $brightness $width', (tester) async {
+        final key = GlobalKey();
+        final compact = width == 360;
+        final lines = compact ? 1 : 2;
+        final columns = width == 800 ? 4 : 2;
+        var refreshed = false;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(brightness: brightness, fontFamily: 'Preview'),
+            home: Center(
+              child: RepaintBoundary(
+                key: key,
+                child: SizedBox(
+                  width: width,
+                  height: 580,
+                  child: MediaQuery(
+                    data: MediaQueryData(
+                      textScaler: TextScaler.linear(width == 320 ? 1.6 : 1),
+                    ),
+                    child: Material(
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            sliver: HomeGrid(
+                              mode: width == 800 ? 0 : 2,
+                              maxWidth: 240,
+                              itemCount: 12,
+                              marker: 3,
+                              titleLines: lines,
+                              compact: compact,
+                              refresh: () => refreshed = true,
+                              itemBuilder: (_, i) => JadeStory(
+                                key: ValueKey(i),
+                                compact: compact,
+                                titleLines: lines,
+                                cover: ColoredBox(
+                                  color: i.isEven
+                                      ? const Color(0xff4a8685)
+                                      : const Color(0xff48628a),
+                                ),
+                                title: '第 $i 集 · 一次穿越山海的旅行，带上相机去看日落和星空',
+                                author: 'UP · 旅行记录与自然摄影频道',
+                                stats: const Text(
+                                  '▷ 23.8万  1.2万',
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                duration: '1:02:56',
+                                menu: const SizedBox.square(
+                                  dimension: 40,
+                                  child: Icon(Icons.more_vert),
+                                ),
+                                open: () {},
+                                hold: () {},
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        Rect card(int i) => tester.getRect(find.byKey(ValueKey(i)));
+        expect(card(0).top, card(1).top);
+        expect(
+          card(0).width,
+          closeTo(
+            (width - 20 - (columns - 1) * (compact ? 6 : 8)) / columns,
+            .01,
+          ),
+        );
+        final marker = find.byKey(const ValueKey('home-refresh-marker'));
+        expect(
+          tester.getCenter(marker).dx,
+          closeTo(tester.getCenter(find.byKey(key)).dx, 1),
+        );
+        expect(card(3).left, card(0).left);
+        expect(card(3).top, greaterThan(card(2).bottom));
+        if (Platform.environment['GITHUB_ACTIONS'] == 'true') {
+          final boundary =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          await tester.runAsync(() async {
+            final image = await boundary.toImage(pixelRatio: 2);
+            final png = await image.toByteData(format: ui.ImageByteFormat.png);
+            Directory('build/ui-preview').createSync(recursive: true);
+            File(
+              'build/ui-preview/home-${brightness.name}-${width.toInt()}.png',
+            ).writeAsBytesSync(png!.buffer.asUint8List());
+            image.dispose();
+          });
+        }
+        await tester.tap(marker);
+        await tester.pumpAndSettle();
+        expect(refreshed, isTrue);
+      });
+    }
     for (final width in [320.0, 412.0]) {
       testWidgets('Aligned controls $brightness $width', (tester) async {
         final key = GlobalKey();
@@ -141,8 +245,9 @@ void main() {
             final image = await boundary.toImage(pixelRatio: 2);
             final png = await image.toByteData(format: ui.ImageByteFormat.png);
             Directory('build/ui-preview').createSync(recursive: true);
-            File('build/ui-preview/${brightness.name}-${width.toInt()}.png')
-                .writeAsBytesSync(png!.buffer.asUint8List());
+            File(
+              'build/ui-preview/${brightness.name}-${width.toInt()}.png',
+            ).writeAsBytesSync(png!.buffer.asUint8List());
             image.dispose();
           });
         }

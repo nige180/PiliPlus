@@ -95,7 +95,7 @@ Future<void> _initAppPath() async {
 void main() async {
   ScaledWidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
-  await _initAppPath();
+  await Future.wait([_initAppPath(), _initTmpPath()]);
   try {
     await GStorage.init();
   } catch (e) {
@@ -106,7 +106,7 @@ void main() async {
   ScaledWidgetsFlutterBinding.instance.scaleFactor = Pref.uiScale;
   await Future.wait([
     _initDownPath(),
-    _initTmpPath(),
+    if (Pref.dynamicColor) MyApp.initPlatformState().then<void>((_) {}),
     CacheManager.ensureInitialized(),
     ?FontUtils.init(),
   ]);
@@ -168,10 +168,6 @@ void main() async {
     } else {
       ScreenBrightnessPlatform.instance.setAutoReset(false);
     }
-  }
-
-  if (Pref.dynamicColor) {
-    await MyApp.initPlatformState();
   }
 
   if (Pref.enableLog) {

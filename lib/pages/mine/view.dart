@@ -1,5 +1,3 @@
-import 'package:PiliPlus/jade/surfaces.dart';
-
 import 'dart:async';
 
 import 'package:PiliPlus/common/assets.dart';
@@ -9,6 +7,7 @@ import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/player_bar.dart';
 import 'package:PiliPlus/http/loading_state.dart';
+import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/models/common/mine_tab_type.dart';
 import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/pages/common/common_page.dart';
@@ -96,7 +95,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: [
                     _buildUserInfo(theme, secondary),
-                    _buildActions(secondary),
+                    _buildActions(),
                     for (final tab in controller.mineTabs)
                       switch (tab) {
                         .favorite => Obx(_buildFav),
@@ -114,12 +113,51 @@ class _MediaPageState extends CommonPageState<MinePage>
     );
   }
 
-  Widget _buildActions(Color primary) => JadeLibrary(
-    entries: [
-      for (final entry in controller.list)
-        (icon: entry.icon, title: entry.title, tap: entry.onTap),
-    ],
-  );
+  Widget _buildActions() {
+    final label = theme.textTheme.labelMedium!;
+    final fontSize = MediaQuery.textScalerOf(context).scale(label.fontSize!);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final entries = controller.list;
+        // 四字标签放不下时保留纵向入口，避免压缩系统字号。
+        if ((box.maxWidth - 24) / entries.length < fontSize * 4 + 8) {
+          return JadeLibrary(
+            entries: [
+              for (final entry in entries)
+                (icon: entry.icon, title: entry.title, tap: entry.onTap),
+            ],
+          );
+        }
+        return Material(
+          color: theme.colorScheme.surface,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Row(
+              children: [
+                for (final entry in entries)
+                  Expanded(
+                    child: InkWell(
+                      borderRadius: Style.mdRadius,
+                      onTap: entry.onTap,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Column(
+                          spacing: 6,
+                          children: [
+                            Icon(entry.icon, color: theme.colorScheme.primary),
+                            Text(entry.title, style: label),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   Widget get _buildHeaderActions {
     const iconSize = 24.0;
@@ -207,22 +245,19 @@ class _MediaPageState extends CommonPageState<MinePage>
       fontSize: theme.textTheme.titleMedium!.fontSize,
       fontWeight: FontWeight.bold,
     );
-    final labelStyle = theme.textTheme.labelMedium!.copyWith(
-      color: theme.colorScheme.outline,
-    );
-    final coinLabelStyle = TextStyle(
-      fontSize: theme.textTheme.labelMedium!.fontSize,
-      color: theme.colorScheme.outline,
-    );
-    final coinValStyle = TextStyle(
-      fontSize: theme.textTheme.labelMedium!.fontSize,
+    final labelStyle = theme.textTheme.labelMedium!;
+    final coinValStyle = labelStyle.copyWith(
       fontWeight: FontWeight.bold,
       color: secondary,
     );
     return Obx(() {
       final userInfo = controller.userInfo.value;
       final levelInfo = userInfo.levelInfo;
-      final hasLevel = levelInfo != null;
+      final currentExp = levelInfo?.currentExp;
+      final nextExp = levelInfo?.nextExp;
+      final progress = currentExp != null && nextExp != null && nextExp > 0
+          ? (currentExp / nextExp).clamp(0.0, 1.0).toDouble()
+          : null;
       final isVip = userInfo.vipStatus != null && userInfo.vipStatus! > 0;
       final userStat = controller.userStat.value;
       return Column(
@@ -296,49 +331,65 @@ class _MediaPageState extends CommonPageState<MinePage>
                               overflow: .ellipsis,
                             ),
                           ),
-                          BiliUtils.levelPicture(
-                            levelInfo?.currentLevel ?? 0,
-                            isSeniorMember: userInfo.isSeniorMember == 1,
-                            height: 10,
-                          ),
+                          if (levelInfo != null)
+                            BiliUtils.levelPicture(
+                              levelInfo.currentLevel ?? 0,
+                              isSeniorMember: userInfo.isSeniorMember == 1,
+                              height: 10,
+                            ),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text.rich(
-                        TextSpan(
+                      if (userInfo.uname == null)
+                        Text('登录后查看收藏和观看记录', style: labelStyle)
+                      else
+                        Wrap(
+                          spacing: 16,
+                          runSpacing: 4,
                           children: [
-                            TextSpan(text: '硬币 ', style: coinLabelStyle),
-                            TextSpan(
-                              text: userInfo.money?.toString() ?? '-',
-                              style: coinValStyle,
+                            Text.rich(
+                              TextSpan(
+                                text: '硬币 ',
+                                style: labelStyle,
+                                children: [
+                                  TextSpan(
+                                    text: userInfo.money?.toString() ?? '-',
+                                    style: coinValStyle,
+                                  ),
+                                ],
+                              ),
                             ),
-                            TextSpan(text: "      经验 ", style: coinLabelStyle),
-                            TextSpan(
-                              text: levelInfo?.currentExp?.toString() ?? '-',
-                              style: coinValStyle,
-                            ),
-                            TextSpan(
-                              text: "/${levelInfo?.nextExp ?? '-'}",
-                              style: coinLabelStyle,
-                            ),
+                            if (currentExp != null)
+                              Text.rich(
+                                TextSpan(
+                                  text: '经验 ',
+                                  style: labelStyle,
+                                  children: [
+                                    TextSpan(
+                                      text: '$currentExp',
+                                      style: coinValStyle,
+                                    ),
+                                    if (nextExp != null && nextExp > 0)
+                                      TextSpan(text: '/$nextExp'),
+                                  ],
+                                ),
+                              ),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 225),
-                        child: LinearProgressIndicator(
-                          minHeight: 2.25,
-                          value: hasLevel
-                              ? levelInfo.currentExp! / levelInfo.nextExp!
-                              : 0,
-                          backgroundColor: theme.colorScheme.outline.withValues(
-                            alpha: 0.4,
+                      if (progress != null) ...[
+                        const SizedBox(height: 4),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 225),
+                          child: LinearProgressIndicator(
+                            semanticsLabel: '等级经验',
+                            minHeight: 2.25,
+                            value: progress,
+                            backgroundColor: theme.colorScheme.outlineVariant,
+                            valueColor: AlwaysStoppedAnimation<Color>(secondary),
+                            stopIndicatorColor: Colors.transparent,
                           ),
-                          valueColor: AlwaysStoppedAnimation<Color>(secondary),
-                          stopIndicatorColor: Colors.transparent,
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
@@ -347,32 +398,33 @@ class _MediaPageState extends CommonPageState<MinePage>
             ),
           ),
           const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: .spaceEvenly,
-            children: [
-              _btn(
-                count: userStat.dynamicCount,
-                countStyle: style,
-                name: '动态',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('memberDynamics'),
-              ),
-              _btn(
-                count: userStat.following,
-                countStyle: style,
-                name: '关注',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('follow'),
-              ),
-              _btn(
-                count: userStat.follower,
-                countStyle: style,
-                name: '粉丝',
-                labelStyle: labelStyle,
-                onTap: () => controller.push('fan'),
-              ),
-            ],
-          ),
+          if (controller.isLogin)
+            Row(
+              mainAxisAlignment: .spaceEvenly,
+              children: [
+                _btn(
+                  count: userStat.dynamicCount,
+                  countStyle: style,
+                  name: '动态',
+                  labelStyle: labelStyle,
+                  onTap: () => controller.push('memberDynamics'),
+                ),
+                _btn(
+                  count: userStat.following,
+                  countStyle: style,
+                  name: '关注',
+                  labelStyle: labelStyle,
+                  onTap: () => controller.push('follow'),
+                ),
+                _btn(
+                  count: userStat.follower,
+                  countStyle: style,
+                  name: '粉丝',
+                  labelStyle: labelStyle,
+                  onTap: () => controller.push('fan'),
+                ),
+              ],
+            ),
         ],
       );
     });
@@ -398,7 +450,10 @@ class _MediaPageState extends CommonPageState<MinePage>
               mainAxisSize: .min,
               mainAxisAlignment: .center,
               children: [
-                Text(count?.toString() ?? '-', style: countStyle),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(count?.toString() ?? '-', style: countStyle),
+                ),
                 Text(name, style: labelStyle),
               ],
             ),
@@ -483,8 +538,11 @@ class _MediaPageState extends CommonPageState<MinePage>
         if (response == null || response.isEmpty) {
           return const SizedBox.shrink();
         }
+        // 预览包含 110dp 封面、上下间距和两行标题。
+        final fontSize = theme.textTheme.bodyMedium!.fontSize!;
+        final lineHeight = MediaQuery.textScalerOf(context).scale(fontSize) * 1.42;
         child = SizedBox(
-          height: 180,
+          height: 136 + lineHeight.ceilToDouble() * 2,
           child: ListView.separated(
             itemCount: response.length,
             controller: tabCtr.scrollController,
@@ -545,7 +603,7 @@ class _MediaPageState extends CommonPageState<MinePage>
           ),
           trailing: IconButton(
             constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-            tooltip: '刷新',
+            tooltip: '刷新${tab.label}',
             onPressed: tabCtr.onRefresh,
             icon: const Icon(Icons.refresh, size: 24),
           ),

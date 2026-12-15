@@ -160,7 +160,11 @@ class JadeStory extends StatelessWidget {
     required this.menu,
     required this.open,
     required this.hold,
+    this.compact = false,
+    this.titleLines = 2,
   });
+  final bool compact;
+  final int titleLines;
   final Widget cover, stats, menu;
   final String title, author, duration;
   final VoidCallback open, hold;
@@ -184,87 +188,90 @@ class JadeStory extends StatelessWidget {
                   fit: StackFit.expand,
                   children: [
                     cover,
-                    if (duration.isNotEmpty)
-                      Positioned(
-                        bottom: 10,
-                        right: 10,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: const Color(0xC4101618),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 3,
-                            ),
-                            child: Text(
-                              duration,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                height: 1.25,
-                                letterSpacing: 0,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.5, 1],
+                          colors: [Colors.transparent, Color(0xC0000000)],
                         ),
                       ),
+                    ),
+                    Positioned(
+                      left: 6,
+                      bottom: 5,
+                      right: 6,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            flex: 2,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: stats,
+                            ),
+                          ),
+                          if (duration.isNotEmpty) ...[
+                            const SizedBox(width: 4),
+                            Flexible(
+                              fit: FlexFit.loose,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  duration,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    height: 1.25,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: 10),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: c.onSurface,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 17,
-                          height: 1.4,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              author,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: c.onSurfaceVariant,
-                                fontSize: 13,
-                                height: 1.4,
-                                letterSpacing: 0,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: stats,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+            SizedBox(height: compact ? 4 : 7),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: titleLines,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: c.onSurface,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                  height: 1.4,
+                  letterSpacing: 0,
                 ),
-                menu,
-              ],
+              ),
+            ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 40),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      author,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: c.onSurfaceVariant,
+                        fontSize: 12,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                  menu,
+                ],
+              ),
             ),
           ],
         ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -162,37 +163,43 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
-  Color? _getTileColor(ThemeData theme, SettingType type) {
-    if (_isPortrait) {
-      return null;
-    } else {
-      return type == _type ? theme.colorScheme.onInverseSurface : null;
-    }
+  Widget _categoryTile(_SettingsModel item) {
+    final selected = !_isPortrait && item.type == _type;
+    final colors = theme.colorScheme;
+    final foreground = selected ? colors.onSecondaryContainer : colors.onSurface;
+    return ListTile(
+      selected: selected,
+      selectedColor: colors.onSecondaryContainer,
+      selectedTileColor: colors.secondaryContainer,
+      onTap: () => _toPage(item.type),
+      leading: item.icon,
+      title: Text(
+        item.type.title,
+        style: theme.textTheme.titleMedium?.copyWith(color: foreground),
+      ),
+      subtitle: item.subtitle == null
+          ? null
+          : Text(
+              item.subtitle!,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: selected ? foreground : colors.onSurfaceVariant,
+              ),
+            ),
+      trailing: _isPortrait
+          ? Icon(Icons.chevron_right_rounded, size: 20, color: colors.outline)
+          : null,
+    );
   }
 
   Widget _buildList(ThemeData theme) {
     final padding = MediaQuery.viewPaddingOf(context);
-    TextStyle titleStyle = theme.textTheme.titleMedium!;
-    TextStyle subTitleStyle = theme.textTheme.labelMedium!.copyWith(
-      color: theme.colorScheme.outline,
-    );
+    final titleStyle = theme.textTheme.titleMedium!;
     return ListView(
       padding: EdgeInsets.only(bottom: padding.bottom + 100),
       children: [
         _buildSearchItem(theme),
-        ..._items
-            .take(_items.length - 1)
-            .map(
-              (item) => ListTile(
-                tileColor: _getTileColor(theme, item.type),
-                onTap: () => _toPage(item.type),
-                leading: item.icon,
-                title: Text(item.type.title, style: titleStyle),
-                subtitle: item.subtitle == null
-                    ? null
-                    : Text(item.subtitle!, style: subTitleStyle),
-              ),
-            ),
+        ..._items.take(_items.length - 1).map(_categoryTile),
+        const Divider(indent: 16, endIndent: 16),
         ListTile(
           onTap: () => LoginPageController.switchAccountDialog(context),
           leading: const Icon(Icons.switch_account_outlined),
@@ -207,12 +214,7 @@ class _SettingPageState extends State<SettingPage> {
                   title: Text('退出登录', style: titleStyle),
                 ),
         ),
-        ListTile(
-          tileColor: _getTileColor(theme, _items.last.type),
-          onTap: () => _toPage(_items.last.type),
-          leading: _items.last.icon,
-          title: Text(_items.last.type.title, style: titleStyle),
-        ),
+        _categoryTile(_items.last),
       ],
     );
   }
@@ -305,26 +307,24 @@ class _SettingPageState extends State<SettingPage> {
       bottom: 8,
     ),
     child: Material(
-      color: theme.colorScheme.onInverseSurface,
-      borderRadius: const BorderRadius.all(Radius.circular(50)),
+      color: theme.colorScheme.surfaceContainerHighest,
+      borderRadius: Style.mdRadius,
       child: InkWell(
         onTap: () => Get.toNamed('/settingsSearch'),
-        borderRadius: const BorderRadius.all(Radius.circular(50)),
-        child: const Padding(
-          padding: EdgeInsets.symmetric(vertical: 8),
-          child: Center(
+        borderRadius: Style.mdRadius,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
               children: [
                 Icon(
-                  size: 18,
-                  applyTextScaling: true,
-                  Icons.search,
+                  Icons.search_rounded,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
-                Text(
-                  ' 搜索',
-                  style: TextStyle(height: 1),
-                  strutStyle: StrutStyle(height: 1, leading: 0),
+                Expanded(
+                  child: Text('搜索设置', style: theme.textTheme.bodyLarge),
                 ),
               ],
             ),

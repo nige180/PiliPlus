@@ -1,4 +1,5 @@
 import 'package:PiliPlus/http/video.dart';
+import 'package:PiliPlus/jade/home_grid.dart';
 import 'package:PiliPlus/models/common/rcmd_source.dart';
 import 'package:PiliPlus/pages/rcmd/controller.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -13,6 +14,42 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide StatefulBuilder;
 
 List<SettingsModel> get recommendSettings => [
+  NormalModel(
+    title: '首页推荐布局',
+    getSubtitle: () => HomeGrid.modes[Pref.homeGridMode],
+    leading: const Icon(Icons.grid_view_rounded),
+    onTap: (context, setState) async {
+      final value = await showDialog<int>(
+        context: context,
+        builder: (_) => SelectDialog<int>(
+          title: '首页推荐布局',
+          value: Pref.homeGridMode,
+          values: HomeGrid.modes.indexed.toList(),
+        ),
+      );
+      if (value == null) return;
+      await GStorage.setting.put(SettingBoxKey.homeGridMode, value);
+      if (context.mounted) setState();
+    },
+  ),
+  const SwitchModel(
+    title: '紧凑推荐卡片',
+    leading: Icon(Icons.view_compact_outlined),
+    setKey: SettingBoxKey.homeCompact,
+    defaultVal: false,
+  ),
+  const SwitchModel(
+    title: '推荐标题只显示一行',
+    leading: Icon(Icons.short_text),
+    setKey: SettingBoxKey.homeSingleTitle,
+    defaultVal: false,
+  ),
+  const SwitchModel(
+    title: '封面显示播放量和弹幕数',
+    leading: Icon(Icons.bar_chart_rounded),
+    setKey: SettingBoxKey.homeShowStats,
+    defaultVal: true,
+  ),
   NormalModel(
     title: '首页推荐来源',
     getSubtitle: () => Pref.rcmdSource.label,

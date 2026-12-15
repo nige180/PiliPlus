@@ -52,7 +52,7 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:archive/archive.dart' show getCrc32;
 import 'package:canvas_danmaku/canvas_danmaku.dart';
-import 'package:easy_debounce/easy_throttle.dart';
+import 'package:PiliPlus/atlas/player/preview_index.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart'
     show DeviceOrientation, HapticFeedback, KeyDownEvent;
@@ -726,6 +726,8 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
   }) async {
     try {
       _processing = true;
+      _retryTimer?.cancel();
+      if (this.cid != cid || this.isLive != isLive) _retryClock.stop();
       this.isLive = isLive;
       _videoType = videoType ?? VideoType.ugc;
       this.width = width;
@@ -992,6 +994,23 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
   final Set<ValueChanged<PlayerStatus>> _statusListeners = {};
 
   Timer? _wakeLockTimer;
+  Timer? _retryTimer;
+  final _retryClock = Stopwatch();
+
+  void _scheduleRetry() {
+    if (_retryTimer?.isActive == true) return;
+    if (!isLive && _retryClock.isRunning && _retryClock.elapsed.inSeconds < 10) return;
+    _retryClock..reset()..start();
+    _retryTimer = Timer(const Duration(seconds: 3), () {
+      if (_playerCount == 0) return;
+      if (!isLive) {
+        if (!isBuffering.value || buffered.value != 0) return;
+        SmartDialog.showToast('视频链接打开失败，重试中',
+          displayTime: const Duration(milliseconds: 500));
+      }
+      refreshPlayer();
+    });
+  }
 
   void _startWakeLockTimer() {
     _wakeLockTimer?.cancel();
@@ -1126,7 +1145,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
           if (event.startsWith('tcp: ffurl_read returned ') ||
               event.startsWith("Failed to open https://") ||
               event.startsWith("Can not open external file https://")) {
-            Timer(const Duration(milliseconds: 3000), refreshPlayer);
+            _scheduleRetry();
           }
           return;
         }
@@ -1135,25 +1154,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
             //tcp: ffurl_read returned 0xdfb9b0bb
             //tcp: ffurl_read returned 0xffffff99
             event.startsWith('tcp: ffurl_read returned ')) {
-          EasyThrottle.throttle(
-            'controllerStream.error.listen',
-            const Duration(milliseconds: 10000),
-            () => Timer(const Duration(milliseconds: 3000), () {
-              // if (kDebugMode) {
-              //   debugPrint("isBuffering.value: ${isBuffering.value}");
-              // }
-              // if (kDebugMode) {
-              //   debugPrint("_buffered.value: ${_buffered.value}");
-              // }
-              if (isBuffering.value && buffered.value == 0) {
-                SmartDialog.showToast(
-                  '视频链接打开失败，重试中',
-                  displayTime: const Duration(milliseconds: 500),
-                );
-                refreshPlayer();
-              }
-            }),
-          );
+          _scheduleRetry();
         } else if (event.startsWith('Could not open codec')) {
           SmartDialog.showToast('无法加载解码器, $event，可能会切换至软解');
         } else if (!onlyPlayAudio.value) {
@@ -1174,6 +1175,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
   /// 移除事件监听
   void _removeListeners() {
+    _retryTimer?.cancel();
     _subscriptions?.forEach((e) => e.cancel());
     _subscriptions?.clear();
     _subscriptions = null;
@@ -1652,6 +1654,8 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
     }
 
     _playerCount = 0;
+    volumeTimer?.cancel();
+    _retryClock.stop();
     if (removeSafeArea) {
       showSystemBar();
     }
@@ -1719,7 +1723,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
     }
   }
 
-  late final Map<String, ui.Image?> previewCache = {};
+  Map<String, ui.Image?> previewCache = {};
   LoadingState<VideoShotData>? videoShot;
   double? hoverDx;
   late final RxBool showPreview = false.obs;
@@ -1734,10 +1738,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
     }
     if (videoShot case Success(:final response)) {
       showPreview.value = true;
-      final index = max(
-        0,
-        (response.index.where((item) => item <= seconds).length - 2),
-      );
+      final index = previewTileAt(response.index, seconds);
       if (previewIndex.value != index) {
         previewIndex.value = index;
       } else if (hoverDx != null) {
@@ -1757,7 +1758,10 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
     showPreview.value = false;
   }
 
+  int _previewGeneration = 0;
+
   void _clearPreview() {
+    _previewGeneration++;
     hidePreview();
     previewIndex.value = null;
     videoShot = null;
@@ -1765,10 +1769,14 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
       i?.dispose();
     }
     previewCache.clear();
+    // Pending decodes keep a reference to the old map, even for the same URL.
+    previewCache = {};
   }
 
   Future<void> getVideoShot() async {
-    videoShot = await VideoHttp.videoshot(bvid: bvid, cid: cid!);
+    final generation = ++_previewGeneration;
+    final result = await VideoHttp.videoshot(bvid: bvid, cid: cid!);
+    if (generation == _previewGeneration) videoShot = result;
   }
 
   int _screenshotState = 0;

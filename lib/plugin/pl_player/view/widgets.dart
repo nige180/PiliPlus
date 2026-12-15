@@ -85,19 +85,23 @@ Widget buildSeekPreviewWidget(
         final int imgXLen = data.imgXLen;
         final int imgYLen = data.imgYLen;
         final int totalPerImage = data.totalPerImage;
+        if (imgXLen <= 0 || imgYLen <= 0 || data.image.isEmpty) {
+          return const SizedBox.shrink();
+        }
         double imgXSize = data.imgXSize;
         double imgYSize = data.imgYSize;
 
         return Obx(
           () {
-            final index = plPlayerController.previewIndex.value!;
+            final index = plPlayerController.previewIndex.value;
+            if (index == null) return const SizedBox.shrink();
             int pageIndex = (index ~/ totalPerImage).clamp(
               0,
               data.image.length - 1,
             );
             int align = index % totalPerImage;
             int x = align % imgXLen;
-            int y = align ~/ imgYLen;
+            int y = align ~/ imgXLen;
             final url = data.image[pageIndex];
 
             final dx = plPlayerController.hoverDx;
@@ -199,9 +203,11 @@ Future<ui.Image?> _loadImg(String path) async {
   final codec = await ui.instantiateImageCodecFromBuffer(
     await ImmutableBuffer.fromFilePath(path),
   );
-  final frame = await codec.getNextFrame();
-  codec.dispose();
-  return frame.image;
+  try {
+    return (await codec.getNextFrame()).image;
+  } finally {
+    codec.dispose();
+  }
 }
 
 class _VideoShotImageState extends State<VideoShotImage> {
@@ -263,23 +269,24 @@ class _VideoShotImageState extends State<VideoShotImage> {
 
   void _loadImg() {
     final url = widget.url;
-    _image = widget.imageCache[url];
+    final cache = widget.imageCache;
+    final ownerMounted = widget.isMounted;
+    _image = cache[url];
     if (_image != null) {
       _initSizeIfNeeded();
-    } else if (!widget.imageCache.containsKey(url)) {
-      widget.imageCache[url] = null;
+    } else if (!cache.containsKey(url)) {
+      cache[url] = null;
       _getImg(url).then((image) {
-        if (image != null) {
-          if (widget.isMounted()) {
-            widget.imageCache[url] = image;
-          }
-          if (mounted) {
-            _image = image;
-            _initSizeIfNeeded();
-            setState(() {});
-          }
-        } else {
-          widget.imageCache.remove(url);
+        if (image == null || !cache.containsKey(url) || !ownerMounted()) {
+          cache.remove(url);
+          image?.dispose();
+          return;
+        }
+        cache[url] = image;
+        if (mounted && widget.url == url && identical(widget.imageCache, cache)) {
+          _image = image;
+          _initSizeIfNeeded();
+          setState(() {});
         }
       });
     }
@@ -288,7 +295,7 @@ class _VideoShotImageState extends State<VideoShotImage> {
   @override
   void didUpdateWidget(VideoShotImage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.url != widget.url) {
+    if (oldWidget.url != widget.url || !identical(oldWidget.imageCache, widget.imageCache)) {
       _loadImg();
     }
     if (oldWidget.x != widget.x || oldWidget.y != widget.y) {

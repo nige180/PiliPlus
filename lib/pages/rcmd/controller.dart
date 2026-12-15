@@ -14,6 +14,7 @@ class RcmdController extends CommonListController with RefreshImplMixin {
   RcmdSource rcmdSource = Pref.rcmdSource;
 
   int? lastRefreshAt;
+  bool _reloadPending = false;
   late bool savedRcmdTip = Pref.savedRcmdTip;
 
   @override
@@ -42,7 +43,8 @@ class RcmdController extends CommonListController with RefreshImplMixin {
 
   @override
   bool handleError(String? errMsg) {
-    return enableSaveLastData;
+    return enableSaveLastData &&
+        loadingState.value.dataOrNull?.isNotEmpty == true;
   }
 
   @override
@@ -64,7 +66,32 @@ class RcmdController extends CommonListController with RefreshImplMixin {
   }
 
   @override
+  Future<void> queryData([bool isRefresh = true]) async {
+    if (isLoading) return;
+    try {
+      await super.queryData(isRefresh);
+    } finally {
+      isLoading = false;
+      if (_reloadPending && !isClosed) {
+        _reloadPending = false;
+        await onReload();
+      }
+    }
+  }
+
+  @override
+  Future<void> onReload() {
+    if (isLoading) {
+      _reloadPending = true;
+      return Future.value();
+    }
+    lastRefreshAt = null;
+    return super.onReload();
+  }
+
+  @override
   Future<void> onRefresh() {
+    if (isLoading) return Future.value();
     page = 0;
     isEnd = false;
     return queryData();
