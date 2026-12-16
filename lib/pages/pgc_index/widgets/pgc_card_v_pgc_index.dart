@@ -20,6 +20,7 @@ class PgcCardVPgcIndex extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: Style.cardShape(Theme.of(context).colorScheme),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: Style.mdRadius,
         onTap: () => PageUtils.viewPgc(seasonId: item.seasonId),
@@ -41,6 +42,7 @@ class PgcCardVPgcIndex extends StatelessWidget {
                         src: item.cover,
                         width: maxWidth,
                         height: maxHeight,
+                        borderRadius: BorderRadius.zero,
                       ),
                       PBadge(
                         text: item.badge,
@@ -71,29 +73,27 @@ class PgcCardVPgcIndex extends StatelessWidget {
 
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
+    final metaStyle = Style.cardMetaStyle.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
+        padding: Style.cardContentPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               item.title!,
               textAlign: TextAlign.start,
-              style: const TextStyle(letterSpacing: 0.3),
+              style: Style.cardTitleStyle.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 1),
             if (item.indexShow != null)
-              Text(
-                item.indexShow!,
-                maxLines: 1,
-                style: TextStyle(
-                  fontSize: theme.textTheme.labelMedium!.fontSize,
-                  color: theme.colorScheme.outline,
-                ),
-              ),
+              Text(item.indexShow!, maxLines: 1, style: metaStyle),
           ],
         ),
       ),

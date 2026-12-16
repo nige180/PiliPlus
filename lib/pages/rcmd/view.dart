@@ -26,6 +26,8 @@ class RcmdPage extends StatefulWidget {
 class _RcmdPageState extends State<RcmdPage>
     with AutomaticKeepAliveClientMixin {
   final controller = Get.put(RcmdController());
+  double? _feedWidth;
+  Widget? _feed;
   late final _layoutChanges = GStorage.setting.watch().where(
     (event) => const {
       SettingBoxKey.homeGridMode,
@@ -47,27 +49,46 @@ class _RcmdPageState extends State<RcmdPage>
     final colorScheme = ColorScheme.of(context);
     final child = ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppMetric.gridPadding),
-        child: refreshIndicator(
-          key: controller.refreshKey,
-          onRefresh: controller.onRefresh,
-          child: CustomScrollView(
-            controller: controller.scrollController,
-            cacheExtent: 600,
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: const .only(top: Style.homeGridSpace, bottom: 100),
-                sliver: StreamBuilder(
-                  stream: _layoutChanges,
-                  builder: (context, snapshot) =>
-                      Obx(() => _buildBody(controller.loadingState.value)),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = math.max(
+            0.0,
+            constraints.maxWidth - AppMetric.gridPadding * 2,
+          );
+          if (_feed == null || _feedWidth != width) {
+            _feedWidth = width;
+            _feed = Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppMetric.gridPadding,
+              ),
+              child: refreshIndicator(
+                key: controller.refreshKey,
+                onRefresh: controller.onRefresh,
+                child: CustomScrollView(
+                  controller: controller.scrollController,
+                  cacheExtent: 600,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    SliverPadding(
+                      padding: const .only(
+                        top: Style.homeGridSpace,
+                        bottom: 100,
+                      ),
+                      sliver: StreamBuilder(
+                        stream: _layoutChanges,
+                        builder: (context, snapshot) => Obx(
+                          () =>
+                              _buildBody(controller.loadingState.value, width),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
+            );
+          }
+          return _feed!;
+        },
       ),
     );
     if (PlatformUtils.isDesktop && Pref.showRefreshFAB) {
@@ -91,7 +112,10 @@ class _RcmdPageState extends State<RcmdPage>
     return child;
   }
 
-  Widget _buildBody(LoadingState<List<dynamic>?> loadingState) {
+  Widget _buildBody(
+    LoadingState<List<dynamic>?> loadingState,
+    double viewportWidth,
+  ) {
     if (loadingState case Error(:final errMsg)) {
       return HttpError(errMsg: errMsg, onReload: controller.onReload);
     }
@@ -106,6 +130,7 @@ class _RcmdPageState extends State<RcmdPage>
     return HomeGrid(
       mode: Pref.homeGridMode,
       maxWidth: Pref.recommendCardWidth,
+      viewportWidth: math.max(0.0, viewportWidth),
       itemCount: items?.length ?? 10,
       compact: compact,
       titleLines: lines,

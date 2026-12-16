@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasDestination extends StatelessWidget {
@@ -18,6 +19,8 @@ class AtlasDestination extends StatelessWidget {
       button: true,
       child: Material(
         color: c.surface,
+        shape: Style.cardShape(c),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Padding(

@@ -39,7 +39,9 @@ class VideoCardH extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Material(
-      type: .transparency,
+      color: theme.colorScheme.surface,
+      shape: Style.cardShape(theme.colorScheme),
+      clipBehavior: Clip.antiAlias,
       child: Stack(
         clipBehavior: .none,
         children: [
@@ -49,8 +51,8 @@ class VideoCardH extends StatelessWidget {
             onTap: onTap ?? () => pushVideoH(videoItem),
             child: Padding(
               padding: const .symmetric(
-                horizontal: Style.safeSpace,
-                vertical: 8,
+                horizontal: AppMetric.homeCardSidePad,
+                vertical: AppMetric.homeCardSidePad,
               ),
               child: Row(
                 crossAxisAlignment: .center,
@@ -159,10 +161,10 @@ class VideoCardH extends StatelessWidget {
                         (e) => TextSpan(
                           text: e.text,
                           style: TextStyle(
-                            fontSize: 14,
-                            height: 1.35,
+                            fontSize: AppMetric.cardTitleFontSize,
+                            height: AppMetric.cardTitleHeight,
                             letterSpacing: 0,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w600,
                             color: e.isEm
                                 ? theme.colorScheme.primary
                                 : theme.colorScheme.onSurface,
@@ -179,10 +181,10 @@ class VideoCardH extends StatelessWidget {
                 videoItem.title,
                 textAlign: .start,
                 style: TextStyle(
-                  fontSize: 14,
-                  height: 1.35,
+                  fontSize: AppMetric.cardTitleFontSize,
+                  height: AppMetric.cardTitleHeight,
                   letterSpacing: 0,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
                 maxLines: 2,
                 overflow: .ellipsis,
@@ -194,10 +196,9 @@ class VideoCardH extends StatelessWidget {
               "$pubdate${videoItem.owner.name}",
               maxLines: 1,
               style: TextStyle(
-                fontSize: 12,
-                height: 1.3,
-                color: theme.colorScheme.outline,
-                overflow: .ellipsis,
+                fontSize: AppMetric.authorSize,
+                height: AppMetric.authorHeight,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ),

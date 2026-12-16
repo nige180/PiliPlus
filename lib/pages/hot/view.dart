@@ -1,4 +1,5 @@
 import 'package:PiliPlus/atlas/feed.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/video_card/video_card_h.dart';
@@ -53,8 +54,9 @@ class _HotPageState extends State<HotPage>
             if (Pref.showHotRcmd)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  padding: const EdgeInsets.all(AppMetric.cardGap),
                   child: Row(
+                    spacing: AppMetric.cardGap,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildEntranceItem(
@@ -94,7 +96,12 @@ class _HotPageState extends State<HotPage>
                 ),
               ),
             SliverPadding(
-              padding: const EdgeInsets.only(top: 8, bottom: 100),
+              padding: const EdgeInsets.fromLTRB(
+                AppMetric.cardGap,
+                AppMetric.cardGap,
+                AppMetric.cardGap,
+                100,
+              ),
               sliver: Obx(() => _buildBody(controller.loadingState.value)),
             ),
           ],

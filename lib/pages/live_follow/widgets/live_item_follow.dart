@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -10,17 +11,12 @@ import 'package:material_ui/material_ui.dart';
 class LiveCardVFollow extends StatelessWidget {
   final LiveFollowItem liveItem;
 
-  const LiveCardVFollow({
-    super.key,
-    required this.liveItem,
-  });
+  const LiveCardVFollow({super.key, required this.liveItem});
 
   @override
   Widget build(BuildContext context) {
-    void onLongPress() => imageSaveDialog(
-      title: liveItem.title,
-      cover: liveItem.roomCover,
-    );
+    void onLongPress() =>
+        imageSaveDialog(title: liveItem.title, cover: liveItem.roomCover);
     return Card(
       child: InkWell(
         onTap: () => PageUtils.toLiveRoom(liveItem.roomid),
@@ -67,7 +63,7 @@ class LiveCardVFollow extends StatelessWidget {
     final theme = Theme.of(context);
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
+        padding: Style.cardContentPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -75,8 +71,8 @@ class LiveCardVFollow extends StatelessWidget {
             Text(
               liveItem.title.toString(),
               textAlign: TextAlign.start,
-              style: const TextStyle(
-                letterSpacing: 0.3,
+              style: Style.cardTitleStyle.copyWith(
+                color: theme.colorScheme.onSurface,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -85,8 +81,9 @@ class LiveCardVFollow extends StatelessWidget {
               liveItem.uname.toString(),
               textAlign: TextAlign.start,
               style: TextStyle(
-                fontSize: theme.textTheme.labelMedium!.fontSize,
-                color: theme.colorScheme.outline,
+                fontSize: AppMetric.authorSize,
+                height: AppMetric.authorHeight,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -105,10 +102,7 @@ class LiveCardVFollow extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: <Color>[
-            Colors.transparent,
-            Colors.black54,
-          ],
+          colors: <Color>[Colors.transparent, Colors.black54],
           tileMode: TileMode.mirror,
         ),
       ),

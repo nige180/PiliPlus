@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -54,7 +55,7 @@ class _LivePageState extends State<LivePage>
     super.build(context);
     return Container(
       clipBehavior: Clip.hardEdge,
-      margin: const EdgeInsets.symmetric(horizontal: Style.safeSpace),
+      margin: const EdgeInsets.all(AppMetric.cardGap),
       decoration: const BoxDecoration(borderRadius: Style.mdRadius),
       child: refreshIndicator(
         key: controller.refreshKey,
@@ -85,9 +86,7 @@ class _LivePageState extends State<LivePage>
         areaHeight: areaHeight + 16 /* padding */,
         backgroundColor: colorScheme.surface,
         callback: controller.onTopHeightChanged,
-        child: Column(
-          children: [..._buildFollowList(follow), area],
-        ),
+        child: Column(children: [..._buildFollowList(follow), area]),
       );
     }
 
@@ -129,10 +128,8 @@ class _LivePageState extends State<LivePage>
                       textColor: isCurr
                           ? colorScheme.onSecondaryContainer
                           : null,
-                      onTap: (_) => controller.onSelectArea(
-                        index,
-                        isFirst ? null : item,
-                      ),
+                      onTap: (_) =>
+                          controller.onSelectArea(index, isFirst ? null : item),
                     );
                   },
                   itemCount: list.length + 1,
@@ -289,17 +286,11 @@ class _LivePageState extends State<LivePage>
                 const TextSpan(text: '我的关注  '),
                 TextSpan(
                   text: totalCount.toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: colorScheme.primary,
-                  ),
+                  style: TextStyle(fontSize: 14, color: colorScheme.primary),
                 ),
                 TextSpan(
                   text: '人正在直播',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: colorScheme.outline,
-                  ),
+                  style: TextStyle(fontSize: 14, color: colorScheme.outline),
                 ),
               ],
             ),
@@ -316,10 +307,7 @@ class _LivePageState extends State<LivePage>
     }
   }
 
-  Widget _buildFollowBody(
-    List<CardLiveItem> followList,
-    int totalCount,
-  ) {
+  Widget _buildFollowBody(List<CardLiveItem> followList, int totalCount) {
     final listLength = followList.length;
     return SizedBox(
       // 3+4+45+6+2+12*textScaler

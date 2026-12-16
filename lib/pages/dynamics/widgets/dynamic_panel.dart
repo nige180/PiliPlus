@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/widgets/avatars.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
@@ -103,10 +105,7 @@ class DynamicPanel extends StatelessWidget {
                 :final items,
               ))
                 if (items != null && items.isNotEmpty)
-                  dynInteraction(
-                    theme: theme,
-                    items: items,
-                  ),
+                  dynInteraction(theme: theme, items: items),
               ActionPanel(item: item),
               if (item.modules.moduleFold case final moduleFold?) ...[
                 Divider(
@@ -124,6 +123,17 @@ class DynamicPanel extends StatelessWidget {
     if (isSave || (isDetail && !isDetailPortraitW)) {
       return child;
     }
+    if (!isDetail) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: AppMetric.cardGap),
+        child: Material(
+          color: theme.colorScheme.surface,
+          shape: Style.cardShape(theme.colorScheme),
+          clipBehavior: Clip.antiAlias,
+          child: child,
+        ),
+      );
+    }
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border(
@@ -133,10 +143,7 @@ class DynamicPanel extends StatelessWidget {
           ),
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: child,
-      ),
+      child: Padding(padding: const EdgeInsets.only(bottom: 8), child: child),
     );
   }
 
@@ -198,11 +205,7 @@ class DynamicPanel extends StatelessWidget {
         morePanel(context);
         return;
     }
-    imageSaveDialog(
-      title: title,
-      cover: cover,
-      bvid: bvid,
-    );
+    imageSaveDialog(title: title, cover: cover, bvid: bvid);
   }
 
   Widget _buildFoldItem(ThemeData theme, ModuleFold moduleFold) {
@@ -213,11 +216,7 @@ class DynamicPanel extends StatelessWidget {
         fontSize: 14,
         color: theme.colorScheme.outline,
       ),
-      strutStyle: const StrutStyle(
-        height: 1,
-        leading: 0,
-        fontSize: 14,
-      ),
+      strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 14),
       TextSpan(
         children: [
           TextSpan(text: moduleFold.statement ?? '展开'),
@@ -270,11 +269,7 @@ class DynamicPanel extends StatelessWidget {
           fontSize: 14,
           color: theme.colorScheme.onSecondaryContainer,
         ),
-        strutStyle: const StrutStyle(
-          leading: 0,
-          height: 1,
-          fontSize: 14,
-        ),
+        strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: 14),
         TextSpan(
           children: [
             WidgetSpan(

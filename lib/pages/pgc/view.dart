@@ -194,8 +194,9 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
     _buildRcmdTitle(theme),
     SliverPadding(
       padding: const EdgeInsets.only(
-        left: Style.safeSpace,
-        right: Style.safeSpace,
+        left: Style.cardSpace,
+        right: Style.cardSpace,
+        top: Style.cardSpace,
         bottom: 100,
       ),
       sliver: Obx(() => _buildRcmdBody(controller.loadingState.value)),

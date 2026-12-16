@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -10,17 +11,11 @@ import 'package:material_ui/material_ui.dart';
 class LiveCardVSearch extends StatelessWidget {
   final LiveSearchRoomItemModel item;
 
-  const LiveCardVSearch({
-    super.key,
-    required this.item,
-  });
+  const LiveCardVSearch({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
-    void onLongPress() => imageSaveDialog(
-      title: item.title,
-      cover: item.cover,
-    );
+    void onLongPress() => imageSaveDialog(title: item.title, cover: item.cover);
     return Card(
       child: InkWell(
         onTap: () => PageUtils.toLiveRoom(item.roomid),
@@ -57,12 +52,12 @@ class LiveCardVSearch extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
+              padding: Style.cardContentPadding,
               child: Text(
                 item.title.toString(),
                 textAlign: TextAlign.start,
-                style: const TextStyle(
-                  letterSpacing: 0.3,
+                style: Style.cardTitleStyle.copyWith(
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -82,10 +77,7 @@ class LiveCardVSearch extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: <Color>[
-            Colors.transparent,
-            Colors.black54,
-          ],
+          colors: <Color>[Colors.transparent, Colors.black54],
           tileMode: TileMode.mirror,
         ),
       ),

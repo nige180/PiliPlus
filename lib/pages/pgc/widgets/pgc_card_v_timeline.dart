@@ -20,6 +20,7 @@ class PgcCardVTimeline extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: Style.cardShape(Theme.of(context).colorScheme),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: Style.mdRadius,
         onLongPress: onLongPress,
@@ -42,6 +43,7 @@ class PgcCardVTimeline extends StatelessWidget {
                         src: item.cover,
                         width: maxWidth,
                         height: maxHeight,
+                        borderRadius: BorderRadius.zero,
                       ),
                       if (item.follow == 1)
                         const PBadge(text: '已追番', right: 6, top: 6),
@@ -65,27 +67,25 @@ class PgcCardVTimeline extends StatelessWidget {
 
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
+    final metaStyle = Style.cardMetaStyle.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
+        padding: Style.cardContentPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               item.title ?? '',
               textAlign: TextAlign.start,
-              style: const TextStyle(letterSpacing: 0.3),
+              style: Style.cardTitleStyle.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            Text(
-              item.pubIndex ?? '',
-              maxLines: 1,
-              style: TextStyle(
-                fontSize: theme.textTheme.labelMedium!.fontSize,
-                color: theme.colorScheme.outline,
-              ),
-            ),
+            Text(item.pubIndex ?? '', maxLines: 1, style: metaStyle),
           ],
         ),
       ),

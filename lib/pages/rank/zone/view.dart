@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/video_card/video_card_h.dart';
@@ -46,7 +47,12 @@ class _ZonePageState extends State<ZonePage>
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.only(top: 8, bottom: 100),
+            padding: const EdgeInsets.fromLTRB(
+              AppMetric.cardGap,
+              AppMetric.cardGap,
+              AppMetric.cardGap,
+              100,
+            ),
             sliver: Obx(() => _buildBody(controller.loadingState.value)),
           ),
         ],

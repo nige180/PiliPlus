@@ -87,9 +87,9 @@ class _PgcIndexPageState extends State<PgcIndexPage>
                 ),
                 SliverPadding(
                   padding: EdgeInsets.only(
-                    left: Style.safeSpace,
-                    right: Style.safeSpace,
-                    top: 12,
+                    left: Style.cardSpace,
+                    right: Style.cardSpace,
+                    top: Style.cardSpace,
                     bottom: padding.bottom + 100,
                   ),
                   sliver: Obx(() => _buildList(_ctr.loadingState.value)),

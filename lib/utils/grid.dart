@@ -26,6 +26,7 @@ abstract final class Grid {
     double mainAxisExtent = 110,
   }) => SliverGridDelegateWithMaxCrossAxisExtent(
     mainAxisSpacing: AppMetric.cardGap,
+    crossAxisSpacing: AppMetric.cardGap,
     mainAxisExtent: mainAxisExtent,
     maxCrossAxisExtent: Grid.smallCardWidth * 2,
   );

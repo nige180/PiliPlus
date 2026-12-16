@@ -64,6 +64,7 @@ void main() {
                             sliver: HomeGrid(
                               mode: width == 800 ? 0 : 2,
                               maxWidth: 240,
+                              viewportWidth: width - 8,
                               itemCount: 12,
                               marker: 3,
                               titleLines: lines,

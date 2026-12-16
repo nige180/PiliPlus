@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -27,12 +28,10 @@ class _LiveFollowPageState extends State<LiveFollowPage> {
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: Obx(
-          () {
-            final count = _controller.count.value;
-            return Text(count != null ? '$count人正在直播' : '关注直播');
-          },
-        ),
+        title: Obx(() {
+          final count = _controller.count.value;
+          return Text(count != null ? '$count人正在直播' : '关注直播');
+        }),
       ),
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
@@ -41,8 +40,9 @@ class _LiveFollowPageState extends State<LiveFollowPage> {
           slivers: [
             SliverPadding(
               padding: EdgeInsets.only(
-                left: Style.safeSpace + padding.left,
-                right: Style.safeSpace + padding.right,
+                left: Style.cardSpace + padding.left,
+                right: Style.cardSpace + padding.right,
+                top: Style.cardSpace,
                 bottom: padding.bottom + 100,
               ),
               sliver: Obx(() => _buildBody(_controller.loadingState.value)),
@@ -78,9 +78,7 @@ class _LiveFollowPageState extends State<LiveFollowPage> {
                   if (index == response.length - 1) {
                     _controller.onLoadMore();
                   }
-                  return LiveCardVFollow(
-                    liveItem: response[index],
-                  );
+                  return LiveCardVFollow(liveItem: response[index]);
                 },
                 itemCount: response.length,
               )

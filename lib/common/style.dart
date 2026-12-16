@@ -6,8 +6,11 @@ import 'package:material_ui/material_ui.dart'
         BoxConstraints,
         ButtonStyle,
         ColorScheme,
+        EdgeInsets,
+        FontWeight,
         Radius,
         RoundedRectangleBorder,
+        TextStyle,
         VisualDensity;
 
 abstract final class Style {
@@ -49,6 +52,31 @@ abstract final class Style {
     tapTargetSize: .shrinkWrap,
   );
   static const placeHolder = '\uFFFC';
+
+  /// All list cards use the same text inset as the home feed.
+  static const cardContentPadding = EdgeInsets.fromLTRB(
+    AppMetric.homeCardSidePad,
+    AppMetric.homeCardTopGap,
+    AppMetric.homeCardSidePad,
+    AppMetric.homeCardBottomPad,
+  );
+  static const cardContentPaddingCompact = EdgeInsets.fromLTRB(
+    AppMetric.homeCardSidePad,
+    AppMetric.homeCardTopGapCompact,
+    AppMetric.homeCardSidePad,
+    AppMetric.homeCardBottomPad,
+  );
+  static const cardTitleStyle = TextStyle(
+    fontSize: AppMetric.cardTitleFontSize,
+    fontWeight: FontWeight.w600,
+    height: AppMetric.cardTitleHeight,
+    letterSpacing: 0,
+  );
+  static const cardMetaStyle = TextStyle(
+    fontSize: AppMetric.authorSize,
+    height: AppMetric.authorHeight,
+    letterSpacing: 0,
+  );
 
   /// Every card uses the same thin outline in light and dark themes.
   static RoundedRectangleBorder cardShape(

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -96,10 +97,10 @@ class _MediaPageState extends CommonPageState<MinePage>
                     physics: const AlwaysScrollableScrollPhysics(),
                     children: [
                       Padding(
-                        padding: const .fromLTRB(12, 0, 12, 12),
+                        padding: const EdgeInsets.all(AppMetric.cardGap),
                         child: Material(
                           color: theme.colorScheme.surfaceContainerLow,
-                          borderRadius: Style.cardRadius,
+                          shape: Style.cardShape(theme.colorScheme),
                           clipBehavior: Clip.antiAlias,
                           child: Padding(
                             padding: const .fromLTRB(16, 18, 16, 12),
@@ -142,10 +143,15 @@ class _MediaPageState extends CommonPageState<MinePage>
           );
         }
         return Padding(
-          padding: const .fromLTRB(12, 0, 12, 8),
+          padding: const .fromLTRB(
+            AppMetric.cardGap,
+            0,
+            AppMetric.cardGap,
+            AppMetric.cardGap,
+          ),
           child: Material(
             color: theme.colorScheme.surfaceContainerLow,
-            borderRadius: Style.cardRadius,
+            shape: Style.cardShape(theme.colorScheme),
             clipBehavior: .antiAlias,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -576,7 +582,12 @@ class _MediaPageState extends CommonPageState<MinePage>
             itemCount: response.length,
             controller: tabCtr.scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const .only(left: 16, top: 8, right: 16),
+            padding: const .fromLTRB(
+              Style.cardSpace,
+              Style.cardSpace,
+              Style.cardSpace,
+              0,
+            ),
             itemBuilder: (context, index) {
               if (index == response.length - 1) {
                 tabCtr.onLoadMore();
@@ -584,7 +595,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               return SizedBox(width: 180, child: itemBuilder(response[index]));
             },
             scrollDirection: .horizontal,
-            separatorBuilder: (_, _) => const SizedBox(width: 14),
+            separatorBuilder: (_, _) => const SizedBox(width: Style.cardSpace),
           ),
         );
       case Error(:final errMsg):

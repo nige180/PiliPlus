@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -157,7 +158,7 @@ class LiveCardVApp extends StatelessWidget {
   Widget liveContent(ThemeData theme) {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
+        padding: Style.cardContentPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -165,7 +166,9 @@ class LiveCardVApp extends StatelessWidget {
             Text(
               item.title.toString(),
               textAlign: TextAlign.start,
-              style: const TextStyle(letterSpacing: 0.3),
+              style: Style.cardTitleStyle.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -173,8 +176,9 @@ class LiveCardVApp extends StatelessWidget {
               item.uname.toString(),
               textAlign: TextAlign.start,
               style: TextStyle(
-                fontSize: theme.textTheme.labelMedium!.fontSize,
-                color: theme.colorScheme.outline,
+                fontSize: AppMetric.authorSize,
+                height: AppMetric.authorHeight,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

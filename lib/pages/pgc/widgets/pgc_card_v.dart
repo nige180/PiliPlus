@@ -20,6 +20,7 @@ class PgcCardV extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       shape: Style.cardShape(Theme.of(context).colorScheme),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: Style.mdRadius,
         onLongPress: onLongPress,
@@ -41,6 +42,7 @@ class PgcCardV extends StatelessWidget {
                         src: item.cover,
                         width: maxWidth,
                         height: maxHeight,
+                        borderRadius: BorderRadius.zero,
                       ),
                       PBadge(
                         text: item.badge,
@@ -71,20 +73,21 @@ class PgcCardV extends StatelessWidget {
 
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
-    final style = TextStyle(
-      fontSize: theme.textTheme.labelMedium!.fontSize,
-      color: theme.colorScheme.outline,
+    final style = Style.cardMetaStyle.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
     );
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
+        padding: Style.cardContentPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               item.title!,
               textAlign: TextAlign.start,
-              style: const TextStyle(letterSpacing: 0.3),
+              style: Style.cardTitleStyle.copyWith(
+                color: theme.colorScheme.onSurface,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

@@ -77,6 +77,7 @@ class VideoCardVMemberHome extends StatelessWidget {
       bvid: videoItem.bvid,
     );
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onPushDetail,
         onLongPress: onLongPress,
@@ -98,7 +99,7 @@ class VideoCardVMemberHome extends StatelessWidget {
                         src: videoItem.cover,
                         width: maxWidth,
                         height: maxHeight,
-                        borderRadius: const .vertical(top: .circular(12)),
+                        borderRadius: BorderRadius.zero,
                       ),
                       if (videoItem.duration > 0)
                         PBadge(
@@ -122,17 +123,9 @@ class VideoCardVMemberHome extends StatelessWidget {
                               : PBadgeType.primary,
                         )
                       else if (videoItem.isCooperation == true)
-                        const PBadge(
-                          text: '合作',
-                          top: 6,
-                          right: 6,
-                        )
+                        const PBadge(text: '合作', top: 6, right: 6)
                       else if (videoItem.isSteins == true)
-                        const PBadge(
-                          text: '互动',
-                          top: 6,
-                          right: 6,
-                        ),
+                        const PBadge(text: '互动', top: 6, right: 6),
                     ],
                   );
                 },
@@ -146,15 +139,16 @@ class VideoCardVMemberHome extends StatelessWidget {
   }
 
   Widget content(BuildContext context) {
+    final theme = Theme.of(context);
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+        padding: Style.cardContentPadding,
         child: Text(
           '${videoItem.title}\n',
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            height: 1.38,
+          style: Style.cardTitleStyle.copyWith(
+            color: theme.colorScheme.onSurface,
           ),
         ),
       ),

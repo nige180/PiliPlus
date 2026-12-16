@@ -16,8 +16,10 @@ class PgcCardVMemberPgc extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
-      shape: Style.cardShape(Theme.of(context).colorScheme),
+      shape: Style.cardShape(theme.colorScheme),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: Style.mdRadius,
         onTap: () => PageUtils.viewPgc(seasonId: item.param),
@@ -34,16 +36,19 @@ class PgcCardVMemberPgc extends StatelessWidget {
                     src: item.cover,
                     width: boxConstraints.maxWidth,
                     height: boxConstraints.maxHeight,
+                    borderRadius: BorderRadius.zero,
                   );
                 },
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 4, 0, 4),
+              padding: Style.cardContentPadding,
               child: Text(
                 item.title,
                 textAlign: TextAlign.start,
-                style: const TextStyle(letterSpacing: 0.3),
+                style: Style.cardTitleStyle.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
