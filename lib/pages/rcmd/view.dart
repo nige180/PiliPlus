@@ -66,7 +66,9 @@ class _RcmdPageState extends State<RcmdPage>
                 onRefresh: controller.onRefresh,
                 child: CustomScrollView(
                   controller: controller.scrollController,
-                  cacheExtent: 600,
+                  // Keep fewer off-screen cards alive: each extra cached card
+                  // adds build, layout and layer cost during high-refresh scrolling.
+                  cacheExtent: 250,
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
                     SliverPadding(

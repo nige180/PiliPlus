@@ -51,6 +51,8 @@ class NetworkImgLayer extends StatelessWidget {
         return child;
       } else if (isAvatar) {
         return ClipOval(child: child);
+      } else if (borderRadius == BorderRadius.zero) {
+        return child;
       } else {
         return ClipRRect(borderRadius: borderRadius, child: child);
       }
@@ -71,17 +73,50 @@ class NetworkImgLayer extends StatelessWidget {
     } else {
       memCacheHeight = height.cacheSize(context);
     }
+    final url = ImageUtils.thumbnailUrl(src, quality);
+    final fadeOut = animate ? fadeOutDuration : Duration.zero;
+    final fadeIn = animate ? fadeInDuration : Duration.zero;
+    if (fadeOut == Duration.zero && fadeIn == Duration.zero) {
+      // Avoid CachedNetworkImage's FadeTransition stack when no fade is
+      // requested: each FadeTransition adds an OpacityLayer and turns the
+      // enclosing ClipRRect/ClipPath into composited clips, which makes long
+      // scrolling feeds much heavier on the raster thread.
+      return Image(
+        image: ResizeImage.resizeIfNeeded(
+          memCacheWidth,
+          memCacheHeight,
+          CachedNetworkImageProvider(url),
+        ),
+        width: width,
+        height: height,
+        fit: fit,
+        alignment: alignment,
+        filterQuality: FilterQuality.low,
+        gaplessPlayback: true,
+        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+          if (wasSynchronouslyLoaded || frame != null) {
+            return child;
+          }
+          return getPlaceHolder?.call() ??
+              _placeholder(context, isEmote: isEmote, isAvatar: isAvatar);
+        },
+        errorBuilder: (_, _, _) =>
+            _placeholder(context, isEmote: isEmote, isAvatar: isAvatar),
+        colorBlendMode: reduce ? BlendMode.modulate : null,
+        color: reduce ? reduceLuxColor : null,
+      );
+    }
     return CachedNetworkImage(
       gaplessPlayback: true,
-      imageUrl: ImageUtils.thumbnailUrl(src, quality),
+      imageUrl: url,
       width: width,
       height: height,
       memCacheWidth: memCacheWidth,
       memCacheHeight: memCacheHeight,
       fit: fit,
       alignment: alignment,
-      fadeOutDuration: animate ? fadeOutDuration : Duration.zero,
-      fadeInDuration: animate ? fadeInDuration : Duration.zero,
+      fadeOutDuration: fadeOut,
+      fadeInDuration: fadeIn,
       filterQuality: FilterQuality.low,
       placeholder: (_, _) =>
           getPlaceHolder?.call() ??
@@ -102,7 +137,6 @@ class NetworkImgLayer extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      clipBehavior: isEmote ? Clip.none : Clip.antiAlias,
       decoration: BoxDecoration(
         shape: isAvatar ? BoxShape.circle : BoxShape.rectangle,
         color: colorScheme.surfaceContainerHighest,

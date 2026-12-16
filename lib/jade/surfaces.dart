@@ -194,123 +194,132 @@ class JadeStory extends StatelessWidget {
       (scaler.scale(AppMetric.authorSize) * AppMetric.authorHeight)
           .ceilToDouble(),
     );
-    return Material(
-      color: c.surface,
-      shape: Style.cardShape(c),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: open,
-        onLongPress: hold,
-        onSecondaryTap: hold,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  cover,
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        stops: [0.48, 1],
-                        colors: [Colors.transparent, AppPalette.coverScrim],
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: Style.cardRadius,
+        border: Border.all(
+          color: c.outlineVariant,
+          width: AppMetric.cardBorderWidth,
+        ),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: Style.cardRadius,
+          onTap: open,
+          onLongPress: hold,
+          onSecondaryTap: hold,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    cover,
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.48, 1],
+                          colors: [Colors.transparent, AppPalette.coverScrim],
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned(
-                    left: 8,
-                    bottom: 6,
-                    right: 8,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Flexible(
-                          flex: 2,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: stats,
-                          ),
-                        ),
-                        if (duration.isNotEmpty) ...[
-                          const SizedBox(width: 4),
+                    Positioned(
+                      left: 8,
+                      bottom: 6,
+                      right: 8,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
                           Flexible(
-                            fit: FlexFit.loose,
+                            flex: 2,
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: Text(
-                                duration,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: AppMetric.coverStatFontSize,
-                                  height: 1.25,
-                                  fontWeight: FontWeight.w600,
+                              alignment: Alignment.centerLeft,
+                              child: stats,
+                            ),
+                          ),
+                          if (duration.isNotEmpty) ...[
+                            const SizedBox(width: 4),
+                            Flexible(
+                              fit: FlexFit.loose,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  duration,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: AppMetric.coverStatFontSize,
+                                    height: 1.25,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                AppMetric.homeCardSidePad,
-                compact
-                    ? AppMetric.homeCardTopGapCompact
-                    : AppMetric.homeCardTopGap,
-                AppMetric.homeCardSidePad,
-                AppMetric.homeCardBottomPad,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(
-                    height: titleHeight,
-                    child: Text(
-                      title,
-                      maxLines: titleLines,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: c.onSurface,
-                        fontWeight: FontWeight.w600,
-                        fontSize: AppMetric.cardTitleFontSize,
-                        height: AppMetric.cardTitleHeight,
-                        letterSpacing: 0,
                       ),
                     ),
-                  ),
-                  SizedBox(
-                    height: authorHeight,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            author,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: c.onSurfaceVariant,
-                              fontSize: AppMetric.authorSize,
-                              height: AppMetric.authorHeight,
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  AppMetric.homeCardSidePad,
+                  compact
+                      ? AppMetric.homeCardTopGapCompact
+                      : AppMetric.homeCardTopGap,
+                  AppMetric.homeCardSidePad,
+                  AppMetric.homeCardBottomPad,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      height: titleHeight,
+                      child: Text(
+                        title,
+                        maxLines: titleLines,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: c.onSurface,
+                          fontWeight: FontWeight.w600,
+                          fontSize: AppMetric.cardTitleFontSize,
+                          height: AppMetric.cardTitleHeight,
+                          letterSpacing: 0,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: authorHeight,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              author,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: c.onSurfaceVariant,
+                                fontSize: AppMetric.authorSize,
+                                height: AppMetric.authorHeight,
+                              ),
                             ),
                           ),
-                        ),
-                        menu,
-                      ],
+                          menu,
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
