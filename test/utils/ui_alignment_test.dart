@@ -110,7 +110,7 @@ void main() {
         expect(
           card(0).width,
           closeTo(
-            (width - 24 - (columns - 1) * (compact ? 8 : 10)) / columns,
+            (width - 24 - (columns - 1) * (compact ? 5 : 7)) / columns,
             .01,
           ),
         );

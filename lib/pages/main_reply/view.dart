@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -29,8 +28,17 @@ class MainReplyPage extends StatefulWidget {
   @override
   State<MainReplyPage> createState() => _MainReplyPageState();
 
-  static void toMainReplyPage({required int oid, required int replyType}) {
-    Get.toNamed('/mainReply', arguments: {'oid': oid, 'replyType': replyType});
+  static void toMainReplyPage({
+    required int oid,
+    required int replyType,
+  }) {
+    Get.toNamed(
+      '/mainReply',
+      arguments: {
+        'oid': oid,
+        'replyType': replyType,
+      },
+    );
   }
 }
 
@@ -58,16 +66,15 @@ class _MainReplyPageState extends State<MainReplyPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      backgroundColor: context.surfaces.card,
-      appBar: AppBar(
-        title: const Text('查看评论'),
-        backgroundColor: context.surfaces.card,
-      ),
+      appBar: AppBar(title: const Text('查看评论')),
       body: fabAnimWrapper(
         child: refreshIndicator(
           onRefresh: controller.onRefresh,
           child: Padding(
-            padding: EdgeInsets.only(left: padding.left, right: padding.right),
+            padding: EdgeInsets.only(
+              left: padding.left,
+              right: padding.right,
+            ),
             child: CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
@@ -152,16 +159,20 @@ class _MainReplyPageState extends State<MainReplyPage>
   Widget buildReplyHeader() {
     final secondary = colorScheme.secondary;
     return SliverFloatingHeaderWidget(
-      backgroundColor: context.surfaces.card,
+      backgroundColor: colorScheme.surface,
       child: Padding(
         padding: const .fromLTRB(12, 2.5, 6, 2.5),
         child: Row(
           mainAxisAlignment: .spaceBetween,
           children: [
-            Obx(() {
-              final count = controller.count.value;
-              return Text('${count == -1 ? 0 : NumUtils.numFormat(count)}条回复');
-            }),
+            Obx(
+              () {
+                final count = controller.count.value;
+                return Text(
+                  '${count == -1 ? 0 : NumUtils.numFormat(count)}条回复',
+                );
+              },
+            ),
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,

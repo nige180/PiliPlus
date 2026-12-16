@@ -10,40 +10,21 @@ ColorScheme readingPalette(
 }) {
   final dark = base.brightness == Brightness.dark;
   final black = dark && pureBlack;
-  final page = black
-      ? AppPalette.pageBlack
-      : dark
-      ? AppPalette.pageDark
-      : AppPalette.pageLight;
-  final card = black
-      ? AppPalette.cardBlack
-      : dark
-      ? AppPalette.cardDark
-      : AppPalette.cardLight;
-  final nested = black
-      ? AppPalette.nestedBlack
-      : dark
-      ? AppPalette.nestedDark
-      : AppPalette.nestedLight;
-  final field = black
-      ? AppPalette.fieldBlack
-      : dark
-      ? AppPalette.fieldDark
-      : AppPalette.fieldLight;
+  Color tone(int light, int night) => Color(dark ? night : light);
+  final card = dark ? AppPalette.cardDark : AppPalette.cardLight;
+  final nested = dark ? AppPalette.nestedDark : AppPalette.nestedLight;
   final scheme = neutral || black
       ? base.copyWith(
-          surface: page,
-          surfaceContainerLowest: black ? const Color(0xFF0B0D11) : card,
-          surfaceContainerLow: card,
-          surfaceContainer: black ? const Color(0xFF0F1116) : card,
-          surfaceContainerHigh: field,
+          surface: black ? Colors.black : card,
+          surfaceContainerLowest: black ? Colors.black : card,
+          surfaceContainerLow: black ? const Color(0xFF121316) : card,
+          surfaceContainer: black ? const Color(0xFF151619) : card,
+          surfaceContainerHigh: dark
+              ? AppPalette.fieldDark
+              : AppPalette.fieldLight,
           surfaceContainerHighest: nested,
-          inverseSurface: dark
-              ? const Color(0xFFECF0F5)
-              : const Color(0xFF2B3038),
-          onInverseSurface: dark
-              ? const Color(0xFF161A21)
-              : const Color(0xFFF5F6F8),
+          onInverseSurface: nested,
+          inverseSurface: tone(0xFF2B2E33, 0xFFE7E9EB),
           onSurface: dark ? AppPalette.text1Dark : AppPalette.text1Light,
           onSurfaceVariant: dark ? AppPalette.text3Dark : AppPalette.text3Light,
           outline: dark ? AppPalette.text2Dark : AppPalette.text2Light,
@@ -51,6 +32,6 @@ ColorScheme readingPalette(
         )
       : base;
   if (!strongText) return scheme;
-  final ink = dark ? AppPalette.text1Dark : AppPalette.text1Light;
+  final ink = tone(0xFF303640, 0xFFE1E5ED);
   return scheme.copyWith(onSurfaceVariant: ink, outline: ink);
 }

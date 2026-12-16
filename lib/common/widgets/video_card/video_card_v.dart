@@ -108,7 +108,7 @@ class VideoCardV extends StatelessWidget {
           src: videoItem.cover,
           width: box.maxWidth,
           height: box.maxHeight,
-          borderRadius: Style.cardRadius,
+          borderRadius: BorderRadius.zero,
           animate: false,
         ),
       ),
@@ -133,7 +133,7 @@ class VideoCardV extends StatelessWidget {
             ),
       menu: videoItem.goto == 'av'
           ? SizedBox.square(
-              dimension: 40,
+              dimension: AppMetric.homeAuthorMinHeight,
               child: VideoPopupMenu(
                 iconSize: 18,
                 videoItem: videoItem,

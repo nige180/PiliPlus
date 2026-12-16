@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -97,7 +96,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                     Padding(
                       padding: const .fromLTRB(12, 0, 12, 12),
                       child: Material(
-                        color: context.surfaces.card,
+                        color: theme.colorScheme.surfaceContainerLow,
                         borderRadius: Style.cardRadius,
                         clipBehavior: Clip.antiAlias,
                         child: Padding(
@@ -142,7 +141,7 @@ class _MediaPageState extends CommonPageState<MinePage>
         return Padding(
           padding: const .fromLTRB(12, 0, 12, 8),
           child: Material(
-            color: context.surfaces.card,
+            color: theme.colorScheme.surfaceContainerLow,
             borderRadius: Style.cardRadius,
             clipBehavior: .antiAlias,
             child: Padding(
@@ -322,7 +321,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                         width: 55,
                         height: 55,
                         decoration: BoxDecoration(
-                          color: context.surfaces.field,
+                          color: theme.colorScheme.surfaceContainerHigh,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(

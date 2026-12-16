@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:PiliPlus/atlas/performance/display_mode_policy.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/services/display_mode_service.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -87,7 +86,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
             margin: const .fromLTRB(16, 12, 16, 8),
             padding: const .all(14),
             decoration: BoxDecoration(
-              color: context.surfaces.field,
+              color: c.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(

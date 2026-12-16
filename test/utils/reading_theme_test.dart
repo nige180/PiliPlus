@@ -61,31 +61,5 @@ void main() {
       expect(relaxed.titleMedium, normal.titleMedium);
       expect(relaxed.labelSmall, normal.labelSmall);
     });
-    test('Neutral palette separates page, card and field in $brightness', () {
-      final seed = ColorScheme.fromSeed(
-        seedColor: Colors.teal,
-        brightness: brightness,
-      );
-      final scheme = readingPalette(
-        seed,
-        pureBlack: false,
-        neutral: true,
-        strongText: false,
-      );
-      expect(scheme.surface, isNot(scheme.surfaceContainerLow));
-      expect(scheme.surfaceContainerLow, isNot(scheme.surfaceContainerHigh));
-      expect(
-        scheme.surfaceContainerLow,
-        brightness == Brightness.light
-            ? AppPalette.cardLight
-            : AppPalette.cardDark,
-      );
-      expect(
-        scheme.surfaceContainerHigh,
-        brightness == Brightness.light
-            ? AppPalette.fieldLight
-            : AppPalette.fieldDark,
-      );
-    });
   }
 }

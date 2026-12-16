@@ -1,6 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -197,9 +196,8 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _groupCard(List<Widget> rows) {
-    final surfaces = AppSurfaces.fromTheme(theme);
     return Material(
-      color: surfaces.card,
+      color: theme.colorScheme.surfaceContainerLow,
       borderRadius: Style.cardRadius,
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -211,7 +209,7 @@ class _SettingPageState extends State<SettingPage> {
                 thickness: .6,
                 indent: 62,
                 endIndent: 14,
-                color: surfaces.border,
+                color: theme.colorScheme.outlineVariant,
               ),
             rows[i],
           ],
@@ -377,7 +375,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _buildSearchItem(ThemeData theme) => Padding(
     padding: const EdgeInsets.only(bottom: 2),
     child: Material(
-      color: AppSurfaces.fromTheme(theme).card,
+      color: theme.colorScheme.surfaceContainerLow,
       borderRadius: Style.controlRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(

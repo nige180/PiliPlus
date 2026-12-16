@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -63,7 +62,7 @@ class _CommonSettingState extends State<CommonSetting> {
         itemCount: settings.length,
         separatorBuilder: (_, _) => const SizedBox(height: 6),
         itemBuilder: (context, index) => Material(
-          color: context.surfaces.card,
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
           borderRadius: Style.cardRadius,
           clipBehavior: Clip.antiAlias,
           child: settings[index].widget,

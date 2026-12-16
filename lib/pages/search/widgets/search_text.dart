@@ -1,5 +1,4 @@
 import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchText extends StatelessWidget {
@@ -37,7 +36,7 @@ class SearchText extends StatelessWidget {
     late final colorScheme = ColorScheme.of(context);
     final hasLongPress = onLongPress != null;
     return Material(
-      color: bgColor ?? context.surfaces.field,
+      color: bgColor ?? colorScheme.surfaceContainerHigh,
       borderRadius: borderRadius,
       child: InkWell(
         onTap: () => onTap?.call(text),

@@ -1,4 +1,3 @@
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,75 +17,15 @@ class ReplyInputBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = ColorScheme.of(context);
-    final ink = enabled ? c.onSurfaceVariant : Theme.of(context).disabledColor;
-    return Material(
-      color: context.surfaces.card,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          child: Row(
-            children: [
-              if (avatar != null) ...[
-                SizedBox.square(dimension: 32, child: avatar),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  enabled: enabled,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(6),
-                    onTap: enabled
-                        ? () {
-                            feedBack();
-                            onTap();
-                          }
-                        : null,
-                    child: Ink(
-                      decoration: BoxDecoration(
-                        color: c.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 48),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  enabled ? hint : '当前无法评论',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    height: 1.4,
-                                    color: ink,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Icon(
-                                enabled
-                                    ? Icons.edit_outlined
-                                    : Icons.lock_outline,
-                                size: 20,
-                                color: enabled ? c.primary : ink,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    final c=ColorScheme.of(context);
+    final ink=enabled?c.onSurfaceVariant:Theme.of(context).disabledColor;
+    return Material(color:c.surface,child:SafeArea(top:false,child:Padding(padding:const EdgeInsets.symmetric(horizontal:16,vertical:6),child:Row(children:[
+      if(avatar!=null)...[SizedBox.square(dimension:32,child:avatar),const SizedBox(width:12)],
+      Expanded(child:Semantics(button:true,enabled:enabled,child:InkWell(borderRadius:BorderRadius.circular(6),onTap:enabled?(){feedBack();onTap();}:null,
+      child:Ink(decoration:BoxDecoration(color:c.surfaceContainerHighest,borderRadius:BorderRadius.circular(6)),child:ConstrainedBox(constraints:const BoxConstraints(minHeight:48),child:Padding(padding:const EdgeInsets.symmetric(horizontal:12),child:Row(children:[
+        Expanded(child:Text(enabled?hint:'当前无法评论',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:14,height:1.4,color:ink))),
+        const SizedBox(width:8),Icon(enabled?Icons.edit_outlined:Icons.lock_outline,size:20,color:enabled?c.primary:ink),
+      ]))))))),
+    ]))));
   }
 }

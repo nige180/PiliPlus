@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasQuery extends StatelessWidget {
@@ -88,7 +87,7 @@ class AtlasResultRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
     return Material(
-      color: context.surfaces.page,
+      color: c.surface,
       child: InkWell(
         onTap: onTap,
         onLongPress: onLongPress,

@@ -1,5 +1,6 @@
+import 'dart:math' as math;
+
 import 'package:PiliPlus/common/design_tokens.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -44,9 +45,8 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
-    final surfaces = context.surfaces;
     final child = ColoredBox(
-      color: surfaces.page,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppMetric.gridPadding),
         child: refreshIndicator(
@@ -102,6 +102,7 @@ class _RcmdPageState extends State<RcmdPage>
     final compact = Pref.homeCompact;
     final lines = Pref.homeSingleTitle ? 1 : 2;
     final stats = Pref.homeShowStats;
+    final colors = Theme.of(context).colorScheme;
     return HomeGrid(
       mode: Pref.homeGridMode,
       maxWidth: Pref.recommendCardWidth,
@@ -113,14 +114,22 @@ class _RcmdPageState extends State<RcmdPage>
       loadMore: items == null ? null : controller.onLoadMore,
       itemBuilder: (context, index) {
         if (items == null) {
-          final surfaces = context.surfaces;
-          final padding = compact
-              ? AppMetric.cardPaddingCompact
-              : AppMetric.cardPadding;
+          final scaler = MediaQuery.textScalerOf(context);
+          final titleHeight =
+              (scaler.scale(AppMetric.cardTitleFontSize) *
+                      AppMetric.cardTitleHeight)
+                  .ceilToDouble() *
+              lines;
+          final authorHeight = math.max(
+            AppMetric.homeAuthorMinHeight,
+            (scaler.scale(AppMetric.authorSize) * AppMetric.authorHeight)
+                .ceilToDouble(),
+          );
+          final placeholder = colors.surfaceContainerHighest;
           return Container(
-            padding: EdgeInsets.all(padding),
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: surfaces.card,
+              color: colors.surface,
               borderRadius: Style.cardRadius,
             ),
             child: Column(
@@ -128,33 +137,48 @@ class _RcmdPageState extends State<RcmdPage>
               children: [
                 AspectRatio(
                   aspectRatio: 16 / 9,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: surfaces.muted,
-                      borderRadius: Style.controlRadius,
-                    ),
-                  ),
+                  child: ColoredBox(color: placeholder),
                 ),
-                const SizedBox(height: 12),
-                Container(
-                  height: 12,
-                  decoration: BoxDecoration(
-                    color: surfaces.muted,
-                    borderRadius: BorderRadius.circular(6),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppMetric.homeCardSidePad,
+                    compact
+                        ? AppMetric.homeCardTopGapCompact
+                        : AppMetric.homeCardTopGap,
+                    AppMetric.homeCardSidePad,
+                    AppMetric.homeCardBottomPad,
                   ),
-                ),
-                const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: FractionallySizedBox(
-                    widthFactor: .7,
-                    child: Container(
-                      height: 12,
-                      decoration: BoxDecoration(
-                        color: surfaces.muted,
-                        borderRadius: BorderRadius.circular(6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        height: titleHeight,
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: Container(
+                            height: math.min(12, titleHeight),
+                            decoration: BoxDecoration(
+                              color: placeholder,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      SizedBox(
+                        height: authorHeight,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Container(
+                            width: 96,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: placeholder,
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

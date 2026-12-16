@@ -33,32 +33,36 @@ class HomeGrid extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.crossAxisExtent;
         final gap = compact
-            ? AppMetric.feedCompactGap
-            : AppMetric.feedColumnGap;
-        final padding = compact
-            ? AppMetric.cardPaddingCompact
-            : AppMetric.cardPadding;
+            ? AppMetric.homeColumnGapCompact
+            : AppMetric.homeColumnGap;
         final columns = switch (mode) {
           1 => 1,
           0 => (width / math.max(140.0, maxWidth)).ceil().clamp(1, 8).toInt(),
           _ => width < 260 ? 1 : 2,
         };
         final tileWidth = math.max(0.0, width - gap * (columns - 1)) / columns;
-        final coverWidth = math.max(0.0, tileWidth - padding * 2);
         final delegate = SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns,
           crossAxisSpacing: gap,
-          mainAxisSpacing: AppMetric.feedRowGap,
+          mainAxisSpacing: compact
+              ? AppMetric.homeRowGapCompact
+              : AppMetric.homeRowGap,
           mainAxisExtent:
-              padding * 2 +
-              coverWidth * 9 / 16 +
-              (compact ? 5 : 8) +
+              tileWidth * 9 / 16 +
+              (compact
+                  ? AppMetric.homeCardTopGapCompact
+                  : AppMetric.homeCardTopGap) +
               (scaler.scale(AppMetric.cardTitleFontSize) *
                           AppMetric.cardTitleHeight)
-                      .ceil() *
+                      .ceilToDouble() *
                   titleLines +
-              math.max(40, (scaler.scale(AppMetric.authorSize) * 1.4).ceil()) +
-              2,
+              math.max(
+                AppMetric.homeAuthorMinHeight,
+                (scaler.scale(AppMetric.authorSize) * AppMetric.authorHeight)
+                    .ceilToDouble(),
+              ) +
+              AppMetric.homeCardBottomPad +
+              .5,
         );
         Widget section(int start, int end) => SliverGrid(
           gridDelegate: delegate,

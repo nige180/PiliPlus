@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,7 +55,7 @@ abstract final class SettingStyle {
     height: leadingSize,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: backgroundColor ?? AppSurfaces.fromTheme(theme).field,
+      color: backgroundColor ?? theme.colorScheme.surfaceContainerHigh,
       borderRadius: BorderRadius.circular(AppMetric.controlRadius),
     ),
     child: IconTheme(

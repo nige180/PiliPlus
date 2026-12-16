@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/design_tokens.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasLibraryFilter extends StatelessWidget {
@@ -21,7 +20,7 @@ class AtlasLibraryFilter extends StatelessWidget {
         .clamp(36.0, double.infinity)
         .toDouble();
     return Material(
-      color: context.surfaces.page,
+      color: c.surface,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: TabBar(

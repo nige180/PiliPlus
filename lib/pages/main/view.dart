@@ -1,6 +1,5 @@
 import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/app_surfaces.dart';
 
 import 'dart:async' show unawaited;
 import 'dart:io';
@@ -184,10 +183,10 @@ class _MainAppState extends PopScopeState<MainApp>
           () => Container(
             // Container 不能同时给 color 和 decoration，底色并入 decoration
             decoration: BoxDecoration(
-              color: context.surfaces.card,
+              color: _colorScheme.surfaceContainerLow,
               // 官方底部导航顶部有一条细线，与列表区分开
               border: Border(
-                top: BorderSide(color: context.surfaces.border, width: 0.6),
+                top: BorderSide(color: _colorScheme.outlineVariant, width: 0.6),
               ),
             ),
             child: JadeDock(
@@ -360,7 +359,6 @@ class _MainAppState extends PopScopeState<MainApp>
     }
 
     child = Material(
-      color: context.surfaces.page,
       child: MainLayout(
         sideBar: sideBar,
         bottomNav: bottomNav,
