@@ -1,9 +1,7 @@
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/animated_height.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/expandable.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
@@ -12,7 +10,6 @@ import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show ReloadScrollPhysics;
 import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/common/widgets/stat/stat.dart';
 import 'package:PiliPlus/common/widgets/translucent_column.dart';
 import 'package:PiliPlus/http/sponsor_block.dart';
 import 'package:PiliPlus/models_new/video/video_ai_conclusion/model_result.dart';
@@ -439,14 +436,15 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         onPressed: () => introController.actionRelationMod(context),
         style: TextButton.styleFrom(
           tapTargetSize: .shrinkWrap,
+          minimumSize: const Size(64, 34),
           fixedSize: const Size.fromHeight(34),
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          shape: const StadiumBorder(),
           foregroundColor: attr != 0
-              ? colorScheme.outline
+              ? colorScheme.onSurfaceVariant
               : colorScheme.onPrimary,
           backgroundColor: attr != 0
-              ? colorScheme.onInverseSurface
+              ? colorScheme.surfaceContainerHigh
               : colorScheme.primary,
         ),
         child: Text(switch (attr) {
@@ -456,7 +454,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           128 => '已拉黑',
           -10 => '特别关注',
           _ => '关注',
-        }, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500)),
+        }, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
       );
     });
   }

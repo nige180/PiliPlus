@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasQuery extends StatelessWidget {
@@ -31,13 +33,18 @@ class AtlasQuery extends StatelessWidget {
             textInputAction: TextInputAction.search,
             maxLines: 1,
             textAlignVertical: TextAlignVertical.center,
-            style: const TextStyle(fontSize: 15, letterSpacing: 0, height: 1.3),
+            style: TextStyle(
+              fontSize: 15,
+              letterSpacing: 0,
+              height: 1.3,
+              color: colors.onSurface,
+            ),
             decoration: InputDecoration(
               hintText: hint,
               hintMaxLines: 1,
               isDense: true,
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
+                horizontal: 14,
                 vertical: 12,
               ),
               suffixIcon: ValueListenableBuilder<TextEditingValue>(
@@ -56,13 +63,17 @@ class AtlasQuery extends StatelessWidget {
             ),
           ),
         ),
+        const SizedBox(width: 8),
         IconButton(
           tooltip: '搜索',
           onPressed: submit,
           style: IconButton.styleFrom(
-            backgroundColor: colors.primaryContainer,
-            foregroundColor: colors.onPrimaryContainer,
-            minimumSize: const Size.square(42),
+            backgroundColor: colors.primary,
+            foregroundColor: colors.onPrimary,
+            minimumSize: const Size.square(44),
+            shape: const RoundedRectangleBorder(
+              borderRadius: Style.buttonRadius,
+            ),
           ),
           icon: const Icon(AppIcons.search, size: 22),
         ),
@@ -86,43 +97,65 @@ class AtlasResultRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
-    return Material(
-      color: c.surface,
-      child: InkWell(
-        onTap: onTap,
-        onLongPress: onLongPress,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 52),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child: Row(
-              children: [
-                Icon(
-                  history ? AppIcons.history : AppIcons.search,
-                  size: 20,
-                  color: c.onSurfaceVariant,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: DefaultTextStyle(
-                    style: TextStyle(
-                      fontSize: 15,
-                      letterSpacing: 0,
-                      height: 1.4,
-                      color: c.onSurface,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+      child: Material(
+        color: c.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(
+            color: c.outlineVariant,
+            width: AppMetric.cardBorderWidth,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          onLongPress: onLongPress,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 50),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Row(
+                children: [
+                  Container(
+                    width: 30,
+                    height: 30,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: history
+                          ? c.surfaceContainerHigh
+                          : c.primary.withValues(alpha: .08),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    child: title,
+                    child: Icon(
+                      history ? AppIcons.history : AppIcons.search,
+                      size: 18,
+                      color: history ? c.onSurfaceVariant : c.primary,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Icon(
-                  Icons.north_west_rounded,
-                  size: 16,
-                  color: c.onSurfaceVariant,
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: DefaultTextStyle(
+                      style: TextStyle(
+                        fontSize: 15,
+                        letterSpacing: 0,
+                        height: 1.4,
+                        color: c.onSurface,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      child: title,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Icon(
+                    Icons.north_west_rounded,
+                    size: 16,
+                    color: c.onSurfaceVariant.withValues(alpha: .55),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

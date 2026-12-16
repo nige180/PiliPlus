@@ -21,7 +21,11 @@ class LoadingWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
       decoration: BoxDecoration(
         color: theme.dialogTheme.backgroundColor,
-        borderRadius: const BorderRadius.all(Radius.circular(15)),
+        borderRadius: const BorderRadius.all(Radius.circular(20)),
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant,
+          width: 0.6,
+        ),
       ),
       child: Column(
         spacing: 20,
@@ -31,7 +35,7 @@ class LoadingWidget extends StatelessWidget {
           Obx(
             () => Arc(
               size: 40,
-              color: onSurfaceVariant,
+              color: theme.colorScheme.primary,
               strokeWidth: 3,
               progress: progress.value,
             ),

@@ -42,19 +42,23 @@ class LoadingWidget extends StatelessWidget {
     final theme = Theme.of(context);
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
     return Container(
-      padding: const .symmetric(horizontal: 30, vertical: 20),
+      padding: const .symmetric(horizontal: 28, vertical: 22),
       decoration: BoxDecoration(
         color: theme.dialogTheme.backgroundColor,
-        borderRadius: const .all(.circular(15)),
+        borderRadius: const .all(Radius.circular(20)),
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant,
+          width: 0.6,
+        ),
       ),
       child: Column(
-        spacing: 20,
+        spacing: 16,
         mainAxisSize: .min,
         children: [
           //loading animation
           CircularProgressIndicator(
             strokeWidth: 3,
-            valueColor: AlwaysStoppedAnimation(onSurfaceVariant),
+            valueColor: AlwaysStoppedAnimation(theme.colorScheme.primary),
           ),
           //msg
           Text(msg, style: TextStyle(color: onSurfaceVariant)),
@@ -75,10 +79,14 @@ class NotifyWarning extends StatelessWidget {
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: const .all(.circular(8)),
+        borderRadius: const .all(Radius.circular(16)),
         color: theme.dialogTheme.backgroundColor,
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant,
+          width: 0.6,
+        ),
       ),
-      padding: const .symmetric(horizontal: 20, vertical: 10),
+      padding: const .symmetric(horizontal: 22, vertical: 12),
       child: Column(
         spacing: 5,
         mainAxisSize: .min,

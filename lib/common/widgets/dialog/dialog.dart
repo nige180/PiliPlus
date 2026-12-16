@@ -18,7 +18,9 @@ Future<bool> showConfirmDialog({
               onPressed: Get.back,
               child: Text(
                 '取消',
-                style: TextStyle(color: ColorScheme.of(context).outline),
+                style: TextStyle(
+                  color: ColorScheme.of(context).onSurfaceVariant,
+                ),
               ),
             ),
             TextButton(

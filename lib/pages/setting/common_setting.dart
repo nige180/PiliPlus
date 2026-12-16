@@ -1,4 +1,3 @@
-import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/setting_type.dart';
@@ -50,24 +49,41 @@ class _CommonSettingState extends State<CommonSetting> {
   @override
   Widget build(BuildContext context) {
     final showAppBar = widget.showAppBar;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final cardColor = theme.cardTheme.color ?? colors.surface;
     return SimpleScaffold(
       appBar: showAppBar ? AppBar(title: Text(widget.settingType.title)) : null,
-      body: ListView.separated(
+      body: ListView(
         key: ValueKey(widget.settingType),
         padding: EdgeInsets.fromLTRB(
-          AppMetric.cardGap + (showAppBar ? padding.left : 0),
-          AppMetric.cardGap,
-          AppMetric.cardGap + (showAppBar ? padding.right : 0),
-          padding.bottom + 100,
+          16 + (showAppBar ? padding.left : 0),
+          12,
+          16 + (showAppBar ? padding.right : 0),
+          padding.bottom + 110,
         ),
-        itemCount: settings.length,
-        separatorBuilder: (_, _) => const SizedBox(height: AppMetric.cardGap),
-        itemBuilder: (context, index) => Material(
-          color: Theme.of(context).colorScheme.surfaceContainerLow,
-          shape: Style.cardShape(Theme.of(context).colorScheme),
-          clipBehavior: Clip.antiAlias,
-          child: settings[index].widget,
-        ),
+        children: [
+          Material(
+            color: cardColor,
+            shape: Style.cardShape(colors, radius: Style.sectionRadius),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (var i = 0; i < settings.length; i++) ...[
+                  if (i > 0)
+                    Divider(
+                      height: 1,
+                      thickness: .6,
+                      indent: 62,
+                      endIndent: 16,
+                      color: colors.outlineVariant,
+                    ),
+                  settings[i].widget,
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

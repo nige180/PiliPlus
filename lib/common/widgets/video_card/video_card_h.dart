@@ -74,6 +74,9 @@ class VideoCardH extends StatelessWidget {
                               src: videoItem.cover,
                               width: maxWidth,
                               height: maxHeight,
+                              borderRadius: const BorderRadius.all(
+                                Radius.circular(10),
+                              ),
                             ),
                             if (videoItem.badge case final badge?)
                               PBadge(
@@ -98,13 +101,19 @@ class VideoCardH extends StatelessWidget {
                                 left: 0,
                                 bottom: 0,
                                 right: 0,
-                                child: VideoProgressIndicator(
-                                  color: theme.colorScheme.primary,
-                                  backgroundColor:
-                                      theme.colorScheme.secondaryContainer,
-                                  progress: progress == -1
-                                      ? 1
-                                      : progress / videoItem.duration,
+                                child: ClipRRect(
+                                  borderRadius: const BorderRadius.vertical(
+                                    bottom: Radius.circular(10),
+                                  ),
+                                  child: VideoProgressIndicator(
+                                    color: theme.colorScheme.primary,
+                                    backgroundColor: theme
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                    progress: progress == -1
+                                        ? 1
+                                        : progress / videoItem.duration,
+                                  ),
                                 ),
                               ),
                             ] else if (videoItem.duration > 0)

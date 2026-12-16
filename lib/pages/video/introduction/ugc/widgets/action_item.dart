@@ -99,7 +99,7 @@ class ActionItem extends StatelessWidget {
     child = Material(
       type: .transparency,
       child: InkWell(
-        borderRadius: const .all(.circular(6)),
+        borderRadius: BorderRadius.circular(14),
         onTap: _isThumbsUp ? null : onTap,
         onLongPress: _isThumbsUp ? null : onLongPress,
         onSecondaryTap: PlatformUtils.isMobile || _isThumbsUp
@@ -130,9 +130,9 @@ class ActionItem extends StatelessWidget {
       style: TextStyle(
         color: selectStatus
             ? theme.colorScheme.primary
-            : theme.colorScheme.outline,
+            : theme.colorScheme.onSurfaceVariant,
         fontSize: 12,
-        fontWeight: selectStatus ? FontWeight.w500 : FontWeight.w400,
+        fontWeight: selectStatus ? FontWeight.w600 : FontWeight.w400,
         letterSpacing: 0,
         height: 1.3,
       ),

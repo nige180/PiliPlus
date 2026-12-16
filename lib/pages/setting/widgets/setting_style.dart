@@ -87,6 +87,6 @@ abstract final class SettingStyle {
   static Widget chevron(ThemeData theme) => Icon(
     AppIcons.chevron,
     size: 20,
-    color: theme.colorScheme.onSurfaceVariant,
+    color: theme.colorScheme.onSurfaceVariant.withValues(alpha: .55),
   );
 }

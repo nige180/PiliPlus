@@ -46,9 +46,9 @@ class _HomePageState extends CommonPageState<HomePage>
     Widget tabBar;
     if (_homeController.tabs.length > 1) {
       tabBar = Material(
-        color: _colorScheme.surface,
+        color: Colors.transparent,
         child: SizedBox(
-          height: 48,
+          height: 46,
           width: double.infinity,
           child: TabBar(
             controller: _homeController.tabController,
@@ -56,24 +56,34 @@ class _HomePageState extends CommonPageState<HomePage>
             isScrollable: true,
             dividerColor: Colors.transparent,
             dividerHeight: 0,
-            splashBorderRadius: Style.mdRadius,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            splashBorderRadius: Style.pillRadius,
+            overlayColor: WidgetStatePropertyAll(
+              _colorScheme.primary.withValues(alpha: .06),
+            ),
             tabAlignment: TabAlignment.start,
-            labelColor: _colorScheme.primary,
+            labelColor: _colorScheme.onPrimaryContainer,
             unselectedLabelColor: _colorScheme.onSurfaceVariant,
-            indicatorColor: _colorScheme.primary,
-            labelPadding: const EdgeInsets.symmetric(horizontal: 14),
-            indicatorWeight: 3,
-            indicatorSize: TabBarIndicatorSize.label,
+            indicator: BoxDecoration(
+              color: _colorScheme.primaryContainer,
+              borderRadius: Style.pillRadius,
+            ),
+            indicatorPadding: const EdgeInsets.symmetric(vertical: 5),
+            indicatorSize: TabBarIndicatorSize.tab,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 12),
             labelStyle: TextStyle(
-              fontSize: 15,
+              fontSize: 14,
               height: 1.3,
               fontWeight: FontWeight.w600,
               letterSpacing: 0,
+              color: _colorScheme.onPrimaryContainer,
             ),
-            unselectedLabelStyle: const TextStyle(
-              fontSize: 15,
+            unselectedLabelStyle: TextStyle(
+              fontSize: 14,
               height: 1.3,
+              fontWeight: FontWeight.w500,
               letterSpacing: 0,
+              color: _colorScheme.onSurfaceVariant,
             ),
             onTap: (_) {
               feedBack();
@@ -86,7 +96,10 @@ class _HomePageState extends CommonPageState<HomePage>
       );
       if (_homeController.hideTopBar &&
           _mainController.barHideType == .instant) {
-        tabBar = Material(color: _colorScheme.surface, child: tabBar);
+        tabBar = Material(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          child: tabBar,
+        );
       }
     } else {
       tabBar = const SizedBox(height: 6);
@@ -95,18 +108,7 @@ class _HomePageState extends CommonPageState<HomePage>
       children: [
         if (!_mainController.useSideBar && MediaQuery.isPortraitOf(context))
           customAppBar(),
-        // 官方顶栏与列表之间有一条 0.5dp 的细分隔线
-        Container(
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: _colorScheme.outlineVariant,
-                width: 0.5,
-              ),
-            ),
-          ),
-          child: tabBar,
-        ),
+        tabBar,
         Expanded(
           child: onBuild(
             tabBarView(
@@ -251,14 +253,18 @@ Widget msgBadge(MainController mainController) {
       final colors = Theme.of(Get.context!).colorScheme;
       return IconButton(
         style: IconButton.styleFrom(
-          backgroundColor: colors.surfaceContainerHigh,
-          foregroundColor: colors.onSurfaceVariant,
-          minimumSize: const Size.square(44),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppMetric.controlRadius),
+          backgroundColor: colors.surface,
+          foregroundColor: colors.onSurface,
+          side: BorderSide(
+            color: colors.outlineVariant,
+            width: AppMetric.cardBorderWidth,
           ),
+          minimumSize: const Size.square(40),
+          padding: EdgeInsets.zero,
+          shape: const CircleBorder(),
         ),
-        constraints: const BoxConstraints.tightFor(width: 44, height: 44),
+        constraints: const BoxConstraints.tightFor(width: 40, height: 40),
+        iconSize: 22,
         tooltip: '消息',
         onPressed: () {
           mainController

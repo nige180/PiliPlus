@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models_new/search/search_trending/list.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
@@ -16,9 +17,11 @@ class SliverHotKeyword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    late final style = TextStyle(
+    final colors = ColorScheme.of(context);
+    final cardColor = Theme.of(context).cardTheme.color ?? colors.surface;
+    final style = TextStyle(
       fontSize: 12,
-      color: ColorScheme.of(context).outline,
+      color: colors.onSurfaceVariant,
     );
 
     late final cacheHeight = (MediaQuery.devicePixelRatioOf(context) * 15.0)
@@ -32,31 +35,43 @@ class SliverHotKeyword extends StatelessWidget {
           final width = (constraints.maxWidth - 8 * (columns - 1)) / columns;
           return Wrap(
             spacing: 8,
+            runSpacing: 8,
             children: [
               for (final i in hotSearchList)
                 SizedBox(
                   width: width,
                   height: 24 + scale * 1.6,
                   child: Material(
-                    type: .transparency,
-                    borderRadius: const .all(.circular(10)),
+                    color: cardColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: BorderSide(
+                        color: colors.outlineVariant,
+                        width: AppMetric.cardBorderWidth,
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias,
                     child: InkWell(
-                      borderRadius: const .all(.circular(10)),
+                      borderRadius: BorderRadius.circular(12),
                       onTap: () => onClick?.call(i.keyword),
                       child: Padding(
-                        padding: const .only(left: 2, right: 10),
+                        padding: const .only(left: 4, right: 10),
                         child: Tooltip(
                           message: i.showName,
                           child: Row(
                             children: [
                               Flexible(
                                 child: Padding(
-                                  padding: const .fromLTRB(6, 12, 0, 12),
+                                  padding: const .only(left: 6, right: 2),
                                   child: Text(
                                     i.showName,
                                     overflow: TextOverflow.ellipsis,
                                     maxLines: 1,
-                                    style: const TextStyle(fontSize: 15),
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      height: 1.35,
+                                      color: colors.onSurface,
+                                    ),
                                   ),
                                 ),
                               ),

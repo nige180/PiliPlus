@@ -23,8 +23,14 @@ class _SettingsModel {
   final SettingType type;
   final String? subtitle;
   final Icon icon;
+  final int accent;
 
-  const _SettingsModel({required this.type, this.subtitle, required this.icon});
+  const _SettingsModel({
+    required this.type,
+    this.subtitle,
+    required this.icon,
+    this.accent = 0,
+  });
 }
 
 class SettingPage extends StatefulWidget {
@@ -45,49 +51,62 @@ class _SettingPageState extends State<SettingPage> {
       type: .privacySetting,
       subtitle: '账号、黑名单',
       icon: Icon(AppIcons.privacy),
+      accent: 0,
     ),
     _SettingsModel(
       type: .recommendSetting,
       subtitle: '推荐来源（web/app）、刷新保留内容、过滤器',
       icon: Icon(AppIcons.explore),
+      accent: 2,
     ),
     _SettingsModel(
       type: .videoSetting,
       subtitle: '画质、音质、解码、缓冲、音频输出等',
       icon: Icon(AppIcons.video),
+      accent: 1,
     ),
     _SettingsModel(
       type: .playSetting,
       subtitle: '双击/长按、全屏、后台播放、弹幕、字幕、底部进度条等',
       icon: Icon(AppIcons.gesture),
+      accent: 0,
     ),
     _SettingsModel(
       type: .dmSetting,
       subtitle: '点击弹幕、弹幕行高、彩色弹幕、合并弹幕',
       icon: Icon(AppIcons.subtitles),
+      accent: 2,
     ),
     _SettingsModel(
       type: .replySetting,
       subtitle: '过滤、屏蔽、记录、默认展示等',
       icon: Icon(AppIcons.comment),
+      accent: 1,
     ),
     _SettingsModel(
       type: .dynSetting,
       subtitle: '过滤、屏蔽、默认展示等',
       icon: Icon(AppIcons.dynamics),
+      accent: 0,
     ),
     _SettingsModel(
       type: .styleSetting,
       subtitle: '横屏适配（平板）、侧栏、列宽、首页、动态红点、主题、字号、图片、帧率等',
       icon: Icon(AppIcons.style),
+      accent: 2,
     ),
     _SettingsModel(
       type: .extraSetting,
       subtitle: '震动、搜索、收藏、ai、评论、动态、代理、更新检查等',
       icon: Icon(AppIcons.extension),
+      accent: 1,
     ),
-    _SettingsModel(type: .webdavSetting, icon: Icon(AppIcons.cloud)),
-    _SettingsModel(type: .about, icon: Icon(AppIcons.info)),
+    _SettingsModel(
+      type: .webdavSetting,
+      icon: Icon(AppIcons.cloud),
+      accent: 0,
+    ),
+    _SettingsModel(type: .about, icon: Icon(AppIcons.info), accent: 1),
   ];
 
   @override
@@ -149,15 +168,25 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
+  ({Color bg, Color fg}) _accent(ThemeData theme, int index) {
+    final c = theme.colorScheme;
+    return switch (index % 3) {
+      0 => (bg: c.primaryContainer, fg: c.onPrimaryContainer),
+      1 => (bg: c.secondaryContainer, fg: c.onSecondaryContainer),
+      _ => (bg: c.tertiaryContainer, fg: c.onTertiaryContainer),
+    };
+  }
+
   Widget _categoryTile(_SettingsModel item) {
     final selected = !_isPortrait && item.type == _type;
     final colors = theme.colorScheme;
+    final accent = _accent(theme, item.accent);
     final foreground = selected
         ? colors.onSecondaryContainer
         : colors.onSurface;
     return ListTile(
       selected: selected,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       minVerticalPadding: 8,
       titleAlignment: ListTileTitleAlignment.center,
       selectedColor: colors.onSecondaryContainer,
@@ -168,10 +197,8 @@ class _SettingPageState extends State<SettingPage> {
         item.icon,
         backgroundColor: selected
             ? colors.onSecondaryContainer.withValues(alpha: .10)
-            : null,
-        foregroundColor: selected
-            ? colors.onSecondaryContainer
-            : colors.onSurfaceVariant,
+            : accent.bg,
+        foregroundColor: selected ? colors.onSecondaryContainer : accent.fg,
       ),
       title: Text(
         item.type.title,
@@ -197,9 +224,11 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _groupCard(List<Widget> rows) {
+    final colors = theme.colorScheme;
+    final cardColor = theme.cardTheme.color ?? colors.surface;
     return Material(
-      color: theme.colorScheme.surfaceContainerLow,
-      shape: Style.cardShape(theme.colorScheme),
+      color: cardColor,
+      shape: Style.cardShape(colors, radius: Style.sectionRadius),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
@@ -209,8 +238,8 @@ class _SettingPageState extends State<SettingPage> {
                 height: 1,
                 thickness: .6,
                 indent: 62,
-                endIndent: 14,
-                color: theme.colorScheme.outlineVariant,
+                endIndent: 16,
+                color: colors.outlineVariant,
               ),
             rows[i],
           ],
@@ -220,16 +249,29 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _sectionLabel(String label) => Padding(
-    padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
-    child: Text(
-      label,
-      style: theme.textTheme.labelMedium?.copyWith(
-        fontSize: 12,
-        height: 1.3,
-        fontWeight: FontWeight.w600,
-        letterSpacing: .3,
-        color: theme.colorScheme.onSurfaceVariant,
-      ),
+    padding: const EdgeInsets.fromLTRB(8, 18, 8, 8),
+    child: Row(
+      children: [
+        Container(
+          width: 3,
+          height: 12,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.primary,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          label,
+          style: theme.textTheme.labelMedium?.copyWith(
+            fontSize: 12,
+            height: 1.3,
+            fontWeight: FontWeight.w600,
+            letterSpacing: .4,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
     ),
   );
 
@@ -239,7 +281,8 @@ class _SettingPageState extends State<SettingPage> {
     required VoidCallback onTap,
     Color? color,
   }) {
-    final foreground = color ?? theme.colorScheme.onSurfaceVariant;
+    final colors = theme.colorScheme;
+    final foreground = color ?? colors.onSurfaceVariant;
     return ListTile(
       contentPadding: SettingStyle.rowPadding,
       minVerticalPadding: 10,
@@ -247,13 +290,16 @@ class _SettingPageState extends State<SettingPage> {
       leading: SettingStyle.iconTile(
         theme,
         Icon(icon),
+        backgroundColor: color == null
+            ? colors.surfaceContainerHigh
+            : color.withValues(alpha: .12),
         foregroundColor: foreground,
       ),
       title: Text(
         title,
         style: SettingStyle.title(
           theme,
-        ).copyWith(color: color ?? theme.colorScheme.onSurface),
+        ).copyWith(color: color ?? colors.onSurface),
       ),
       trailing: SettingStyle.chevron(theme),
     );
@@ -266,12 +312,12 @@ class _SettingPageState extends State<SettingPage> {
         .map(_categoryTile)
         .toList();
     return ListView(
-      padding: EdgeInsets.fromLTRB(12, 8, 12, padding.bottom + 100),
+      padding: EdgeInsets.fromLTRB(16, 10, 16, padding.bottom + 110),
       children: [
         _buildSearchItem(theme),
         _sectionLabel('设置'),
         _groupCard(settingsRows),
-        const SizedBox(height: AppMetric.cardGap),
+        const SizedBox(height: 8),
         _sectionLabel('账号与关于'),
         Obx(
           () => _groupCard([
@@ -373,43 +419,80 @@ class _SettingPageState extends State<SettingPage> {
     );
   }
 
-  Widget _buildSearchItem(ThemeData theme) => Padding(
-    padding: const EdgeInsets.only(bottom: 2),
-    child: Material(
-      color: theme.colorScheme.surfaceContainerLow,
-      shape: Style.cardShape(theme.colorScheme, radius: Style.controlRadius),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => Get.toNamed('/settingsSearch'),
-        borderRadius: Style.controlRadius,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            child: Row(
-              spacing: 10,
-              children: [
-                Icon(
-                  AppIcons.search,
-                  size: 20,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-                Expanded(
-                  child: Text(
-                    '搜索设置',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontSize: 15,
-                      height: 1.35,
-                      color: theme.colorScheme.onSurfaceVariant,
+  Widget _buildSearchItem(ThemeData theme) {
+    final colors = theme.colorScheme;
+    final cardColor = theme.cardTheme.color ?? colors.surface;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: cardColor,
+        borderRadius: Style.pillRadius,
+        border: Border.all(
+          color: colors.outlineVariant,
+          width: AppMetric.cardBorderWidth,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(
+              alpha: colors.brightness == Brightness.dark ? .22 : .04,
+            ),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => Get.toNamed('/settingsSearch'),
+          borderRadius: Style.pillRadius,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
+              child: Row(
+                spacing: 10,
+                children: [
+                  Icon(
+                    AppIcons.search,
+                    size: 20,
+                    color: colors.primary,
+                  ),
+                  Expanded(
+                    child: Text(
+                      '搜索设置',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontSize: 15,
+                        height: 1.35,
+                        color: colors.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                ),
-                SettingStyle.chevron(theme),
-              ],
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerHigh,
+                      borderRadius: Style.pillRadius,
+                    ),
+                    child: Text(
+                      '搜索',
+                      style: TextStyle(
+                        fontSize: 11,
+                        height: 1.2,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

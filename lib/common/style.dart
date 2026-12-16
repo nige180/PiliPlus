@@ -1,10 +1,13 @@
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart'
     show
+        Border,
         BorderRadius,
         BorderSide,
         BoxConstraints,
+        BoxDecoration,
         ButtonStyle,
+        Color,
         ColorScheme,
         EdgeInsets,
         FontWeight,
@@ -23,14 +26,34 @@ abstract final class Style {
   /// 网格外侧页边距
   static const homeGridPadding = AppMetric.gridPadding;
   static const safeSpace = 12.0;
-  static const mdRadius = BorderRadius.all(imgRadius);
 
-  /// 图片/卡片统一圆角
+  /// 输入框、按钮、菜单等控件的统一圆角（12dp）
+  static const mdRadius = BorderRadius.all(
+    Radius.circular(AppMetric.controlRadius),
+  );
+
+  /// 图片/封面统一圆角（16dp）
   static const imgRadius = Radius.circular(AppMetric.cardRadius);
   static const borderRadius6 = BorderRadius.all(.circular(6));
 
-  /// 卡片统一圆角
+  /// 卡片统一圆角（16dp）
   static const cardRadius = BorderRadius.all(.circular(AppMetric.cardRadius));
+
+  /// 设置分组、个人页头卡等大面板圆角（20dp）
+  static const sectionRadius = BorderRadius.all(
+    Radius.circular(AppMetric.sectionRadius),
+  );
+
+  /// 输入栏与搜索框圆角（14dp）
+  static const fieldRadius = BorderRadius.all(.circular(14));
+
+  /// 实心 / 描边按钮圆角（14dp）
+  static const buttonRadius = BorderRadius.all(.circular(14));
+
+  /// 胶囊形控件（标签页、搜索条、提示）
+  static const pillRadius = BorderRadius.all(
+    Radius.circular(AppMetric.pillRadius),
+  );
 
   /// 首页双列封面比例：与推荐页网格使用同一比例
   static const aspectRatio = AppMetric.coverAspect;
@@ -42,6 +65,12 @@ abstract final class Style {
   );
   static const bottomSheetRadius = BorderRadius.vertical(
     top: .circular(AppMetric.sheetRadius),
+  );
+  static const dialogRadius = BorderRadius.all(
+    Radius.circular(AppMetric.sheetRadius),
+  );
+  static const dockRadius = BorderRadius.all(
+    Radius.circular(AppMetric.dockRadius),
   );
   static const dialogFixedConstraints = BoxConstraints.tightFor(width: 420);
 
@@ -85,6 +114,20 @@ abstract final class Style {
   }) => RoundedRectangleBorder(
     borderRadius: radius,
     side: BorderSide(
+      color: colorScheme.outlineVariant,
+      width: AppMetric.cardBorderWidth,
+    ),
+  );
+
+  /// 卡片底 + 圆角 + 细描边的统一装饰，供不能裁剪的滚动卡片使用。
+  static BoxDecoration cardDecoration(
+    ColorScheme colorScheme, {
+    BorderRadius radius = cardRadius,
+    Color? color,
+  }) => BoxDecoration(
+    color: color ?? colorScheme.surface,
+    borderRadius: radius,
+    border: Border.all(
       color: colorScheme.outlineVariant,
       width: AppMetric.cardBorderWidth,
     ),

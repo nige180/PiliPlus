@@ -177,36 +177,25 @@ class _MainAppState extends PopScopeState<MainApp>
           ),
         );
       } else {
-        // 统一走 NavigationBar：它支持显式 height，
-        // BottomNavigationBar 没有 height 参数（之前改主题里的 height 对它无效）。
+        // 悬浮式圆角导航坞：背景、描边和投影都由 JadeDock 自己绘制。
         bottomNav = Obx(
-          () => Container(
-            // Container 不能同时给 color 和 decoration，底色并入 decoration
-            decoration: BoxDecoration(
-              color: _colorScheme.surfaceContainerLow,
-              // 官方底部导航顶部有一条细线，与列表区分开
-              border: Border(
-                top: BorderSide(color: _colorScheme.outlineVariant, width: 0.6),
-              ),
-            ),
-            child: JadeDock(
-              index: _mainController.selectedIndex.value,
-              labels: [
-                for (final item in _mainController.navigationBars) item.label,
-              ],
-              icons: [
-                for (final item in _mainController.navigationBars)
-                  _buildIcon(
-                    type: item,
-                    selected:
-                        _mainController.navigationBars[_mainController
-                            .selectedIndex
-                            .value] ==
-                        item,
-                  ),
-              ],
-              select: _mainController.setIndex,
-            ),
+          () => JadeDock(
+            index: _mainController.selectedIndex.value,
+            labels: [
+              for (final item in _mainController.navigationBars) item.label,
+            ],
+            icons: [
+              for (final item in _mainController.navigationBars)
+                _buildIcon(
+                  type: item,
+                  selected:
+                      _mainController.navigationBars[_mainController
+                          .selectedIndex
+                          .value] ==
+                      item,
+                ),
+            ],
+            select: _mainController.setIndex,
           ),
         );
       }

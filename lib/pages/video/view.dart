@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:io' show Platform;
 import 'dart:math';
 
@@ -1279,9 +1280,25 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         dividerHeight: 0,
         labelPadding: .zero,
         dividerColor: Colors.transparent,
+        splashBorderRadius: Style.pillRadius,
         controller: videoDetailController.tabCtr,
-        indicator: flag ? const BoxDecoration() : null,
-        labelColor: flag ? colorScheme.onSurface : null,
+        indicator: flag
+            ? const BoxDecoration()
+            : BoxDecoration(
+                color: colorScheme.primaryContainer,
+                borderRadius: Style.pillRadius,
+              ),
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicatorPadding: flag
+            ? EdgeInsets.zero
+            : const EdgeInsets.symmetric(vertical: 7),
+        labelColor: flag
+            ? colorScheme.onSurface
+            : colorScheme.onPrimaryContainer,
+        unselectedLabelColor: colorScheme.onSurfaceVariant,
+        overlayColor: WidgetStatePropertyAll(
+          colorScheme.primary.withValues(alpha: .06),
+        ),
         labelStyle:
             TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 14) ??
             const TextStyle(fontSize: 14),

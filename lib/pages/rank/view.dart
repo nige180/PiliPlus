@@ -24,7 +24,7 @@ class _RankPageState extends State<RankPage>
     super.build(context);
     final theme = Theme.of(context);
     return ColoredBox(
-      color: theme.colorScheme.surface,
+      color: theme.scaffoldBackgroundColor,
       child: Row(
         children: [
           _buildTab(theme),

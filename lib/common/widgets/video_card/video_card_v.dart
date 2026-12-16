@@ -1,7 +1,5 @@
 import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
@@ -16,7 +14,6 @@ import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/extension/dimension_ext.dart';
 import 'package:PiliPlus/utils/id_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -108,7 +105,6 @@ class VideoCardV extends StatelessWidget {
           src: videoItem.cover,
           width: box.maxWidth,
           height: box.maxHeight,
-          borderRadius: const BorderRadius.vertical(top: Style.imgRadius),
           animate: false,
         ),
       ),

@@ -1,5 +1,5 @@
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasDestination extends StatelessWidget {
@@ -12,14 +12,21 @@ class AtlasDestination extends StatelessWidget {
   final IconData icon;
   final String title;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
       child: Material(
-        color: c.surface,
-        shape: Style.cardShape(c),
+        color: Theme.of(context).cardTheme.color ?? c.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(
+            color: c.outlineVariant,
+            width: AppMetric.cardBorderWidth,
+          ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -28,7 +35,16 @@ class AtlasDestination extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 24, color: c.primary),
+                Container(
+                  width: 42,
+                  height: 42,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: c.primaryContainer,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(icon, size: 22, color: c.onPrimaryContainer),
+                ),
                 const SizedBox(height: 8),
                 Text(
                   title,
@@ -69,16 +85,29 @@ class AtlasFeedNotice extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              error == null ? Icons.inbox_outlined : Icons.cloud_off_outlined,
-              color: error == null ? c.onSurfaceVariant : c.error,
-              size: 36,
+            Container(
+              width: 64,
+              height: 64,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: error == null
+                    ? c.surfaceContainerHigh
+                    : c.errorContainer,
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Icon(
+                error == null ? Icons.inbox_outlined : Icons.cloud_off_outlined,
+                color: error == null ? c.onSurfaceVariant : c.onErrorContainer,
+                size: 30,
+              ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium,
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             if (error?.isNotEmpty == true)
               Padding(

@@ -77,9 +77,9 @@ class _MediaPageState extends CommonPageState<MinePage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final secondary = theme.colorScheme.secondary;
+    final secondary = theme.colorScheme.primary;
     return ColoredBox(
-      color: theme.colorScheme.surface,
+      color: theme.scaffoldBackgroundColor,
       child: Column(
         children: [
           Padding(
@@ -97,16 +97,8 @@ class _MediaPageState extends CommonPageState<MinePage>
                     physics: const AlwaysScrollableScrollPhysics(),
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(AppMetric.cardGap),
-                        child: Material(
-                          color: theme.colorScheme.surfaceContainerLow,
-                          shape: Style.cardShape(theme.colorScheme),
-                          clipBehavior: Clip.antiAlias,
-                          child: Padding(
-                            padding: const .fromLTRB(16, 18, 16, 12),
-                            child: _buildUserInfo(theme, secondary),
-                          ),
-                        ),
+                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+                        child: _buildProfileCard(secondary),
                       ),
                       _buildActions(),
                       for (final tab in controller.mineTabs)
@@ -127,6 +119,41 @@ class _MediaPageState extends CommonPageState<MinePage>
     );
   }
 
+  Widget _buildProfileCard(Color secondary) {
+    final c = theme.colorScheme;
+    final dark = c.brightness == Brightness.dark;
+    final cardColor = theme.cardTheme.color ?? c.surface;
+    final tint = Color.alphaBlend(
+      c.primaryContainer.withValues(alpha: dark ? .42 : .58),
+      cardColor,
+    );
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: Style.sectionRadius,
+        border: Border.all(
+          color: c.outlineVariant,
+          width: AppMetric.cardBorderWidth,
+        ),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [tint, cardColor, cardColor],
+          stops: const [0, .58, 1],
+        ),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: ClipRRect(
+          borderRadius: Style.sectionRadius,
+          child: Padding(
+            padding: const .fromLTRB(16, 18, 16, 12),
+            child: _buildUserInfo(theme, secondary),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildActions() {
     final label = theme.textTheme.labelMedium!;
     final fontSize = MediaQuery.textScalerOf(context).scale(label.fontSize!);
@@ -142,36 +169,52 @@ class _MediaPageState extends CommonPageState<MinePage>
             ],
           );
         }
+        final c = theme.colorScheme;
+        final cardColor = theme.cardTheme.color ?? c.surface;
         return Padding(
-          padding: const .fromLTRB(
-            AppMetric.cardGap,
-            0,
-            AppMetric.cardGap,
-            AppMetric.cardGap,
-          ),
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
           child: Material(
-            color: theme.colorScheme.surfaceContainerLow,
-            shape: Style.cardShape(theme.colorScheme),
+            color: cardColor,
+            shape: Style.cardShape(c, radius: Style.sectionRadius),
             clipBehavior: .antiAlias,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               child: Row(
                 children: [
                   for (final entry in entries)
                     Expanded(
                       child: InkWell(
-                        borderRadius: Style.mdRadius,
+                        borderRadius: BorderRadius.circular(14),
                         onTap: entry.onTap,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 8,
+                            horizontal: 4,
+                          ),
                           child: Column(
                             spacing: 6,
                             children: [
-                              Icon(
-                                entry.icon,
-                                color: theme.colorScheme.onSurfaceVariant,
+                              Container(
+                                width: 42,
+                                height: 36,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: c.surfaceContainerHigh,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  entry.icon,
+                                  size: 22,
+                                  color: c.primary,
+                                ),
                               ),
-                              Text(entry.title, style: label),
+                              Text(
+                                entry.title,
+                                style: label.copyWith(
+                                  color: c.onSurfaceVariant,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -582,12 +625,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             itemCount: response.length,
             controller: tabCtr.scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const .fromLTRB(
-              Style.cardSpace,
-              Style.cardSpace,
-              Style.cardSpace,
-              0,
-            ),
+            padding: const .fromLTRB(12, 8, 12, 4),
             itemBuilder: (context, index) {
               if (index == response.length - 1) {
                 tabCtr.onLoadMore();
@@ -595,7 +633,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               return SizedBox(width: 180, child: itemBuilder(response[index]));
             },
             scrollDirection: .horizontal,
-            separatorBuilder: (_, _) => const SizedBox(width: Style.cardSpace),
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
           ),
         );
       case Error(:final errMsg):
@@ -605,7 +643,7 @@ class _MediaPageState extends CommonPageState<MinePage>
           child: Center(child: Text(errMsg, textAlign: .center)),
         );
     }
-    final secondary = theme.colorScheme.secondary;
+    final secondary = theme.colorScheme.primary;
     return Column(
       children: [
         Divider(height: 20, color: theme.colorScheme.outlineVariant),

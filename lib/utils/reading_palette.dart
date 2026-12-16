@@ -10,21 +10,34 @@ ColorScheme readingPalette(
 }) {
   final dark = base.brightness == Brightness.dark;
   final black = dark && pureBlack;
-  Color tone(int light, int night) => Color(dark ? night : light);
+  Color tone(Color light, Color night) => dark ? night : light;
   final card = dark ? AppPalette.cardDark : AppPalette.cardLight;
-  final nested = dark ? AppPalette.nestedDark : AppPalette.nestedLight;
   final scheme = neutral || black
       ? base.copyWith(
           surface: black ? Colors.black : card,
           surfaceContainerLowest: black ? Colors.black : card,
-          surfaceContainerLow: black ? const Color(0xFF121316) : card,
-          surfaceContainer: black ? const Color(0xFF151619) : card,
-          surfaceContainerHigh: dark
+          surfaceContainerLow: black ? const Color(0xFF0B0C11) : card,
+          surfaceContainer: black
+              ? const Color(0xFF101217)
+              : tone(AppPalette.containerLight, AppPalette.containerDark),
+          surfaceContainerHigh: black
+              ? const Color(0xFF181C24)
+              : dark
               ? AppPalette.fieldDark
               : AppPalette.fieldLight,
-          surfaceContainerHighest: nested,
-          onInverseSurface: nested,
-          inverseSurface: tone(0xFF2B2E33, 0xFFE7E9EB),
+          surfaceContainerHighest: black
+              ? const Color(0xFF202531)
+              : dark
+              ? AppPalette.highestDark
+              : AppPalette.highestLight,
+          onInverseSurface: tone(
+            const Color(0xFFF4F6FB),
+            const Color(0xFF22252D),
+          ),
+          inverseSurface: tone(
+            const Color(0xFF2C303A),
+            const Color(0xFFE9ECF4),
+          ),
           onSurface: dark ? AppPalette.text1Dark : AppPalette.text1Light,
           onSurfaceVariant: dark ? AppPalette.text3Dark : AppPalette.text3Light,
           outline: dark ? AppPalette.text2Dark : AppPalette.text2Light,
@@ -32,6 +45,6 @@ ColorScheme readingPalette(
         )
       : base;
   if (!strongText) return scheme;
-  final ink = tone(0xFF303640, 0xFFE1E5ED);
+  final ink = tone(const Color(0xFF2F3542), const Color(0xFFE8ECF5));
   return scheme.copyWith(onSurfaceVariant: ink, outline: ink);
 }

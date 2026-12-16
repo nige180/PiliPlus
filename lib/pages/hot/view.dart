@@ -43,7 +43,7 @@ class _HotPageState extends State<HotPage>
   Widget build(BuildContext context) {
     super.build(context);
     return ColoredBox(
-      color: Theme.of(context).colorScheme.surface,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: refreshIndicator(
         key: controller.refreshKey,
         onRefresh: controller.onRefresh,
@@ -54,9 +54,9 @@ class _HotPageState extends State<HotPage>
             if (Pref.showHotRcmd)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.all(AppMetric.cardGap),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
                   child: Row(
-                    spacing: AppMetric.cardGap,
+                    spacing: 10,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildEntranceItem(
@@ -98,7 +98,7 @@ class _HotPageState extends State<HotPage>
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(
                 AppMetric.cardGap,
-                AppMetric.cardGap,
+                2,
                 AppMetric.cardGap,
                 100,
               ),

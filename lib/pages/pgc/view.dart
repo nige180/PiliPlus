@@ -53,7 +53,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
     super.build(context);
     final ThemeData theme = Theme.of(context);
     return ColoredBox(
-      color: theme.colorScheme.surface,
+      color: theme.scaffoldBackgroundColor,
       child: refreshIndicator(
         key: controller.refreshKey,
         onRefresh: controller.onRefresh,
@@ -118,14 +118,13 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                                 vertical: 12,
                               ),
                               indicator: BoxDecoration(
-                                color: theme.colorScheme.secondaryContainer,
+                                color: theme.colorScheme.primaryContainer,
                                 borderRadius: const BorderRadius.all(
-                                  Radius.circular(20),
+                                  Radius.circular(999),
                                 ),
                               ),
                               indicatorSize: TabBarIndicatorSize.tab,
-                              labelColor:
-                                  theme.colorScheme.onSecondaryContainer,
+                              labelColor: theme.colorScheme.onPrimaryContainer,
                               labelStyle:
                                   TabBarTheme.of(
                                     context,
