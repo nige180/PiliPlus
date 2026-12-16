@@ -43,7 +43,7 @@ class MineLaterItem extends StatelessWidget {
               Padding(
                 padding: Style.cardContentPadding,
                 child: Text(
-                  item.title,
+                '${item.title}',
                   maxLines: 2,
                   overflow: .ellipsis,
                   style: Style.cardTitleStyle.copyWith(
