@@ -111,7 +111,7 @@ void main() {
         if (columns == 2) {
           expect(card(2).top - card(0).bottom, closeTo(4, .01));
         } else {
-          expect(card(3).left - card(2).right, closeTo(4, .01));
+          expect(card(2).left - card(1).right, closeTo(4, .01));
         }
         expect(
           card(0).width,
