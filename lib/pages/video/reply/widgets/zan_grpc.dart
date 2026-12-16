@@ -11,10 +11,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ZanButtonGrpc extends StatelessWidget {
-  const ZanButtonGrpc({
-    super.key,
-    required this.replyItem,
-  });
+  const ZanButtonGrpc({super.key, required this.replyItem});
 
   final ReplyInfo replyItem;
 
@@ -137,14 +134,15 @@ class ZanButtonGrpc extends StatelessWidget {
                 ? () => wrapProcessing(onHateReply)
                 : _toastNotLogin,
             // 官方点踩：16 网格实心图标（cmt3_ic_thumb_down.xml）
-            child: BiliIcon(
-              isDislike ? BiliPath.thumbDownFill : BiliPath.thumbDownLine,
-              viewBox: isDislike
-                  ? BiliViewBox.thumb16
-                  : BiliViewBox.thumb22,
-              size: 18,
-              color: isDislike ? primary : outline,
-              semanticLabel: isDislike ? '已踩' : '点踩',
+            child: RotatedBox(
+              quarterTurns: 2,
+              child: BiliIcon(
+                isDislike ? BiliPath.thumbUpFill : BiliPath.thumbUpLine,
+                viewBox: isDislike ? BiliViewBox.thumb16 : BiliViewBox.thumb22,
+                size: 18,
+                color: isDislike ? primary : outline,
+                semanticLabel: isDislike ? '已踩' : '点踩',
+              ),
             ),
           ),
         ),
@@ -161,9 +159,7 @@ class ZanButtonGrpc extends StatelessWidget {
                 // 官方点赞：16 网格实心图标（cmt3_ic_thumb_up.xml）
                 BiliIcon(
                   isLike ? BiliPath.thumbUpFill : BiliPath.thumbUpLine,
-                  viewBox: isLike
-                      ? BiliViewBox.thumb16
-                      : BiliViewBox.thumb22,
+                  viewBox: isLike ? BiliViewBox.thumb16 : BiliViewBox.thumb22,
                   size: 18,
                   color: isLike ? primary : outline,
                   semanticLabel: isLike ? '已赞' : '点赞',

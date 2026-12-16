@@ -97,9 +97,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     final isPortrait = widget.isPortrait;
     final isHorizontal = !isPortrait && widget.isHorizontal;
     return SliverPadding(
-      padding: const .only(
-        left: 16, right: 16, top: 16,
-      ),
+      padding: const .only(left: 16, right: 16, top: 16),
       sliver: Obx(() {
         final videoDetail = introController.videoDetail.value;
         final isLoading = videoDetail.bvid == null;
@@ -115,7 +113,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               children: [
                 _buildTitle(isLoading, isHorizontal, videoDetail),
                 const SizedBox(height: 6),
-                Row(children:[Expanded(child:_buildInfo(videoDetail.stat, videoDetail.pubdate)),if(introController.enableAi)_aiBtn]),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildInfo(videoDetail.stat, videoDetail.pubdate),
+                    ),
+                    if (introController.enableAi) _aiBtn,
+                  ],
+                ),
                 if (introController.showArgueMsg)
                   if (videoDetail.argueInfo?.argueMsg case final argueMsg?
                       when argueMsg.isNotEmpty) ...[
@@ -155,9 +160,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                           ),
                         ),
                 ),
-                const SizedBox(height:12),
-                const Divider(height:1),
-                const SizedBox(height:12),
+                const SizedBox(height: 12),
+                const Divider(height: 1),
+                const SizedBox(height: 12),
                 NoTranslucentArea(
                   child: _buildOwnerInfo(
                     isLoading,
@@ -436,9 +441,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           tapTargetSize: .shrinkWrap,
           fixedSize: const Size.fromHeight(34),
           padding: const EdgeInsets.symmetric(horizontal: 15),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
           foregroundColor: attr != 0
               ? colorScheme.outline
               : colorScheme.onPrimary,
@@ -516,8 +519,10 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           // 走后端 x/v2/view/dislike，不需要新写任何网络代码）。
           Obx(
             () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.thumbsDown),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsDown),
+              icon: const Icon(FontAwesomeIcons.thumbsUp),
+              selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+              toolbarIcon: ToolbarIconType.like,
+              iconQuarterTurns: 2,
               selectStatus: introController.hasDislike.value,
               semanticsLabel: introController.hasDislike.value
                   ? '取消不喜欢'
@@ -958,16 +963,20 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   Widget _buildInfo(VideoStat? stat, int? pubdate) {
     final colorScheme = Theme.of(context).colorScheme;
     final color = colorScheme.onSurfaceVariant;
-    final style=TextStyle(color:color,fontSize:12,height:1.4);
-    return Wrap(spacing:12,runSpacing:4,crossAxisAlignment:WrapCrossAlignment.center,children:[
+    final style = TextStyle(color: color, fontSize: 12, height: 1.4);
+    return Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
         Text('${NumUtils.numFormat(stat?.view)}播放', style: style),
         Text('${NumUtils.numFormat(stat?.danmaku)}弹幕', style: style),
         Text(DateFormatUtils.format(pubdate), style: style),
         if (MineController.anonymity.value) ...[
-            Icon(MdiIcons.incognito, size: 13, color: color, semanticLabel: '无痕'),
+          Icon(MdiIcons.incognito, size: 13, color: color, semanticLabel: '无痕'),
         ],
         if (introController.isShowOnlineTotal) ...[
-            Obx(() => Text('${introController.total.value}人在看', style: style)),
+          Obx(() => Text('${introController.total.value}人在看', style: style)),
         ],
       ],
     );
@@ -993,7 +1002,18 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             }
           }
         },
-        child: SizedBox.square(dimension:44,child:Center(child:Image.asset(Assets.ai,semanticLabel:'AI总结',height:22,width:22,cacheHeight:22.cacheSize(context)))),
+        child: SizedBox.square(
+          dimension: 44,
+          child: Center(
+            child: Image.asset(
+              Assets.ai,
+              semanticLabel: 'AI总结',
+              height: 22,
+              width: 22,
+              cacheHeight: 22.cacheSize(context),
+            ),
+          ),
+        ),
       ),
     ),
   );

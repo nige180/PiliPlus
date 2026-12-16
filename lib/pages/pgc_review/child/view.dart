@@ -119,10 +119,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
         }
         return HttpError(onReload: _controller.onReload);
       case Error(:final errMsg):
-        return HttpError(
-          errMsg: errMsg,
-          onReload: _controller.onReload,
-        );
+        return HttpError(errMsg: errMsg, onReload: _controller.onReload);
     }
   }
 
@@ -235,10 +232,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                 fontSize: 14,
                               ),
                             ),
-                            BiliUtils.levelPicture(
-                              author.level!,
-                              height: 11,
-                            ),
+                            BiliUtils.levelPicture(author.level!, height: 11),
                           ],
                         ),
                         Row(
@@ -253,23 +247,20 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                               ),
                               const SizedBox(width: 10),
                             ],
-                            ...List.generate(
-                              5,
-                              (index) {
-                                if (index <= item.score - 1) {
-                                  return const Icon(
-                                    CustomIcons.star_favorite_solid,
-                                    size: 13,
-                                    color: Color(0xFFFFAD35),
-                                  );
-                                }
+                            ...List.generate(5, (index) {
+                              if (index <= item.score - 1) {
                                 return const Icon(
-                                  CustomIcons.star_favorite_line,
-                                  size: 14,
-                                  color: Colors.grey,
+                                  CustomIcons.star_favorite_solid,
+                                  size: 13,
+                                  color: Color(0xFFFFAD35),
                                 );
-                              },
-                            ),
+                              }
+                              return const Icon(
+                                CustomIcons.star_favorite_line,
+                                size: 14,
+                                color: Colors.grey,
+                              );
+                            }),
                           ],
                         ),
                       ],
@@ -288,10 +279,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                   ),
                 ),
               if (isLongReview)
-                Text(
-                  item.content!,
-                  style: const TextStyle(height: 1.75),
-                )
+                Text(item.content!, style: const TextStyle(height: 1.75))
               else
                 SelectionText(
                   item.content!,
@@ -326,12 +314,15 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                               isDislike,
                               item.reviewId,
                             ),
-                            child: Icon(
-                              isDislike
-                                  ? FontAwesomeIcons.solidThumbsDown
-                                  : FontAwesomeIcons.thumbsDown,
-                              size: 16,
-                              color: isDislike ? primary : color,
+                            child: RotatedBox(
+                              quarterTurns: 2,
+                              child: Icon(
+                                isDislike
+                                    ? FontAwesomeIcons.solidThumbsUp
+                                    : FontAwesomeIcons.thumbsUp,
+                                size: 16,
+                                color: isDislike ? primary : color,
+                              ),
                             ),
                           ),
                         ),
@@ -385,17 +376,15 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
       child: Row(
         mainAxisAlignment: .spaceBetween,
         children: [
-          Obx(
-            () {
-              final count = _controller.count.value;
-              return count == null
-                  ? const SizedBox.shrink()
-                  : Text(
-                      '${NumUtils.numFormat(count)}条点评',
-                      style: const TextStyle(fontSize: 14),
-                    );
-            },
-          ),
+          Obx(() {
+            final count = _controller.count.value;
+            return count == null
+                ? const SizedBox.shrink()
+                : Text(
+                    '${NumUtils.numFormat(count)}条点评',
+                    style: const TextStyle(fontSize: 14),
+                  );
+          }),
           TextButton.icon(
             style: Style.buttonStyle,
             onPressed: _controller.queryBySort,

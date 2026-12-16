@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -50,15 +51,22 @@ class _CommonSettingState extends State<CommonSetting> {
     final showAppBar = widget.showAppBar;
     return SimpleScaffold(
       appBar: showAppBar ? AppBar(title: Text(widget.settingType.title)) : null,
-      body: ListView.builder(
+      body: ListView.separated(
         key: ValueKey(widget.settingType),
-        padding: EdgeInsets.only(
-          left: showAppBar ? padding.left : 0,
-          right: showAppBar ? padding.right : 0,
-          bottom: padding.bottom + 100,
+        padding: EdgeInsets.fromLTRB(
+          12 + (showAppBar ? padding.left : 0),
+          8,
+          12 + (showAppBar ? padding.right : 0),
+          padding.bottom + 100,
         ),
         itemCount: settings.length,
-        itemBuilder: (context, index) => settings[index].widget,
+        separatorBuilder: (_, _) => const SizedBox(height: 6),
+        itemBuilder: (context, index) => Material(
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+          borderRadius: Style.cardRadius,
+          clipBehavior: Clip.antiAlias,
+          child: settings[index].widget,
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
@@ -87,12 +88,11 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
     Widget? trailing;
     final desc = Text(
       descStr,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style:
           (widget.descStyle ??
-                  theme.textTheme.labelMedium!.copyWith(
-                    fontSize: 13,
-                    height: 1.4,
-                  ))
+                  SettingStyle.subtitle(theme, enabled: widget.enabled))
               .copyWith(
                 color: widget.enabled
                     ? theme.colorScheme.onSurfaceVariant
@@ -112,27 +112,34 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
           ],
         );
       case DescPosType.trailing:
-        trailing = desc;
+        trailing = Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 96),
+              child: desc,
+            ),
+            const SizedBox(width: 4),
+            SettingStyle.chevron(theme),
+          ],
+        );
     }
+    trailing ??= widget.enabled ? SettingStyle.chevron(theme) : null;
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      contentPadding: SettingStyle.rowPadding,
+      minVerticalPadding: 8,
+      titleAlignment: ListTileTitleAlignment.center,
       dense: widget.dense,
       safeArea: widget.safeArea,
       enabled: widget.enabled,
       onTapUp: (details) => _showButtonMenu(details, value),
       leading: widget.leading == null
           ? null
-          : IconTheme.merge(
-              data: IconThemeData(
-                size: 24,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              child: widget.leading!,
-            ),
+          : SettingStyle.iconTile(theme, widget.leading!),
       title: title,
       titleTextStyle:
           widget.titleStyle ??
-          theme.textTheme.titleMedium!.copyWith(fontSize: 15, height: 1.4),
+          SettingStyle.title(theme, enabled: widget.enabled),
       subtitle: subtitle,
       trailing: trailing,
     );

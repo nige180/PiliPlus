@@ -30,6 +30,7 @@ import 'package:PiliPlus/pages/setting/widgets/dual_slider_dialog.dart';
 import 'package:PiliPlus/pages/setting/widgets/multi_select_dialog.dart';
 import 'package:PiliPlus/pages/setting/widgets/ordered_multi_select_dialog.dart';
 import 'package:PiliPlus/pages/setting/widgets/select_dialog.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/pages/setting/widgets/slider_dialog.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
 import 'package:PiliPlus/utils/extension/file_ext.dart';
@@ -341,7 +342,7 @@ List<SettingsModel> get styleSettings => [
     subtitle: '选择合适的图片清晰度，上限100%',
     leading: const Icon(Icons.image_outlined),
     getTrailing: (theme) =>
-        Text('${Pref.picQuality}%', style: theme.textTheme.titleSmall),
+        Text('${Pref.picQuality}%', style: SettingStyle.value(theme)),
   ),
   NormalModel(
     onTap: (context, setState) => _showQualityDialog(
@@ -357,7 +358,7 @@ List<SettingsModel> get styleSettings => [
     subtitle: '选择合适的图片清晰度，上限100%',
     leading: const Icon(Icons.image_outlined),
     getTrailing: (theme) =>
-        Text('${Pref.previewQ}%', style: theme.textTheme.titleSmall),
+        Text('${Pref.previewQ}%', style: SettingStyle.value(theme)),
   ),
   NormalModel(
     onTap: _showReduceColorDialog,
@@ -379,7 +380,7 @@ List<SettingsModel> get styleSettings => [
     subtitle: '自定义气泡提示(Toast)不透明度',
     getTrailing: (theme) => Text(
       CustomToast.toastOpacity.toStringAsFixed(1),
-      style: theme.textTheme.titleSmall,
+      style: SettingStyle.value(theme),
     ),
     onTap: _showToastDialog,
   ),

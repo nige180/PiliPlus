@@ -42,6 +42,7 @@ jobs:
           test/utils/ui_alignment_test.dart test/utils/atlas_query_test.dart
           test/utils/atlas_inbox_test.dart test/utils/atlas_filter_test.dart
           test/utils/atlas_preview_test.dart test/utils/atlas_display_mode_test.dart
+          test/utils/settings_typography_test.dart
       - uses: actions/upload-artifact@v7
         with:
           name: UI-preview

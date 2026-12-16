@@ -9,6 +9,7 @@ import 'package:PiliPlus/pages/about/view.dart';
 import 'package:PiliPlus/pages/login/controller.dart';
 import 'package:PiliPlus/pages/setting/common_setting.dart';
 import 'package:PiliPlus/pages/setting/widgets/multi_select_dialog.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/pages/webdav/view.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/accounts/account.dart';
@@ -155,52 +156,139 @@ class _SettingPageState extends State<SettingPage> {
         : colors.onSurface;
     return ListTile(
       selected: selected,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      minVerticalPadding: 8,
+      titleAlignment: ListTileTitleAlignment.center,
       selectedColor: colors.onSecondaryContainer,
       selectedTileColor: colors.secondaryContainer,
       onTap: () => _toPage(item.type),
-      leading: item.icon,
+      leading: SettingStyle.iconTile(
+        theme,
+        item.icon,
+        backgroundColor: selected
+            ? colors.onSecondaryContainer.withValues(alpha: .10)
+            : null,
+        foregroundColor: selected
+            ? colors.onSecondaryContainer
+            : colors.onSurfaceVariant,
+      ),
       title: Text(
         item.type.title,
-        style: theme.textTheme.titleMedium?.copyWith(color: foreground),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: SettingStyle.title(
+          theme,
+          strong: selected,
+        ).copyWith(color: foreground),
       ),
       subtitle: item.subtitle == null
           ? null
           : Text(
               item.subtitle!,
-              style: theme.textTheme.labelMedium?.copyWith(
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: SettingStyle.subtitle(theme).copyWith(
                 color: selected ? foreground : colors.onSurfaceVariant,
               ),
             ),
-      trailing: _isPortrait
-          ? Icon(AppIcons.chevron, size: 20, color: colors.onSurfaceVariant)
-          : null,
+      trailing: _isPortrait ? SettingStyle.chevron(theme) : null,
+    );
+  }
+
+  Widget _groupCard(List<Widget> rows) {
+    return Material(
+      color: theme.colorScheme.surfaceContainerLow,
+      borderRadius: Style.cardRadius,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0)
+              Divider(
+                height: 1,
+                thickness: .6,
+                indent: 62,
+                endIndent: 14,
+                color: theme.colorScheme.outlineVariant,
+              ),
+            rows[i],
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _sectionLabel(String label) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
+    child: Text(
+      label,
+      style: theme.textTheme.labelMedium?.copyWith(
+        fontSize: 12,
+        height: 1.3,
+        fontWeight: FontWeight.w600,
+        letterSpacing: .3,
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+    ),
+  );
+
+  Widget _actionTile({
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    Color? color,
+  }) {
+    final foreground = color ?? theme.colorScheme.onSurfaceVariant;
+    return ListTile(
+      contentPadding: SettingStyle.rowPadding,
+      minVerticalPadding: 10,
+      onTap: onTap,
+      leading: SettingStyle.iconTile(
+        theme,
+        Icon(icon),
+        foregroundColor: foreground,
+      ),
+      title: Text(
+        title,
+        style: SettingStyle.title(
+          theme,
+        ).copyWith(color: color ?? theme.colorScheme.onSurface),
+      ),
+      trailing: SettingStyle.chevron(theme),
     );
   }
 
   Widget _buildList(ThemeData theme) {
     final padding = MediaQuery.viewPaddingOf(context);
-    final titleStyle = theme.textTheme.titleMedium!;
+    final settingsRows = _items
+        .take(_items.length - 1)
+        .map(_categoryTile)
+        .toList();
     return ListView(
-      padding: EdgeInsets.only(bottom: padding.bottom + 100),
+      padding: EdgeInsets.fromLTRB(12, 8, 12, padding.bottom + 100),
       children: [
         _buildSearchItem(theme),
-        ..._items.take(_items.length - 1).map(_categoryTile),
-        const Divider(indent: 16, endIndent: 16),
-        ListTile(
-          onTap: () => LoginPageController.switchAccountDialog(context),
-          leading: const Icon(Icons.switch_account_outlined),
-          title: Text('切换账号', style: titleStyle),
-        ),
+        _sectionLabel('设置'),
+        _groupCard(settingsRows),
+        const SizedBox(height: 6),
+        _sectionLabel('账号与关于'),
         Obx(
-          () => _noAccount.value
-              ? const SizedBox.shrink()
-              : ListTile(
-                  leading: const Icon(Icons.logout_outlined),
-                  onTap: () => _logoutDialog(context),
-                  title: Text('退出登录', style: titleStyle),
-                ),
+          () => _groupCard([
+            _actionTile(
+              icon: AppIcons.accountSwitch,
+              title: '切换账号',
+              onTap: () => LoginPageController.switchAccountDialog(context),
+            ),
+            if (!_noAccount.value)
+              _actionTile(
+                icon: Icons.logout_outlined,
+                title: '退出登录',
+                color: theme.colorScheme.error,
+                onTap: () => _logoutDialog(context),
+              ),
+            _categoryTile(_items.last),
+          ]),
         ),
-        _categoryTile(_items.last),
       ],
     );
   }
@@ -285,25 +373,37 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildSearchItem(ThemeData theme) => Padding(
-    padding: const EdgeInsets.only(left: 16, right: 16, bottom: 8),
+    padding: const EdgeInsets.only(bottom: 2),
     child: Material(
-      color: theme.colorScheme.surfaceContainerHigh,
-      borderRadius: Style.mdRadius,
+      color: theme.colorScheme.surfaceContainerLow,
+      borderRadius: Style.controlRadius,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => Get.toNamed('/settingsSearch'),
-        borderRadius: Style.mdRadius,
+        borderRadius: Style.controlRadius,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Row(
-              spacing: 12,
+              spacing: 10,
               children: [
                 Icon(
                   AppIcons.search,
+                  size: 20,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
-                Expanded(child: Text('搜索设置', style: theme.textTheme.bodyLarge)),
+                Expanded(
+                  child: Text(
+                    '搜索设置',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: 15,
+                      height: 1.35,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                SettingStyle.chevron(theme),
               ],
             ),
           ),

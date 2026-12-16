@@ -1,4 +1,6 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
 class NormalItem extends StatefulWidget {
@@ -37,36 +39,35 @@ class _NormalItemState extends State<NormalItem> {
     if ((widget.subtitle ?? widget.getSubtitle?.call()) case final text?) {
       subtitle = Text(
         text,
-        style: theme.textTheme.labelMedium!.copyWith(
-          fontSize: 13,
-          height: 1.4,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        style: SettingStyle.subtitle(theme),
       );
     }
     return ListTile(
-      contentPadding:
-          widget.contentPadding ?? const EdgeInsets.symmetric(horizontal: 16),
+      contentPadding: widget.contentPadding ?? SettingStyle.rowPadding,
+      minVerticalPadding: 8,
+      titleAlignment: ListTileTitleAlignment.center,
       onTap: widget.onTap == null
           ? null
           : () => widget.onTap!(context, refresh),
       title: Text(
         widget.title ?? widget.getTitle!(),
-        style:
-            widget.titleStyle ??
-            theme.textTheme.titleMedium!.copyWith(fontSize: 15, height: 1.4),
+        style: widget.titleStyle ?? SettingStyle.title(theme),
       ),
       subtitle: subtitle,
       leading: widget.leading == null
           ? null
-          : IconTheme.merge(
-              data: IconThemeData(
-                size: 24,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              child: widget.leading!,
-            ),
-      trailing: widget.getTrailing?.call(theme),
+          : SettingStyle.iconTile(theme, widget.leading!),
+      trailing: widget.getTrailing != null
+          ? SettingStyle.trailing(theme, widget.getTrailing!(theme))
+          : widget.onTap != null
+          ? Icon(
+              AppIcons.chevron,
+              size: 20,
+              color: theme.colorScheme.onSurfaceVariant,
+            )
+          : null,
     );
   }
 

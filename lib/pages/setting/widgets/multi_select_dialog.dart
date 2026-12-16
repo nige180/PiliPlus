@@ -1,3 +1,4 @@
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,10 +46,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
                   return CheckboxListTile(
                     dense: true,
                     value: isChecked,
-                    title: Text(
-                      i.value,
-                      style: theme.textTheme.titleMedium!,
-                    ),
+                    title: Text(i.value, style: SettingStyle.title(theme)),
                     onChanged: (value) {
                       isChecked
                           ? _tempValues.remove(i.key)
@@ -66,12 +64,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
       actions: [
         TextButton(
           onPressed: Get.back,
-          child: Text(
-            '取消',
-            style: TextStyle(
-              color: theme.colorScheme.outline,
-            ),
-          ),
+          child: Text('取消', style: TextStyle(color: theme.colorScheme.outline)),
         ),
         TextButton(
           onPressed: () => Get.back(result: _tempValues),

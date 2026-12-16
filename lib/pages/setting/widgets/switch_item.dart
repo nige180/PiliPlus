@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -80,20 +81,10 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final enabled = widget.onTap == null || val;
     final titleStyle =
-        widget.titleStyle ??
-        theme.textTheme.titleMedium!.copyWith(
-          fontSize: 15,
-          height: 1.4,
-          color: widget.onTap != null && !val
-              ? theme.colorScheme.onSurfaceVariant
-              : null,
-        );
-    final subTitleStyle = theme.textTheme.labelMedium!.copyWith(
-      fontSize: 13,
-      height: 1.4,
-      color: theme.colorScheme.onSurfaceVariant,
-    );
+        widget.titleStyle ?? SettingStyle.title(theme, enabled: enabled);
+    final subTitleStyle = SettingStyle.subtitle(theme, enabled: enabled);
 
     final switchBtn = SizedBox(
       height: 48,
@@ -101,23 +92,23 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
     );
 
     Widget child(Widget? trailing) => ListTile(
-      contentPadding:
-          widget.contentPadding ?? const EdgeInsets.symmetric(horizontal: 16),
-      enabled: widget.onTap == null ? true : val,
+      contentPadding: widget.contentPadding ?? SettingStyle.rowPadding,
+      minVerticalPadding: 8,
+      titleAlignment: ListTileTitleAlignment.center,
+      enabled: enabled,
       onTap: widget.onTap == null ? switchChange : () => widget.onTap!(context),
       title: Text(widget.title, style: titleStyle),
       subtitle: widget.subtitle != null
-          ? Text(widget.subtitle!, style: subTitleStyle)
+          ? Text(
+              widget.subtitle!,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: subTitleStyle,
+            )
           : null,
       leading: widget.leading == null
           ? null
-          : IconTheme.merge(
-              data: IconThemeData(
-                size: 24,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              child: widget.leading!,
-            ),
+          : SettingStyle.iconTile(theme, widget.leading!),
       trailing: trailing,
     );
 

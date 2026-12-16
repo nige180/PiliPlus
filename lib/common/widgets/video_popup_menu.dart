@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/http/video.dart';
 import 'package:PiliPlus/models/home/rcmd/result.dart';
@@ -97,7 +98,10 @@ class VideoPopupMenu extends StatelessWidget {
                   ),
                   _VideoCustomAction(
                     '不感兴趣',
-                    const Icon(Icons.thumb_down_rounded, size: 20),
+                    const RotatedBox(
+                      quarterTurns: 2,
+                      child: ToolbarIcon(ToolbarIconType.like, size: 20),
+                    ),
                     () {
                       final rcmd = Accounts.get(.recommend);
                       if (rcmd.accessKey == null || rcmd.accessKey == "") {

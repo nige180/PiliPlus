@@ -21,6 +21,7 @@ class ActionItem extends StatelessWidget {
     this.animation,
     this.onStartTriple,
     this.onCancelTriple,
+    this.iconQuarterTurns = 0,
   }) : assert(!selectStatus || selectIcon != null || toolbarIcon != null),
        _isThumbsUp = onStartTriple != null;
 
@@ -38,6 +39,7 @@ class ActionItem extends StatelessWidget {
   final Animation<double>? animation;
   final VoidCallback? onStartTriple;
   final void Function([bool])? onCancelTriple;
+  final int iconQuarterTurns;
   final bool _isThumbsUp;
 
   @override
@@ -69,6 +71,9 @@ class ActionItem extends StatelessWidget {
             color: iconColor,
             semanticLabel: semanticsLabel,
           );
+    if (iconQuarterTurns != 0) {
+      child = RotatedBox(quarterTurns: iconQuarterTurns, child: child);
+    }
 
     if (animation != null) {
       child = Stack(

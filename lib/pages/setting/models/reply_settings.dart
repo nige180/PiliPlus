@@ -5,6 +5,7 @@ import 'package:PiliPlus/grpc/reply.dart';
 import 'package:PiliPlus/models/common/reply/reply_sort_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/widgets/slider_dialog.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
@@ -35,7 +36,7 @@ List<SettingsModel> get replySettings => [
     leading: const Icon(Icons.compress),
     getTrailing: (theme) => Text(
       '${ReplyItemGrpc.replyLengthLimit}行',
-      style: theme.textTheme.titleSmall,
+      style: SettingStyle.value(theme),
     ),
     onTap: _showReplyLengthDialog,
   ),
@@ -56,10 +57,7 @@ List<SettingsModel> get replySettings => [
   if (Platform.isAndroid)
     const SwitchModel(
       title: '使用「哔哩发评反诈」检查评论',
-      leading: Icon(
-        FontAwesomeIcons.coins,
-        size: 22,
-      ),
+      leading: Icon(FontAwesomeIcons.coins, size: 22),
       setKey: SettingBoxKey.biliSendCommAntifraud,
       defaultVal: false,
     ),
@@ -211,10 +209,7 @@ Future<void> _showReplyAtBlockDialog(
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       ),
       actions: [
-        TextButton(
-          onPressed: onChanged,
-          child: const Text('禁用'),
-        ),
+        TextButton(onPressed: onChanged, child: const Text('禁用')),
         TextButton(
           onPressed: Get.back,
           child: Text(
