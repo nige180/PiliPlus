@@ -217,9 +217,11 @@ class MainActivity : AudioServiceActivity() {
     private fun effectiveRefreshRate(mode: Display.Mode): Float {
         // On LTPO displays one Display.Mode can expose several refresh rates while
         // getRefreshRate() still reports 60. Never vote 60 from that stale value.
-        val supported = mode.supportedRefreshRates
-        val highest = supported.maxOrNull() ?: 0f
-        return maxOf(mode.refreshRate, highest).takeIf { it.isFinite() && it > 0f }
+        var highest = mode.refreshRate
+        for (rate in mode.alternativeRefreshRates) {
+            if (rate.isFinite() && rate > highest) highest = rate
+        }
+        return highest.takeIf { it.isFinite() && it > 0f }
             ?: mode.refreshRate
     }
 
