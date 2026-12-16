@@ -77,49 +77,52 @@ class _MediaPageState extends CommonPageState<MinePage>
   Widget build(BuildContext context) {
     super.build(context);
     final secondary = theme.colorScheme.secondary;
-    return Column(
-      children: [
-        Padding(
-          padding: const .symmetric(vertical: 10),
-          child: _buildHeaderActions,
-        ),
-        Expanded(
-          child: Material(
-            type: .transparency,
-            child: refreshIndicator(
-              onRefresh: controller.onRefresh,
-              child: onBuild(
-                ListView(
-                  padding: const .only(bottom: 150),
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    Padding(
-                      padding: const .fromLTRB(12, 0, 12, 12),
-                      child: Material(
-                        color: theme.colorScheme.surfaceContainerLow,
-                        borderRadius: Style.cardRadius,
-                        clipBehavior: Clip.antiAlias,
-                        child: Padding(
-                          padding: const .fromLTRB(16, 18, 16, 12),
-                          child: _buildUserInfo(theme, secondary),
+    return ColoredBox(
+      color: theme.colorScheme.surface,
+      child: Column(
+        children: [
+          Padding(
+            padding: const .symmetric(vertical: 10),
+            child: _buildHeaderActions,
+          ),
+          Expanded(
+            child: Material(
+              type: .transparency,
+              child: refreshIndicator(
+                onRefresh: controller.onRefresh,
+                child: onBuild(
+                  ListView(
+                    padding: const .only(bottom: 150),
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    children: [
+                      Padding(
+                        padding: const .fromLTRB(12, 0, 12, 12),
+                        child: Material(
+                          color: theme.colorScheme.surfaceContainerLow,
+                          borderRadius: Style.cardRadius,
+                          clipBehavior: Clip.antiAlias,
+                          child: Padding(
+                            padding: const .fromLTRB(16, 18, 16, 12),
+                            child: _buildUserInfo(theme, secondary),
+                          ),
                         ),
                       ),
-                    ),
-                    _buildActions(),
-                    for (final tab in controller.mineTabs)
-                      switch (tab) {
-                        .favorite => Obx(_buildFav),
-                        .history => Obx(_buildHistory),
-                        .later => Obx(_buildLater),
-                        .sub => Obx(_buildSub),
-                      },
-                  ],
+                      _buildActions(),
+                      for (final tab in controller.mineTabs)
+                        switch (tab) {
+                          .favorite => Obx(_buildFav),
+                          .history => Obx(_buildHistory),
+                          .later => Obx(_buildLater),
+                          .sub => Obx(_buildSub),
+                        },
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

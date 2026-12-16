@@ -41,61 +41,64 @@ class _HotPageState extends State<HotPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return refreshIndicator(
-      key: controller.refreshKey,
-      onRefresh: controller.onRefresh,
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        controller: controller.scrollController,
-        slivers: [
-          if (Pref.showHotRcmd)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildEntranceItem(
-                      icon: Icons.leaderboard_outlined,
-                      title: '排行榜',
-                      onTap: () {
-                        try {
-                          final homeController = Get.find<HomeController>();
-                          final index = homeController.tabs.indexOf(
-                            HomeTabType.rank,
-                          );
-                          if (index != -1) {
-                            homeController.tabController.animateTo(index);
-                          } else {
-                            Get.to(
-                              SimpleScaffold(
-                                appBar: AppBar(title: const Text('排行榜')),
-                                body: const ViewSafeArea(child: RankPage()),
-                              ),
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surface,
+      child: refreshIndicator(
+        key: controller.refreshKey,
+        onRefresh: controller.onRefresh,
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          controller: controller.scrollController,
+          slivers: [
+            if (Pref.showHotRcmd)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildEntranceItem(
+                        icon: Icons.leaderboard_outlined,
+                        title: '排行榜',
+                        onTap: () {
+                          try {
+                            final homeController = Get.find<HomeController>();
+                            final index = homeController.tabs.indexOf(
+                              HomeTabType.rank,
                             );
-                          }
-                        } catch (_) {}
-                      },
-                    ),
-                    _buildEntranceItem(
-                      icon: Icons.calendar_today_outlined,
-                      title: '每周必看',
-                      onTap: () => Get.toNamed('/popularSeries'),
-                    ),
-                    _buildEntranceItem(
-                      icon: Icons.workspace_premium_outlined,
-                      title: '入站必刷',
-                      onTap: () => Get.toNamed('/popularPrecious'),
-                    ),
-                  ],
+                            if (index != -1) {
+                              homeController.tabController.animateTo(index);
+                            } else {
+                              Get.to(
+                                SimpleScaffold(
+                                  appBar: AppBar(title: const Text('排行榜')),
+                                  body: const ViewSafeArea(child: RankPage()),
+                                ),
+                              );
+                            }
+                          } catch (_) {}
+                        },
+                      ),
+                      _buildEntranceItem(
+                        icon: Icons.calendar_today_outlined,
+                        title: '每周必看',
+                        onTap: () => Get.toNamed('/popularSeries'),
+                      ),
+                      _buildEntranceItem(
+                        icon: Icons.workspace_premium_outlined,
+                        title: '入站必刷',
+                        onTap: () => Get.toNamed('/popularPrecious'),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+            SliverPadding(
+              padding: const EdgeInsets.only(top: 8, bottom: 100),
+              sliver: Obx(() => _buildBody(controller.loadingState.value)),
             ),
-          SliverPadding(
-            padding: const EdgeInsets.only(top: 8, bottom: 100),
-            sliver: Obx(() => _buildBody(controller.loadingState.value)),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

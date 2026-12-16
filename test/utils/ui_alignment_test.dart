@@ -108,7 +108,11 @@ void main() {
         Rect card(int i) => tester.getRect(find.byKey(ValueKey(i)));
         expect(card(0).top, card(1).top);
         expect(card(1).left - card(0).right, closeTo(4, .01));
-        expect(card(2).top - card(0).bottom, closeTo(4, .01));
+        if (columns == 2) {
+          expect(card(2).top - card(0).bottom, closeTo(4, .01));
+        } else {
+          expect(card(3).left - card(2).right, closeTo(4, .01));
+        }
         expect(
           card(0).width,
           closeTo((width - 8 - (columns - 1) * 4) / columns, .01),

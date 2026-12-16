@@ -23,24 +23,25 @@ class _RankPageState extends State<RankPage>
   Widget build(BuildContext context) {
     super.build(context);
     final theme = Theme.of(context);
-    return Row(
-      children: [
-        _buildTab(theme),
-        Expanded(
-          child: TabBarView(
-            physics: const NeverScrollableScrollPhysics(),
-            controller: _rankController.tabController,
-            children: RankType.values
-                .map(
-                  (item) => ZonePage(
-                    rid: item.rid,
-                    seasonType: item.seasonType,
-                  ),
-                )
-                .toList(),
+    return ColoredBox(
+      color: theme.colorScheme.surface,
+      child: Row(
+        children: [
+          _buildTab(theme),
+          Expanded(
+            child: TabBarView(
+              physics: const NeverScrollableScrollPhysics(),
+              controller: _rankController.tabController,
+              children: RankType.values
+                  .map(
+                    (item) =>
+                        ZonePage(rid: item.rid, seasonType: item.seasonType),
+                  )
+                  .toList(),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
