@@ -70,64 +70,67 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
   Widget build(BuildContext context) {
     super.build(context);
     return fabAnimWrapper(
-      child: refreshIndicator(
-        onRefresh: controller.onRefresh,
-        isClampingScrollPhysics: widget.isNested,
-        child: ScaffoldLayout(
-          body: Column(
-            children: [
-              Expanded(
-                child: CustomScrollView(
-                  controller: widget.isNested
-                      ? null
-                      : controller.scrollController,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  key: const PageStorageKey(_VideoReplyPanelState),
-                  slivers: [
-                    SliverFloatingHeaderWidget(
-                      backgroundColor: colorScheme.surface,
-                      child: Padding(
-                        padding: const .fromLTRB(12, 2.5, 6, 2.5),
-                        child: Obx(() {
-                          final sortType = controller.sortType.value;
-                          return Row(
-                            mainAxisAlignment: .spaceBetween,
-                            children: [
-                              Text(
-                                sortType.desc,
-                                style: const TextStyle(fontSize: 14),
-                              ),
-                              TextButton.icon(
-                                style: Style.buttonStyle,
-                                onPressed: controller.queryBySort,
-                                icon: Icon(
-                                  Icons.sort,
-                                  size: 16,
-                                  color: colorScheme.secondary,
+      child: ColoredBox(
+        color: colorScheme.surface,
+        child: refreshIndicator(
+          onRefresh: controller.onRefresh,
+          isClampingScrollPhysics: widget.isNested,
+          child: ScaffoldLayout(
+            body: Column(
+              children: [
+                Expanded(
+                  child: CustomScrollView(
+                    controller: widget.isNested
+                        ? null
+                        : controller.scrollController,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    key: const PageStorageKey(_VideoReplyPanelState),
+                    slivers: [
+                      SliverFloatingHeaderWidget(
+                        backgroundColor: colorScheme.surface,
+                        child: Padding(
+                          padding: const .fromLTRB(12, 2.5, 6, 2.5),
+                          child: Obx(() {
+                            final sortType = controller.sortType.value;
+                            return Row(
+                              mainAxisAlignment: .spaceBetween,
+                              children: [
+                                Text(
+                                  sortType.desc,
+                                  style: const TextStyle(fontSize: 14),
                                 ),
-                                label: Text(
-                                  sortType.descShort,
-                                  style: TextStyle(
-                                    fontSize: 14,
+                                TextButton.icon(
+                                  style: Style.buttonStyle,
+                                  onPressed: controller.queryBySort,
+                                  icon: Icon(
+                                    Icons.sort,
+                                    size: 16,
                                     color: colorScheme.secondary,
                                   ),
+                                  label: Text(
+                                    sortType.descShort,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: colorScheme.secondary,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ],
-                          );
-                        }),
+                              ],
+                            );
+                          }),
+                        ),
                       ),
-                    ),
-                    Obx(() => _buildBody(controller.loadingState.value)),
-                  ],
+                      Obx(() => _buildBody(controller.loadingState.value)),
+                    ],
+                  ),
                 ),
-              ),
-              // 官方评论区样式：底部常驻输入条，取代悬浮按钮。
-              // 注意：replyHint 内部会在 inputDisable 时调用 showToast，
-              // 不能放进 Obx 的 build 阶段，否则触发副作用导致整块渲染失败。
-              // subjectControl 也不是 Rx，无需响应式包裹。
-              _buildInputBar(),
-            ],
+                // 官方评论区样式：底部常驻输入条，取代悬浮按钮。
+                // 注意：replyHint 内部会在 inputDisable 时调用 showToast，
+                // 不能放进 Obx 的 build 阶段，否则触发副作用导致整块渲染失败。
+                // subjectControl 也不是 Rx，无需响应式包裹。
+                _buildInputBar(),
+              ],
+            ),
           ),
         ),
       ),
@@ -214,10 +217,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                   ),
                 );
                 if (item.id == controller.targetRootRpId) {
-                  return controller.colorAnimWrapper(
-                    colorScheme,
-                    child,
-                  );
+                  return controller.colorAnimWrapper(colorScheme, child);
                 }
                 return child;
               }
@@ -239,10 +239,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
         }
         return child;
       case Error(:final errMsg):
-        return HttpError(
-          errMsg: errMsg,
-          onReload: controller.onReload,
-        );
+        return HttpError(errMsg: errMsg, onReload: controller.onReload);
     }
   }
 }
