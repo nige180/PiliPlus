@@ -20,16 +20,13 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/style.dart';
 
 class VotePanel extends StatefulWidget {
   final VoteInfo voteInfo;
   final FutureOr<LoadingState<VoteInfo>> Function(Set<int>, bool) onVote;
 
-  const VotePanel({
-    super.key,
-    required this.voteInfo,
-    required this.onVote,
-  });
+  const VotePanel({super.key, required this.voteInfo, required this.onVote});
 
   @override
   State<VotePanel> createState() => _VotePanelState();
@@ -317,7 +314,10 @@ class _VotePanelState extends State<VotePanel> {
           .toList(),
     );
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
+      shape: Style.cardShape(
+        Theme.of(context).colorScheme,
+        radius: Style.borderRadius6,
+      ),
       child: Builder(
         builder: (context) {
           final opt = _voteInfo.options[index];

@@ -1,6 +1,14 @@
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart'
-    show BorderRadius, Radius, BoxConstraints, ButtonStyle, VisualDensity;
+    show
+        BorderRadius,
+        BorderSide,
+        BoxConstraints,
+        ButtonStyle,
+        ColorScheme,
+        Radius,
+        RoundedRectangleBorder,
+        VisualDensity;
 
 abstract final class Style {
   /// 列表卡片的通用间距，对齐官方首页双列
@@ -41,4 +49,16 @@ abstract final class Style {
     tapTargetSize: .shrinkWrap,
   );
   static const placeHolder = '\uFFFC';
+
+  /// Every card uses the same thin outline in light and dark themes.
+  static RoundedRectangleBorder cardShape(
+    ColorScheme colorScheme, {
+    BorderRadius radius = cardRadius,
+  }) => RoundedRectangleBorder(
+    borderRadius: radius,
+    side: BorderSide(
+      color: colorScheme.outlineVariant,
+      width: AppMetric.cardBorderWidth,
+    ),
+  );
 }

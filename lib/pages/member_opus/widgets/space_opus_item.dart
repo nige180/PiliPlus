@@ -7,10 +7,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SpaceOpusItem extends StatelessWidget {
-  const SpaceOpusItem({
-    super.key,
-    required this.item,
-  });
+  const SpaceOpusItem({super.key, required this.item});
 
   final SpaceOpusItemModel item;
 
@@ -18,7 +15,10 @@ class SpaceOpusItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasPic = item.cover?.url?.isNotEmpty == true;
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
+      shape: Style.cardShape(
+        Theme.of(context).colorScheme,
+        radius: Style.borderRadius6,
+      ),
       child: InkWell(
         onTap: () => PageUtils.pushDynFromId(id: item.opusId!),
         borderRadius: const .all(.circular(6)),

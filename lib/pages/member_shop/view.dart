@@ -14,11 +14,7 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MemberShop extends StatefulWidget {
-  const MemberShop({
-    super.key,
-    required this.heroTag,
-    required this.mid,
-  });
+  const MemberShop({super.key, required this.heroTag, required this.mid});
 
   final String? heroTag;
   final int mid;
@@ -74,8 +70,8 @@ class _MemberShopState extends State<MemberShop>
     switch (loadingState) {
       case Loading():
         return SliverMasonryGrid(
-          mainAxisSpacing: Style.safeSpace,
-          crossAxisSpacing: Style.safeSpace,
+          mainAxisSpacing: Style.cardSpace,
+          crossAxisSpacing: Style.cardSpace,
           gridDelegate: gridDelegate,
           delegate: const SliverSingleChildDelegate(
             count: 10,
@@ -87,8 +83,8 @@ class _MemberShopState extends State<MemberShop>
           return HttpError(onReload: _controller.onReload);
         }
         Widget sliver = SliverMasonryGrid(
-          mainAxisSpacing: Style.safeSpace,
-          crossAxisSpacing: Style.safeSpace,
+          mainAxisSpacing: Style.cardSpace,
+          crossAxisSpacing: Style.cardSpace,
           gridDelegate: gridDelegate,
           delegate: SliverChildBuilderDelegate(
             (context, index) => MemberShopItem(item: response[index]),
@@ -110,10 +106,7 @@ class _MemberShopState extends State<MemberShop>
                             clickUrl,
                           ).queryParameters['url'];
                           if (url case final url?) {
-                            Get.toNamed(
-                              '/webview',
-                              parameters: {'url': url},
-                            );
+                            Get.toNamed('/webview', parameters: {'url': url});
                           }
                         }
                       },
@@ -130,10 +123,7 @@ class _MemberShopState extends State<MemberShop>
         }
         return sliver;
       case Error(:final errMsg):
-        return HttpError(
-          errMsg: errMsg,
-          onReload: _controller.onReload,
-        );
+        return HttpError(errMsg: errMsg, onReload: _controller.onReload);
     }
   }
 }

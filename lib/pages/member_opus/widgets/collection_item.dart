@@ -11,8 +11,8 @@ import 'package:material_ui/material_ui.dart'
 const double _kOpusChildRatio = 0.85;
 const _kGridDelegate = OpusGridDelegate(
   maxCrossAxisExtent: 144,
-  mainAxisSpacing: Style.safeSpace,
-  crossAxisSpacing: Style.safeSpace,
+  mainAxisSpacing: Style.cardSpace,
+  crossAxisSpacing: Style.cardSpace,
   childAspectRatio: _kOpusChildRatio,
   mainAxisExtent: 48,
 );
@@ -47,9 +47,7 @@ class CollectionSection extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(
-                      color: outline.withValues(alpha: 0.1),
-                    ),
+                    bottom: BorderSide(color: outline.withValues(alpha: 0.1)),
                   ),
                 ),
                 child: GestureDetector(
@@ -95,24 +93,22 @@ class CollectionSection extends StatelessWidget {
 }
 
 class OpusCollectionItem extends StatelessWidget {
-  const OpusCollectionItem(
-    this.item, {
-    super.key,
-  });
+  const OpusCollectionItem(this.item, {super.key});
 
   final OpusCollectionWithCover item;
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: Style.borderRadius6),
+      shape: Style.cardShape(
+        Theme.of(context).colorScheme,
+        radius: Style.borderRadius6,
+      ),
       child: InkWell(
         borderRadius: Style.borderRadius6,
         onTap: () => Get.toNamed(
           '/articleList',
-          parameters: {
-            'id': item.collectionInfo.collectionId.toString(),
-          },
+          parameters: {'id': item.collectionInfo.collectionId.toString()},
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

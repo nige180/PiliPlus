@@ -2,8 +2,11 @@ package com.example.piliplus
 
 import android.content.Context
 import android.content.res.Configuration
+import android.hardware.display.DisplayManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Display
 import android.view.Surface
 import android.view.SurfaceHolder
@@ -30,6 +33,26 @@ class MainActivity : AudioServiceActivity() {
     private var flutterSurfaceView: SurfaceView? = null
     private var surfaceCallbackAdded = false
     private var surfaceFrameRate: Float? = null
+    private var requestedFollowSystem = false
+    private var requestedModeId = 0
+    private var requestedRefreshRate = 0f
+    private var displayListenerRegistered = false
+
+    private val displayManager by lazy {
+        getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+    }
+
+    private val displayListener = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) = Unit
+        override fun onDisplayRemoved(displayId: Int) = Unit
+
+        override fun onDisplayChanged(displayId: Int) {
+            if (requestedFollowSystem) return
+            if (getDisplaySafe()?.displayId != displayId) return
+            // A panel/LTPO mode change may recreate the Surface vote.
+            window.decorView.post { applyRateToCurrentSurface() }
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -60,6 +83,7 @@ class MainActivity : AudioServiceActivity() {
                     mapOf(
                         "refreshRate" to currentRefreshRate(),
                         "followSystem" to followSystem,
+                        "modeId" to currentModeId(),
                     ),
                 )
             } catch (error: Exception) {
@@ -81,7 +105,19 @@ class MainActivity : AudioServiceActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (!displayListenerRegistered) {
+            displayManager.registerDisplayListener(displayListener, Handler(Looper.getMainLooper()))
+            displayListenerRegistered = true
+        }
         applyStoredDisplayMode()
+    }
+
+    override fun onPause() {
+        if (displayListenerRegistered) {
+            displayManager.unregisterDisplayListener(displayListener)
+            displayListenerRegistered = false
+        }
+        super.onPause()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -128,18 +164,28 @@ class MainActivity : AudioServiceActivity() {
         followSystem: Boolean,
         request: DisplayRequest?,
     ) {
+        requestedFollowSystem = followSystem
+        requestedModeId = request?.modeId ?: 0
+        requestedRefreshRate = request?.refreshRate ?: 0f
         val attrs = window.attributes
         if (followSystem) {
-            attrs.preferredDisplayModeId = 0
-            attrs.preferredRefreshRate = 0f
-            window.attributes = attrs
+            if (attrs.preferredDisplayModeId != 0 || attrs.preferredRefreshRate != 0f) {
+                attrs.preferredDisplayModeId = 0
+                attrs.preferredRefreshRate = 0f
+                window.attributes = attrs
+            }
             surfaceFrameRate = 0f
         } else {
             val mode = resolveMode(request) ?: return
-            attrs.preferredDisplayModeId = mode.modeId
-            attrs.preferredRefreshRate = mode.refreshRate
-            window.attributes = attrs
-            surfaceFrameRate = mode.refreshRate
+            val rate = effectiveRefreshRate(mode)
+            if (attrs.preferredDisplayModeId != mode.modeId || attrs.preferredRefreshRate != 0f) {
+                // Keep the actual mode ID, but let Surface.setFrameRate pick the
+                // alternative refresh rate carried by that mode (LTPO panels).
+                attrs.preferredDisplayModeId = mode.modeId
+                attrs.preferredRefreshRate = 0f
+                window.attributes = attrs
+            }
+            surfaceFrameRate = rate
         }
         scheduleSurfaceFrameRate()
     }
@@ -147,7 +193,7 @@ class MainActivity : AudioServiceActivity() {
     private fun resolveMode(request: DisplayRequest?): Display.Mode? {
         val display = getDisplaySafe() ?: return null
         val modes = display.supportedModes.toList()
-        if (modes.isEmpty()) return null
+        if (modes.isEmpty()) return display.mode
         if (request != null && request.modeId != 0) {
             modes.firstOrNull { it.modeId == request.modeId }?.let { return it }
         }
@@ -159,19 +205,31 @@ class MainActivity : AudioServiceActivity() {
         val pool = sameResolution.ifEmpty { modes }
         val requestedRate = request?.refreshRate ?: 0f
         if (requestedRate > 0f) {
-            val notAbove = pool.filter { it.refreshRate <= requestedRate + 0.5f }
-            return (notAbove.ifEmpty { pool }).maxByOrNull { it.refreshRate }
+            val notAbove = pool.filter { effectiveRefreshRate(it) <= requestedRate + 0.5f }
+            return (notAbove.ifEmpty { pool }).maxByOrNull { effectiveRefreshRate(it) }
         }
         return pool.maxWithOrNull(
-            compareBy<Display.Mode> { it.refreshRate }
+            compareBy<Display.Mode> { effectiveRefreshRate(it) }
                 .thenBy { it.physicalWidth.toLong() * it.physicalHeight },
         )
     }
 
+    private fun effectiveRefreshRate(mode: Display.Mode): Float {
+        // On LTPO displays one Display.Mode can expose several refresh rates while
+        // getRefreshRate() still reports 60. Never vote 60 from that stale value.
+        val supported = mode.supportedRefreshRates
+        val highest = supported.maxOrNull() ?: 0f
+        return maxOf(mode.refreshRate, highest).takeIf { it.isFinite() && it > 0f }
+            ?: mode.refreshRate
+    }
+
     private fun currentRefreshRate(): Float {
         val display = getDisplaySafe() ?: return 0f
-        return display.mode.refreshRate
+        return display.refreshRate.takeIf { it.isFinite() && it > 0f }
+            ?: effectiveRefreshRate(display.mode)
     }
+
+    private fun currentModeId(): Int = getDisplaySafe()?.mode?.modeId ?: 0
 
     @Suppress("DEPRECATION")
     private fun getDisplaySafe(): Display? {
@@ -184,11 +242,14 @@ class MainActivity : AudioServiceActivity() {
 
     private fun scheduleSurfaceFrameRate() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
-        window.decorView.post { applySurfaceFrameRate() }
-        window.decorView.postDelayed({ applySurfaceFrameRate() }, 300)
+        val decor = window.decorView
+        decor.post { applyRateToCurrentSurface() }
+        decor.postDelayed({ applyRateToCurrentSurface() }, 120)
+        decor.postDelayed({ applyRateToCurrentSurface() }, 400)
+        decor.postDelayed({ applyRateToCurrentSurface() }, 1000)
     }
 
-    private fun applySurfaceFrameRate() {
+    private fun applyRateToCurrentSurface() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         val surfaceView = flutterSurfaceView ?: findSurfaceView(window.decorView)
         if (surfaceView == null) return
@@ -222,10 +283,23 @@ class MainActivity : AudioServiceActivity() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || surface == null) return
         if (!surface.isValid) return
         try {
-            surface.setFrameRate(
-                surfaceFrameRate ?: 0f,
-                Surface.FRAME_RATE_COMPATIBILITY_DEFAULT,
-            )
+            val rate = surfaceFrameRate ?: 0f
+            // Android 16: FRAME_RATE_COMPATIBILITY_AT_LEAST asks not to go below
+            // the requested UI cadence; older versions use DEFAULT (0).
+            val compatibility = if (Build.VERSION.SDK_INT >= 36) {
+                Surface.FRAME_RATE_COMPATIBILITY_AT_LEAST
+            } else {
+                Surface.FRAME_RATE_COMPATIBILITY_DEFAULT
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                surface.setFrameRate(
+                    rate,
+                    compatibility,
+                    Surface.CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS,
+                )
+            } else {
+                surface.setFrameRate(rate, compatibility)
+            }
         } catch (_: Exception) {
             // Some OEM surfaces reject frame-rate hints; the window mode remains set.
         }

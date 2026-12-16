@@ -5,12 +5,10 @@ import 'package:PiliPlus/models_new/space/space_shop/item.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/style.dart';
 
 class MemberShopItem extends StatelessWidget {
-  const MemberShopItem({
-    super.key,
-    required this.item,
-  });
+  const MemberShopItem({super.key, required this.item});
 
   final SpaceShopItem item;
 
@@ -19,7 +17,10 @@ class MemberShopItem extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final belowLabels = item.belowLabels?.map((e) => e.title).join('|');
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
+      shape: Style.cardShape(
+        Theme.of(context).colorScheme,
+        radius: Style.borderRadius6,
+      ),
       child: InkWell(
         borderRadius: const .all(.circular(6)),
         onTap: () {

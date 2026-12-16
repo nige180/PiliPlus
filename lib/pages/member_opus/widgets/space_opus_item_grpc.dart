@@ -9,10 +9,7 @@ import 'package:flutter/foundation.dart' show clampDouble;
 import 'package:material_ui/material_ui.dart';
 
 class SpaceOpusItemGrpc extends StatelessWidget {
-  const SpaceOpusItemGrpc({
-    super.key,
-    required this.item,
-  });
+  const SpaceOpusItemGrpc({super.key, required this.item});
 
   final OpusFlowItem item;
 
@@ -24,7 +21,10 @@ class SpaceOpusItemGrpc extends StatelessWidget {
     final hasExtend = item.hasExtend();
     final extend = hasExtend ? item.extend : null;
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: Style.borderRadius6),
+      shape: Style.cardShape(
+        Theme.of(context).colorScheme,
+        radius: Style.borderRadius6,
+      ),
       child: InkWell(
         onTap: () => PageUtils.pushDynFromId(id: item.oid.toString()),
         borderRadius: Style.borderRadius6,

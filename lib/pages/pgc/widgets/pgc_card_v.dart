@@ -10,10 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 // 视频卡片 - 垂直布局
 class PgcCardV extends StatelessWidget {
-  const PgcCardV({
-    super.key,
-    required this.item,
-  });
+  const PgcCardV({super.key, required this.item});
 
   final FavPgcItemModel item;
 
@@ -22,7 +19,7 @@ class PgcCardV extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
+      shape: Style.cardShape(Theme.of(context).colorScheme),
       child: InkWell(
         borderRadius: Style.mdRadius,
         onLongPress: onLongPress,
@@ -87,25 +84,15 @@ class PgcCardV extends StatelessWidget {
             Text(
               item.title!,
               textAlign: TextAlign.start,
-              style: const TextStyle(
-                letterSpacing: 0.3,
-              ),
+              style: const TextStyle(letterSpacing: 0.3),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 1),
             if (item.progress != null)
-              Text(
-                item.progress!,
-                maxLines: 1,
-                style: style,
-              )
+              Text(item.progress!, maxLines: 1, style: style)
             else if (item.newEp?.indexShow != null)
-              Text(
-                item.newEp!.indexShow!,
-                maxLines: 1,
-                style: style,
-              ),
+              Text(item.newEp!.indexShow!, maxLines: 1, style: style),
           ],
         ),
       ),

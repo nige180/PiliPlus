@@ -76,29 +76,45 @@ abstract final class ThemeUtils {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: colorScheme.surfaceContainerHighest,
-        hintStyle: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16,vertical: 14),
-        border: const OutlineInputBorder(borderRadius: Style.mdRadius,borderSide: BorderSide.none),
-        focusedBorder: OutlineInputBorder(borderRadius: Style.mdRadius,borderSide: BorderSide(color:colorScheme.primary,width:1.5)),
+        hintStyle: textTheme.bodyMedium?.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        border: const OutlineInputBorder(
+          borderRadius: Style.mdRadius,
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: Style.mdRadius,
+          borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
+        ),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor:colorScheme.primary,
-        unselectedLabelColor:colorScheme.onSurfaceVariant,
-        labelStyle:textTheme.titleSmall?.copyWith(fontWeight:FontWeight.w600),
-        unselectedLabelStyle:textTheme.titleSmall,
-        indicatorSize:TabBarIndicatorSize.label,
-        dividerColor:colorScheme.outlineVariant,
-        indicator:UnderlineTabIndicator(borderSide:BorderSide(width:3,color:colorScheme.primary)),
+        labelColor: colorScheme.primary,
+        unselectedLabelColor: colorScheme.onSurfaceVariant,
+        labelStyle: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        unselectedLabelStyle: textTheme.titleSmall,
+        indicatorSize: TabBarIndicatorSize.label,
+        dividerColor: colorScheme.outlineVariant,
+        indicator: UnderlineTabIndicator(
+          borderSide: BorderSide(width: 3, color: colorScheme.primary),
+        ),
       ),
-      floatingActionButtonTheme:FloatingActionButtonThemeData(
-        backgroundColor:colorScheme.primary,foregroundColor:colorScheme.onPrimary,
-        elevation: 2,shape:const RoundedRectangleBorder(borderRadius:Style.mdRadius),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: colorScheme.primary,
+        foregroundColor: colorScheme.onPrimary,
+        elevation: 2,
+        shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
       ),
-      chipTheme:ChipThemeData(
-        backgroundColor:colorScheme.surfaceContainerHighest,
-        selectedColor:colorScheme.primaryContainer,
-        shape:const RoundedRectangleBorder(borderRadius:Style.mdRadius),
-        side:BorderSide.none,labelStyle:textTheme.bodySmall,
+      chipTheme: ChipThemeData(
+        backgroundColor: colorScheme.surfaceContainerHighest,
+        selectedColor: colorScheme.primaryContainer,
+        shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
+        side: BorderSide.none,
+        labelStyle: textTheme.bodySmall,
       ),
       appBarTheme: AppBarTheme(
         elevation: 0,
@@ -127,7 +143,7 @@ abstract final class ThemeUtils {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: const RoundedRectangleBorder(borderRadius:Style.mdRadius),
+        shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
         elevation: 2,
         actionTextColor: colorScheme.inversePrimary,
         closeIconColor: colorScheme.onInverseSurface,
@@ -143,7 +159,7 @@ abstract final class ThemeUtils {
         textStyle: textTheme.bodyLarge,
         iconSize: 20,
         color: cardBg,
-        shape: RoundedRectangleBorder(borderRadius: Style.cardRadius),
+        shape: Style.cardShape(colorScheme),
       ),
       cardTheme: CardThemeData(
         elevation: 0,

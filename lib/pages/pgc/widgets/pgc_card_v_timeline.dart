@@ -10,10 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 // 视频卡片 - 垂直布局
 class PgcCardVTimeline extends StatelessWidget {
-  const PgcCardVTimeline({
-    super.key,
-    required this.item,
-  });
+  const PgcCardVTimeline({super.key, required this.item});
 
   final Episode item;
 
@@ -22,7 +19,7 @@ class PgcCardVTimeline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
+      shape: Style.cardShape(Theme.of(context).colorScheme),
       child: InkWell(
         borderRadius: Style.mdRadius,
         onLongPress: onLongPress,
@@ -47,11 +44,7 @@ class PgcCardVTimeline extends StatelessWidget {
                         height: maxHeight,
                       ),
                       if (item.follow == 1)
-                        const PBadge(
-                          text: '已追番',
-                          right: 6,
-                          top: 6,
-                        ),
+                        const PBadge(text: '已追番', right: 6, top: 6),
                       PBadge(
                         text: '${item.pubTime}',
                         left: 6,
@@ -81,9 +74,7 @@ class PgcCardVTimeline extends StatelessWidget {
             Text(
               item.title ?? '',
               textAlign: TextAlign.start,
-              style: const TextStyle(
-                letterSpacing: 0.3,
-              ),
+              style: const TextStyle(letterSpacing: 0.3),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

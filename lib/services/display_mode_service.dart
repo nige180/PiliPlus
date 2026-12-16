@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:PiliPlus/atlas/performance/display_mode_policy.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
@@ -34,16 +36,19 @@ abstract final class DisplayModeService {
 
   static Future<void> apply(DisplayMode target) async {
     final followSystem = target == DisplayMode.auto;
-    try {
-      await _channel.invokeMethod<void>('applyDisplayMode', {
-        'modeId': followSystem ? 0 : target.id,
-        'refreshRate': followSystem ? 0.0 : target.refreshRate,
-        'followSystem': followSystem,
-      });
-    } on MissingPluginException {
-      // Non-Android hosts and tests use the Flutter plugin only.
-    } catch (error) {
-      if (kDebugMode) debugPrint('native display mode failed: $error');
+    if (Platform.isAndroid) {
+      try {
+        await _channel.invokeMethod<void>('applyDisplayMode', {
+          'modeId': followSystem ? 0 : target.id,
+          'refreshRate': followSystem ? 0.0 : target.refreshRate,
+          'followSystem': followSystem,
+        });
+      } on MissingPluginException {
+        // Unit tests do not register Android channels.
+      } catch (error) {
+        if (kDebugMode) debugPrint('native display mode failed: $error');
+      }
+      return;
     }
     try {
       await FlutterDisplayMode.setPreferredMode(target);

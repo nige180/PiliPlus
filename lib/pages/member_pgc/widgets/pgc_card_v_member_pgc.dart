@@ -17,7 +17,7 @@ class PgcCardVMemberPgc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
+      shape: Style.cardShape(Theme.of(context).colorScheme),
       child: InkWell(
         borderRadius: Style.mdRadius,
         onTap: () => PageUtils.viewPgc(seasonId: item.param),
@@ -43,9 +43,7 @@ class PgcCardVMemberPgc extends StatelessWidget {
               child: Text(
                 item.title,
                 textAlign: TextAlign.start,
-                style: const TextStyle(
-                  letterSpacing: 0.3,
-                ),
+                style: const TextStyle(letterSpacing: 0.3),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),

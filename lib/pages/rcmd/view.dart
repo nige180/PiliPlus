@@ -131,6 +131,10 @@ class _RcmdPageState extends State<RcmdPage>
             decoration: BoxDecoration(
               color: colors.surface,
               borderRadius: Style.cardRadius,
+              border: Border.all(
+                color: colors.outlineVariant,
+                width: AppMetric.cardBorderWidth,
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

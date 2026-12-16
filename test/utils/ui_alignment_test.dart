@@ -60,7 +60,7 @@ void main() {
                       child: CustomScrollView(
                         slivers: [
                           SliverPadding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
                             sliver: HomeGrid(
                               mode: width == 800 ? 0 : 2,
                               maxWidth: 240,
@@ -107,12 +107,11 @@ void main() {
         expect(tester.takeException(), isNull);
         Rect card(int i) => tester.getRect(find.byKey(ValueKey(i)));
         expect(card(0).top, card(1).top);
+        expect(card(1).left - card(0).right, closeTo(4, .01));
+        expect(card(2).top - card(0).bottom, closeTo(4, .01));
         expect(
           card(0).width,
-          closeTo(
-            (width - 24 - (columns - 1) * (compact ? 5 : 7)) / columns,
-            .01,
-          ),
+          closeTo((width - 8 - (columns - 1) * 4) / columns, .01),
         );
         final marker = find.byKey(const ValueKey('home-refresh-marker'));
         expect(

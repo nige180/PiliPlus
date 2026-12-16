@@ -196,7 +196,7 @@ class JadeStory extends StatelessWidget {
     );
     return Material(
       color: c.surface,
-      shape: RoundedRectangleBorder(borderRadius: Style.cardRadius),
+      shape: Style.cardShape(c),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: open,

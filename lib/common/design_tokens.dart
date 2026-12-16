@@ -70,13 +70,15 @@ abstract final class AppTypographyIconSize {
 
 /// 以 4dp 为基线，固定留白不随系统字号放大。
 abstract final class AppMetric {
-  static const gridGap = 8.0;
-  static const gridPadding = 12.0;
-  static const feedRowGap = 14.0;
-  static const homeColumnGap = 7.0;
-  static const homeColumnGapCompact = 5.0;
-  static const homeRowGap = 10.0;
-  static const homeRowGapCompact = 8.0;
+  static const cardGap = 4.0;
+  static const cardBorderWidth = 0.6;
+  static const gridGap = cardGap;
+  static const gridPadding = cardGap;
+  static const feedRowGap = cardGap;
+  static const homeColumnGap = cardGap;
+  static const homeColumnGapCompact = cardGap;
+  static const homeRowGap = cardGap;
+  static const homeRowGapCompact = cardGap;
   static const homeCardTopGap = 7.0;
   static const homeCardTopGapCompact = 5.0;
   static const homeCardSidePad = 8.0;

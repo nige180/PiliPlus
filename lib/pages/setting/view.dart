@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -198,7 +199,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget _groupCard(List<Widget> rows) {
     return Material(
       color: theme.colorScheme.surfaceContainerLow,
-      borderRadius: Style.cardRadius,
+      shape: Style.cardShape(theme.colorScheme),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
@@ -270,7 +271,7 @@ class _SettingPageState extends State<SettingPage> {
         _buildSearchItem(theme),
         _sectionLabel('设置'),
         _groupCard(settingsRows),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppMetric.cardGap),
         _sectionLabel('账号与关于'),
         Obx(
           () => _groupCard([
@@ -376,7 +377,7 @@ class _SettingPageState extends State<SettingPage> {
     padding: const EdgeInsets.only(bottom: 2),
     child: Material(
       color: theme.colorScheme.surfaceContainerLow,
-      borderRadius: Style.controlRadius,
+      shape: Style.cardShape(theme.colorScheme, radius: Style.controlRadius),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => Get.toNamed('/settingsSearch'),
