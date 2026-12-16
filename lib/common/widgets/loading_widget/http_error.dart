@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/widgets/selection_text.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HttpError extends StatelessWidget {
@@ -30,7 +31,7 @@ class HttpError extends StatelessWidget {
           width: 72,
           height: 72,
           decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHigh,
+            color: context.surfaces.field,
             shape: BoxShape.circle,
           ),
           child: Icon(

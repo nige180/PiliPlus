@@ -32,19 +32,26 @@ class HomeGrid extends StatelessWidget {
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.crossAxisExtent;
-        final gap = compact ? 6.0 : 8.0;
+        final gap = compact
+            ? AppMetric.feedCompactGap
+            : AppMetric.feedColumnGap;
+        final padding = compact
+            ? AppMetric.cardPaddingCompact
+            : AppMetric.cardPadding;
         final columns = switch (mode) {
           1 => 1,
           0 => (width / math.max(140.0, maxWidth)).ceil().clamp(1, 8).toInt(),
           _ => width < 260 ? 1 : 2,
         };
         final tileWidth = math.max(0.0, width - gap * (columns - 1)) / columns;
+        final coverWidth = math.max(0.0, tileWidth - padding * 2);
         final delegate = SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns,
           crossAxisSpacing: gap,
           mainAxisSpacing: AppMetric.feedRowGap,
           mainAxisExtent:
-              tileWidth * 9 / 16 +
+              padding * 2 +
+              coverWidth * 9 / 16 +
               (compact ? 5 : 8) +
               (scaler.scale(AppMetric.cardTitleFontSize) *
                           AppMetric.cardTitleHeight)

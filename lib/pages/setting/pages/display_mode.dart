@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:PiliPlus/atlas/performance/display_mode_policy.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/services/display_mode_service.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -40,7 +42,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
         saved: setting.get(SettingBoxKey.displayMode) as String?,
         explicit: setting.get(SettingBoxKey.displayModeExplicit) == true,
       );
-      await FlutterDisplayMode.setPreferredMode(selected);
+      await DisplayModeService.apply(selected);
       if (!mounted) return;
       setState(() {
         modes = available;
@@ -54,7 +56,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
 
   Future<void> _applyMode(DisplayMode mode) async {
     try {
-      await FlutterDisplayMode.setPreferredMode(mode);
+      await DisplayModeService.apply(mode);
       await setting.put(SettingBoxKey.displayMode, mode.toString());
       await setting.put(SettingBoxKey.displayModeExplicit, true);
       preferred = mode;
@@ -85,7 +87,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
             margin: const .fromLTRB(16, 12, 16, 8),
             padding: const .all(14),
             decoration: BoxDecoration(
-              color: c.surfaceContainerHigh,
+              color: context.surfaces.field,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(

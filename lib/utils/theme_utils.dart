@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/utils/font_utils.dart';
 import 'package:PiliPlus/utils/reading_palette.dart';
@@ -45,9 +46,10 @@ abstract final class ThemeUtils {
       neutral: Pref.quietSurfaces,
       strongText: Pref.strongText,
     );
-    final pageBg = colorScheme.surface;
-    final cardBg = colorScheme.surfaceContainerLow;
-    final fieldBg = colorScheme.surfaceContainerHigh;
+    final surfaces = AppSurfaces.fromScheme(colorScheme);
+    final pageBg = surfaces.page;
+    final cardBg = surfaces.card;
+    final fieldBg = surfaces.field;
     final fontWeight = Pref.appFontWeight;
     final fontFamily = FontUtils.fontFamily;
     final textTheme = AppTypography.textTheme(
@@ -156,13 +158,10 @@ abstract final class ThemeUtils {
         actionsIconTheme: IconThemeData(size: 24, color: colorScheme.onSurface),
         centerTitle: false,
         scrolledUnderElevation: 0,
-        backgroundColor: colorScheme.surface,
+        backgroundColor: pageBg,
         titleTextStyle: titleStyle,
       ),
-      dividerTheme: DividerThemeData(
-        color: colorScheme.outlineVariant,
-        thickness: 0.6,
-      ),
+      dividerTheme: DividerThemeData(color: surfaces.border, thickness: 0.6),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         shape: controlShape,

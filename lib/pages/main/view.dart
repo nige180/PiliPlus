@@ -1,6 +1,8 @@
 import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 
+import 'dart:async' show unawaited;
 import 'dart:io';
 
 import 'package:PiliPlus/common/design_tokens.dart';
@@ -13,6 +15,7 @@ import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
 import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/pages/home/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
+import 'package:PiliPlus/services/display_mode_service.dart';
 import 'package:PiliPlus/utils/android/bindings.g.dart';
 import 'package:PiliPlus/utils/app_scheme.dart';
 import 'package:PiliPlus/utils/desktop/tray_controller.dart';
@@ -99,6 +102,9 @@ class _MainAppState extends PopScopeState<MainApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      if (Platform.isAndroid) {
+        unawaited(DisplayModeService.resolveAndApply());
+      }
       _mainController
         ..checkUnreadDynamic()
         ..checkDefaultSearch(true)
@@ -178,10 +184,10 @@ class _MainAppState extends PopScopeState<MainApp>
           () => Container(
             // Container 不能同时给 color 和 decoration，底色并入 decoration
             decoration: BoxDecoration(
-              color: _colorScheme.surfaceContainerLow,
+              color: context.surfaces.card,
               // 官方底部导航顶部有一条细线，与列表区分开
               border: Border(
-                top: BorderSide(color: _colorScheme.outlineVariant, width: 0.6),
+                top: BorderSide(color: context.surfaces.border, width: 0.6),
               ),
             ),
             child: JadeDock(
@@ -354,6 +360,7 @@ class _MainAppState extends PopScopeState<MainApp>
     }
 
     child = Material(
+      color: context.surfaces.page,
       child: MainLayout(
         sideBar: sideBar,
         bottomNav: bottomNav,

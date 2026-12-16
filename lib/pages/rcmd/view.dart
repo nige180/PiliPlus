@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -43,8 +44,9 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
+    final surfaces = context.surfaces;
     final child = ColoredBox(
-      color: colorScheme.surface,
+      color: surfaces.page,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppMetric.gridPadding),
         child: refreshIndicator(
@@ -100,7 +102,6 @@ class _RcmdPageState extends State<RcmdPage>
     final compact = Pref.homeCompact;
     final lines = Pref.homeSingleTitle ? 1 : 2;
     final stats = Pref.homeShowStats;
-    final colors = Theme.of(context).colorScheme;
     return HomeGrid(
       mode: Pref.homeGridMode,
       maxWidth: Pref.recommendCardWidth,
@@ -112,24 +113,52 @@ class _RcmdPageState extends State<RcmdPage>
       loadMore: items == null ? null : controller.onLoadMore,
       itemBuilder: (context, index) {
         if (items == null) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AspectRatio(
-                aspectRatio: 16 / 9,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colors.surfaceContainerHighest,
-                    borderRadius: Style.cardRadius,
+          final surfaces = context.surfaces;
+          final padding = compact
+              ? AppMetric.cardPaddingCompact
+              : AppMetric.cardPadding;
+          return Container(
+            padding: EdgeInsets.all(padding),
+            decoration: BoxDecoration(
+              color: surfaces.card,
+              borderRadius: Style.cardRadius,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: surfaces.muted,
+                      borderRadius: Style.controlRadius,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              ColoredBox(
-                color: colors.surfaceContainerHighest,
-                child: const SizedBox(width: double.infinity, height: 12),
-              ),
-            ],
+                const SizedBox(height: 12),
+                Container(
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: surfaces.muted,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: .7,
+                    child: Container(
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: surfaces.muted,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           );
         }
         final item = items[index];

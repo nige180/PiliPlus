@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,8 +18,9 @@ class JadeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
+    final surfaces = context.surfaces;
     return Material(
-      color: c.surface,
+      color: surfaces.page,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Row(
@@ -27,8 +29,14 @@ class JadeHeader extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Material(
-                color: c.surfaceContainerHigh,
-                borderRadius: Style.controlRadius,
+                color: surfaces.card,
+                shape: RoundedRectangleBorder(
+                  borderRadius: Style.controlRadius,
+                  side: BorderSide(
+                    color: surfaces.border.withValues(alpha: .7),
+                    width: .6,
+                  ),
+                ),
                 child: InkWell(
                   onTap: onSearch,
                   borderRadius: Style.controlRadius,
@@ -89,8 +97,9 @@ class JadeDock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
+    final surfaces = context.surfaces;
     return Material(
-      color: c.surfaceContainerLow,
+      color: surfaces.card,
       child: SafeArea(
         top: false,
         maintainBottomViewPadding: true,
@@ -182,115 +191,124 @@ class JadeStory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
+    final surfaces = context.surfaces;
     final scaler = MediaQuery.textScalerOf(context);
+    final padding = compact
+        ? AppMetric.cardPaddingCompact
+        : AppMetric.cardPadding;
     final titleHeight =
         (scaler.scale(AppMetric.cardTitleFontSize) * AppMetric.cardTitleHeight)
             .ceilToDouble() *
         titleLines;
     return Material(
-      type: MaterialType.transparency,
+      color: surfaces.card,
+      shape: RoundedRectangleBorder(borderRadius: Style.cardRadius),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: open,
         onLongPress: hold,
         onSecondaryTap: hold,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AspectRatio(
-              aspectRatio: 16 / 9,
-              child: ClipRRect(
-                borderRadius: Style.cardRadius,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    cover,
-                    const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0.48, 1],
-                          colors: [Colors.transparent, AppPalette.coverScrim],
+        child: Padding(
+          padding: EdgeInsets.all(padding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: ClipRRect(
+                  borderRadius: Style.controlRadius,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      cover,
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0.48, 1],
+                            colors: [Colors.transparent, AppPalette.coverScrim],
+                          ),
                         ),
                       ),
-                    ),
-                    Positioned(
-                      left: 8,
-                      bottom: 6,
-                      right: 8,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Flexible(
-                            flex: 2,
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: stats,
-                            ),
-                          ),
-                          if (duration.isNotEmpty) ...[
-                            const SizedBox(width: 4),
+                      Positioned(
+                        left: 8,
+                        bottom: 6,
+                        right: 8,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
                             Flexible(
-                              fit: FlexFit.loose,
+                              flex: 2,
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
-                                child: Text(
-                                  duration,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: AppMetric.coverStatFontSize,
-                                    height: 1.25,
-                                    fontWeight: FontWeight.w600,
+                                alignment: Alignment.centerLeft,
+                                child: stats,
+                              ),
+                            ),
+                            if (duration.isNotEmpty) ...[
+                              const SizedBox(width: 4),
+                              Flexible(
+                                fit: FlexFit.loose,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    duration,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: AppMetric.coverStatFontSize,
+                                      height: 1.25,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
+                            ],
                           ],
-                        ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: compact ? 5 : 8),
+              SizedBox(
+                height: titleHeight,
+                child: Text(
+                  title,
+                  maxLines: titleLines,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: c.onSurface,
+                    fontWeight: FontWeight.w600,
+                    fontSize: AppMetric.cardTitleFontSize,
+                    height: AppMetric.cardTitleHeight,
+                    letterSpacing: 0,
+                  ),
+                ),
+              ),
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 40),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        author,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: c.onSurfaceVariant,
+                          fontSize: AppMetric.authorSize,
+                          height: AppMetric.authorHeight,
+                        ),
                       ),
                     ),
+                    menu,
                   ],
                 ),
               ),
-            ),
-            SizedBox(height: compact ? 5 : 8),
-            SizedBox(
-              height: titleHeight,
-              child: Text(
-                title,
-                maxLines: titleLines,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: c.onSurface,
-                  fontWeight: FontWeight.w600,
-                  fontSize: AppMetric.cardTitleFontSize,
-                  height: AppMetric.cardTitleHeight,
-                  letterSpacing: 0,
-                ),
-              ),
-            ),
-            ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 40),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      author,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: c.onSurfaceVariant,
-                        fontSize: AppMetric.authorSize,
-                        height: AppMetric.authorHeight,
-                      ),
-                    ),
-                  ),
-                  menu,
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -303,8 +321,9 @@ class JadeLibrary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
+    final surfaces = context.surfaces;
     return Material(
-      color: c.surface,
+      color: surfaces.page,
       child: Column(
         children: [
           for (final item in entries)

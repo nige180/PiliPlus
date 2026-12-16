@@ -2,9 +2,9 @@ import 'package:flutter_displaymode/flutter_displaymode.dart';
 
 /// Picks the highest refresh rate at the display's active resolution.
 ///
-/// A legacy saved `auto` selection is treated as "not explicitly chosen", so
-/// existing installs get high refresh by default. Once the user chooses a mode
-/// in settings, that exact choice is respected on future launches.
+/// Any value saved before the explicit-choice marker is treated as legacy, so
+/// existing installs get high refresh once. Once the user chooses a mode in the
+/// new settings screen, that exact choice is respected on future launches.
 DisplayMode resolveDisplayMode({
   required List<DisplayMode> supported,
   required DisplayMode active,
@@ -29,9 +29,6 @@ DisplayMode resolveDisplayMode({
   if (explicit) {
     if (choseAuto) return DisplayMode.auto;
     if (manual != null) return manual;
-  } else if (manual != null) {
-    // Older builds stored real modes without an explicit marker.
-    return manual;
   }
 
   DisplayMode bestOf(Iterable<DisplayMode> modes) {

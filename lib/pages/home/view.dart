@@ -1,5 +1,6 @@
 import 'package:PiliPlus/jade/surfaces.dart';
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
@@ -46,7 +47,7 @@ class _HomePageState extends CommonPageState<HomePage>
     Widget tabBar;
     if (_homeController.tabs.length > 1) {
       tabBar = Material(
-        color: _colorScheme.surface,
+        color: context.surfaces.page,
         child: SizedBox(
           height: 48,
           width: double.infinity,
@@ -86,7 +87,7 @@ class _HomePageState extends CommonPageState<HomePage>
       );
       if (_homeController.hideTopBar &&
           _mainController.barHideType == .instant) {
-        tabBar = Material(color: _colorScheme.surface, child: tabBar);
+        tabBar = Material(color: context.surfaces.page, child: tabBar);
       }
     } else {
       tabBar = const SizedBox(height: 6);
@@ -99,10 +100,7 @@ class _HomePageState extends CommonPageState<HomePage>
         Container(
           decoration: BoxDecoration(
             border: Border(
-              bottom: BorderSide(
-                color: _colorScheme.outlineVariant,
-                width: 0.5,
-              ),
+              bottom: BorderSide(color: context.surfaces.border, width: 0.5),
             ),
           ),
           child: tabBar,
@@ -249,9 +247,10 @@ Widget msgBadge(MainController mainController) {
       final count = mainController.msgUnReadCount.value;
       final isNumBadge = mainController.msgBadgeMode == .number;
       final colors = Theme.of(Get.context!).colorScheme;
+      final surfaces = AppSurfaces.of(Get.context!);
       return IconButton(
         style: IconButton.styleFrom(
-          backgroundColor: colors.surfaceContainerHigh,
+          backgroundColor: surfaces.card,
           foregroundColor: colors.onSurfaceVariant,
           minimumSize: const Size.square(44),
           shape: RoundedRectangleBorder(

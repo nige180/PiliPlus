@@ -2,7 +2,6 @@ import 'dart:async' show unawaited;
 import 'dart:io';
 
 import 'package:PiliPlus/build_config.dart';
-import 'package:PiliPlus/atlas/performance/display_mode_policy.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/widgets/back_detector.dart';
 import 'package:PiliPlus/common/widgets/custom_toast.dart';
@@ -14,6 +13,7 @@ import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
 import 'package:PiliPlus/router/app_pages.dart';
 import 'package:PiliPlus/services/account_service.dart';
+import 'package:PiliPlus/services/display_mode_service.dart';
 import 'package:PiliPlus/services/download/download_service.dart';
 import 'package:PiliPlus/services/logger.dart';
 import 'package:PiliPlus/services/service_locator.dart';
@@ -41,7 +41,6 @@ import 'package:collection/collection.dart';
 import 'package:dynamic_color/dynamic_color.dart' show DynamicColorPlugin;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -154,9 +153,7 @@ void main() async {
         systemNavigationBarContrastEnforced: false,
       ),
     );
-    if (Platform.isAndroid) {
-      unawaited(_configureDisplayMode());
-    } else {
+    if (!Platform.isAndroid) {
       ScreenBrightnessPlatform.instance.setAutoReset(false);
     }
   }
@@ -182,6 +179,9 @@ void main() async {
     );
   } else {
     runApp(const MyApp());
+  }
+  if (Platform.isAndroid) {
+    unawaited(DisplayModeService.resolveAndApply());
   }
 
   if (PlatformUtils.isDesktop) {
@@ -407,26 +407,5 @@ class _CustomHttpOverrides extends HttpOverrides {
       client.badCertificateCallback = (cert, host, port) => true;
     }
     return client;
-  }
-}
-
-Future<void> _configureDisplayMode() async {
-  try {
-    final modes = await FlutterDisplayMode.supported;
-    final active = await FlutterDisplayMode.active;
-    final saved = GStorage.setting.get(SettingBoxKey.displayMode) as String?;
-    final explicit =
-        GStorage.setting.get(SettingBoxKey.displayModeExplicit) == true;
-    final target = resolveDisplayMode(
-      supported: modes,
-      active: active,
-      saved: saved,
-      explicit: explicit,
-    );
-    await FlutterDisplayMode.setPreferredMode(target);
-  } on PlatformException catch (error) {
-    if (kDebugMode) debugPrint('display mode unavailable: $error');
-  } catch (error) {
-    if (kDebugMode) debugPrint('display mode setup failed: $error');
   }
 }

@@ -14,12 +14,14 @@ abstract final class AppPalette {
 
   // ---------- 页面 / 卡片 / 导航 三层 ----------
   /// 页面底色：比官方 #F6F7F9 再深一档，让白卡片能浮起来
-  static const pageLight = Color(0xFFF4F6F9);
-  static const pageDark = Color(0xFF0E1116);
+  static const pageLight = Color(0xFFE9EDF3);
+  static const pageDark = Color(0xFF0A0D12);
+  static const pageBlack = Color(0xFF000000);
 
   /// 卡片、导航栏、搜索框底色：纯白（夜间为深灰）
   static const cardLight = Color(0xFFFFFFFF);
-  static const cardDark = Color(0xFF161A21);
+  static const cardDark = Color(0xFF151920);
+  static const cardBlack = Color(0xFF101318);
 
   // ---------- 文字（官方 Ga 阶）----------
   /// 一级：标题、正文
@@ -35,16 +37,18 @@ abstract final class AppPalette {
   static const text3Dark = Color(0xFFAAB4C3);
 
   /// 分割线 / 描边：比官方 Ga2 #E3E5E7 加深，保证在浅灰底上看得见
-  static const lineLight = Color(0xFFE2E6EC);
-  static const lineDark = Color(0xFF2B323D);
+  static const lineLight = Color(0xFFD9E0E9);
+  static const lineDark = Color(0xFF2B3441);
 
   /// 嵌套区块（评论回复、引用块）的背景，官方是中性浅灰，不能带任何色相
   static const nestedLight = Color(0xFFF0F2F6);
-  static const nestedDark = Color(0xFF242B36);
+  static const nestedDark = Color(0xFF232A35);
+  static const nestedBlack = Color(0xFF1D232D);
 
   /// 输入条 / 搜索框底
-  static const fieldLight = Color(0xFFEEF1F5);
-  static const fieldDark = Color(0xFF222934);
+  static const fieldLight = Color(0xFFF3F5F9);
+  static const fieldDark = Color(0xFF1E242E);
+  static const fieldBlack = Color(0xFF181D25);
 
   /// 封面上的半透明黑底（时长、播放量的压暗衬底）
   static const coverScrim = Color(0x66000000);
@@ -72,7 +76,11 @@ abstract final class AppTypographyIconSize {
 abstract final class AppMetric {
   static const gridGap = 8.0;
   static const gridPadding = 12.0;
-  static const feedRowGap = 14.0;
+  static const feedRowGap = 12.0;
+  static const feedColumnGap = 10.0;
+  static const feedCompactGap = 8.0;
+  static const cardPadding = 8.0;
+  static const cardPaddingCompact = 6.0;
 
   /// 卡片、封面、弹层：统一 12dp 圆角。
   static const cardRadius = 12.0;

@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pbenum.dart'
@@ -20,15 +21,8 @@ import 'package:material_ui/material_ui.dart';
 Widget noneWidget(ThemeData theme, String? tips) => Row(
   spacing: 5,
   children: [
-    Icon(
-      Icons.error,
-      size: 18,
-      color: theme.colorScheme.outline,
-    ),
-    Text(
-      tips ?? '已失效',
-      style: TextStyle(color: theme.colorScheme.outline),
-    ),
+    Icon(Icons.error, size: 18, color: theme.colorScheme.outline),
+    Text(tips ?? '已失效', style: TextStyle(color: theme.colorScheme.outline)),
   ],
 );
 
@@ -111,7 +105,7 @@ Widget module(
       return Material(
         color: floor == 1
             ? theme.dividerColor.withValues(alpha: 0.08)
-            : theme.colorScheme.surface,
+            : AppSurfaces.fromTheme(theme).card,
         shape: floor == 1
             ? null
             : const RoundedRectangleBorder(borderRadius: Style.mdRadius),
@@ -182,7 +176,7 @@ Widget module(
       final borderRadius = floor == 1 ? null : Style.mdRadius;
       final Color bgColor = floor == 1
           ? theme.dividerColor.withValues(alpha: 0.08)
-          : theme.colorScheme.surface;
+          : AppSurfaces.fromTheme(theme).card;
       return Material(
         color: bgColor,
         borderRadius: borderRadius,
@@ -207,9 +201,7 @@ Widget module(
                   width: 45,
                   height: 45,
                   src: music.cover,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(8),
-                  ),
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
                 ),
                 Expanded(
                   child: Column(
@@ -217,9 +209,7 @@ Widget module(
                     children: [
                       Text(
                         music.title!,
-                        style: TextStyle(
-                          color: theme.colorScheme.primary,
-                        ),
+                        style: TextStyle(color: theme.colorScheme.primary),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -258,11 +248,7 @@ Widget module(
                     src: major.medialist!.cover,
                   ),
                 ),
-                PBadge(
-                  right: 6,
-                  top: 6,
-                  text: major.medialist!.badge?.text,
-                ),
+                PBadge(right: 6, top: 6, text: major.medialist!.badge?.text),
               ],
             ),
             const SizedBox(width: 14),

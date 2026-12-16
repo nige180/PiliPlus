@@ -11,22 +11,22 @@ ColorScheme readingPalette(
   final dark = base.brightness == Brightness.dark;
   final black = dark && pureBlack;
   final page = black
-      ? Colors.black
+      ? AppPalette.pageBlack
       : dark
       ? AppPalette.pageDark
       : AppPalette.pageLight;
   final card = black
-      ? const Color(0xFF111419)
+      ? AppPalette.cardBlack
       : dark
       ? AppPalette.cardDark
       : AppPalette.cardLight;
   final nested = black
-      ? const Color(0xFF1E242E)
+      ? AppPalette.nestedBlack
       : dark
       ? AppPalette.nestedDark
       : AppPalette.nestedLight;
   final field = black
-      ? const Color(0xFF1A2029)
+      ? AppPalette.fieldBlack
       : dark
       ? AppPalette.fieldDark
       : AppPalette.fieldLight;

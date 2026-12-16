@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -21,7 +22,7 @@ Widget? addWidget(
   final type = additional.type;
   late final Color bgColor = floor == 1
       ? theme.dividerColor.withValues(alpha: 0.08)
-      : theme.colorScheme.surface;
+      : AppSurfaces.fromTheme(theme).card;
   late final borderRadius = floor == 1 ? null : Style.mdRadius;
   Widget? child;
   try {
@@ -35,17 +36,10 @@ Widget? addWidget(
               ? null
               : () => PiliScheme.routePushFromUrl(ugc.jumpUrl!),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
               children: [
-                NetworkImgLayer(
-                  width: 120,
-                  height: 75,
-                  src: ugc.cover,
-                ),
+                NetworkImgLayer(width: 120, height: 75, src: ugc.cover),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -100,13 +94,9 @@ Widget? addWidget(
                             ),
                             children: [
                               if (reserve.desc1?.text?.isNotEmpty == true)
-                                TextSpan(
-                                  text: reserve.desc1!.text,
-                                ),
+                                TextSpan(text: reserve.desc1!.text),
                               if (reserve.desc2?.text?.isNotEmpty == true)
-                                TextSpan(
-                                  text: '    ${reserve.desc2!.text}',
-                                ),
+                                TextSpan(text: '    ${reserve.desc2!.text}'),
                               if (reserve.desc3?.text?.isNotEmpty == true) ...[
                                 const TextSpan(text: '\n'),
                                 WidgetSpan(
@@ -165,15 +155,11 @@ Widget? addWidget(
                                   )
                                 : null,
                             visualDensity: VisualDensity.compact,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           onPressed: canJump
-                              ? () => PiliScheme.routePushFromUrl(
-                                  btn.jumpUrl!,
-                                )
+                              ? () => PiliScheme.routePushFromUrl(btn.jumpUrl!)
                               : btn.disable == 1
                               ? null
                               : () async {
@@ -376,9 +362,7 @@ Widget? addWidget(
                                 Radius.circular(6),
                               ),
                             ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                             visualDensity: const VisualDensity(
                               horizontal: -2,
                               vertical: -3,
@@ -410,20 +394,15 @@ Widget? addWidget(
                 : null,
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
               children: [
                 Container(
                   decoration: BoxDecoration(
                     color: floor == 1
-                        ? theme.colorScheme.surface
+                        ? AppSurfaces.fromTheme(theme).card
                         : theme.dividerColor.withValues(alpha: 0.08),
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(8),
-                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
                   ),
                   width: 70,
                   height: 50,
@@ -500,9 +479,7 @@ Widget? addWidget(
                     width: 45,
                     height: 45,
                     src: content.cover,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(6),
-                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
                   ),
                   const SizedBox(width: 10),
                 ],
@@ -536,9 +513,8 @@ Widget? addWidget(
                 if (content.button?.jumpUrl?.isNotEmpty == true) ...[
                   const SizedBox(width: 10),
                   FilledButton.tonal(
-                    onPressed: () => PiliScheme.routePushFromUrl(
-                      content.button!.jumpUrl!,
-                    ),
+                    onPressed: () =>
+                        PiliScheme.routePushFromUrl(content.button!.jumpUrl!),
                     style: FilledButton.styleFrom(
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
@@ -693,13 +669,11 @@ Widget? addWidget(
   } catch (e) {
     return Padding(
       padding: const .all(12),
-      child: SelectionText(
-        '''
+      child: SelectionText('''
 additional panel error
 id: $idStr
 type: $type
-err: $e''',
-      ),
+err: $e'''),
     );
   }
 }

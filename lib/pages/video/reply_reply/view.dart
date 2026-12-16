@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -144,7 +145,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
   Widget buildPage() {
     Widget child() => enableSlide ? slideList() : buildList();
     return SimpleColoredBox(
-      color: theme.canvasColor,
+      color: context.surfaces.card,
       child: MiniScaffold(
         body: widget.isVideoDetail
             ? Column(
@@ -241,15 +242,27 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
 
   Widget _sortWidget(ColorScheme colorScheme) {
     return SliverPinnedHeader(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: context.surfaces.card,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal:16),
-        child: Row(children:[
-          Expanded(child:Obx(() {
-            final count=controller.count.value;
-            return Text(count<0?'回复':'回复  ${NumUtils.numFormat(count)}',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:16,fontWeight:FontWeight.w600,color:colorScheme.onSurface));
-          })),
-          IconButton(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: Obx(() {
+                final count = controller.count.value;
+                return Text(
+                  count < 0 ? '回复' : '回复  ${NumUtils.numFormat(count)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurface,
+                  ),
+                );
+              }),
+            ),
+            IconButton(
               onPressed: () {
                 if (controller.replyTree.rawValue != null) {
                   controller
@@ -314,7 +327,11 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                   mainAxisSize: .min,
                   spacing: 4,
                   children: [
-                    Icon(Icons.sort_rounded, size: 20, color: colorScheme.primary),
+                    Icon(
+                      Icons.sort_rounded,
+                      size: 20,
+                      color: colorScheme.primary,
+                    ),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 76),
                       child: Obx(

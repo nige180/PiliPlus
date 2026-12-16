@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/app_surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasDestination extends StatelessWidget {
@@ -17,7 +18,7 @@ class AtlasDestination extends StatelessWidget {
     return Semantics(
       button: true,
       child: Material(
-        color: c.surface,
+        color: context.surfaces.card,
         child: InkWell(
           onTap: onTap,
           child: Padding(

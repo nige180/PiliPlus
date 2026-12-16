@@ -92,6 +92,32 @@ void main() {
       ),
       same120,
     );
+    expect(
+      resolveDisplayMode(
+        supported: const [DisplayMode.auto, same60, same90, same120],
+        active: active60,
+        saved: '$same60',
+      ),
+      same120,
+    );
+    expect(
+      resolveDisplayMode(
+        supported: const [DisplayMode.auto, same60, same90, same120],
+        active: active60,
+        saved: '$same60',
+        explicit: true,
+      ),
+      same60,
+    );
+    expect(
+      resolveDisplayMode(
+        supported: const [DisplayMode.auto, same60, same90, same120],
+        active: active60,
+        saved: '$same90',
+        explicit: true,
+      ),
+      same90,
+    );
   });
 
   test('returns auto when the platform exposes only auto', () {
