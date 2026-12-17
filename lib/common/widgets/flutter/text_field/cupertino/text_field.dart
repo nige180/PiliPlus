@@ -30,6 +30,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
+import 'package:PiliPlus/common/app_icons.dart' show AppIcons;
 import 'package:flutter/services.dart';
 
 const TextStyle _kDefaultPlaceholderStyle = TextStyle(
@@ -1398,7 +1399,7 @@ class _CupertinoRichTextFieldState extends State<CupertinoRichTextField>
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Icon(
-            CupertinoIcons.clear_thick_circled,
+            AppIcons.cancel,
             size: 18.0,
             color: CupertinoDynamicColor.resolve(_kClearButtonColor, context),
           ),

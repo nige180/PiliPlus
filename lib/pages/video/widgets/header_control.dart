@@ -69,7 +69,6 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide showBottomSheet;
 import 'package:media_kit/media_kit.dart' show NativePlayer;
 
@@ -425,7 +424,7 @@ class HeaderControlState extends State<HeaderControl>
                       videoDetailCtr.onDownload(this.context);
                     },
                     leading: const Icon(
-                      MdiIcons.folderDownloadOutline,
+                      AppIcons.download,
                       size: 20,
                     ),
                     title: const Text(
@@ -567,7 +566,7 @@ class HeaderControlState extends State<HeaderControl>
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    leading: const Icon(MdiIcons.cloudPlusOutline, size: 20),
+                    leading: const Icon(AppIcons.cloudOutlined, size: 20),
                     subtitle: Text(
                       '当前：${VideoUtils.cdnService.desc}，无法播放请切换',
                       style: subTitleStyle,
@@ -1331,7 +1330,7 @@ class HeaderControlState extends State<HeaderControl>
                             alignment: .middle,
                             child: Icon(
                               size: 14,
-                              MdiIcons.unfoldMoreHorizontal,
+                              AppIcons.expandMore,
                               color: secondary,
                             ),
                           ),
@@ -1974,7 +1973,7 @@ class HeaderControlState extends State<HeaderControl>
                               style: btnStyle,
                               onPressed: videoDetailCtr.showSBDetail,
                               icon: const Icon(
-                                MdiIcons.advertisements,
+                                AppIcons.campaign,
                                 size: 19,
                                 color: Colors.white,
                               ),

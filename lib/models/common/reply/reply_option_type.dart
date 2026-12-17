@@ -1,4 +1,4 @@
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum ReplyOptionType {
@@ -11,8 +11,8 @@ enum ReplyOptionType {
   const ReplyOptionType(this.title);
 
   IconData get iconData => switch (this) {
-    ReplyOptionType.allow => MdiIcons.commentTextOutline,
-    ReplyOptionType.close => MdiIcons.commentOffOutline,
-    ReplyOptionType.choose => MdiIcons.commentProcessingOutline,
+    ReplyOptionType.allow => AppIcons.comment,
+    ReplyOptionType.close => AppIcons.commentOff,
+    ReplyOptionType.choose => AppIcons.commentProcessing,
   };
 }

@@ -27,7 +27,6 @@ import 'package:PiliPlus/utils/update.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
 class AboutPage extends StatefulWidget {
@@ -200,7 +199,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
           if (Platform.isAndroid)
             ListTile(
               onTap: AndroidHelper.openLinkVerifySettings,
-              leading: const Icon(MdiIcons.linkBoxOutline),
+              leading: const Icon(AppIcons.link),
               title: const Text(
                 '打开受支持的链接',
                 maxLines: 2,

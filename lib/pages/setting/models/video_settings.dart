@@ -19,7 +19,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<SettingsModel> get videoSettings => [
@@ -57,14 +56,14 @@ List<SettingsModel> get videoSettings => [
   ),
   NormalModel(
     title: 'CDN 设置',
-    leading: const Icon(MdiIcons.cloudPlusOutline),
+    leading: const Icon(AppIcons.cloudOutlined),
     getSubtitle: () =>
         '当前使用：${VideoUtils.cdnService.desc}，部分 CDN 可能失效，如无法播放请尝试切换',
     onTap: _showCDNDialog,
   ),
   NormalModel(
     title: '直播 CDN 设置',
-    leading: const Icon(MdiIcons.cloudPlusOutline),
+    leading: const Icon(AppIcons.cloudOutlined),
     getSubtitle: () => '当前使用：${Pref.liveCdnUrl ?? "默认"}',
     onTap: _showLiveCDNDialog,
   ),
@@ -78,7 +77,7 @@ List<SettingsModel> get videoSettings => [
   SwitchModel(
     title: '音频不跟随 CDN 设置',
     subtitle: '直接采用备用 URL，可解决部分视频无声',
-    leading: const Icon(MdiIcons.musicNotePlus),
+    leading: const Icon(AppIcons.musicAdd),
     setKey: SettingBoxKey.disableAudioCDN,
     defaultVal: false,
     onChanged: (value) => VideoUtils.disableAudioCDN = value,

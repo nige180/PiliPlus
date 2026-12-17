@@ -13,6 +13,7 @@ abstract final class AppIcons {
 
   static const search = Icons.search_rounded;
   static const close = Icons.close_rounded;
+  static const cancel = Icons.cancel_rounded;
   static const back = Icons.arrow_back_rounded;
   static const messages = Icons.notifications_none_rounded;
   static const more = Icons.more_horiz_rounded;
@@ -368,4 +369,24 @@ abstract final class AppIcons {
   static const screenRotationAlt = Icons.screen_rotation_alt_rounded;
   static const undo = Icons.undo_rounded;
   static const verifiedUser = Icons.verified_user_outlined;
+
+  // ---------- 播放器 / 评论 / 列表动作补充（统一替换 Material Design Icons）----------
+  static const thumbDown = Icons.thumb_down_off_alt_outlined;
+  static const thumbDownActive = Icons.thumb_down_rounded;
+  static const bullet = Icons.circle_rounded;
+  static const campaign = Icons.campaign_outlined;
+  static const cloudOutlined = Icons.cloud_outlined;
+  static const commentOff = Icons.block_rounded;
+  static const commentProcessing = Icons.mark_chat_unread_outlined;
+  static const dragHandle = Icons.drag_handle_rounded;
+  static const musicNote = Icons.music_note_rounded;
+  static const musicOff = Icons.music_off_rounded;
+  static const musicAdd = Icons.queue_music_rounded;
+  static const sortAscending = Icons.arrow_upward_rounded;
+  static const sortDescending = Icons.arrow_downward_rounded;
+  static const sortNumericAscending = Icons.arrow_circle_up_outlined;
+  static const sortNumericDescending = Icons.arrow_circle_down_outlined;
+  static const timeline = Icons.timeline_rounded;
+  static const tune = Icons.tune_rounded;
+  static const web = Icons.language_rounded;
 }

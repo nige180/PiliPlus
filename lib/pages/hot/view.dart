@@ -13,6 +13,7 @@ import 'package:PiliPlus/pages/hot/controller.dart';
 import 'package:PiliPlus/pages/rank/view.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/pages/home/home_bar_overlay.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,15 +44,19 @@ class _HotPageState extends State<HotPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final overlayInset = HomeBarOverlayScope.topInsetOf(context);
     return ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: refreshIndicator(
         key: controller.refreshKey,
+        edgeOffset: overlayInset,
         onRefresh: controller.onRefresh,
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           controller: controller.scrollController,
           slivers: [
+            if (overlayInset > 0)
+              SliverToBoxAdapter(child: SizedBox(height: overlayInset)),
             if (Pref.showHotRcmd)
               SliverToBoxAdapter(
                 child: Padding(

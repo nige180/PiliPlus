@@ -152,6 +152,7 @@ class RefreshIndicator extends StatefulWidget {
     this.strokeWidth = RefreshProgressIndicator.defaultStrokeWidth,
     this.elevation = 2.0,
     this.isClampingScrollPhysics = false,
+    this.edgeOffset = 0.0,
     required this.child,
   }) : assert(elevation >= 0.0);
 
@@ -210,6 +211,9 @@ class RefreshIndicator extends StatefulWidget {
   final double elevation;
 
   final bool isClampingScrollPhysics;
+
+  /// 顶部覆盖层（如首页悬浮顶栏）高度，让下拉刷新指示器显示在覆盖层下方。
+  final double edgeOffset;
 
   @override
   RefreshIndicatorState createState() => RefreshIndicatorState();
@@ -519,6 +523,7 @@ class RefreshIndicatorState extends State<RefreshIndicator>
         _status == RefreshIndicatorStatus.done;
 
     child = RefreshLayout(
+      topOffset: widget.edgeOffset,
       body: child,
       scale: _scaleFactor,
       position: _positionFactor,

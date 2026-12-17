@@ -24,6 +24,7 @@ import 'package:PiliPlus/pages/pgc_index/controller.dart';
 import 'package:PiliPlus/pages/pgc_index/view.dart';
 import 'package:PiliPlus/pages/pgc_index/widgets/pgc_card_v_pgc_index.dart';
 import 'package:PiliPlus/utils/grid.dart';
+import 'package:PiliPlus/pages/home/home_bar_overlay.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,15 +56,19 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
   Widget build(BuildContext context) {
     super.build(context);
     final ThemeData theme = Theme.of(context);
+    final overlayInset = HomeBarOverlayScope.topInsetOf(context);
     return ColoredBox(
       color: theme.scaffoldBackgroundColor,
       child: refreshIndicator(
         key: controller.refreshKey,
+        edgeOffset: overlayInset,
         onRefresh: controller.onRefresh,
         child: CustomScrollView(
           controller: controller.scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
+            if (overlayInset > 0)
+              SliverToBoxAdapter(child: SizedBox(height: overlayInset)),
             _buildFollow(theme),
             if (controller.showPgcTimeline)
               SliverToBoxAdapter(

@@ -46,7 +46,6 @@ import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class UgcIntroPanel extends StatefulWidget {
@@ -871,7 +870,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                         child: Padding(
                           padding: const .all(2),
                           child: Icon(
-                            MdiIcons.plus,
+                            AppIcons.add,
                             size: 16,
                             color: colorScheme.onSecondaryContainer,
                           ),
@@ -979,7 +978,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         Text('${NumUtils.numFormat(stat?.danmaku)}弹幕', style: style),
         Text(DateFormatUtils.format(pubdate), style: style),
         if (MineController.anonymity.value) ...[
-          Icon(MdiIcons.incognito, size: 13, color: color, semanticLabel: '无痕'),
+          Icon(AppIcons.anonymous, size: 13, color: color, semanticLabel: '无痕'),
         ],
         if (introController.isShowOnlineTotal) ...[
           Obx(() => Text('${introController.total.value}人在看', style: style)),

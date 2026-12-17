@@ -41,7 +41,6 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
 
 class AudioPage extends StatefulWidget {
@@ -110,7 +109,7 @@ class _AudioPageState extends State<AudioPage> {
                 return IconButton(
                   tooltip: '片段信息',
                   onPressed: _controller.showSBDetail,
-                  icon: const Icon(MdiIcons.advertisements, size: 22),
+                  icon: const Icon(AppIcons.campaign, size: 22),
                 );
               }
               return const SizedBox.shrink();

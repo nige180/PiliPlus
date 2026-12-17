@@ -14,12 +14,14 @@ class RefreshLayout
     required this.position,
     required this.indicator,
     required this.body,
+    this.topOffset = 0.0,
   });
 
   final Animation<double> scale;
   final Animation<double> position;
   final Widget? indicator;
   final Widget body;
+  final double topOffset;
 
   @override
   Iterable<RefreshType> get slots => RefreshType.values;
@@ -32,7 +34,16 @@ class RefreshLayout
 
   @override
   RenderRefreshLayout createRenderObject(BuildContext context) {
-    return RenderRefreshLayout(scale: scale, position: position);
+    return RenderRefreshLayout(
+      scale: scale,
+      position: position,
+      topOffset: topOffset,
+    );
+  }
+
+  @override
+  void updateRenderObject(BuildContext context, RenderRefreshLayout renderObject) {
+    renderObject.topOffset = topOffset;
   }
 }
 
@@ -41,7 +52,8 @@ class RenderRefreshLayout extends RenderBox
   RenderRefreshLayout({
     required this.scale,
     required this.position,
-  }) {
+    double topOffset = 0.0,
+  }) : _topOffset = topOffset {
     scale.addListener(_scaleListener);
     position.addListener(_positionListener);
   }
@@ -49,6 +61,14 @@ class RenderRefreshLayout extends RenderBox
   final Animation<double> scale;
 
   final Animation<double> position;
+
+  double _topOffset;
+  double get topOffset => _topOffset;
+  set topOffset(double value) {
+    if (_topOffset == value) return;
+    _topOffset = value;
+    markNeedsLayout();
+  }
 
   double _heightFactor = 0;
   double get heightFactor => _heightFactor;
@@ -112,7 +132,8 @@ class RenderRefreshLayout extends RenderBox
       indicator,
       Offset(
         (constraints.maxWidth - scaleSize) / 2,
-        (kIndicatorSize + displacement) * heightFactor -
+        _topOffset +
+            (kIndicatorSize + displacement) * heightFactor -
             kIndicatorSize +
             (kIndicatorSize - scaleSize) / 2,
       ),

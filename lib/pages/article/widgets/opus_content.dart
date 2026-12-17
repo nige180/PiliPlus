@@ -32,7 +32,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:re_highlight/languages/all.dart';
 import 'package:re_highlight/re_highlight.dart';
@@ -158,7 +157,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    MdiIcons.musicCircleOutline,
+                    AppIcons.musicOff,
                     color: color,
                     size: iconSize,
                   ),
@@ -432,7 +431,7 @@ class OpusContent extends StatelessWidget {
                     return TextSpan(
                       children: [
                         const WidgetSpan(
-                          child: Icon(MdiIcons.circleMedium),
+                          child: Icon(AppIcons.bullet),
                           alignment: .middle,
                         ),
                         ...?e.children?.map((child) {
@@ -463,7 +462,7 @@ class OpusContent extends StatelessWidget {
                     return TextSpan(
                       children: [
                         const WidgetSpan(
-                          child: Icon(MdiIcons.circleMedium),
+                          child: Icon(AppIcons.bullet),
                           alignment: .middle,
                         ),
                         ...e.nodes!.map((item) {

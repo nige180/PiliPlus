@@ -13,19 +13,18 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
 
 List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '显示视频评论',
-    leading: Icon(MdiIcons.commentTextOutline),
+    leading: Icon(AppIcons.comment),
     setKey: SettingBoxKey.showVideoReply,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示番剧评论',
-    leading: Icon(MdiIcons.commentTextOutline),
+    leading: Icon(AppIcons.comment),
     setKey: SettingBoxKey.showBangumiReply,
     defaultVal: true,
   ),

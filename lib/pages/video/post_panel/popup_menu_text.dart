@@ -1,4 +1,4 @@
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef PopupMenuItemSelected<T> = bool Function(T value);
@@ -47,7 +47,7 @@ class PopupMenuText<T> extends StatelessWidget {
                   alignment: .middle,
                   child: Icon(
                     size: 14,
-                    MdiIcons.unfoldMoreHorizontal,
+                    AppIcons.expandMore,
                     color: secondary,
                   ),
                 ),

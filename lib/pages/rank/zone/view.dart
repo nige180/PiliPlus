@@ -7,6 +7,7 @@ import 'package:PiliPlus/models/model_hot_video_item.dart';
 import 'package:PiliPlus/pages/rank/zone/controller.dart';
 import 'package:PiliPlus/pages/rank/zone/widget/pgc_rank_item.dart';
 import 'package:PiliPlus/utils/grid.dart';
+import 'package:PiliPlus/pages/home/home_bar_overlay.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,13 +40,17 @@ class _ZonePageState extends State<ZonePage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final overlayInset = HomeBarOverlayScope.topInsetOf(context);
     return refreshIndicator(
       key: controller.refreshKey,
+      edgeOffset: overlayInset,
       onRefresh: controller.onRefresh,
       child: CustomScrollView(
         controller: controller.scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
+          if (overlayInset > 0)
+            SliverToBoxAdapter(child: SizedBox(height: overlayInset)),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(
               AppMetric.cardGap,

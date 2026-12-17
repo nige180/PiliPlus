@@ -25,7 +25,6 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 List<SettingsModel> get playSettings => [
@@ -38,7 +37,7 @@ List<SettingsModel> get playSettings => [
   if (kDebugMode || Platform.isAndroid)
     NormalModel(
       onTap: _showAngleDegreesDialog,
-      leading: const Icon(MdiIcons.angleAcute),
+      leading: const Icon(AppIcons.screenRotationAlt),
       title: '倾斜角度阈值',
       getSubtitle: () => '当前:「${Pref.angleDegrees}°」',
     ),
@@ -102,7 +101,7 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '左右侧滑动调节亮度/音量',
-    leading: Icon(MdiIcons.tuneVerticalVariant),
+    leading: Icon(AppIcons.tune),
     setKey: SettingBoxKey.enableSlideVolumeBrightness,
     defaultVal: true,
   ),
@@ -121,7 +120,7 @@ List<SettingsModel> get playSettings => [
     ),
   const SwitchModel(
     title: '中间滑动进入/退出全屏',
-    leading: Icon(MdiIcons.panVertical),
+    leading: Icon(AppIcons.swapVert),
     setKey: SettingBoxKey.enableSlideFS,
     defaultVal: true,
   ),
@@ -153,13 +152,13 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '启用拖拽字幕调整底部边距',
-    leading: Icon(MdiIcons.dragVariant),
+    leading: Icon(AppIcons.dragHandle),
     setKey: SettingBoxKey.enableDragSubtitle,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '视频页显示相关视频',
-    leading: Icon(MdiIcons.motionPlayOutline),
+    leading: Icon(AppIcons.playCircle),
     setKey: SettingBoxKey.showRelatedVideo,
     defaultVal: true,
   ),
@@ -278,7 +277,7 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '自动佩戴直播间粉丝牌',
-    leading: Icon(MdiIcons.medalOutline),
+    leading: Icon(AppIcons.medal),
     setKey: SettingBoxKey.autoWearMedal,
     defaultVal: false,
   ),
@@ -367,7 +366,7 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '全屏展示点赞/投币/收藏等操作按钮',
-    leading: Icon(MdiIcons.dotsHorizontalCircleOutline),
+    leading: Icon(AppIcons.more),
     setKey: SettingBoxKey.showFSActionItem,
     defaultVal: true,
   ),

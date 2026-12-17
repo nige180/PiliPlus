@@ -40,7 +40,6 @@ import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EpisodePanel extends CommonSlidePage {
@@ -748,8 +747,8 @@ class _EpisodePanelState extends State<EpisodePanel>
       iconSize: 22,
       tooltip: isReversed ? '正序播放' : '倒序播放',
       icon: isReversed
-          ? const Icon(MdiIcons.sortDescending)
-          : const Icon(MdiIcons.sortAscending),
+          ? const Icon(AppIcons.sortDescending)
+          : const Icon(AppIcons.sortAscending),
       onPressed: () => {_popIfNeeded(), widget.onReverse?.call()},
     );
   });
@@ -762,8 +761,8 @@ class _EpisodePanelState extends State<EpisodePanel>
         iconSize: 22,
         tooltip: reversed ? '顺序' : '倒序',
         icon: reversed
-            ? const Icon(MdiIcons.sortNumericDescending)
-            : const Icon(MdiIcons.sortNumericAscending),
+            ? const Icon(AppIcons.sortNumericDescending)
+            : const Icon(AppIcons.sortNumericAscending),
         onPressed: () => setState(() => _setReverse(tabIndex, !reversed)),
       );
     },

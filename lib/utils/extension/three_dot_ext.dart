@@ -8,7 +8,6 @@ import 'package:PiliPlus/pages/whisper_settings/view.dart';
 import 'package:PiliPlus/utils/app_scheme.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 extension ThreeDotItemTypeExt on ThreeDotItemType {
@@ -37,7 +36,7 @@ extension ThreeDotItemTypeExt on ThreeDotItemType {
       AppIcons.messages,
       size: 20,
     ),
-    _ => const Icon(MdiIcons.circleMedium, size: 20),
+    _ => const Icon(AppIcons.bullet, size: 20),
   };
 
   void action({

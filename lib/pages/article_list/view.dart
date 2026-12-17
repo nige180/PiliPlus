@@ -16,7 +16,6 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ArticleListPage extends StatefulWidget {
@@ -202,8 +201,8 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
       actions: [
         PopupMenuButton<bool>(
           icon: _reverse
-              ? const Icon(MdiIcons.sortNumericDescending)
-              : const Icon(MdiIcons.sortNumericAscending),
+              ? const Icon(AppIcons.sortNumericDescending)
+              : const Icon(AppIcons.sortNumericAscending),
           initialValue: _reverse,
           tooltip: '排序方式',
           onSelected: (value) => setState(() => _reverse = value),

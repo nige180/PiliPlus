@@ -17,7 +17,6 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:fixnum/fixnum.dart' show Int64;
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchArchiveGrpc extends StatelessWidget {
@@ -144,7 +143,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                   child: const Row(
                     spacing: 6,
                     children: [
-                      Icon(MdiIcons.clockTimeEightOutline, size: 16),
+                      Icon(AppIcons.watchLater, size: 16),
                       Text('稍后再看', style: TextStyle(fontSize: 14)),
                     ],
                   ),

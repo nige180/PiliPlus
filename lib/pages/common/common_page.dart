@@ -13,10 +13,19 @@ abstract class CommonPageState<T extends StatefulWidget> extends State<T> {
 
   bool get needsCorrection => false;
 
+  /// 只有首页的悬浮搜索栏（sync 模式）才需要监听共享的 barOffset。
+  bool get usesTopBarOffset => false;
+
   @override
   void initState() {
     super.initState();
-    _barOffset = _mainController.barOffset;
+    final useBottomOffset =
+        _mainController.useBottomNav &&
+        _mainController.hideBottomBar &&
+        _mainController.barHideType == .sync;
+    if (useBottomOffset || usesTopBarOffset) {
+      _barOffset = _mainController.barOffset;
+    }
     _showBottomBar = _mainController.showBottomBar;
     try {
       _showTopBar = Get.find<HomeController>().showTopBar;
@@ -55,11 +64,13 @@ abstract class CommonPageState<T extends StatefulWidget> extends State<T> {
   }
 
   void _updateOffset(double scrollDelta) {
-    _barOffset!.value = clampDouble(
-      _barOffset!.value + scrollDelta,
+    final current = _barOffset!.value;
+    final next = clampDouble(
+      current + scrollDelta,
       0.0,
       Style.topBarHeight,
     );
+    if (next != current) _barOffset!.value = next;
   }
 
   bool onNotificationType2(ScrollNotification notification) {
@@ -69,8 +80,15 @@ abstract class CommonPageState<T extends StatefulWidget> extends State<T> {
     if (metrics.axis == .horizontal) return false;
 
     if (notification is ScrollUpdateNotification) {
-      if (notification.dragDetails == null) return false;
       final pixel = metrics.pixels;
+      if (notification.dragDetails == null) {
+        // 代码滚动回顶部（点 Tab、双击返回顶部等）时把顶栏恢复显示，
+        // 避免悬浮顶栏模式下停在顶部却仍隐藏、留下顶部占位空白。
+        if (pixel <= 0 && (_barOffset?.value ?? 0) > 0) {
+          _barOffset!.value = 0;
+        }
+        return false;
+      }
       final scrollDelta = notification.scrollDelta ?? 0;
       if (pixel < 0.0 && scrollDelta > 0) return false;
       if (needsCorrection) {

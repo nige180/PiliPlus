@@ -15,6 +15,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/pages/home/home_bar_overlay.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,6 +30,7 @@ class _RcmdPageState extends State<RcmdPage>
     with AutomaticKeepAliveClientMixin {
   final controller = Get.put(RcmdController());
   double? _feedWidth;
+  double _feedInset = 0;
   Widget? _feed;
   late final _layoutChanges = GStorage.setting.watch().where(
     (event) => const {
@@ -49,6 +51,7 @@ class _RcmdPageState extends State<RcmdPage>
   Widget build(BuildContext context) {
     super.build(context);
     final colorScheme = ColorScheme.of(context);
+    final overlayInset = HomeBarOverlayScope.topInsetOf(context);
     final child = ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: LayoutBuilder(
@@ -57,14 +60,16 @@ class _RcmdPageState extends State<RcmdPage>
             0.0,
             constraints.maxWidth - AppMetric.gridPadding * 2,
           );
-          if (_feed == null || _feedWidth != width) {
+          if (_feed == null || _feedWidth != width || _feedInset != overlayInset) {
             _feedWidth = width;
+            _feedInset = overlayInset;
             _feed = Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppMetric.gridPadding,
               ),
               child: refreshIndicator(
                 key: controller.refreshKey,
+                edgeOffset: overlayInset,
                 onRefresh: controller.onRefresh,
                 child: CustomScrollView(
                   controller: controller.scrollController,
@@ -73,6 +78,10 @@ class _RcmdPageState extends State<RcmdPage>
                   cacheExtent: 250,
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
+                    if (overlayInset > 0)
+                      SliverToBoxAdapter(
+                        child: SizedBox(height: overlayInset),
+                      ),
                     SliverPadding(
                       padding: .only(
                         top: Style.homeGridSpace,

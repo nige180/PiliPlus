@@ -246,9 +246,30 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   static ColorScheme? _light, _dark;
+  static ThemeData? _cachedLightTheme, _cachedDarkTheme;
+  static String? _themeCacheKey;
 
   static (ThemeData, ThemeData) getAllTheme() {
     final dynamicColor = _light != null && _dark != null && Pref.dynamicColor;
+    // ThemeData 构造（尤其 asColorSchemeSeed 的色板量化）开销不小；
+    // 只要影响主题的配置没变就复用，避免根节点重建或切换主题时重复生成。
+    final cacheKey = [
+      dynamicColor ? identityHashCode(_light) : 0,
+      dynamicColor ? identityHashCode(_dark) : 0,
+      Pref.customColor,
+      Pref.schemeVariant,
+      Pref.isPureBlackTheme,
+      Pref.quietSurfaces,
+      Pref.strongText,
+      Pref.appFontWeight,
+      Pref.relaxedReading,
+      FontUtils.fontFamily,
+    ].join('|');
+    if (cacheKey == _themeCacheKey &&
+        _cachedLightTheme != null &&
+        _cachedDarkTheme != null) {
+      return (_cachedLightTheme!, _cachedDarkTheme!);
+    }
 
     final ColorScheme lightScheme, darkScheme;
     if (dynamicColor) {
@@ -265,17 +286,19 @@ class MyApp extends StatelessWidget {
       darkScheme = brandColor.asColorSchemeSeed(variant, .dark);
     }
 
-    return (
-      ThemeUtils.lightTheme = ThemeUtils.getThemeData(
-        colorScheme: lightScheme,
-        isDynamic: dynamicColor,
-      ),
-      ThemeUtils.darkTheme = ThemeUtils.getThemeData(
-        isDark: true,
-        colorScheme: darkScheme,
-        isDynamic: dynamicColor,
-      ),
+    final light = ThemeUtils.lightTheme = ThemeUtils.getThemeData(
+      colorScheme: lightScheme,
+      isDynamic: dynamicColor,
     );
+    final dark = ThemeUtils.darkTheme = ThemeUtils.getThemeData(
+      isDark: true,
+      colorScheme: darkScheme,
+      isDynamic: dynamicColor,
+    );
+    _cachedLightTheme = light;
+    _cachedDarkTheme = dark;
+    _themeCacheKey = cacheKey;
+    return (light, dark);
   }
 
   @override

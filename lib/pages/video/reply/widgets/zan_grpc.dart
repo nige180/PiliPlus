@@ -1,6 +1,6 @@
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo;
-import 'package:PiliPlus/common/widgets/bili_icon.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/http/reply.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
@@ -132,16 +132,11 @@ class ZanButtonGrpc extends StatelessWidget {
             onPressed: isLogin
                 ? () => wrapProcessing(onHateReply)
                 : _toastNotLogin,
-            // 官方点踩：16 网格实心图标（cmt3_ic_thumb_down.xml）
-            child: RotatedBox(
-              quarterTurns: 2,
-              child: BiliIcon(
-                isDislike ? BiliPath.thumbUpFill : BiliPath.thumbUpLine,
-                viewBox: isDislike ? BiliViewBox.thumb16 : BiliViewBox.thumb22,
-                size: 18,
-                color: isDislike ? primary : outline,
-                semanticLabel: isDislike ? '已踩' : '点踩',
-              ),
+            child: Icon(
+              isDislike ? AppIcons.thumbDownActive : AppIcons.thumbDown,
+              size: 18,
+              color: isDislike ? primary : outline,
+              semanticLabel: isDislike ? '已踩' : '点踩',
             ),
           ),
         ),
@@ -155,10 +150,8 @@ class ZanButtonGrpc extends StatelessWidget {
             child: Row(
               spacing: 4,
               children: [
-                // 官方点赞：16 网格实心图标（cmt3_ic_thumb_up.xml）
-                BiliIcon(
-                  isLike ? BiliPath.thumbUpFill : BiliPath.thumbUpLine,
-                  viewBox: isLike ? BiliViewBox.thumb16 : BiliViewBox.thumb22,
+                Icon(
+                  isLike ? AppIcons.likeActive : AppIcons.like,
                   size: 18,
                   color: isLike ? primary : outline,
                   semanticLabel: isLike ? '已赞' : '点赞',

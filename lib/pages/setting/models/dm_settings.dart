@@ -12,7 +12,6 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
 
 List<SettingsModel> get dmSettings => [
@@ -43,7 +42,7 @@ List<SettingsModel> get dmSettings => [
   ),
   const SwitchModel(
     title: '显示会员彩色弹幕',
-    leading: Icon(MdiIcons.gradientHorizontal),
+    leading: Icon(AppIcons.style),
     setKey: SettingBoxKey.showVipDanmaku,
     defaultVal: true,
   ),

@@ -49,7 +49,6 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MemberPage extends StatefulWidget {
@@ -515,7 +514,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 spacing: 10,
                 mainAxisSize: .min,
-                children: [Icon(MdiIcons.medalOutline, size: 18), Text('粉丝勋章')],
+                children: [Icon(AppIcons.medal, size: 18), Text('粉丝勋章')],
               ),
             ),
             PopupMenuItem(

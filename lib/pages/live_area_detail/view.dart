@@ -11,7 +11,6 @@ import 'package:PiliPlus/pages/live_area_detail/child/view.dart';
 import 'package:PiliPlus/pages/live_area_detail/controller.dart';
 import 'package:PiliPlus/pages/live_search/view.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LiveAreaDetailPage extends StatefulWidget {
@@ -112,8 +111,8 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                         tooltip:
                             '切换${_controller.showFirstFrame ? '封面' : '首帧'}',
                         icon: _controller.showFirstFrame
-                            ? const Icon(MdiIcons.alphaFBox)
-                            : const Icon(MdiIcons.image),
+                            ? const Icon(AppIcons.photo)
+                            : const Icon(AppIcons.image),
                         onPressed: () {
                           _controller.showFirstFrame =
                               !_controller.showFirstFrame;

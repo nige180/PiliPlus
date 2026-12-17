@@ -31,7 +31,6 @@ import 'package:PiliPlus/utils/waterfall.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DynTopicPage extends StatefulWidget {
@@ -332,7 +331,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               '${_controller.topicName} https://m.bilibili.com/topic-detail?topic_id=${_controller.topicId}',
             ),
             // https://www.bilibili.com/v/topic/detail?topic_id=${_controller.topicId}
-            icon: const Icon(MdiIcons.share),
+            icon: const Icon(AppIcons.share),
           ),
           PopupMenuButton(
             tooltip: '话题菜单',

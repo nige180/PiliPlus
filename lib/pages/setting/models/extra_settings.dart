@@ -34,7 +34,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
 
 List<SettingsModel> get extraSettings => [
@@ -75,7 +74,7 @@ List<SettingsModel> get extraSettings => [
   ),
   PopupModel<SkipType>(
     title: '番剧片头/片尾跳过类型',
-    leading: const Icon(MdiIcons.debugStepOver),
+    leading: const Icon(AppIcons.skipNextRounded),
     value: () => Pref.pgcSkipType,
     items: SkipType.values,
     onSelected: (value, setState) => GStorage.setting
@@ -145,7 +144,7 @@ List<SettingsModel> get extraSettings => [
   ),
   const SwitchModel(
     title: '展示追番时间表',
-    leading: Icon(MdiIcons.chartTimelineVariantShimmer),
+    leading: Icon(AppIcons.timeline),
     setKey: SettingBoxKey.showPgcTimeline,
     defaultVal: true,
     needReboot: true,

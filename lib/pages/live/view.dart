@@ -24,8 +24,8 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:PiliPlus/pages/home/home_bar_overlay.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LivePage extends StatefulWidget {
@@ -54,17 +54,21 @@ class _LivePageState extends State<LivePage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final overlayInset = HomeBarOverlayScope.topInsetOf(context);
     return Container(
       clipBehavior: Clip.hardEdge,
       margin: const EdgeInsets.all(AppMetric.cardGap),
       decoration: const BoxDecoration(borderRadius: Style.mdRadius),
       child: refreshIndicator(
         key: controller.refreshKey,
+        edgeOffset: overlayInset,
         onRefresh: controller.onRefresh,
         child: CustomScrollView(
           controller: controller.scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
+            if (overlayInset > 0)
+              SliverToBoxAdapter(child: SizedBox(height: overlayInset)),
             Obx(() => _buildTop(controller.topState.value)),
             Obx(() => _buildBody(controller.loadingState.value)),
             SliverPadding(
@@ -148,8 +152,8 @@ class _LivePageState extends State<LivePage>
             context: context,
             tooltip: '切换${controller.showFirstFrame ? '封面' : '首帧'}',
             icon: controller.showFirstFrame
-                ? const Icon(MdiIcons.alphaFBox)
-                : const Icon(MdiIcons.image),
+                ? const Icon(AppIcons.photo)
+                : const Icon(AppIcons.image),
             onPressed: () {
               controller.showFirstFrame = !controller.showFirstFrame;
               setState(() {});

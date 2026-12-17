@@ -19,7 +19,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SponsorBlockPage extends StatefulWidget {
@@ -659,7 +659,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                               alignment: .middle,
                               child: Icon(
                                 size: 14,
-                                MdiIcons.unfoldMoreHorizontal,
+                                AppIcons.expandMore,
                                 color: isDisable
                                     ? theme.colorScheme.outline.withValues(
                                         alpha: 0.7,

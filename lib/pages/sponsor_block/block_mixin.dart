@@ -17,7 +17,6 @@ import 'package:easy_debounce/easy_throttle.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 
@@ -418,7 +417,7 @@ mixin BlockMixin on GetxController {
                           icon: Icon(
                             item.skipType == SkipType.showOnly
                                 ? AppIcons.myLocation
-                                : MdiIcons.debugStepOver,
+                                : AppIcons.skipNextRounded,
                             size: 18,
                             color: ColorScheme.of(
                               context,

@@ -5,7 +5,6 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _reason = ['头像违规', '昵称违规', '签名违规'];
@@ -54,7 +53,7 @@ Future<void> showMemberReportDialog(
                       'https://account.bilibili.com/h5/account-h5/gr/report?navhide=1&targetmid=$mid&${ThemeUtils.themeUrl(theme.isDark)}',
                 },
               ),
-              icon: const Icon(MdiIcons.web),
+              icon: const Icon(AppIcons.web),
             ),
           ],
         ),
