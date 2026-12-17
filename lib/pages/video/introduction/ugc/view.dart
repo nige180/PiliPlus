@@ -48,6 +48,7 @@ import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 
 class UgcIntroPanel extends StatefulWidget {
   const UgcIntroPanel({
@@ -228,7 +229,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           TextSpan(text: argueMsg),
         ],
       ),
-      style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+      style: TextStyle(fontSize: AppTextSize.bodySmall, color: colorScheme.onSurfaceVariant),
     );
   }
 
@@ -270,18 +271,40 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
       spacing: 12,
       mainAxisSize: .min,
       children: [
-        GestureDetector(
-          onTap: () => Utils.copyText(introController.bvid),
-          child: Text(
-            introController.bvid,
-            style: TextStyle(fontSize: 15, color: colorScheme.secondary),
+        Semantics(
+          button: true,
+          label: '复制 BV 号',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppMetric.tagRadius),
+            onTap: () {
+              feedBackSelection();
+              Utils.copyText(introController.bvid);
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+              child: Text(
+                introController.bvid,
+                style: TextStyle(fontSize: AppTextSize.bodyLarge, color: colorScheme.secondary),
+              ),
+            ),
           ),
         ),
-        GestureDetector(
-          onTap: () => Utils.copyText('av${introController.aid}'),
-          child: Text(
-            'av${introController.aid}',
-            style: TextStyle(fontSize: 15, color: colorScheme.secondary),
+        Semantics(
+          button: true,
+          label: '复制 av 号',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppMetric.tagRadius),
+            onTap: () {
+              feedBackSelection();
+              Utils.copyText('av${introController.aid}');
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+              child: Text(
+                'av${introController.aid}',
+                style: TextStyle(fontSize: AppTextSize.bodyLarge, color: colorScheme.secondary),
+              ),
+            ),
           ),
         ),
       ],
@@ -316,10 +339,10 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         child: Text(
           text,
           textScaler: TextScaler.noScaling,
-          strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: 13),
+          strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: AppTextSize.bodySmall),
           style: TextStyle(
             height: 1,
-            fontSize: 13,
+            fontSize: AppTextSize.bodySmall,
             fontWeight: FontWeight.bold,
             color: textColor,
           ),
@@ -371,11 +394,11 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                       strutStyle: const StrutStyle(
                         leading: 0,
                         height: 1,
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                       ),
                       style: TextStyle(
                         height: 1,
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         color: colorScheme.onSecondaryContainer,
                       ),
                     ),
@@ -409,7 +432,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
       );
       final titleStyle = TextStyle(
         color: colorScheme.onSurface,
-        fontSize: 18,
+        fontSize: AppTextSize.headline,
         height: 1.4,
         letterSpacing: 0,
         fontWeight: FontWeight.w600,
@@ -458,7 +481,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           128 => '已拉黑',
           -10 => '特别关注',
           _ => '关注',
-        }, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+        }, style: const TextStyle(fontSize: AppTextSize.bodyTight, fontWeight: FontWeight.w600)),
       );
     });
   }
@@ -565,14 +588,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 const PopupMenuItem<int>(
                   value: 0,
                   height: 48,
-                  child: Text('缓存', style: TextStyle(fontSize: 14)),
+                  child: Text('缓存', style: TextStyle(fontSize: AppTextSize.body)),
                 ),
                 PopupMenuItem<int>(
                   value: 1,
                   height: 48,
                   child: Text(
                     introController.hasLater.value ? '取消稍后再看' : '稍后再看',
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(fontSize: AppTextSize.body),
                   ),
                 ),
               ],
@@ -630,34 +653,85 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                               final cid = videoDetailCtr.cid.value;
 
                               SmartDialog.showLoading();
-                              final hasPortVideo =
-                                  (await SponsorBlock.getPortVideo(
-                                    bvid: bvid,
-                                    cid: cid,
-                                  )).dataOrNull ==
-                                  ytbId;
+                              final portRes = await SponsorBlock.getPortVideo(
+                                bvid: bvid,
+                                cid: cid,
+                              );
                               SmartDialog.dismiss();
 
                               if (!mounted) return;
-                              final confirmed = await showConfirmDialog(
+                              final portData = portRes.dataOrNull;
+                              final boundYtbId =
+                                  portData?['ytbID']?.toString();
+                              final hasPortVideo = boundYtbId == ytbId;
+                              final votes = portData?['votes'];
+                              final locked = portData?['locked'] == 1;
+                              final uuid = portData?['UUID']?.toString();
+                              final action = await showAppDialog<String>(
                                 context: context,
-                                title: const Text('空降助手：搬运视频同步'),
-                                content: Text(
-                                  '${hasPortVideo ? "" : "是否将"}该视频${hasPortVideo ? "已" : ""}绑定到此YouTube视频($ytbId)',
+                                builder: (ctx) => AlertDialog(
+                                  title: const Text('空降助手：搬运视频同步'),
+                                  content: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      if (hasPortVideo) ...[
+                                        const Text('当前视频已与此 YouTube 视频绑定：'),
+                                        const SizedBox(height: 8),
+                                        SelectableText('YouTube ID: $ytbId'),
+                                        if (votes != null)
+                                          Text('绑定票数：$votes'),
+                                        Text('状态：${locked ? '已锁定' : '公开'}'),
+                                        if (uuid != null && uuid.isNotEmpty)
+                                          SelectableText('记录 UUID：$uuid'),
+                                        const SizedBox(height: 8),
+                                        const Text('可在 YouTube 打开原视频同步观看。'),
+                                      ] else ...[
+                                        const Text('当前视频尚未绑定搬运的 YouTube 视频：'),
+                                        const SizedBox(height: 8),
+                                        SelectableText('YouTube ID: $ytbId'),
+                                        if (boundYtbId != null &&
+                                            boundYtbId.isNotEmpty)
+                                          Text('现有绑定：$boundYtbId'),
+                                        const SizedBox(height: 8),
+                                        const Text('绑定后空降助手可自动同步两边的跳过片段。'),
+                                      ],
+                                    ],
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.of(ctx).pop(),
+                                      child: const Text('关闭'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () =>
+                                          Navigator.of(ctx).pop('open'),
+                                      child: const Text('打开 YouTube'),
+                                    ),
+                                    if (!hasPortVideo)
+                                      FilledButton(
+                                        onPressed: () =>
+                                            Navigator.of(ctx).pop('bind'),
+                                        child: const Text('绑定并同步'),
+                                      ),
+                                  ],
                                 ),
                               );
-                              if (!hasPortVideo && confirmed) {
+                              if (action == 'bind' && mounted) {
+                                SmartDialog.showLoading(msg: '正在提交绑定...');
                                 final res = await SponsorBlock.postPortVideo(
                                   bvid: bvid,
                                   cid: cid,
                                   ytbId: ytbId,
                                   videoDuration: (duration / 1000).round(),
                                 );
+                                SmartDialog.dismiss();
                                 SmartDialog.showToast(
                                   '提交搬运视频${res.isSuccess ? "成功" : "失败: $res"}',
                                 );
                                 return;
                               }
+                              if (action != 'open') return;
                             }
                           }
                         }
@@ -894,7 +968,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 maxLines: 1,
                 overflow: .ellipsis,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppTextSize.body,
                   color: (item.vip?.status ?? 0) > 0 && item.vip?.type == 2
                       ? colorScheme.vipColor
                       : null,
@@ -903,7 +977,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               Text(
                 item.title!,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTextSize.bodySmall,
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -945,7 +1019,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 maxLines: 1,
                 overflow: .ellipsis,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppTextSize.body,
                   fontWeight: FontWeight.w600,
                   color: isVip && userStat.card?.vip?.type == 2
                       ? colorScheme.vipColor
@@ -955,7 +1029,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               Text(
                 '${NumUtils.numFormat(userStat.follower)}粉丝 · ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: AppTextSize.caption,
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -969,7 +1043,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   Widget _buildInfo(VideoStat? stat, int? pubdate) {
     final colorScheme = Theme.of(context).colorScheme;
     final color = colorScheme.onSurfaceVariant;
-    final style = TextStyle(color: color, fontSize: 12, height: 1.4);
+    final style = TextStyle(color: color, fontSize: AppTextSize.label, height: 1.4);
     return Wrap(
       spacing: 12,
       runSpacing: 4,
@@ -1033,7 +1107,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
         children: tags
             .map(
               (item) => SearchText(
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 text: switch (item.tagType) {
                   'bgm' => item.tagName!.replaceFirst('发现', '♫ BGM：'),
                   'topic' => '#${item.tagName}',

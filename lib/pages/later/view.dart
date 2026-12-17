@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
@@ -223,11 +224,11 @@ class _LaterPageState extends State<LaterPage>
                 child: Padding(
                   padding: const .symmetric(horizontal: 12, vertical: 6),
                   child: Text.rich(
-                    style: TextStyle(fontSize: 15, height: 1, color: color),
+                    style: TextStyle(fontSize: AppTextSize.bodyLarge, height: 1, color: color),
                     strutStyle: const StrutStyle(
                       leading: 0,
                       height: 1,
-                      fontSize: 15,
+                      fontSize: AppTextSize.bodyLarge,
                     ),
                     TextSpan(
                       children: [
@@ -264,11 +265,11 @@ class _LaterPageState extends State<LaterPage>
             child: Padding(
               padding: const .symmetric(horizontal: 12, vertical: 6),
               child: Text.rich(
-                style: TextStyle(fontSize: 15, height: 1, color: color),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge, height: 1, color: color),
                 strutStyle: const StrutStyle(
                   leading: 0,
                   height: 1,
-                  fontSize: 15,
+                  fontSize: AppTextSize.bodyLarge,
                 ),
                 TextSpan(
                   children: [

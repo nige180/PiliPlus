@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -112,6 +113,7 @@ Widget _replyItemLayout({
       depth: depth,
       colors: colorScheme.isLight ? _colorsLight : _colorsDark,
       divColor: colorScheme.outline.withValues(alpha: 0.08),
+      highlightColor: colorScheme.surface,
       onTapLine: onTapLine,
       // onTapDot: (i) => debugPrint('onTapDot: $i'),
       onScrollLeft: onScrollLeft,
@@ -228,7 +230,7 @@ Widget _replyHeaderLayout({
             child: Text(
               cardNumber,
               style: TextStyle(
-                fontSize: 9,
+                fontSize: AppTextSize.micro,
                 fontFamily: Assets.digitalNum,
                 color: cardFanColor,
               ),
@@ -450,10 +452,16 @@ class ReplyItemGrpc extends StatelessWidget {
 
   static final _voteRegExp = RegExp(r"^\{vote:\d+?\}$");
   static final _timeRegExp = RegExp(r'^(?:\d+[:：])?\d+[:：]\d+$');
+  static final _avBvRegExp = RegExp(r'^(av|bv)', caseSensitive: false);
+  static final _cvRegExp = RegExp(
+    r'^cv(\d+)$|/read/cv(\d+)|note-app/view\?cvid=(\d+)',
+    caseSensitive: false,
+  );
+  static final Expando<RegExp> _patternCache = Expando<RegExp>('replyPattern');
   static bool enableWordRe = Pref.enableWordRe;
   static int? replyLengthLimit = Pref.replyLengthLimit;
 
-  void _showMore(BuildContext context) => showModalBottomSheet(
+  void _showMore(BuildContext context) => showAppBottomSheet(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -493,7 +501,7 @@ class ReplyItemGrpc extends StatelessWidget {
           primary: colorScheme.primary,
           style: TextStyle(
             height: 1.75,
-            fontSize: 15,
+            fontSize: AppTextSize.bodyLarge,
             color: colorScheme.error,
           ),
         ),
@@ -609,7 +617,7 @@ class ReplyItemGrpc extends StatelessWidget {
           overflow: .ellipsis,
           style: TextStyle(
             color: isVip ? colorScheme.vipColor : colorScheme.outline,
-            fontSize: 11.5,
+            fontSize: AppTextSize.captionWide,
           ),
         ),
         level: BiliUtils.levelPicture(
@@ -624,7 +632,7 @@ class ReplyItemGrpc extends StatelessWidget {
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
-        style: TextStyle(fontSize: 11, color: colorScheme.onSurfaceVariant),
+        style: TextStyle(fontSize: AppTextSize.caption, color: colorScheme.onSurfaceVariant),
         TextSpan(
           text: DateFormatUtils.replyDateFormat(replyItem.ctime.toInt()),
           children: replyItem.replyControl.hasLocation()
@@ -665,7 +673,7 @@ class ReplyItemGrpc extends StatelessWidget {
       ),
       style: TextStyle(
         height: 1.75,
-        fontSize: 13,
+        fontSize: AppTextSize.bodySmall,
         color: colorScheme.onSurfaceVariant,
       ),
     );
@@ -678,7 +686,7 @@ class ReplyItemGrpc extends StatelessWidget {
   ) {
     return TextMore.rich(
       primary: colorScheme.primary,
-      style: const TextStyle(height: 1.55, fontSize: 14),
+      style: const TextStyle(height: 1.55, fontSize: AppTextSize.body),
       maxLines: replyLevel == 1 ? replyLengthLimit : null,
       TextSpan(
         children: [
@@ -690,7 +698,7 @@ class ReplyItemGrpc extends StatelessWidget {
                 size: .small,
                 isStack: false,
                 type: .line_primary,
-                fontSize: 10,
+                fontSize: AppTextSize.labelTiny,
                 textScaleFactor: 1,
               ),
             ),
@@ -779,7 +787,7 @@ class ReplyItemGrpc extends StatelessWidget {
 
   TextStyle _getActionStyle(ColorScheme colorScheme) => TextStyle(
     height: 1,
-    fontSize: 11,
+    fontSize: AppTextSize.caption,
     fontWeight: .normal,
     color: colorScheme.onSurfaceVariant,
   );
@@ -885,7 +893,7 @@ class ReplyItemGrpc extends StatelessWidget {
   }) {
     final (padding, borderRadius) = _subReplyDecoration(index, length);
 
-    void showMore() => showModalBottomSheet(
+    void showMore() => showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -910,7 +918,7 @@ class ReplyItemGrpc extends StatelessWidget {
         child: TextEllipsis.rich(
           style: TextStyle(
             height: 1.55,
-            fontSize: 13.5,
+            fontSize: AppTextSize.bodyTight,
             color: colorScheme.onSurface.withValues(alpha: 0.85),
           ),
           overflow: TextOverflow.ellipsis,
@@ -975,7 +983,7 @@ class ReplyItemGrpc extends StatelessWidget {
             : const .fromLTRB(8, 5, 8, 8),
         child: Text.rich(
           TextSpan(
-            style: const TextStyle(fontSize: 13),
+            style: const TextStyle(fontSize: AppTextSize.bodySmall),
             children: [
               if (replyItem.replyControl.upReply)
                 TextSpan(
@@ -1005,20 +1013,22 @@ class ReplyItemGrpc extends StatelessWidget {
     bool hasNote = false;
 
     final urlKeys = content.urls.keys;
-    // 构建正则表达式
-    final List<String> specialTokens = [
-      ...content.emotes.keys,
-      ...content.topics.keys.map((e) => '#$e#'),
-      ...content.atNameToMid.keys.map((e) => '@$e'),
-      ...urlKeys,
-    ];
-    String patternStr = [
-      ...specialTokens.map(RegExp.escape),
-      r'(?:\d+[:：])?\d+[:：]\d+',
-      r'\{vote:\d+?\}',
-      Constants.urlRegex.pattern,
-    ].join('|');
-    final RegExp pattern = RegExp(patternStr);
+    // 同一条评论的内容不会变化，按对象缓存合并后的正则，避免每次重建都重新编译。
+    final RegExp pattern = _patternCache[content] ??= () {
+      final List<String> specialTokens = [
+        ...content.emotes.keys,
+        ...content.topics.keys.map((e) => '#$e#'),
+        ...content.atNameToMid.keys.map((e) => '@$e'),
+        ...urlKeys,
+      ];
+      final patternStr = [
+        ...specialTokens.map(RegExp.escape),
+        r'(?:\d+[:：])?\d+[:：]\d+',
+        r'\{vote:\d+?\}',
+        Constants.urlRegex.pattern,
+      ].join('|');
+      return RegExp(patternStr);
+    }();
 
     late List<String> matchedUrls = [];
 
@@ -1054,16 +1064,10 @@ class ReplyItemGrpc extends StatelessWidget {
           recognizer: NoDeadlineTapGestureRecognizer()
             ..onTap = () {
               if (url.appUrlSchema.isEmpty) {
-                if (RegExp(
-                  r'^(av|bv)',
-                  caseSensitive: false,
-                ).hasMatch(matchStr)) {
+                if (_avBvRegExp.hasMatch(matchStr)) {
                   UrlUtils.matchUrlPush(matchStr, '');
                 } else {
-                  RegExpMatch? match = RegExp(
-                    r'^cv(\d+)$|/read/cv(\d+)|note-app/view\?cvid=(\d+)',
-                    caseSensitive: false,
-                  ).firstMatch(matchStr);
+                  RegExpMatch? match = _cvRegExp.firstMatch(matchStr);
                   String? cvid =
                       match?.group(1) ?? match?.group(2) ?? match?.group(3);
                   if (cvid != null) {
@@ -1421,7 +1425,7 @@ class ReplyItemGrpc extends StatelessWidget {
             leading: Icon(AppIcons.errorOutline, color: errorColor, size: 19),
             title: Text(
               '屏蔽',
-              style: TextStyle(fontSize: 15, color: errorColor),
+              style: TextStyle(fontSize: AppTextSize.bodyLarge, color: errorColor),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

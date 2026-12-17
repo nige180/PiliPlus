@@ -629,6 +629,18 @@ abstract final class Pref {
   static int get fastForBackwardDuration =>
       _setting.get(SettingBoxKey.fastForBackwardDuration, defaultValue: 10);
 
+  static double get gestureSeekSensitivity =>
+      (_setting.get(SettingBoxKey.gestureSeekSensitivity, defaultValue: 1.0)
+              as num)
+          .toDouble()
+          .clamp(0.5, 2.0);
+
+  static double get gestureDragSensitivity =>
+      (_setting.get(SettingBoxKey.gestureDragSensitivity, defaultValue: 1.0)
+              as num)
+          .toDouble()
+          .clamp(0.5, 2.0);
+
   static bool get recordSearchHistory =>
       _setting.get(SettingBoxKey.recordSearchHistory, defaultValue: true);
 
@@ -1065,6 +1077,13 @@ abstract final class Pref {
       _setting.get(SettingBoxKey.setSystemBrightness, defaultValue: false);
 
   static String? get downloadPath => _setting.get(SettingBoxKey.downloadPath);
+
+  static bool get downloadWifiOnly =>
+      _setting.get(SettingBoxKey.downloadWifiOnly, defaultValue: false);
+
+  static int get downloadConcurrency =>
+      (_setting.get(SettingBoxKey.downloadConcurrency, defaultValue: 3) as int? ?? 3)
+          .clamp(1, 10);
 
   static String? get imageSavePath => _setting.get(SettingBoxKey.imageSavePath);
 

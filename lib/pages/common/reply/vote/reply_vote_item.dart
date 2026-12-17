@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show VoteCard;
 import 'package:PiliPlus/common/app_icons.dart';
@@ -39,7 +40,7 @@ Widget buildVoteCard(
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppTextSize.body,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),

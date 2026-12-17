@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/http/member.dart';
@@ -19,7 +20,7 @@ Future<void> showMemberReportDialog(
   final Set<int> reason = {};
   int? reasonV2;
 
-  return showDialog(
+  return showAppDialog(
     context: context,
     builder: (context) {
       final theme = Theme.of(context);

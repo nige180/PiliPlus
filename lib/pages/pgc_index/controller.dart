@@ -31,8 +31,8 @@ class PgcIndexController
       indexType: indexType,
     );
     if (res case Success(:final response)) {
-      if (response.order?.isNotEmpty == true) {
-        indexParams['order'] = response.order!.first.field;
+      if (response.order?.firstOrNull?.field case final order?) {
+        indexParams['order'] = order;
       }
       if (response.filter?.isNotEmpty == true) {
         for (PgcConditionFilter item in response.filter!) {

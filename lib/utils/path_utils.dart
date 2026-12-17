@@ -1,5 +1,7 @@
 import 'dart:io' show Platform, Process;
 
+import 'package:url_launcher/url_launcher.dart' show launchUrl;
+
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:path/path.dart' as path;
 
@@ -34,19 +36,39 @@ abstract final class PathUtils {
 
   static Future<void> openDir(String dirPath) async {
     try {
-      final String executable;
       if (Platform.isWindows) {
-        executable = 'explorer';
-      } else if (Platform.isMacOS) {
-        executable = 'open';
-      } else if (Platform.isLinux) {
-        executable = 'xdg-open';
-      } else {
-        throw UnimplementedError();
+        await Process.run('explorer', [dirPath]);
+        return;
       }
-      await Process.run(executable, [dirPath]);
+      if (Platform.isMacOS) {
+        await Process.run('open', [dirPath]);
+        return;
+      }
+      if (Platform.isLinux) {
+        await Process.run('xdg-open', [dirPath]);
+        return;
+      }
+      if (Platform.isAndroid) {
+        // Android 没有通用的目录打开命令行，交给系统文件管理器处理；
+        // 无法拉起时给出明确提示，而不是抛 UnimplementedError。
+        final uri = Uri.parse(
+          'content://com.android.externalstorage.documents/document/primary:'
+          '${Uri.encodeComponent(dirPath.replaceFirst(RegExp(r'^/+|/+$'), ''))}',
+        );
+        final ok = await launchUrl(uri);
+        if (!ok) SmartDialog.showToast('请在文件管理器中查看：$dirPath');
+        return;
+      }
+      if (Platform.isIOS) {
+        final ok = await launchUrl(
+          Uri.parse('shareddocuments://$dirPath'),
+        );
+        if (!ok) SmartDialog.showToast('请在「文件」App 中查看：$dirPath');
+        return;
+      }
+      SmartDialog.showToast('当前平台暂不支持打开目录');
     } catch (e) {
-      SmartDialog.showToast(e.toString());
+      SmartDialog.showToast('无法打开目录：$e');
     }
   }
 }

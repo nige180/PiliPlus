@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_html/flutter_html.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/widgets/app_loading_placeholder.dart';
 
 Widget htmlRender({
   required BuildContext context,
@@ -70,7 +71,7 @@ Widget htmlRender({
                 imageUrl: ImageUtils.thumbnailUrl(imgUrl, 60),
                 fadeInDuration: const Duration(milliseconds: 120),
                 fadeOutDuration: const Duration(milliseconds: 120),
-                placeholder: (context, url) => Image.asset(Assets.loading),
+                placeholder: (context, url) => const AppLoadingPlaceholder(),
               ),
             ),
           );

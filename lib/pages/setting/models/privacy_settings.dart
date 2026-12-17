@@ -1,4 +1,6 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/common/widgets/stateful_builder.dart';
 import 'package:PiliPlus/models/common/account_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -15,16 +17,16 @@ List<SettingsModel> get privacySettings => [
     onTap: (context, setState) => Get.toNamed('/blackListPage'),
     title: '黑名单管理',
     subtitle: '已拉黑用户',
-    leading: const Icon(AppIcons.block),
+    leading: const SettingIcon(AppIcons.block),
   ),
   const NormalModel(
     title: 'buvid设置',
-    leading: Icon(AppIcons.badge),
+    leading: SettingIcon(AppIcons.badge),
     onTap: _showBuvidDialog,
   ),
   NormalModel(
     onTap: (context, setState) {
-      showDialog(
+      showAppDialog(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('账号模式详情'),
@@ -42,7 +44,7 @@ List<SettingsModel> get privacySettings => [
         ),
       );
     },
-    leading: const Icon(AppIcons.flag),
+    leading: const SettingIcon(AppIcons.flag),
     title: '了解账号模式',
     subtitle: '查看各个账号模式作用的API列表',
   ),

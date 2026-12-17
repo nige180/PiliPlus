@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
@@ -29,7 +30,7 @@ Widget dynInteraction({
       margin: const .fromLTRB(14, 2, 14, 6),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppMetric.chipRadius),
       ),
       child: child,
     );
@@ -49,8 +50,8 @@ Widget _item(
   ModuleInteractionItem item,
 ) {
   return Text.rich(
-    style: const TextStyle(fontSize: 13, height: 1.4),
-    strutStyle: const StrutStyle(fontSize: 13, height: 1.4, leading: 0),
+    style: const TextStyle(fontSize: AppTextSize.bodySmall, height: 1.4),
+    strutStyle: const StrutStyle(fontSize: AppTextSize.bodySmall, height: 1.4, leading: 0),
     TextSpan(
       children: [
         WidgetSpan(

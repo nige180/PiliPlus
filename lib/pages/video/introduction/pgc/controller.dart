@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -151,14 +153,14 @@ class PgcIntroController extends CommonIntroController {
   void actionShareVideo(BuildContext context) {
     String videoUrl =
         '${HttpString.baseUrl}/bangumi/play/ep$epId${videoDetailCtr.playedTimePos(false)}';
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (_) => SimpleDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
           DialogOption(
-            child: const Text('复制标题', style: TextStyle(fontSize: 15)),
+            child: const Text('复制标题', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             onPressed: () {
               Get.back();
               final title = pgcItem.title;
@@ -170,14 +172,14 @@ class PgcIntroController extends CommonIntroController {
             },
           ),
           DialogOption(
-            child: const Text('复制链接', style: TextStyle(fontSize: 15)),
+            child: const Text('复制链接', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             onPressed: () {
               Get.back();
               Utils.copyText(videoUrl);
             },
           ),
           DialogOption(
-            child: const Text('其它app打开', style: TextStyle(fontSize: 15)),
+            child: const Text('其它app打开', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             onPressed: () {
               Get.back();
               PiliAndroidHelper.openUrl(videoUrl);
@@ -185,7 +187,7 @@ class PgcIntroController extends CommonIntroController {
           ),
           if (PlatformUtils.isMobile)
             DialogOption(
-              child: const Text('分享视频', style: TextStyle(fontSize: 15)),
+              child: const Text('分享视频', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               onPressed: () {
                 final item = findEpisode(cid.value);
                 Get.back();
@@ -197,11 +199,11 @@ class PgcIntroController extends CommonIntroController {
             ),
           if (isLogin)
             DialogOption(
-              child: const Text('分享至动态', style: TextStyle(fontSize: 15)),
+              child: const Text('分享至动态', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               onPressed: () {
                 Get.back();
                 final item = findEpisode(cid.value);
-                showModalBottomSheet(
+                showAppBottomSheet(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,
@@ -239,7 +241,7 @@ class PgcIntroController extends CommonIntroController {
             DialogOption(
               child: const Text(
                 '分享至消息',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
               onPressed: () {
                 Get.back();

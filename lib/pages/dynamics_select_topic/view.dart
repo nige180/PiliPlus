@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -28,7 +30,7 @@ class SelectTopicPanel extends StatefulWidget {
     double offset = 0,
     ValueChanged<double>? onCachePos,
   }) {
-    return showModalBottomSheet<TopicItem?>(
+    return showAppBottomSheet<TopicItem?>(
       context: Get.context!,
       useSafeArea: true,
       isScrollControlled: true,
@@ -113,7 +115,7 @@ class _SelectTopicPanelState
               filled: true,
               fillColor: theme.colorScheme.onInverseSurface,
               hintText: '搜索话题',
-              hintStyle: const TextStyle(fontSize: 15),
+              hintStyle: const TextStyle(fontSize: AppTextSize.bodyLarge),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
                 child: Icon(AppIcons.search, size: 20),

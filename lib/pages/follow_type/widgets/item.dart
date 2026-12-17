@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/models_new/follow/list.dart';
@@ -47,7 +48,7 @@ class FollowTypeItem extends StatelessWidget {
                   children: [
                     Text(
                       item.uname!,
-                      style: const TextStyle(fontSize: 15),
+                      style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                     ),
                     if (item.sign case final sign?)
                       Text(
@@ -55,7 +56,7 @@ class FollowTypeItem extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                           color: ColorScheme.of(context).onSurfaceVariant,
                         ),
                       ),

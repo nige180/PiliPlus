@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/badge_type.dart';
@@ -57,7 +58,7 @@ class MemberShopItem extends StatelessWidget {
                         type: PBadgeType.shop,
                         size: PBadgeSize.small,
                         isStack: false,
-                        fontSize: 11,
+                        fontSize: AppTextSize.caption,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 4,
                           vertical: 2,
@@ -75,7 +76,7 @@ class MemberShopItem extends StatelessWidget {
                               if (netPrice.pricePrefix?.isNotEmpty == true)
                                 TextSpan(
                                   text: '${netPrice.pricePrefix} ',
-                                  style: const TextStyle(fontSize: 12),
+                                  style: const TextStyle(fontSize: AppTextSize.label),
                                 ),
                               TextSpan(
                                 text:
@@ -96,7 +97,7 @@ class MemberShopItem extends StatelessWidget {
                               )
                               .join('|'),
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: AppTextSize.label,
                             color: colorScheme.onSurfaceVariant,
                           ),
                         ),
@@ -106,7 +107,7 @@ class MemberShopItem extends StatelessWidget {
                     Text(
                       '来自${item.itemSourceName}',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: AppTextSize.label,
                         color: colorScheme.freeColor,
                       ),
                     ),

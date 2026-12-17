@@ -120,13 +120,13 @@ class _HomePageState extends CommonPageState<HomePage>
           ),
           labelPadding: const EdgeInsets.symmetric(horizontal: 12),
           labelStyle: const TextStyle(
-            fontSize: 15,
+            fontSize: AppTextSize.bodyLarge,
             height: 1.3,
             fontWeight: FontWeight.w600,
             letterSpacing: 0,
           ),
           unselectedLabelStyle: const TextStyle(
-            fontSize: 14.5,
+            fontSize: AppTextSize.bodyWide,
             height: 1.3,
             fontWeight: FontWeight.w400,
             letterSpacing: 0,
@@ -203,13 +203,15 @@ class _HomePageState extends CommonPageState<HomePage>
             top: 0,
             left: 0,
             right: 0,
-            child: Obx(() {
-              final offset = barOffset.value;
-              return Transform.translate(
-                offset: Offset(0, -offset),
-                child: overlayContent,
-              );
-            }),
+            child: RepaintBoundary(
+              child: Obx(() {
+                final offset = barOffset.value;
+                return Transform.translate(
+                  offset: Offset(0, -offset),
+                  child: overlayContent,
+                );
+              }),
+            ),
           ),
         ],
       );
@@ -223,7 +225,7 @@ class _HomePageState extends CommonPageState<HomePage>
           ColoredBox(color: topBg, child: tabBar)
         else
           tabBar,
-        Expanded(child: onBuild(tabs)),
+        Expanded(child: RepaintBoundary(child: onBuild(tabs))),
       ],
     );
   }
@@ -281,21 +283,22 @@ Widget userAvatar({
         dimension: 48,
         child: Center(
           child: Obx(() {
+            final anonymity = MineController.anonymity.value;
             if (mainController.accountService.isLogin.value) {
-              return Stack(
-                clipBehavior: .none,
-                children: [
-                  NetworkImgLayer(
-                    type: .avatar,
-                    width: AppMetric.topAvatarSize,
-                    height: AppMetric.topAvatarSize,
-                    src: mainController.accountService.face.value,
-                  ),
-                  Positioned(
-                    right: -4,
-                    bottom: -4,
-                    child: Obx(
-                      () => MineController.anonymity.value
+              return RepaintBoundary(
+                child: Stack(
+                  clipBehavior: .none,
+                  children: [
+                    NetworkImgLayer(
+                      type: .avatar,
+                      width: AppMetric.topAvatarSize,
+                      height: AppMetric.topAvatarSize,
+                      src: mainController.accountService.face.value,
+                    ),
+                    Positioned(
+                      right: -4,
+                      bottom: -4,
+                      child: anonymity
                           ? IgnorePointer(
                               child: Container(
                                 padding: const .all(2),
@@ -312,8 +315,8 @@ Widget userAvatar({
                             )
                           : const SizedBox.shrink(),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               );
             }
             return Container(

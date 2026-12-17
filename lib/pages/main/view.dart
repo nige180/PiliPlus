@@ -15,6 +15,7 @@ import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/pages/home/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
 import 'package:PiliPlus/services/display_mode_service.dart';
+import 'package:PiliPlus/utils/app_shortcuts.dart';
 import 'package:PiliPlus/utils/android/bindings.g.dart';
 import 'package:PiliPlus/utils/app_scheme.dart';
 import 'package:PiliPlus/utils/desktop/tray_controller.dart';
@@ -129,9 +130,8 @@ class _MainAppState extends PopScopeState<MainApp>
   bool _handleKeyEvent(KeyEvent event) {
     if (event is! KeyDownEvent) return false;
     final keyboard = HardwareKeyboard.instance;
-    final command = keyboard.isMetaPressed || keyboard.isControlPressed;
-    if (!command) return false;
-    if (FocusManager.instance.primaryFocus?.context?.widget is EditableText) {
+    if (!AppShortcuts.isCommandPressed(keyboard)) return false;
+    if (AppShortcuts.shouldIgnoreGlobalShortcut()) {
       return false;
     }
     if (event.logicalKey == LogicalKeyboardKey.keyR) {

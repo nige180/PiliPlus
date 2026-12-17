@@ -178,8 +178,7 @@ abstract final class SponsorBlock {
   ///   "votes": int,       // 绑定记录的投票数
   ///   "locked": int,      // 绑定记录是否锁定
   /// }
-  /// TODO: show port video info dialog
-  static Future<LoadingState<String>> getPortVideo({
+  static Future<LoadingState<Map<String, dynamic>>> getPortVideo({
     required String bvid,
     required int cid,
   }) async {
@@ -194,8 +193,8 @@ abstract final class SponsorBlock {
 
     if (res.statusCode == 200) {
       if (res.data case final Map<String, dynamic> data) {
-        if (data['ytbID'] case String ytbId) {
-          return Success(ytbId);
+        if (data['ytbID'] is String) {
+          return Success(data);
         }
       }
     }

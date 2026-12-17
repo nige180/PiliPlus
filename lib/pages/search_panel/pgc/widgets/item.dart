@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -24,7 +25,7 @@ class SearchPgcItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    const TextStyle style = TextStyle(fontSize: 14);
+    const TextStyle style = TextStyle(fontSize: AppTextSize.body);
     return Material(
       type: MaterialType.transparency,
       child: InkWell(

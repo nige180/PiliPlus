@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/radio_widget.dart';
@@ -63,7 +64,7 @@ Future<void> autoWrapReportDialog(
     );
   }
 
-  return showDialog(
+  return showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: title,

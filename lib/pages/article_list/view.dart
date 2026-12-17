@@ -139,7 +139,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 17,
+                      fontSize: AppTextSize.titleLarge,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

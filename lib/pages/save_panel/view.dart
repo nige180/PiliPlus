@@ -512,7 +512,7 @@ class _SavePanelState extends State<SavePanel> {
                                                     .format(.now()),
                                                 textAlign: .end,
                                                 style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: AppTextSize.body,
                                                   color: colorScheme
                                                       .onSurfaceVariant,
                                                 ),

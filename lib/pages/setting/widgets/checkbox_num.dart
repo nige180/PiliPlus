@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OrderedCheckbox extends StatelessWidget {
@@ -36,7 +37,7 @@ class OrderedCheckbox extends StatelessWidget {
                   style: TextStyle(
                     inherit: false,
                     color: theme.colorScheme.onPrimary,
-                    fontSize: 13,
+                    fontSize: AppTextSize.bodySmall,
                     fontWeight: FontWeight.bold,
                     shadows: theme.iconTheme.shadows,
                     height: 1.0,

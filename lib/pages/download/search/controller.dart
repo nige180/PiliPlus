@@ -20,7 +20,8 @@ class DownloadSearchController
   final _downloadService = Get.find<DownloadService>();
 
   @override
-  List<BiliDownloadEntryInfo> get list => loadingState.value.data!;
+  List<BiliDownloadEntryInfo> get list =>
+      loadingState.value.data ?? const <BiliDownloadEntryInfo>[];
   @override
   Rx<LoadingState<List<BiliDownloadEntryInfo>?>> get state => loadingState;
 

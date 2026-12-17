@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -58,7 +59,7 @@ class _UpPanelState extends State<UpPanel> {
               child: Text.rich(
                 textAlign: .center,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppTextSize.body,
                   color: theme.colorScheme.primary,
                 ),
                 TextSpan(
@@ -238,7 +239,7 @@ class _UpPanelState extends State<UpPanel> {
                         ? theme.colorScheme.primary
                         : theme.colorScheme.outline,
                     height: 1.1,
-                    fontSize: 13,
+                    fontSize: AppTextSize.bodySmall,
                   ),
                 ),
               ),

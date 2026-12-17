@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/utils/utils.dart';
 
@@ -79,7 +80,7 @@ class AuthorPanel extends StatelessWidget {
         '$pubTime${moduleAuthor.pubAction != null ? ' ${moduleAuthor.pubAction}' : ''}',
         style: TextStyle(
           color: theme.colorScheme.onSurfaceVariant,
-          fontSize: 12,
+          fontSize: AppTextSize.label,
           height: 1.35,
         ),
       );
@@ -92,7 +93,7 @@ class AuthorPanel extends StatelessWidget {
               badgeText,
               style: TextStyle(
                 color: theme.colorScheme.secondary,
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
               ),
             ),
           ],
@@ -120,7 +121,7 @@ class AuthorPanel extends StatelessWidget {
                         moduleAuthor.vip!.type == 2
                     ? theme.colorScheme.vipColor
                     : theme.colorScheme.onSurface,
-                fontSize: 15,
+                fontSize: AppTextSize.bodyLarge,
                 height: 1.35,
                 fontWeight: FontWeight.w600,
               ),
@@ -176,10 +177,10 @@ class AuthorPanel extends StatelessWidget {
               moduleTagText,
               style: TextStyle(
                 height: 1,
-                fontSize: 12,
+                fontSize: AppTextSize.label,
                 color: theme.colorScheme.primary,
               ),
-              strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 13),
+              strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: AppTextSize.bodySmall),
             ),
           ),
           ?moreBtn,
@@ -215,7 +216,7 @@ class AuthorPanel extends StatelessWidget {
                   moduleAuthor.decorate!.fan!.numStr!.toString(),
                   style: TextStyle(
                     height: 1,
-                    fontSize: 12,
+                    fontSize: AppTextSize.label,
                     fontFamily: Assets.digitalNum,
                     color: ColourUtils.parseColor(
                       moduleAuthor.decorate!.fan!.color!,
@@ -264,7 +265,7 @@ class AuthorPanel extends StatelessWidget {
     } catch (_) {}
     final commentType = item.basic!.commentType;
 
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -493,7 +494,7 @@ class AuthorPanel extends StatelessWidget {
                       );
                       if (res case Success(:final response)) {
                         if (context.mounted) {
-                          showDialog(
+                          showAppDialog(
                             context: context,
                             builder: (context) {
                               final selection = response.upReplySelection;
@@ -511,7 +512,7 @@ class AuthorPanel extends StatelessWidget {
                                     enabled: selection.canModify,
                                     title: Text(
                                       '${enableSelection ? '停止' : '开启'}评论精选',
-                                      style: const TextStyle(fontSize: 15),
+                                      style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -527,7 +528,7 @@ class AuthorPanel extends StatelessWidget {
                                     enabled: reply.canModify,
                                     title: Text(
                                       '${enableReply ? '关闭' : '恢复'}评论',
-                                      style: const TextStyle(fontSize: 15),
+                                      style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                     ),
@@ -575,7 +576,7 @@ class AuthorPanel extends StatelessWidget {
                         }
                       }
 
-                      showDialog(
+                      showAppDialog(
                         context: context,
                         builder: (context) => SimpleDialog(
                           clipBehavior: Clip.hardEdge,
@@ -586,7 +587,7 @@ class AuthorPanel extends StatelessWidget {
                               enabled: isPrivate,
                               title: const Text(
                                 '所有用户可见',
-                                style: TextStyle(fontSize: 15),
+                                style: TextStyle(fontSize: AppTextSize.bodyLarge),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -597,7 +598,7 @@ class AuthorPanel extends StatelessWidget {
                               enabled: !isPrivate,
                               title: const Text(
                                 '仅自己可见',
-                                style: TextStyle(fontSize: 15),
+                                style: TextStyle(fontSize: AppTextSize.bodyLarge),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -635,7 +636,7 @@ class AuthorPanel extends StatelessWidget {
                   ListTile(
                     onTap: () {
                       Get.back();
-                      showDialog(
+                      showAppDialog(
                         context: context,
                         builder: (context) => AlertDialog(
                           title: const Text(
@@ -685,7 +686,7 @@ class AuthorPanel extends StatelessWidget {
                   title: Text(
                     '屏蔽',
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: AppTextSize.bodyLarge,
                       color: theme.colorScheme.error,
                     ),
                     maxLines: 2,

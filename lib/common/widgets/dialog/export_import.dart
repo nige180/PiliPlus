@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'dart:async' show FutureOr;
 import 'dart:convert' show utf8, jsonDecode;
 import 'dart:io';
@@ -156,7 +157,7 @@ void importFromInput<T>(
   late T json;
   String? forceErrorText;
 
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: Text('输入$title'),
@@ -322,7 +323,7 @@ Future<void> _importAllDataFromArchive(BuildContext context) async {
 
 Future<void> showDataImportExportDialog(BuildContext context) {
   final pageContext = context;
-  return showDialog(
+  return showAppDialog(
     context: context,
     builder: (context) {
       const style = TextStyle(fontSize: 16);
@@ -356,7 +357,7 @@ Future<void> showImportExportDialog<T>(
   required ValueGetter<String> onExport,
   required FutureOr<void> Function(T json) onImport,
   required ValueGetter<String> localFileName,
-}) => showDialog(
+}) => showAppDialog(
   context: context,
   builder: (context) {
     const style = TextStyle(fontSize: 16);

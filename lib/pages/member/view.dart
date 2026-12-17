@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
@@ -181,7 +182,7 @@ class _MemberPageState extends State<MemberPage> {
   }
 
   void _showReserveList(List<ReservationCardItem> list) {
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -247,7 +248,7 @@ class _MemberPageState extends State<MemberPage> {
                       ),
                       child: Text(
                         '${e.isFollow ? '已' : ''}预约',
-                        style: const TextStyle(fontSize: 14),
+                        style: const TextStyle(fontSize: AppTextSize.body),
                       ),
                     );
                     if (e.dynamicId?.isNotEmpty ?? false) {
@@ -272,7 +273,7 @@ class _MemberPageState extends State<MemberPage> {
                       dense: true,
                       title: Text(
                         e.name!,
-                        style: const TextStyle(fontSize: 15),
+                        style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -280,7 +281,7 @@ class _MemberPageState extends State<MemberPage> {
                         padding: const .only(top: 2.0),
                         child: Text.rich(
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppTextSize.bodySmall,
                             color: scheme.onSurfaceVariant,
                           ),
                           TextSpan(
@@ -303,7 +304,7 @@ class _MemberPageState extends State<MemberPage> {
                                 TextSpan(
                                   text: ' ${lottery.text}',
                                   style: TextStyle(
-                                    fontSize: 13,
+                                    fontSize: AppTextSize.bodySmall,
                                     color: scheme.primary,
                                   ),
                                   recognizer:
@@ -591,7 +592,7 @@ class _MemberPageState extends State<MemberPage> {
   Future<void> _showFollowTime() async {
     void onShow() {
       if (!mounted) return;
-      showDialog(
+      showAppDialog(
         context: context,
         builder: (context) => AlertDialog(
           title: Text(_userController.username ?? ''),
@@ -630,7 +631,7 @@ class _MemberPageState extends State<MemberPage> {
   Future<void> _showLiveMedalWall() async {
     void onShow() {
       if (!mounted) return;
-      showDialog(
+      showAppDialog(
         context: context,
         builder: (context) => MedalWall(response: _cacheMedalData!),
       );

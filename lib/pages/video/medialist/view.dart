@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -16,6 +17,7 @@ import 'package:PiliPlus/models_new/media_list/media_list.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
 import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
+import 'package:PiliPlus/utils/feedback_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/scroll_offset_helper.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -103,7 +105,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                 Expanded(
                   child: Text(
                     widget.panelTitle ?? '稍后再看',
-                    style: const TextStyle(fontSize: 17),
+                    style: const TextStyle(fontSize: AppTextSize.titleLarge),
                   ),
                 ),
                 iconButton(
@@ -116,6 +118,12 @@ class _MediaListPanelState extends State<MediaListPanel>
                     Get.back();
                     widget.onReverse();
                   },
+                ),
+                iconButton(
+                  iconSize: 20,
+                  tooltip: '清空队列',
+                  icon: const Icon(AppIcons.deleteForeverOutlined),
+                  onPressed: _clearQueue,
                 ),
                 iconButton(
                   iconSize: 20,
@@ -143,35 +151,103 @@ class _MediaListPanelState extends State<MediaListPanel>
         : _buildList();
   }
 
+  Future<void> _clearQueue() async {
+    if (widget.mediaList.isEmpty) {
+      SmartDialog.showToast('播放队列已经是空的');
+      return;
+    }
+    final confirmed = await showConfirmDialog(
+      context: context,
+      title: const Text('清空播放队列？'),
+      content: Text('将移除队列中的 ${widget.mediaList.length} 个视频，可在提示条中撤销。'),
+    );
+    if (!confirmed) return;
+    final backup = widget.mediaList.toList();
+    widget.mediaList.clear();
+    if (!mounted) return;
+    showUndoSnackBar(
+      context,
+      '已清空播放队列（${backup.length} 项）',
+      onUndo: () {
+        if (widget.mediaList.isEmpty) {
+          widget.mediaList.addAll(backup);
+        }
+      },
+    );
+  }
+
+  void _removeItem(int index) {
+    if (index < 0 || index >= widget.mediaList.length) return;
+    if (widget.onDelete != null) {
+      widget.onDelete!(widget.mediaList[index], index);
+      final removed = widget.mediaList[index];
+      widget.mediaList.removeAt(index);
+      showUndoSnackBar(
+        context,
+        '已移除《${removed.title}》',
+        onUndo: () {
+          if (index <= widget.mediaList.length) {
+            widget.mediaList.insert(index, removed);
+          } else {
+            widget.mediaList.add(removed);
+          }
+        },
+      );
+    } else {
+      final removed = widget.mediaList.removeAt(index);
+      showUndoSnackBar(
+        context,
+        '已移除《${removed.title}》',
+        onUndo: () {
+          if (index <= widget.mediaList.length) {
+            widget.mediaList.insert(index, removed);
+          } else {
+            widget.mediaList.add(removed);
+          }
+        },
+      );
+    }
+  }
+
+  void _onReorder(int oldIndex, int newIndex) {
+    if (oldIndex == newIndex) return;
+    if (oldIndex < 0 || oldIndex >= widget.mediaList.length) return;
+    final item = widget.mediaList.removeAt(oldIndex);
+    widget.mediaList.insert(newIndex.clamp(0, widget.mediaList.length), item);
+    showAppSnackBar(context, '已调整播放顺序');
+  }
+
   Widget _buildList() {
-    final showDelBtn = widget.onDelete != null && widget.mediaList.length > 1;
-    return CustomScrollView(
-      controller: scrollController,
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverPadding(
-          padding: EdgeInsets.only(
-            top: 8,
-            bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
-          ),
-          sliver: Obx(
-            () => SliverFixedExtentList.builder(
-              itemExtent: 112,
-              itemCount: widget.mediaList.length,
-              itemBuilder: (context, index) {
-                if (index == widget.mediaList.length - 1 &&
-                    (widget.count == null ||
-                        widget.mediaList.length < widget.count!)) {
-                  widget.loadMoreMedia();
-                }
-                final item = widget.mediaList[index];
-                final isCurr = item.bvid == widget.bvid;
-                return _buildItem(index, item, isCurr, showDelBtn);
-              },
-            ),
-          ),
+    return Obx(
+      () => ReorderableListView.builder(
+        scrollController: scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        buildDefaultDragHandles: false,
+        padding: EdgeInsets.only(
+          top: 8,
+          bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
         ),
-      ],
+        itemCount: widget.mediaList.length,
+        onReorderItem: _onReorder,
+        itemBuilder: (context, index) {
+          if (index == widget.mediaList.length - 1 &&
+              (widget.count == null ||
+                  widget.mediaList.length < widget.count!)) {
+            widget.loadMoreMedia();
+          }
+          final item = widget.mediaList[index];
+          final isCurr = item.bvid == widget.bvid;
+          return KeyedSubtree(
+            key: ValueKey('${item.aid ?? ''}_${item.bvid ?? index}'),
+            child: _buildItem(
+              index,
+              item,
+              isCurr,
+              widget.mediaList.length > 1,
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -267,7 +343,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -278,7 +354,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: AppTextSize.bodySmall,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -306,22 +382,44 @@ class _MediaListPanelState extends State<MediaListPanel>
                 ),
                 if (showDelBtn && !isCurr)
                   Positioned(
+                    right: 4,
+                    top: 18,
+                    child: ReorderableDragStartListener(
+                      index: index,
+                      child: Tooltip(
+                        message: '拖动排序',
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(
+                            AppIcons.dragHandle,
+                            size: 20,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (showDelBtn && !isCurr)
+                  Positioned(
                     right: 12,
                     bottom: -6,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () => showConfirmDialog(
-                        context: context,
-                        title: const Text('确定移除该视频？'),
-                        onConfirm: () => widget.onDelete!(item, index),
-                      ),
-                      onLongPress: () => widget.onDelete!(item, index),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: Icon(
-                          AppIcons.clear,
-                          size: 18,
-                          color: theme.colorScheme.onSurfaceVariant,
+                    child: Tooltip(
+                      message: '从队列移除',
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () => showConfirmDialog(
+                          context: context,
+                          title: const Text('确定移除该视频？'),
+                          onConfirm: () => _removeItem(index),
+                        ),
+                        onLongPress: () => _removeItem(index),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(
+                            AppIcons.clear,
+                            size: 18,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ),

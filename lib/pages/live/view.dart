@@ -128,7 +128,7 @@ class _LivePageState extends State<LivePage>
                     final isCurr = index == areaIndex;
                     return SearchText(
                       height: 1,
-                      fontSize: 15,
+                      fontSize: AppTextSize.bodyLarge,
                       padding: const .symmetric(horizontal: 8, vertical: 5),
                       text: isFirst ? '推荐' : item.title!,
                       bgColor: isCurr
@@ -229,7 +229,7 @@ class _LivePageState extends State<LivePage>
                       final isCurr = index == tagIndex;
                       return SearchText(
                         height: 1,
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         padding: const .symmetric(horizontal: 8, vertical: 5),
                         text: item.name!,
                         bgColor: isCurr
@@ -295,12 +295,12 @@ class _LivePageState extends State<LivePage>
                 const TextSpan(text: '我的关注  '),
                 TextSpan(
                   text: totalCount.toString(),
-                  style: TextStyle(fontSize: 14, color: colorScheme.primary),
+                  style: TextStyle(fontSize: AppTextSize.body, color: colorScheme.primary),
                 ),
                 TextSpan(
                   text: '人正在直播',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppTextSize.body,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -393,7 +393,7 @@ class _LivePageState extends State<LivePage>
                           item.uname!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 13, height: 1),
+                          style: const TextStyle(fontSize: AppTextSize.bodySmall, height: 1),
                           textAlign: TextAlign.center,
                         ),
                       ],

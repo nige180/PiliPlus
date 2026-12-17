@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -53,7 +55,7 @@ class DetailItem extends StatelessWidget {
   final bool? checked;
   final ValueChanged<BiliDownloadEntryInfo>? onSelect;
 
-  void showSegmentsDetail(BuildContext context) => showDialog(
+  void showSegmentsDetail(BuildContext context) => showAppDialog(
     context: context,
     builder: (context) => SimpleDialog(
       clipBehavior: .hardEdge,
@@ -75,7 +77,7 @@ class DetailItem extends StatelessWidget {
                 item.segment.length >= 2
                     ? '${DurationUtils.formatDuration(item.segment.first / 1000)} 至 ${DurationUtils.formatDuration(item.segment[1] / 1000)}'
                     : '分段信息异常',
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(fontSize: AppTextSize.body),
               ),
             ),
           )
@@ -101,12 +103,28 @@ class DetailItem extends StatelessWidget {
     final canDel = onDelete != null;
     final enableMultiSelect = controller.enableMultiSelect.value;
     void onLongPress() => canDel && !enableMultiSelect
-        ? showDialog(
+        ? showAppDialog(
             context: context,
             builder: (context) => SimpleDialog(
               clipBehavior: Clip.hardEdge,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               children: [
+                if (!entry.isCompleted) ...[
+                  DialogOption(
+                    onPressed: () {
+                      Get.back();
+                      downloadService.retryEntry(entry);
+                    },
+                    child: const Text('重试下载'),
+                  ),
+                  DialogOption(
+                    onPressed: () {
+                      Get.back();
+                      downloadService.moveToFront(entry);
+                    },
+                    child: const Text('置顶优先'),
+                  ),
+                ],
                 DialogOption(
                   onPressed: () {
                     Get.back();
@@ -378,7 +396,7 @@ class DetailItem extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: AppTextSize.bodySmall,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -388,7 +406,7 @@ class DetailItem extends StatelessWidget {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: AppTextSize.bodySmall,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -402,7 +420,7 @@ class DetailItem extends StatelessWidget {
                         child: Text(
                           '${entry.totalBytes.formatSize}${entry.ownerName != null ? '  ${entry.ownerName}' : ''}',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppTextSize.bodySmall,
                             height: 1.6,
                             color: outline,
                           ),
@@ -493,7 +511,7 @@ class DetailItem extends StatelessWidget {
             Text(
               statusMsg,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
                 height: 1,
                 color: color,
               ),
@@ -501,7 +519,7 @@ class DetailItem extends StatelessWidget {
             Text(
               progressStr,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
                 height: 1,
                 color: color,
               ),

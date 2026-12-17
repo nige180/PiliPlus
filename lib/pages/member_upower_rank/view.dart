@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -204,7 +205,7 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                           child: Text(
                             (index + 1).toString(),
                             style: TextStyle(
-                              fontSize: 17,
+                              fontSize: AppTextSize.titleLarge,
                               fontStyle: FontStyle.italic,
                               fontWeight: FontWeight.bold,
                               color: switch (index) {
@@ -228,7 +229,7 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                           ),
                           Text(
                             item.nickname!,
-                            style: const TextStyle(fontSize: 15),
+                            style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                           ),
                         ],
                       ),
@@ -238,13 +239,13 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                             TextSpan(
                               text: item.day!.toString(),
                               style: const TextStyle(
-                                fontSize: 15,
+                                fontSize: AppTextSize.bodyLarge,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             const TextSpan(
                               text: ' 天',
-                              style: TextStyle(fontSize: 14),
+                              style: TextStyle(fontSize: AppTextSize.body),
                             ),
                           ],
                         ),

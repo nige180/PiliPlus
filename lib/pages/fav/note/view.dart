@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/pages/fav/note/child_view.dart';
 import 'package:PiliPlus/pages/fav/note/controller.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
@@ -64,8 +65,8 @@ class _FavNotePageState extends State<FavNotePage>
                 labelStyle:
                     TabBarTheme.of(
                       context,
-                    ).labelStyle?.copyWith(fontSize: 15) ??
-                    const TextStyle(fontSize: 15),
+                    ).labelStyle?.copyWith(fontSize: AppTextSize.bodyLarge) ??
+                    const TextStyle(fontSize: AppTextSize.bodyLarge),
                 labelColor: theme.colorScheme.onSecondaryContainer,
                 unselectedLabelColor: theme.colorScheme.outline,
                 tabs: const [

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -448,7 +450,7 @@ document.styleSheets[0].insertRule('#app__display-area > div.control-panel {disp
                 },
                 onDownloadStartRequest: Platform.isAndroid
                     ? (controller, request) {
-                        showDialog(
+                        showAppDialog(
                           context: context,
                           builder: (context) {
                             String suggestedFilename = request.suggestedFilename
@@ -465,7 +467,7 @@ document.styleSheets[0].insertRule('#app__display-area > div.control-panel {disp
                             return AlertDialog(
                               title: Text(
                                 '下载文件: $suggestedFilename ?',
-                                style: const TextStyle(fontSize: 20),
+                                style: const TextStyle(fontSize: AppTextSize.display),
                               ),
                               content: SelectionText(url),
                               actions: [

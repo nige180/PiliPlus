@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async';
 
 import 'package:PiliPlus/http/browser_ua.dart';
@@ -255,7 +256,7 @@ class _CdnSelectDialogState extends State<CdnSelectDialog> {
                 builder: (context, value, _) {
                   return Text(
                     value ?? '---',
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(fontSize: AppTextSize.body),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   );

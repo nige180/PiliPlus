@@ -290,7 +290,7 @@ class JadeStory extends StatelessWidget {
                                     alignment: Alignment.centerLeft,
                                     child: DefaultTextStyle.merge(
                                       style: const TextStyle(
-                                        color: Colors.white,
+                                        color: AppOverlayPalette.white,
                                         fontSize: AppMetric.coverStatFontSize,
                                         height: 1.25,
                                         fontWeight: FontWeight.w500,
@@ -314,13 +314,13 @@ class JadeStory extends StatelessWidget {
                                     vertical: 1.5,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.black.withValues(alpha: .52),
+                                    color: AppOverlayPalette.black.withValues(alpha: .52),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
                                     duration,
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: AppOverlayPalette.white,
                                       fontSize: AppMetric.coverStatFontSize,
                                       height: 1.25,
                                       fontWeight: FontWeight.w600,

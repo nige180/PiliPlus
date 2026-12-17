@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:convert';
@@ -24,6 +26,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:PiliPlus/common/widgets/app_menu.dart';
 
 class WhisperSessionItem extends StatelessWidget {
   const WhisperSessionItem({
@@ -83,7 +86,7 @@ class WhisperSessionItem extends StatelessWidget {
               alpha: theme.isDark ? 0.4 : 0.8,
             )
           : null,
-      onLongPress: () => showDialog(
+      onLongPress: () => showAppDialog(
         context: context,
         builder: (_) => SimpleDialog(
           clipBehavior: .hardEdge,
@@ -133,7 +136,7 @@ class WhisperSessionItem extends StatelessWidget {
         ),
       ),
       onSecondaryTapUp: PlatformUtils.isDesktop
-          ? (details) => showMenu(
+          ? (details) => showAppMenu(
               context: context,
               position: PageUtils.menuPosition(details.globalPosition),
               items: <PopupMenuEntry<Never>>[
@@ -307,7 +310,7 @@ class WhisperSessionItem extends StatelessWidget {
                     maxLines: 1,
                     overflow: .ellipsis,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: AppTextSize.title,
                       color:
                           vipInfo?['status'] != null &&
                               vipInfo!['status'] > 0 &&
@@ -322,7 +325,7 @@ class WhisperSessionItem extends StatelessWidget {
                     isStack: false,
                     type: .line_secondary,
                     size: .small,
-                    fontSize: 11,
+                    fontSize: AppTextSize.caption,
                     isBold: false,
                     text: item.sessionInfo.userLabel.style.borderedLabel.text,
                   ),
@@ -340,7 +343,7 @@ class WhisperSessionItem extends StatelessWidget {
             Text(
               DateFormatUtils.dateFormat((item.timestamp ~/ 1000000).toInt()),
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),

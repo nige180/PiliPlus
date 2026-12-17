@@ -1,3 +1,4 @@
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
 import 'dart:convert';
@@ -155,11 +156,20 @@ class ChatItem extends StatelessWidget {
             style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
           ),
         ),
-        GestureDetector(
-          behavior: .opaque,
-          onLongPress: onLongPress,
-          onSecondaryTapUp: onSecondaryTapUp,
-          child: child,
+        Semantics(
+          button: true,
+          label: '长按操作消息',
+          child: GestureDetector(
+            behavior: .opaque,
+            onLongPress: onLongPress == null
+                ? null
+                : () {
+                    feedBackLongPress(context);
+                    onLongPress();
+                  },
+            onSecondaryTapUp: onSecondaryTapUp,
+            child: child,
+          ),
         ),
       ],
     );
@@ -207,6 +217,7 @@ class ChatItem extends StatelessWidget {
       return GestureDetector(
         behavior: .opaque,
         onTap: () {
+                feedBackSelection();
           final rawRoomId = content['sourceID'];
           final roomId = rawRoomId is int
               ? rawRoomId
@@ -242,7 +253,7 @@ class ChatItem extends StatelessWidget {
                 letterSpacing: 0.6,
                 height: 1.5,
                 color: textColor.withValues(alpha: 0.6),
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
               ),
             ),
           ],
@@ -296,7 +307,7 @@ class ChatItem extends StatelessWidget {
                 letterSpacing: 0.6,
                 height: 1.5,
                 color: textColor.withValues(alpha: 0.6),
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
                 overflow: TextOverflow.ellipsis,
               ),
               maxLines: 2,
@@ -389,7 +400,7 @@ class ChatItem extends StatelessWidget {
                               letterSpacing: 0.6,
                               height: 1.5,
                               color: textColor.withValues(alpha: 0.6),
-                              fontSize: 13,
+                              fontSize: AppTextSize.bodySmall,
                             ),
                           ),
                           Text(
@@ -398,7 +409,7 @@ class ChatItem extends StatelessWidget {
                               letterSpacing: 0.6,
                               height: 1.5,
                               color: textColor.withValues(alpha: 0.6),
-                              fontSize: 13,
+                              fontSize: AppTextSize.bodySmall,
                             ),
                           ),
                         ],
@@ -625,7 +636,7 @@ class ChatItem extends StatelessWidget {
                 letterSpacing: 0.6,
                 height: 1.5,
                 color: textColor.withValues(alpha: 0.6),
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
               ),
             ),
           ],

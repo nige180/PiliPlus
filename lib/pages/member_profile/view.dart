@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -181,7 +183,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           _item(
             title: '性别',
             text: _sex(response.sex!),
-            onTap: () => showDialog(
+            onTap: () => showAppDialog(
               context: context,
               builder: (context_) => _sexDialog(response.sex!),
             ),
@@ -272,7 +274,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         padding: const EdgeInsets.only(left: 12),
         child: Text(
           text,
-          style: const TextStyle(fontSize: 15),
+          style: const TextStyle(fontSize: AppTextSize.bodyLarge),
         ),
       ),
       trailing: current == sex ? const Icon(size: 22, AppIcons.check) : null,
@@ -290,7 +292,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }) {
     _textController.text = text;
     final lines = type == ProfileType.uname ? 1 : 4;
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (BuildContext context) {
         final theme = Theme.of(context);
@@ -301,7 +303,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             minLines: lines,
             maxLines: lines,
             autofocus: true,
-            style: const TextStyle(fontSize: 15),
+            style: const TextStyle(fontSize: AppTextSize.bodyLarge),
             textInputAction: type == ProfileType.sign
                 ? TextInputAction.newline
                 : null,
@@ -313,7 +315,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             decoration: InputDecoration(
               hintText: text,
               hintStyle: TextStyle(
-                fontSize: 15,
+                fontSize: AppTextSize.bodyLarge,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
@@ -437,7 +439,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       leading: Text(
         title,
         style: const TextStyle(
-          fontSize: 15,
+          fontSize: AppTextSize.bodyLarge,
           fontWeight: FontWeight.normal,
         ),
       ),
@@ -451,7 +453,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: AppTextSize.bodyLarge,
                   fontWeight: FontWeight.normal,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

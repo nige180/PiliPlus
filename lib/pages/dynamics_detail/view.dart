@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -571,7 +572,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                         icon: AppIcons.share,
                         text: '转发',
                         stat: forward,
-                        onPressed: (_) => showModalBottomSheet(
+                        onPressed: (_) => showAppBottomSheet(
                           context: context,
                           isScrollControlled: true,
                           useSafeArea: true,
@@ -663,7 +664,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                 icon: Icon(AppIcons.sort, size: 16, color: secondary),
                 label: Text(
                   sortType.descShort,
-                  style: TextStyle(fontSize: 14, color: secondary),
+                  style: TextStyle(fontSize: AppTextSize.body, color: secondary),
                 ),
               ),
             ],

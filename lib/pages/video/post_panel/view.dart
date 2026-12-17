@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
@@ -137,7 +138,7 @@ class PostPanel extends CommonSlidePage {
                       content: textField,
                       title: Text(
                         '${isFirst ? '开始' : '结束'}: ',
-                        style: const TextStyle(fontSize: 17),
+                        style: const TextStyle(fontSize: AppTextSize.titleLarge),
                       ),
                       contentPadding: const .fromLTRB(24, 6, 24, 16),
                       actions: [
@@ -158,7 +159,7 @@ class PostPanel extends CommonSlidePage {
                     ),
                   );
                 } else {
-                  res = await showModalBottomSheet<String>(
+                  res = await showAppBottomSheet<String>(
                     context: context,
                     useSafeArea: true,
                     isScrollControlled: true,
@@ -265,7 +266,7 @@ class _PostPanelState extends State<PostPanel>
         child: Row(
           children: [
             const SizedBox(width: 16),
-            const Expanded(child: Text('提交片段', style: TextStyle(fontSize: 17))),
+            const Expanded(child: Text('提交片段', style: TextStyle(fontSize: AppTextSize.titleLarge))),
             iconButton(
               size: 32,
               context: context,
@@ -309,7 +310,7 @@ class _PostPanelState extends State<PostPanel>
               ),
               child: FloatingActionButton(
                 tooltip: '提交',
-                onPressed: () => showDialog(
+                onPressed: () => showAppDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('确定无误再提交'),

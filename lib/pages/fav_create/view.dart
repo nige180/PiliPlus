@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:io' show File;
@@ -189,11 +191,11 @@ class _CreateFavPageState extends State<CreateFavPage> {
     }
   }
 
-  final leadingStyle = const TextStyle(fontSize: 15);
+  final leadingStyle = const TextStyle(fontSize: AppTextSize.bodyLarge);
 
   void _onEditCover(BuildContext context) {
     if (_cover?.isNotEmpty == true) {
-      showDialog(
+      showAppDialog(
         context: context,
         builder: (_) => SimpleDialog(
           clipBehavior: Clip.hardEdge,
@@ -206,7 +208,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
               },
               child: const Text(
                 '替换封面',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
             ),
             DialogOption(
@@ -217,7 +219,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
               },
               child: const Text(
                 '移除封面',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
             ),
           ],
@@ -285,13 +287,13 @@ class _CreateFavPageState extends State<CreateFavPage> {
                         TextSpan(
                           text: '*',
                           style: TextStyle(
-                            fontSize: 15,
+                            fontSize: AppTextSize.bodyLarge,
                             color: theme.colorScheme.error,
                           ),
                         ),
                         const TextSpan(
                           text: '名称',
-                          style: TextStyle(fontSize: 15),
+                          style: TextStyle(fontSize: AppTextSize.bodyLarge),
                         ),
                       ],
                     ),
@@ -303,7 +305,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                     readOnly: _attr != null && BiliUtils.isDefaultFav(_attr!),
                     controller: _titleController,
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: AppTextSize.bodyLarge,
                       color: _attr != null && BiliUtils.isDefaultFav(_attr!)
                           ? theme.colorScheme.outline
                           : null,
@@ -315,7 +317,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                       isDense: true,
                       hintText: '名称',
                       hintStyle: TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                       border: const OutlineInputBorder(
@@ -340,7 +342,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                     child: Text(
                       '简介',
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -350,7 +352,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                       minLines: 6,
                       maxLines: 6,
                       controller: _introController,
-                      style: const TextStyle(fontSize: 15),
+                      style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                       inputFormatters: [
                         LengthLimitingTextInputFormatter(200),
                       ],
@@ -358,7 +360,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                         isDense: true,
                         hintText: '可填写简介',
                         hintStyle: TextStyle(
-                          fontSize: 15,
+                          fontSize: AppTextSize.bodyLarge,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                         border: const OutlineInputBorder(

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -47,7 +48,7 @@ Widget liveRcmdPanel(
               text: liveRcmd.watchedShow?.textLarge,
               top: 6,
               right: 65,
-              fontSize: 11,
+              fontSize: AppTextSize.caption,
               type: PBadgeType.gray,
             ),
             if (liveRcmd.liveStatus == 1)

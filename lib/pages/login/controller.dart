@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -315,7 +316,7 @@ class LoginPageController extends GetxController
 
         TextEditingController textFieldController = TextEditingController();
         String captchaKey = '';
-        showDialog(
+        showAppDialog(
           context: Get.context!,
           builder: (context) => AlertDialog(
             titlePadding: const .only(left: 16, top: 18, right: 16, bottom: 12),
@@ -327,16 +328,16 @@ class LoginPageController extends GetxController
               children: [
                 Text(
                   accountInfo['hindTel'] ?? '未能获取手机号',
-                  style: const TextStyle(fontSize: 20),
+                  style: const TextStyle(fontSize: AppTextSize.display),
                 ),
                 // 带有清空按钮的输入框
                 TextField(
-                  style: const TextStyle(fontSize: 16),
+                  style: const TextStyle(fontSize: AppTextSize.title),
                   controller: textFieldController,
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(
                     hintText: "请输入短信验证码",
-                    hintStyle: const TextStyle(fontSize: 16),
+                    hintStyle: const TextStyle(fontSize: AppTextSize.title),
                     suffixIcon: iconButton(
                       icon: const Icon(AppIcons.clear),
                       size: 32,
@@ -710,7 +711,7 @@ class LoginPageController extends GetxController
       ),
     };
     bool quickSelect = selectAccount.every((e) => e == selectAccount.first);
-    return showDialog(
+    return showAppDialog(
       context: parentContext,
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
@@ -726,7 +727,7 @@ class LoginPageController extends GetxController
                     TextSpan(
                       text: '\nmid为0时使用匿名',
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ),

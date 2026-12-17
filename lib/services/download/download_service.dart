@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert' show jsonDecode, jsonEncode;
-import 'dart:io' show Directory, File;
+import 'dart:io' show Directory, File, Process, Platform;
 
 import 'package:PiliPlus/grpc/dm.dart';
 import 'package:PiliPlus/http/download.dart';
@@ -20,6 +20,7 @@ import 'package:PiliPlus/models_new/video/video_play_info/subtitle.dart';
 import 'package:PiliPlus/services/download/download_manager.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/cache_manager.dart';
+import 'package:PiliPlus/utils/connectivity_utils.dart';
 import 'package:PiliPlus/utils/danmaku_utils.dart';
 import 'package:PiliPlus/utils/extension/file_ext.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
@@ -44,6 +45,8 @@ class DownloadService extends GetxService {
   static const _maxDanmakuConcurrency = 4;
 
   final _downloadLock = Lock();
+  bool _queuePaused = false;
+  bool get isQueuePaused => _queuePaused;
 
   final flagNotifier = SetNotifier();
   final waitDownloadQueue = RxList<BiliDownloadEntryInfo>();
@@ -313,6 +316,11 @@ class DownloadService extends GetxService {
   }
 
   Future<void> _prepareDownload(BiliDownloadEntryInfo entry) async {
+    if (_queuePaused) {
+      entry.status = DownloadStatus.wait;
+      waitDownloadQueue.refresh();
+      return;
+    }
     await _downloadManager?.cancel(isDelete: false);
     await _audioDownloadManager?.cancel(isDelete: false);
     _downloadManager = null;
@@ -604,6 +612,20 @@ class DownloadService extends GetxService {
 
   Future<void> _startDownload(BiliDownloadEntryInfo entry) async {
     try {
+      if (_queuePaused) {
+        entry.status = DownloadStatus.wait;
+        waitDownloadQueue.refresh();
+        return;
+      }
+      if (Pref.downloadWifiOnly && !await ConnectivityUtils.isWiFi) {
+        entry.status = DownloadStatus.pause;
+        waitDownloadQueue.refresh();
+        SmartDialog.showToast('已开启仅 Wi-Fi 下载，等待连接到 Wi-Fi');
+        return;
+      }
+      if (!await _checkFreeSpace(entry.entryDirPath, entry)) {
+        return;
+      }
       if (!await downloadDanmaku(entry: entry)) {
         return;
       }
@@ -783,8 +805,168 @@ class DownloadService extends GetxService {
   }
 
   void nextDownload() {
-    if (waitDownloadQueue.isNotEmpty) {
-      queueDownload(waitDownloadQueue.first);
+    if (_queuePaused) return;
+    for (final entry in waitDownloadQueue) {
+      if (entry.status == DownloadStatus.completed) continue;
+      if (entry.status == DownloadStatus.failPlayUrl ||
+          entry.status == DownloadStatus.failDownload ||
+          entry.status == DownloadStatus.failDownloadAudio ||
+          entry.status == DownloadStatus.failDanmaku ||
+          entry.status == DownloadStatus.failPlayUrl) {
+        continue;
+      }
+      queueDownload(entry);
+      return;
+    }
+  }
+
+  /// 将等待中的任务置顶并优先下载。
+  void moveToFront(BiliDownloadEntryInfo entry) {
+    if (!waitDownloadQueue.remove(entry)) {
+      waitDownloadQueue.refresh();
+      return;
+    }
+    entry.status = DownloadStatus.wait;
+    waitDownloadQueue.insert(0, entry);
+    waitDownloadQueue.refresh();
+    if (curDownload.value == null && !_queuePaused) {
+      queueDownload(entry);
+    }
+  }
+
+  /// 暂停全部下载任务（保留断点，恢复后从原位置继续）。
+  Future<void> pauseAll() async {
+    _queuePaused = true;
+    final current = curDownload.value;
+    if (current != null && current.status.isDownloading) {
+      await cancelDownload(isDelete: false, downloadNext: false);
+    }
+    for (final entry in waitDownloadQueue) {
+      if (entry.status.isDownloading) entry.status = DownloadStatus.pause;
+    }
+    waitDownloadQueue.refresh();
+  }
+
+  /// 继续全部已暂停/等待中的任务。
+  Future<void> resumeAll() async {
+    _queuePaused = false;
+    final current = curDownload.value;
+    if (current != null && current.status == DownloadStatus.pause) {
+      await queueDownload(current);
+      return;
+    }
+    final next = waitDownloadQueue.firstOrNull;
+    if (next != null) {
+      next.status = DownloadStatus.wait;
+      await queueDownload(next);
+    }
+  }
+
+  /// 重试队列中所有失败任务。
+  Future<void> retryFailedTasks() async {
+    var retried = false;
+    for (final entry in waitDownloadQueue) {
+      if (entry.status == DownloadStatus.failDownload ||
+          entry.status == DownloadStatus.failDownloadAudio ||
+          entry.status == DownloadStatus.failDanmaku ||
+          entry.status == DownloadStatus.failPlayUrl) {
+        entry.status = DownloadStatus.wait;
+        retried = true;
+      }
+    }
+    if (!retried) {
+      SmartDialog.showToast('没有需要重试的失败任务');
+      return;
+    }
+    waitDownloadQueue.refresh();
+    _queuePaused = false;
+    if (curDownload.value == null) nextDownload();
+  }
+
+  Future<void> retryEntry(BiliDownloadEntryInfo entry) async {
+    entry.status = DownloadStatus.wait;
+    waitDownloadQueue.refresh();
+    _queuePaused = false;
+    if (curDownload.value == null) {
+      await queueDownload(entry);
+    } else {
+      moveToFront(entry);
+    }
+  }
+
+  Future<bool> _checkFreeSpace(
+    String dirPath,
+    BiliDownloadEntryInfo entry,
+  ) async {
+    final needed = entry.guessedTotalBytes > 0
+        ? entry.guessedTotalBytes
+        : entry.totalBytes;
+    if (needed <= 0) return true;
+    final free = await _getFreeDiskBytes(dirPath);
+    if (free == null) return true;
+    // 预留 64MB 余量，避免下载到一半写满存储。
+    if (free < needed + 64 * 1024 * 1024) {
+      entry.status = DownloadStatus.failDownload;
+      waitDownloadQueue.refresh();
+      SmartDialog.showToast('存储空间不足，请清理后重试');
+      return false;
+    }
+    return true;
+  }
+
+  Future<int?> _getFreeDiskBytes(String dirPath) async {
+    try {
+      if (Platform.isAndroid || Platform.isLinux || Platform.isMacOS) {
+        final res = await Process.run('df', ['-k', dirPath]);
+        if (res.exitCode != 0) return null;
+        final lines = (res.stdout as String)
+            .trim()
+            .split('\n')
+            .where((e) => e.trim().isNotEmpty)
+            .toList();
+        if (lines.length < 2) return null;
+        final parts = lines.last.trim().split(RegExp(r'\s+'));
+        if (parts.length < 4) return null;
+        final availableKb = int.tryParse(parts[3]);
+        if (availableKb == null) return null;
+        return availableKb * 1024;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  /// 清理下载目录中已不在列表/队列里的残留文件（例如中断后残留的临时目录）。
+  Future<int> cleanupOrphanFiles() async {
+    final root = Directory(await _getDownloadPath());
+    final validPaths = <String>{
+      for (final e in downloadList) e.entryDirPath,
+      for (final e in waitDownloadQueue) e.entryDirPath,
+    };
+    var removed = 0;
+    try {
+      await for (final seasonDir in root.list()) {
+        if (seasonDir is! Directory) continue;
+        await for (final pageDir in seasonDir.list()) {
+          if (pageDir is! Directory) continue;
+          if (validPaths.any(
+            (p) => p == pageDir.path || p.startsWith('${pageDir.path}/'),
+          )) {
+            continue;
+          }
+          await pageDir.tryDel(recursive: true);
+          removed++;
+        }
+        if (await seasonDir.list().isEmpty) {
+          await seasonDir.tryDel(recursive: true);
+        }
+      }
+    } catch (_) {}
+    return removed;
+  }
+
+  Future<void> pauseCurrent() async {
+    if (curDownload.value?.status.isDownloading == true) {
+      await cancelDownload(isDelete: false, downloadNext: false);
     }
   }
 

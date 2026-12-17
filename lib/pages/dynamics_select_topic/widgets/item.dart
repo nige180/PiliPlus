@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/models_new/dynamic/dyn_topic_top/topic_item.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
@@ -35,7 +36,7 @@ class DynTopicItem extends StatelessWidget {
               ),
               TextSpan(
                 text: item.name,
-                style: const TextStyle(fontSize: 15),
+                style: const TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
             ],
           ),

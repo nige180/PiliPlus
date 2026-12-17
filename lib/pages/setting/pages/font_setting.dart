@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:io';
@@ -195,7 +196,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                   style: TextStyle(
                     fontFamily: _selectedFont ?? '',
                     fontWeight: .values[_selectedWeight],
-                    fontSize: 15 * _selectedScale,
+                    fontSize: AppTextSize.bodyLarge * _selectedScale,
                   ),
                 ),
               ),
@@ -221,7 +222,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                         children: [
                           const Text(
                             '字体：',
-                            style: TextStyle(fontWeight: .bold, fontSize: 16),
+                            style: TextStyle(fontWeight: .bold, fontSize: AppTextSize.title),
                           ),
                           Expanded(
                             child: Text(
@@ -229,7 +230,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                                   ? _selectedFont!.split('/').last
                                   : _selectedFont ?? '默认',
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: AppTextSize.title,
                                 fontFamily: _selectedFont ?? '',
                               ),
                             ),
@@ -363,7 +364,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                         const Text('字号：', style: TextStyle(fontWeight: .bold)),
                         const SizedBox(
                           width: 40,
-                          child: Text('小', style: TextStyle(fontSize: 12)),
+                          child: Text('小', style: TextStyle(fontSize: AppTextSize.label)),
                         ),
                         Expanded(
                           child: Slider(
@@ -385,7 +386,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                           width: 50,
                           child: Align(
                             alignment: .centerRight,
-                            child: Text('大', style: TextStyle(fontSize: 24)),
+                            child: Text('大', style: TextStyle(fontSize: AppTextSize.displayLarge)),
                           ),
                         ),
                       ],

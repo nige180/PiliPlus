@@ -261,7 +261,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: AppTextSize.title,
                     fontWeight: FontWeight.w600,
                     color: colorScheme.onSurface,
                   ),
@@ -342,7 +342,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                             height: 1.3,
                             color: colorScheme.onSurfaceVariant,
                           ),

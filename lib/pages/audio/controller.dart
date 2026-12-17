@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -618,14 +620,14 @@ class AudioController extends GetxController
     final audioUrl = isUgc
         ? '${HttpString.baseUrl}/video/${IdUtils.av2bv(oid.toInt())}'
         : '${HttpString.baseUrl}/audio/au$oid';
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (_) => SimpleDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
           DialogOption(
-            child: const Text('复制标题', style: TextStyle(fontSize: 15)),
+            child: const Text('复制标题', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             onPressed: () {
               Get.back();
               final title = switch (audioItem.value) {
@@ -640,14 +642,14 @@ class AudioController extends GetxController
             },
           ),
           DialogOption(
-            child: const Text('复制链接', style: TextStyle(fontSize: 15)),
+            child: const Text('复制链接', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             onPressed: () {
               Get.back();
               Utils.copyText(audioUrl);
             },
           ),
           DialogOption(
-            child: const Text('其它app打开', style: TextStyle(fontSize: 15)),
+            child: const Text('其它app打开', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             onPressed: () {
               Get.back();
               PiliAndroidHelper.openUrl(audioUrl);
@@ -655,7 +657,7 @@ class AudioController extends GetxController
           ),
           if (PlatformUtils.isMobile)
             DialogOption(
-              child: const Text('分享视频', style: TextStyle(fontSize: 15)),
+              child: const Text('分享视频', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               onPressed: () {
                 Get.back();
                 if (audioItem.value case DetailItem(
@@ -672,14 +674,14 @@ class AudioController extends GetxController
             ),
           if (isLogin)
             DialogOption(
-              child: const Text('分享至动态', style: TextStyle(fontSize: 15)),
+              child: const Text('分享至动态', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               onPressed: () {
                 Get.back();
                 if (audioItem.value case DetailItem(
                   :final arc,
                   :final owner,
                 )) {
-                  showModalBottomSheet(
+                  showAppBottomSheet(
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,
@@ -696,7 +698,7 @@ class AudioController extends GetxController
             ),
           if (isUgc && isLogin)
             DialogOption(
-              child: const Text('分享至消息', style: TextStyle(fontSize: 15)),
+              child: const Text('分享至消息', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               onPressed: () {
                 Get.back();
                 if (audioItem.value case DetailItem(

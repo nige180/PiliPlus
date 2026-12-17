@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:io' show File;
@@ -47,7 +48,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     _leadingStyle = TextStyle(
-      fontSize: 16,
+      fontSize: AppTextSize.title,
       color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
     );
     final padding = MediaQuery.viewPaddingOf(context);
@@ -73,7 +74,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
         children: [
           const Text(
             '投票类型',
-            style: TextStyle(fontSize: 15),
+            style: TextStyle(fontSize: AppTextSize.bodyLarge),
           ),
           const SizedBox(height: 12),
           _buildType(theme),
@@ -168,7 +169,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                           Icon(AppIcons.add, size: 16),
                           Text(
                             ' 添加选项',
-                            style: TextStyle(fontSize: 14),
+                            style: TextStyle(fontSize: AppTextSize.body),
                           ),
                         ],
                       ),
@@ -322,7 +323,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
               contentPadding: EdgeInsets.zero,
               hintText: hintText ?? desc,
               hintStyle: TextStyle(
-                fontSize: 16,
+                fontSize: AppTextSize.title,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
@@ -388,11 +389,11 @@ class _CreateVotePageState extends State<CreateVotePage> {
                 ..updateCanCreate(),
               child: Text(
                 '${const ['文字', '图片'][index]}投票',
-                style: const TextStyle(fontSize: 15, height: 1),
+                style: const TextStyle(fontSize: AppTextSize.bodyLarge, height: 1),
                 strutStyle: const StrutStyle(
                   height: 1,
                   leading: 0,
-                  fontSize: 15,
+                  fontSize: AppTextSize.bodyLarge,
                 ),
               ),
             );

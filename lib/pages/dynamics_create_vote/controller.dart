@@ -3,6 +3,7 @@ import 'package:PiliPlus/http/dynamics.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/msg.dart';
 import 'package:PiliPlus/models/dynamics/vote_model.dart';
+import 'package:PiliPlus/services/draft_service.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter/widgets.dart' show Text;
@@ -53,7 +54,72 @@ class CreateVoteController extends GetxController {
     ).obs;
     if (voteId != null) {
       queryData();
+    } else {
+      _restoreDraft();
     }
+  }
+
+  static const _draftKey = 'create_vote';
+
+  void _restoreDraft() {
+    final data = DraftService.load(_draftKey);
+    if (data == null) return;
+    final draftTitle = data['title'];
+    if (draftTitle is String) title.value = draftTitle;
+    final draftDesc = data['desc'];
+    if (draftDesc is String) desc.value = draftDesc;
+    final draftType = data['type'];
+    if (draftType is int) type.value = draftType;
+    final draftChoice = data['choiceCnt'];
+    if (draftChoice is int) choiceCnt.value = draftChoice;
+    final draftEnd = data['endTime'];
+    if (draftEnd is int && draftEnd > 0) {
+      final restored = DateTime.fromMillisecondsSinceEpoch(draftEnd);
+      if (restored.isAfter(DateTime.now())) endtime.value = restored;
+    }
+    final draftOptions = data['options'];
+    if (draftOptions is List && draftOptions.length >= 2) {
+      final restoredOptions = <Option>[];
+      for (final raw in draftOptions) {
+        if (raw is Map) {
+          restoredOptions.add(
+            Option(
+              optDesc: raw['desc']?.toString() ?? '',
+              imgUrl: raw['img']?.toString() ?? '',
+            ),
+          );
+        }
+      }
+      if (restoredOptions.length >= 2) options.value = restoredOptions;
+    }
+    updateCanCreate();
+  }
+
+  void _saveDraft() {
+    if (voteId != null) return;
+    final hasContent = title.value.trim().isNotEmpty ||
+        desc.value.trim().isNotEmpty ||
+        options.any((e) => (e.optDesc ?? '').trim().isNotEmpty);
+    if (!hasContent) {
+      DraftService.clear(_draftKey);
+      return;
+    }
+    DraftService.save(_draftKey, {
+      'title': title.value,
+      'desc': desc.value,
+      'type': type.value,
+      'choiceCnt': choiceCnt.value,
+      'endTime': endtime.value.millisecondsSinceEpoch,
+      'options': options
+          .map((e) => {'desc': e.optDesc ?? '', 'img': e.imgUrl ?? ''})
+          .toList(),
+    });
+  }
+
+  @override
+  void onClose() {
+    _saveDraft();
+    super.onClose();
   }
 
   Future<void> queryData() async {
@@ -103,6 +169,7 @@ class CreateVoteController extends GetxController {
         : DynamicsHttp.updateVote(voteInfo));
     if (res case Success(:final response)) {
       voteInfo.voteId = response;
+      DraftService.clear(_draftKey);
       Get.back(result: voteInfo);
     } else {
       res.toast();

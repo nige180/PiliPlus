@@ -21,8 +21,8 @@ class BottomControl extends StatefulWidget {
     required this.plPlayerController,
     required this.liveRoomCtr,
     required this.onRefresh,
-    this.subTitleStyle = const TextStyle(fontSize: 13),
-    this.titleStyle = const TextStyle(fontSize: 15),
+    this.subTitleStyle = const TextStyle(fontSize: AppTextSize.bodySmall),
+    this.titleStyle = const TextStyle(fontSize: AppTextSize.bodyLarge),
   });
 
   final PlPlayerController plPlayerController;
@@ -47,30 +47,32 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
   Widget build(BuildContext context) {
     final isFullScreen = plPlayerController.isFullScreen.value;
     return Padding(
-      padding: const .symmetric(horizontal: 14, vertical: 13),
+      padding: const .symmetric(horizontal: 10, vertical: 5),
       child: Material(
         type: .transparency,
         child: Row(
           children: [
             PlayOrPauseButton(plPlayerController: plPlayerController),
             ComBtn(
-              height: 30,
+              height: AppMetric.touchTarget,
+              width: AppMetric.touchTarget,
               tooltip: '刷新',
               icon: const Icon(
                 AppIcons.refresh,
                 size: 18,
-                color: Colors.white,
+                color: AppOverlayPalette.white,
               ),
               onTap: widget.onRefresh,
             ),
             const Spacer(),
             ComBtn(
-              height: 30,
+              height: AppMetric.touchTarget,
+              width: AppMetric.touchTarget,
               tooltip: '屏蔽',
               icon: const Icon(
                 size: 18,
                 AppIcons.block,
-                color: Colors.white,
+                color: AppOverlayPalette.white,
               ),
               onTap: () {
                 if (kDebugMode || liveRoomCtr.isMainLogin) {
@@ -92,18 +94,20 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                 final enableShowLiveDanmaku =
                     plPlayerController.enableShowLiveDanmaku.value;
                 return ComBtn(
-                  height: 30,
+                  height: AppMetric.touchTarget,
+                  width: AppMetric.touchTarget,
+                  toggled: enableShowLiveDanmaku,
                   tooltip: "${enableShowLiveDanmaku ? '关闭' : '开启'}弹幕",
                   icon: enableShowLiveDanmaku
                       ? const Icon(
                           size: 18,
                           AppIcons.subtitles,
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                         )
                       : const Icon(
                           size: 18,
                           AppIcons.subtitlesOffOutlined,
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                         ),
                   onTap: () {
                     final newVal = !enableShowLiveDanmaku;
@@ -119,12 +123,13 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               },
             ),
             ComBtn(
-              height: 30,
+              height: AppMetric.touchTarget,
+              width: AppMetric.touchTarget,
               tooltip: '弹幕设置',
               icon: const Icon(
                 size: 18,
                 AppIcons.dmSettings,
-                color: Colors.white,
+                color: AppOverlayPalette.white,
               ),
               onTap: () => showSetDanmaku(isLive: true),
             ),
@@ -132,7 +137,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               () => PopupMenuButton<VideoFitType>(
                 tooltip: '画面比例',
                 initialValue: plPlayerController.videoFit.value,
-                color: Colors.black.withValues(alpha: 0.8),
+                color: AppOverlayPalette.black.withValues(alpha: 0.8),
                 itemBuilder: (context) {
                   return VideoFitType.values
                       .map(
@@ -145,8 +150,8 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                           child: Text(
                             boxFit.desc,
                             style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
+                              color: AppOverlayPalette.white,
+                              fontSize: AppTextSize.body,
                             ),
                           ),
                         ),
@@ -159,7 +164,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                   ),
                   child: Text(
                     plPlayerController.videoFit.value.desc,
-                    style: const TextStyle(color: Colors.white, fontSize: 14),
+                    style: const TextStyle(color: AppOverlayPalette.white, fontSize: AppTextSize.body),
                   ),
                 ),
               ),
@@ -175,7 +180,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                   padding: .zero,
                   initialValue: quality,
                   onSelected: liveRoomCtr.changeQn,
-                  color: Colors.black.withValues(alpha: 0.8),
+                  color: AppOverlayPalette.black.withValues(alpha: 0.8),
                   itemBuilder: (context) {
                     return liveRoomCtr.acceptQnList
                         .map(
@@ -186,8 +191,8 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                             child: Text(
                               e.desc,
                               style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
+                                color: AppOverlayPalette.white,
+                                fontSize: AppTextSize.body,
                               ),
                             ),
                           ),
@@ -200,7 +205,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                     ),
                     child: Text(
                       quality.desc,
-                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                      style: const TextStyle(color: AppOverlayPalette.white, fontSize: AppTextSize.body),
                     ),
                   ),
                 );
@@ -208,18 +213,20 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
             ),
             if (!plPlayerController.isDesktopPip)
               ComBtn(
-                height: 30,
+                height: AppMetric.touchTarget,
+                width: AppMetric.touchTarget,
+                toggled: isFullScreen,
                 tooltip: isFullScreen ? '退出全屏' : '全屏',
                 icon: isFullScreen
                     ? const Icon(
                         AppIcons.fullscreenExit,
                         size: 24,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       )
                     : const Icon(
                         AppIcons.fullscreen,
                         size: 24,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       ),
                 onTap: () =>
                     plPlayerController.triggerFullScreen(status: !isFullScreen),

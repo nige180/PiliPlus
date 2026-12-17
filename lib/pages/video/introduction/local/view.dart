@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:io';
 
 import 'package:PiliPlus/common/style.dart';
@@ -146,7 +147,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 13,
+                                    fontSize: AppTextSize.bodySmall,
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),
                                 ),
@@ -156,7 +157,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: AppTextSize.bodySmall,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -169,7 +170,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
                               ownerName,
                               maxLines: 1,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: AppTextSize.bodySmall,
                                 height: 1,
                                 color: outline,
                               ),

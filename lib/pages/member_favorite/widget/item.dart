@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -107,7 +108,7 @@ class MemberFavItem extends StatelessWidget {
                           ? '创建者: ${item.upper?.name}\n${item.mediaCount}个视频 · ${NumUtils.numFormat(item.viewCount)}播放'
                           : '${item.mediaCount}个内容',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppTextSize.bodySmall,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),

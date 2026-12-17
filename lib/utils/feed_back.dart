@@ -1,4 +1,5 @@
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:material_ui/material_ui.dart' show BuildContext, Feedback;
 import 'package:flutter/services.dart' show HapticFeedback;
 
 bool _readFeedbackPref() {
@@ -15,5 +16,23 @@ bool enableFeedback = _readFeedbackPref();
 void feedBack() {
   if (enableFeedback) {
     HapticFeedback.lightImpact();
+  }
+}
+
+void feedBackSelection() {
+  if (enableFeedback) {
+    HapticFeedback.selectionClick();
+  }
+}
+
+void feedBackMedium() {
+  if (enableFeedback) {
+    HapticFeedback.mediumImpact();
+  }
+}
+
+void feedBackLongPress(BuildContext context) {
+  if (enableFeedback) {
+    Feedback.forLongPress(context);
   }
 }

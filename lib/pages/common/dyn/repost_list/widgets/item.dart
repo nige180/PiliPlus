@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
@@ -113,7 +114,7 @@ class DynRepostItem extends StatelessWidget {
                                             author.vip.type == 2)
                                         ? colorScheme.vipColor
                                         : colorScheme.outline,
-                                    fontSize: 14,
+                                    fontSize: AppTextSize.body,
                                   ),
                                 ),
                               ),
@@ -128,7 +129,7 @@ class DynRepostItem extends StatelessWidget {
                         Text(
                           moduleAuthor.ptimeLabelText,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: AppTextSize.label,
                             color: colorScheme.onSurfaceVariant,
                           ),
                         ),

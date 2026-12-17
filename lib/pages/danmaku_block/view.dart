@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -170,7 +171,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
       DmBlockType.uid => '输入用户UID',
     };
     final isUid = type == DmBlockType.uid;
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: Text('${itemId != null ? "编辑" : "添加新的"}${type.label}规则'),

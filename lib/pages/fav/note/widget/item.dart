@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/select_mask.dart';
@@ -86,7 +87,7 @@ class FavNoteItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         height: 1.4,
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                       ),
                     ),
                     const Spacer(),
@@ -94,7 +95,7 @@ class FavNoteItem extends StatelessWidget {
                       item.summary ?? '',
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                         height: 1,
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -104,7 +105,7 @@ class FavNoteItem extends StatelessWidget {
                       item.message ?? '',
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         height: 1,
                         color: colorScheme.onSurfaceVariant,
                       ),

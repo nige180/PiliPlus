@@ -135,7 +135,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
       ],
     );
 
-    return AnimatedHeight(
+    return guardUnsavedLeave(AnimatedHeight(
       vsync: this,
       expand: _expanded,
       curve: Curves.ease,
@@ -151,7 +151,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
               builder: (context, scrollController) => page(scrollController),
             )
           : page(),
-    );
+    ));
   }
 
   List<Widget> _buildEditPanel() => [
@@ -198,7 +198,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                     '@$_uname',
                     style: TextStyle(
                       color: theme.colorScheme.primary,
-                      fontSize: 14,
+                      fontSize: AppTextSize.body,
                     ),
                   ),
                 Text(_text, maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -226,7 +226,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
         '说点什么吧',
         style: TextStyle(
           height: 1.75,
-          fontSize: 16,
+          fontSize: AppTextSize.title,
           color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
@@ -308,7 +308,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                 child: Text(
                   widget.rid != null ? '分享至动态' : '转发动态',
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: AppTextSize.title,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

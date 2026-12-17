@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
@@ -19,7 +20,7 @@ class LiveSearchUserItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = TextStyle(
-      fontSize: 14,
+      fontSize: AppTextSize.body,
       color: theme.colorScheme.onSurfaceVariant,
     );
     return Material(
@@ -46,7 +47,7 @@ class LiveSearchUserItem extends StatelessWidget {
                     Text(
                       item.name!,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                       ),
                     ),
                     if (item.liveStatus == 1) ...[

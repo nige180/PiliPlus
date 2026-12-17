@@ -73,7 +73,7 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
                       Obx(() {
                         final selected = controller.selectedType.value == e;
                         return SearchText(
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                           text: e.desc,
                           bgColor: selected
                               ? colorScheme.primaryContainer

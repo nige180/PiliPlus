@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -20,6 +22,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/reply_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/utils/feedback_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:PiliPlus/utils/waterfall.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -172,8 +175,17 @@ class _MyReplyState extends State<MyReply> with DynMixin {
   }
 
   void _onDelete(int index) {
-    _replies.removeAt(index);
+    if (index < 0 || index >= _replies.length) return;
+    final removed = _replies.removeAt(index);
     setState(() {});
+    showUndoSnackBar(
+      context,
+      '已删除回复',
+      onUndo: () {
+        if (!mounted) return;
+        setState(() => _replies.insert(index.clamp(0, _replies.length), removed));
+      },
+    );
   }
 
   void _onCheckReply(ReplyInfo replyInfo) {
@@ -196,8 +208,8 @@ class _MyReplyState extends State<MyReply> with DynMixin {
   }
 
   void _showExportDialog() {
-    const style = TextStyle(fontSize: 15);
-    showDialog(
+    const style = TextStyle(fontSize: AppTextSize.bodyLarge);
+    showAppDialog(
       context: context,
       builder: (context) => SimpleDialog(
         clipBehavior: .hardEdge,
@@ -246,8 +258,8 @@ class _MyReplyState extends State<MyReply> with DynMixin {
   }
 
   void _showImportDialog() {
-    const style = TextStyle(fontSize: 15);
-    showDialog(
+    const style = TextStyle(fontSize: AppTextSize.bodyLarge);
+    showAppDialog(
       context: context,
       builder: (context) => SimpleDialog(
         clipBehavior: .hardEdge,

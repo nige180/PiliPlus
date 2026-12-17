@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
@@ -21,9 +23,14 @@ class MedalWall extends StatelessWidget {
       clipBehavior: .hardEdge,
       title: const Text('粉丝勋章墙'),
       contentPadding: const .symmetric(vertical: 16),
-      constraints: const BoxConstraints.tightFor(width: 380),
-      content: CustomScrollView(
-        shrinkWrap: true,
+      constraints: const BoxConstraints(
+        minWidth: 380,
+        maxWidth: 380,
+        maxHeight: 460,
+      ),
+      content: SizedBox(
+        height: (140 + response.list!.length * 60).clamp(220, 380).toDouble(),
+        child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
             child: Center(
@@ -47,7 +54,7 @@ class MedalWall extends StatelessWidget {
                 padding: const .only(top: 5, bottom: 8),
                 child: Text.rich(
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: AppTextSize.bodySmall,
                     color: colorScheme.onSurfaceVariant,
                   ),
                   TextSpan(
@@ -56,7 +63,7 @@ class MedalWall extends StatelessWidget {
                       TextSpan(
                         text: response.count.toString(),
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                           color: colorScheme.primary,
                         ),
                       ),
@@ -75,13 +82,16 @@ class MedalWall extends StatelessWidget {
               final isLiving = item.liveStatus == 1;
               return ListTile(
                 onTap: () {
+                  feedBackSelection();
                   if (isLiving) {
                     PiliScheme.routePushFromUrl(item.link!);
                   } else {
                     PageUtils.toDupNamed('/member?mid=${uinfoMedal.ruid}');
                   }
                 },
-                visualDensity: .comfortable,
+                dense: true,
+                visualDensity: .compact,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                 leading: PendantAvatar(
                   item.targetIcon,
                   size: 38,
@@ -103,7 +113,7 @@ class MedalWall extends StatelessWidget {
                         item.targetName!,
                         maxLines: 1,
                         overflow: .ellipsis,
-                        style: const TextStyle(height: 1, fontSize: 15),
+                        style: const TextStyle(height: 1, fontSize: AppTextSize.bodyLarge),
                       ),
                     ),
                     if (isLiving)
@@ -123,31 +133,13 @@ class MedalWall extends StatelessWidget {
                   ],
                 ),
                 trailing: item.medalInfo!.wearingStatus == 1
-                    ? Container(
-                        padding: const .symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          borderRadius: const .all(.circular(3)),
-                          color: colorScheme.btnColor,
-                        ),
-                        child: const Text(
-                          '佩戴中',
-                          style: TextStyle(
-                            height: 1,
-                            fontSize: 11,
-                            color: Colors.white,
-                          ),
-                          strutStyle: StrutStyle(
-                            height: 1,
-                            leading: 0,
-                            fontSize: 11,
-                          ),
-                        ),
-                      )
+                    ? const MedalWearingBadge()
                     : null,
               );
             },
           ),
         ],
+      ),
       ),
     );
   }

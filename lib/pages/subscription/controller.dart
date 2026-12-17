@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/http/fav.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/user.dart';
@@ -29,7 +30,7 @@ class SubController extends CommonListController<SubData, SubItemModel> {
 
   // 取消订阅
   void cancelSub(SubItemModel subFolderItem) {
-    showDialog(
+    showAppDialog(
       context: Get.context!,
       builder: (context) => AlertDialog(
         title: const Text('提示'),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
@@ -165,7 +166,7 @@ class _AtMePageState extends State<AtMePage> {
                     Text(
                       DateFormatUtils.dateFormat(item.atTime),
                       style: theme.textTheme.bodyMedium!.copyWith(
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math' show min;
@@ -205,7 +208,7 @@ class _AudioPageState extends State<AudioPage> {
       final scrollController = ScrollController(
         initialScrollOffset: initialScrollOffset,
       );
-      showModalBottomSheet(
+      showAppBottomSheet(
         context: context,
         useSafeArea: true,
         isScrollControlled: true,
@@ -246,11 +249,11 @@ class _AudioPageState extends State<AudioPage> {
                           overflow: TextOverflow.ellipsis,
                           style: isCurr
                               ? TextStyle(
-                                  fontSize: 15,
+                                  fontSize: AppTextSize.bodyLarge,
                                   color: colorScheme.primary,
                                   fontWeight: FontWeight.bold,
                                 )
-                              : const TextStyle(fontSize: 15),
+                              : const TextStyle(fontSize: AppTextSize.bodyLarge),
                         ),
                         trailing: isCurr
                             ? null
@@ -290,12 +293,12 @@ class _AudioPageState extends State<AudioPage> {
                               overflow: TextOverflow.ellipsis,
                               style: isCurr
                                   ? TextStyle(
-                                      fontSize: 15,
+                                      fontSize: AppTextSize.bodyLarge,
                                       color: colorScheme.primary,
                                       fontWeight: FontWeight.bold,
                                     )
                                   : TextStyle(
-                                      fontSize: 15,
+                                      fontSize: AppTextSize.bodyLarge,
                                       color: colorScheme.onSurfaceVariant,
                                     ),
                               TextSpan(
@@ -337,11 +340,11 @@ class _AudioPageState extends State<AudioPage> {
                         overflow: TextOverflow.ellipsis,
                         style: isCurr
                             ? TextStyle(
-                                fontSize: 15,
+                                fontSize: AppTextSize.bodyLarge,
                                 color: colorScheme.primary,
                                 fontWeight: FontWeight.bold,
                               )
-                            : const TextStyle(fontSize: 15),
+                            : const TextStyle(fontSize: AppTextSize.bodyLarge),
                         TextSpan(
                           children: [
                             if (isCurr) ...[
@@ -454,7 +457,7 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _showPlaySettings() {
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -550,6 +553,7 @@ class _AudioPageState extends State<AudioPage> {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
+        feedBackSelection();
         Get.back();
         if (!isCurr) {
           _controller.playMode.value = playMode;
@@ -578,7 +582,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
           Text(
             playMode.label,
-            style: TextStyle(fontSize: 14, color: color),
+            style: TextStyle(fontSize: AppTextSize.body, color: color),
           ),
         ],
       ),
@@ -586,7 +590,7 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _showMore() {
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -626,7 +630,7 @@ class _AudioPageState extends State<AudioPage> {
                 leading: const Icon(AppIcons.warning, size: 20),
                 title: const Text(
                   '举报',
-                  style: TextStyle(fontSize: 15),
+                  style: TextStyle(fontSize: AppTextSize.bodyLarge),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -641,7 +645,7 @@ class _AudioPageState extends State<AudioPage> {
                   leading: const Icon(AppIcons.info, size: 20),
                   title: const Text(
                     '播放信息',
-                    style: TextStyle(fontSize: 15),
+                    style: TextStyle(fontSize: AppTextSize.bodyLarge),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -656,7 +660,7 @@ class _AudioPageState extends State<AudioPage> {
                     leading: const Icon(AppIcons.volumeUp, size: 20),
                     title: Text(
                       '播放器音量: ${player.getProperty('volume').subLength(3)}%',
-                      style: const TextStyle(fontSize: 15),
+                      style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -846,7 +850,7 @@ class _AudioPageState extends State<AudioPage> {
     return SizedBox(
       height: 30,
       child: DefaultTextStyle(
-        style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
+        style: TextStyle(fontSize: AppTextSize.body, color: colorScheme.onSurfaceVariant),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -936,15 +940,17 @@ class _AudioPageState extends State<AudioPage> {
               child: Center(
                 child: ListView(
                   padding: .zero,
-                  shrinkWrap: true,
                   physics: platformClampingPhysics,
                   key: const PageStorageKey(_AudioPageState),
                   children: [
                     Center(
                       child: GestureDetector(
-                        onTap: () => PageUtils.imageView(
-                          imgList: [SourceModel(url: cover)],
-                        ),
+                        onTap: () {
+                          feedBackSelection();
+                          PageUtils.imageView(
+                            imgList: [SourceModel(url: cover)],
+                          );
+                        },
                         child: fromHero(
                           tag: cover,
                           child: NetworkImgLayer(
@@ -959,13 +965,14 @@ class _AudioPageState extends State<AudioPage> {
                     const SizedBox(height: 12),
                     SelectionText(
                       audioItem.arc.title,
-                      style: const TextStyle(height: 1.7, fontSize: 17),
+                      style: const TextStyle(height: 1.7, fontSize: AppTextSize.titleLarge),
                     ),
                     const SizedBox(height: 12),
                     if (audioItem.owner.hasName()) ...[
                       GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
+                          feedBackSelection();
                           _controller.onPause();
                           Get.toNamed('/member?mid=${audioItem.owner.mid}');
                         },
@@ -1014,7 +1021,7 @@ class _AudioPageState extends State<AudioPage> {
                             ],
                           ),
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                             color: colorScheme.onSurfaceVariant,
                           ),
                         ),

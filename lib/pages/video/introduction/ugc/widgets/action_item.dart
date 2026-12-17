@@ -4,6 +4,7 @@ import 'package:PiliPlus/common/widgets/custom_arc.dart';
 import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -100,25 +101,45 @@ class ActionItem extends StatelessWidget {
       child: Center(child: child),
     );
 
-    child = Material(
-      type: .transparency,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: _isThumbsUp ? null : onTap,
-        onLongPress: _isThumbsUp ? null : onLongPress,
-        onSecondaryTap: PlatformUtils.isMobile || _isThumbsUp
-            ? null
-            : onLongPress,
-        onTapDown: _isThumbsUp ? (_) => onStartTriple!() : null,
-        onTapUp: _isThumbsUp ? (_) => onCancelTriple!(true) : null,
-        onTapCancel: _isThumbsUp ? onCancelTriple : null,
-        child: expand
-            ? AtlasReaction(
-                art: child,
-                label: _buildText(theme),
-                active: selectStatus,
-              )
-            : child,
+    child = Semantics(
+      button: true,
+      selected: selectStatus,
+      label: semanticsLabel,
+      child: Material(
+        type: .transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppMetric.bubbleRadius),
+          onTap: _isThumbsUp || onTap == null
+              ? null
+              : () {
+                  feedBackSelection();
+                  onTap!();
+                },
+          onLongPress: _isThumbsUp || onLongPress == null
+              ? null
+              : () {
+                  feedBackLongPress(context);
+                  onLongPress!();
+                },
+          onSecondaryTap: PlatformUtils.isMobile || _isThumbsUp
+              ? null
+              : onLongPress,
+          onTapDown: _isThumbsUp
+              ? (_) {
+                  feedBackSelection();
+                  onStartTriple!();
+                }
+              : null,
+          onTapUp: _isThumbsUp ? (_) => onCancelTriple!(true) : null,
+          onTapCancel: _isThumbsUp ? onCancelTriple : null,
+          child: expand
+              ? AtlasReaction(
+                  art: child,
+                  label: _buildText(theme),
+                  active: selectStatus,
+                )
+              : child,
+        ),
       ),
     );
     return expand ? Expanded(child: child) : child;
@@ -135,7 +156,7 @@ class ActionItem extends StatelessWidget {
         color: selectStatus
             ? theme.colorScheme.primary
             : theme.colorScheme.onSurfaceVariant,
-        fontSize: 12,
+        fontSize: AppTextSize.label,
         fontWeight: selectStatus ? FontWeight.w600 : FontWeight.w400,
         letterSpacing: 0,
         height: 1.3,

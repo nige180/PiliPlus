@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async' show StreamSubscription;
 
 import 'package:PiliPlus/common/assets.dart';
@@ -124,7 +125,7 @@ class _EpisodePanelState extends State<EpisodePanel> {
     return Text(
       ' 正在播放：${currEpisode.longTitle ?? currEpisode.title}',
       overflow: .ellipsis,
-      style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+      style: TextStyle(fontSize: AppTextSize.bodySmall, color: colorScheme.onSurfaceVariant),
     );
   }
 
@@ -153,7 +154,7 @@ class _EpisodePanelState extends State<EpisodePanel> {
                     _newEp?.desc?.contains('连载') == true
                         ? '连载中，更新至${Utils.isStringNumeric(_newEp!.title!) ? '第${_newEp!.title}话' : '${_newEp!.title}'}'
                         : _newEp?.desc ?? '查看全部',
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(fontSize: AppTextSize.body),
                   ),
                 ),
               ),
@@ -227,7 +228,7 @@ class _EpisodePanelState extends State<EpisodePanel> {
                             TextSpan(
                               text: item.title ?? '第${index + 1}话',
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: color,
                               ),
                             ),
@@ -247,7 +248,7 @@ class _EpisodePanelState extends State<EpisodePanel> {
                         Text(
                           item.badge!,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: AppTextSize.label,
                             color: switch (item.badge) {
                               '限免' => colorScheme.freeColor,
                               '预告' => colorScheme.onSurfaceVariant,
@@ -263,7 +264,7 @@ class _EpisodePanelState extends State<EpisodePanel> {
                     isPugv ? item.title! : item.longTitle!,
                     maxLines: 1,
                     overflow: .ellipsis,
-                    style: TextStyle(fontSize: 14, color: color),
+                    style: TextStyle(fontSize: AppTextSize.body, color: color),
                   ),
               ],
             ),

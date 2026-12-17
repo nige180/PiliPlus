@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:io' show Platform;
@@ -100,7 +101,7 @@ abstract final class ReplyUtils {
       await Future.pause(const Duration(seconds: 8));
     }
     void showReplyCheckResult(String message, {bool isBan = false}) {
-      showDialog(
+      showAppDialog(
         context: Get.context!,
         barrierDismissible: isManual,
         builder: (context) {

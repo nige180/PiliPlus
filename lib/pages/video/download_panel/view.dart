@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -542,7 +543,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                                     DateFormatUtils.format(pubdate),
                                     maxLines: 1,
                                     style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: AppTextSize.bodySmall,
                                       height: 1,
                                       color: colorScheme.onSurfaceVariant,
                                       overflow: TextOverflow.clip,

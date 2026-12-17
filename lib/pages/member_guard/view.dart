@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -102,7 +103,7 @@ class _MemberGuardState extends State<MemberGuard> {
                       leading: _avatar(item.face, 32, item.guardLevel),
                       title: Text(
                         item.username,
-                        style: const TextStyle(fontSize: 15),
+                        style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),

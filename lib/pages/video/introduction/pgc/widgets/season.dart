@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
 import 'package:PiliPlus/utils/scroll_offset_helper.dart';
 import 'package:material_ui/material_ui.dart';
@@ -86,12 +87,12 @@ class SeasonPanel extends StatelessWidget {
                       overflow: .ellipsis,
                       style: TextStyle(
                         height: 1,
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         color: isCurr
                             ? colorScheme.primary
                             : colorScheme.onSurface,
                       ),
-                      strutStyle: const .new(height: 1, fontSize: 14),
+                      strutStyle: const .new(height: 1, fontSize: AppTextSize.body),
                     ),
                   ),
                 ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -86,8 +87,8 @@ class _ViewPointsPageState extends State<ViewPointsPage>
         child: Row(
           children: [
             const SizedBox(width: 16),
-            const Expanded(child: Text('分段信息', style: TextStyle(fontSize: 17))),
-            const Text('分段进度条 ', style: TextStyle(fontSize: 17)),
+            const Expanded(child: Text('分段信息', style: TextStyle(fontSize: AppTextSize.titleLarge))),
+            const Text('分段进度条 ', style: TextStyle(fontSize: AppTextSize.titleLarge)),
             Obx(
               () => Transform.scale(
                 alignment: .centerLeft,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -416,7 +418,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                 Center(
                   child: Text(
                     '${_coins != null ? '硬币余额：${max(0.0, _coins.toDouble().toPrecision(1))}' : ''}${widget.hasCoin ? '${_coins != null ? '，' : ''}已投1枚硬币' : ''}',
-                    style: const TextStyle(color: Colors.white, fontSize: 14),
+                    style: const TextStyle(color: AppOverlayPalette.white, fontSize: AppTextSize.body),
                   ),
                 ),
               ],
@@ -427,6 +429,7 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                 children: [
                   GestureDetector(
                     onTap: () {
+                      feedBackSelection();
                       final newVal = !_coinWithLike.value;
                       _coinWithLike.value = newVal;
                       GStorage.setting.put(SettingBoxKey.coinWithLike, newVal);
@@ -442,12 +445,12 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                                 ? AppIcons.checkBox
                                 : AppIcons.checkBoxBlank,
                             size: 20,
-                            color: Colors.white,
+                            color: AppOverlayPalette.white,
                           ),
                         ),
                         const Text(
                           ' 同时点赞',
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: AppOverlayPalette.white),
                         ),
                       ],
                     ),

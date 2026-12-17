@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math' show max;
@@ -18,7 +19,7 @@ List<SettingsModel> get dmSettings => [
   const SwitchModel(
     title: '弹幕开关',
     subtitle: '是否展示弹幕',
-    leading: Icon(AppIcons.dmSettings),
+    leading: SettingIcon(AppIcons.dmSettings),
     setKey: SettingBoxKey.enableShowDanmaku,
     defaultVal: true,
   ),
@@ -26,14 +27,14 @@ List<SettingsModel> get dmSettings => [
     const SwitchModel(
       title: '启用点击弹幕',
       subtitle: '点击弹幕悬停，支持点赞、复制、举报操作',
-      leading: Icon(AppIcons.gesture),
+      leading: SettingIcon(AppIcons.gesture),
       setKey: SettingBoxKey.enableTapDm,
       defaultVal: true,
     ),
   NormalModel(
     title: '弹幕行高',
     subtitle: '默认1.6',
-    leading: const Icon(AppIcons.dmSettings),
+    leading: const SettingIcon(AppIcons.dmSettings),
     getTrailing: (theme) => Text(
       Pref.danmakuLineHeight.toString(),
       style: SettingStyle.value(theme),
@@ -42,14 +43,14 @@ List<SettingsModel> get dmSettings => [
   ),
   const SwitchModel(
     title: '显示会员彩色弹幕',
-    leading: Icon(AppIcons.style),
+    leading: SettingIcon(AppIcons.style),
     setKey: SettingBoxKey.showVipDanmaku,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '合并弹幕',
     subtitle: '合并一段时间内获取到的相同弹幕',
-    leading: Icon(AppIcons.merge),
+    leading: SettingIcon(AppIcons.merge),
     setKey: SettingBoxKey.mergeDanmaku,
     defaultVal: false,
   ),
@@ -57,7 +58,7 @@ List<SettingsModel> get dmSettings => [
 
 void _showDmHeightDialog(BuildContext context, VoidCallback setState) {
   String danmakuLineHeight = Pref.danmakuLineHeight.toString();
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('弹幕行高'),

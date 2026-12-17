@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -59,7 +61,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
   // 添加自定义倍速
   void onAddSpeed() {
     String initialValue = '';
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('添加倍速'),
@@ -117,7 +119,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
 
   // 设定倍速弹窗
   void showBottomSheet(ThemeData theme, int index) {
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -144,7 +146,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 leading: item.icon,
                 title: Text(
                   item.title,
-                  style: const TextStyle(fontSize: 15),
+                  style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),

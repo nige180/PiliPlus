@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -26,10 +27,10 @@ class ImSettingsItem extends StatelessWidget {
       }
     }
 
-    const titleStyle = TextStyle(fontSize: 15);
+    const titleStyle = TextStyle(fontSize: AppTextSize.bodyLarge);
     final colorScheme = ColorScheme.of(context);
     final outline = colorScheme.outline;
-    final subtitleStyle = TextStyle(fontSize: 14, color: outline);
+    final subtitleStyle = TextStyle(fontSize: AppTextSize.body, color: outline);
 
     if (item.hasSwitch_1()) {
       Future<void> onChanged() async {
@@ -102,17 +103,17 @@ class ImSettingsItem extends StatelessWidget {
             if (selected != null)
               Text(
                 selected.text,
-                style: TextStyle(fontSize: 14, color: outline),
+                style: TextStyle(fontSize: AppTextSize.body, color: outline),
               )
             else if (sw1tch != null)
               Text(
                 sw1tch.title,
-                style: TextStyle(fontSize: 14, color: outline),
+                style: TextStyle(fontSize: AppTextSize.body, color: outline),
               )
             else if (item.redirect.hasSelectedSummary())
               Text(
                 item.redirect.selectedSummary,
-                style: TextStyle(fontSize: 14, color: outline),
+                style: TextStyle(fontSize: AppTextSize.body, color: outline),
               ),
             Icon(color: outline, AppIcons.chevron),
           ],

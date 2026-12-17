@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 
@@ -110,7 +111,9 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
         ),
       ),
     );
-    return darkVideoPage ? Theme(data: theme, child: child) : child;
+    return guardUnsavedLeave(
+      darkVideoPage ? Theme(data: theme, child: child) : child,
+    );
   }
 
   @override
@@ -153,7 +156,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
           decoration: InputDecoration(
             hintText: widget.hint ?? "输入回复内容",
             border: InputBorder.none,
-            hintStyle: const TextStyle(fontSize: 15),
+            hintStyle: const TextStyle(fontSize: AppTextSize.bodyLarge),
           ),
           style: theme.textTheme.bodyLarge,
         ),
@@ -255,7 +258,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
               title,
               maxLines: 1,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 color: theme.colorScheme.onSurface,
               ),
             ),

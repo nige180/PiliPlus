@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -150,7 +151,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                   () {
                     return Text(
                       '已选: ${controller.checkedCount}',
-                      style: const TextStyle(fontSize: 16),
+                      style: const TextStyle(fontSize: AppTextSize.title),
                     );
                   },
                 ),
@@ -264,7 +265,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                 ),
               if (BiliUtils.isPublicFav(folderInfo.attr))
                 PopupMenuItem(
-                  onTap: () => showModalBottomSheet(
+                  onTap: () => showAppBottomSheet(
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,
@@ -361,7 +362,7 @@ class _FavDetailPageState extends State<FavDetailPage>
   Widget _flexibleSpace(ThemeData theme) {
     final style = TextStyle(
       height: 1,
-      fontSize: 13,
+      fontSize: AppTextSize.bodySmall,
       color: theme.colorScheme.onSurfaceVariant,
     );
     return FlexibleSpaceBar(
@@ -495,7 +496,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                         controller.isEnd ? '没有更多了' : '加载中...',
                         style: TextStyle(
                           color: theme.colorScheme.onSurfaceVariant,
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                         ),
                       ),
                     );

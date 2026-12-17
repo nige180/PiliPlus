@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/http/user.dart';
@@ -87,7 +88,7 @@ class VideoPopupMenu extends StatelessWidget {
                           videoItem.owner.mid,
                         );
                         if (res != null && context.mounted) {
-                          showDialog(
+                          showAppDialog(
                             context: context,
                             builder: (context) => Dialog(
                               child: Padding(
@@ -158,7 +159,7 @@ class VideoPopupMenu extends StatelessWidget {
                           );
                         }
 
-                        showDialog(
+                        showAppDialog(
                           context: context,
                           builder: (context) {
                             return SimpleDialog(
@@ -214,7 +215,7 @@ class VideoPopupMenu extends StatelessWidget {
                           },
                         );
                       } else {
-                        showDialog(
+                        showAppDialog(
                           context: context,
                           builder: (context) => SimpleDialog(
                             contentPadding: const .all(24),
@@ -276,7 +277,7 @@ class VideoPopupMenu extends StatelessWidget {
                   _VideoCustomAction(
                     '拉黑：${videoItem.owner.name}',
                     const Icon(AppIcons.blockFilled, size: 20),
-                    () => showDialog(
+                    () => showAppDialog(
                       context: context,
                       builder: (context) {
                         return AlertDialog(

@@ -20,6 +20,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/widgets/app_menu.dart';
 
 class LiveRoomChatPanel extends StatelessWidget {
   const LiveRoomChatPanel({
@@ -36,11 +37,11 @@ class LiveRoomChatPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     late final bg = isPP
-        ? Colors.black.withValues(alpha: 0.4)
+        ? AppOverlayPalette.black.withValues(alpha: 0.4)
         : const Color(0x15FFFFFF);
     late final nameColor = isPP
-        ? Colors.white.withValues(alpha: 0.9)
-        : Colors.white.withValues(alpha: 0.6);
+        ? AppOverlayPalette.white.withValues(alpha: 0.9)
+        : AppOverlayPalette.white.withValues(alpha: 0.6);
     late final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
     late final colorScheme = ColorScheme.of(context);
     late final primary = colorScheme.isDark
@@ -110,7 +111,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                                 text: '${item.name}: ',
                                 style: TextStyle(
                                   color: nameColor,
-                                  fontSize: 15,
+                                  fontSize: AppTextSize.bodyLarge,
                                 ),
                                 recognizer: item.extra.mid == 0
                                     ? null
@@ -127,7 +128,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                                   text: '@${reply.name} ',
                                   style: TextStyle(
                                     color: primary,
-                                    fontSize: 15,
+                                    fontSize: AppTextSize.bodyLarge,
                                   ),
                                   recognizer: NoDeadlineTapGestureRecognizer()
                                     ..onTap = () =>
@@ -201,7 +202,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(Radius.circular(8)),
                       color: const Color(0x2FFFFFFF),
-                      border: Border.all(color: Colors.white24, width: 0.7),
+                      border: Border.all(color: AppOverlayPalette.white24, width: 0.7),
                     ),
                     padding: const EdgeInsets.fromLTRB(
                       AppMetric.pagePaddingCompact,
@@ -210,7 +211,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                       4,
                     ),
                     child: Text.rich(
-                      style: const TextStyle(color: Colors.white, height: 1),
+                      style: const TextStyle(color: AppOverlayPalette.white, height: 1),
                       strutStyle: const StrutStyle(height: 1, leading: 0),
                       TextSpan(
                         children: [
@@ -223,7 +224,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                             child: Icon(
                               size: 18,
                               AppIcons.chevron,
-                              color: Colors.white,
+                              color: AppOverlayPalette.white,
                             ),
                           ),
                         ],
@@ -298,8 +299,8 @@ class LiveRoomChatPanel extends StatelessWidget {
             TextSpan(
               text: nonMatchStr,
               style: const TextStyle(
-                color: Colors.white,
-                fontSize: 15,
+                color: AppOverlayPalette.white,
+                fontSize: AppTextSize.bodyLarge,
               ),
             ),
           );
@@ -311,8 +312,8 @@ class LiveRoomChatPanel extends StatelessWidget {
       return TextSpan(
         text: obj.text,
         style: const TextStyle(
-          color: Colors.white,
-          fontSize: 15,
+          color: AppOverlayPalette.white,
+          fontSize: AppTextSize.bodyLarge,
         ),
       );
     }
@@ -337,30 +338,30 @@ class LiveRoomChatPanel extends StatelessWidget {
     if (autoScroll) {
       liveRoomController.autoScroll = false;
     }
-    showMenu(
+    showAppMenu(
       context: context,
       position: RelativeRect.fromLTRB(dx, dy, dx, 0),
       items: <PopupMenuEntry<Never>>[
         CustomPopupMenuItem(
           height: 38,
-          child: Text(item.name, style: const TextStyle(fontSize: 14)),
+          child: Text(item.name, style: const TextStyle(fontSize: AppTextSize.body)),
         ),
         const CustomPopupMenuDivider(height: 1),
         PopupMenuItem(
           height: 38,
           onTap: () => Utils.copyText(Utils.jsonEncoder.convert(item.toJson())),
-          child: const Text('复制弹幕信息', style: TextStyle(fontSize: 14)),
+          child: const Text('复制弹幕信息', style: TextStyle(fontSize: AppTextSize.body)),
         ),
         PopupMenuItem(
           height: 38,
           onTap: () => Get.toNamed('/member?mid=${item.extra.mid}'),
-          child: const Text('去TA的个人空间', style: TextStyle(fontSize: 14)),
+          child: const Text('去TA的个人空间', style: TextStyle(fontSize: AppTextSize.body)),
         ),
         if (liveRoomController.isMainLogin) ...[
           PopupMenuItem(
             height: 38,
             onTap: () => liveRoomController.onAtUser(item),
-            child: const Text('@TA', style: TextStyle(fontSize: 14)),
+            child: const Text('@TA', style: TextStyle(fontSize: AppTextSize.body)),
           ),
           PopupMenuItem(
             height: 38,
@@ -376,7 +377,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                 res.toast();
               }
             },
-            child: const Text('屏蔽发送者', style: TextStyle(fontSize: 14)),
+            child: const Text('屏蔽发送者', style: TextStyle(fontSize: AppTextSize.body)),
           ),
           PopupMenuItem(
             height: 38,
@@ -386,7 +387,7 @@ class LiveRoomChatPanel extends StatelessWidget {
               msg: item.text,
               extra: item.extra,
             ),
-            child: const Text('举报选中弹幕', style: TextStyle(fontSize: 14)),
+            child: const Text('举报选中弹幕', style: TextStyle(fontSize: AppTextSize.body)),
           ),
         ],
       ],

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
@@ -146,7 +147,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
             TextSpan(
               text: " 赞了我",
               style: TextStyle(
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
@@ -158,7 +159,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
       subtitle: Text(
         DateFormatUtils.dateFormat(item.likeTime),
         style: theme.textTheme.bodyMedium!.copyWith(
-          fontSize: 14,
+          fontSize: AppTextSize.body,
           color: theme.colorScheme.onSurfaceVariant,
         ),
       ),

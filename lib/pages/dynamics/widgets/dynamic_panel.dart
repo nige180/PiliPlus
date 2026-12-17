@@ -221,11 +221,11 @@ class DynamicPanel extends StatelessWidget {
       textAlign: TextAlign.center,
       style: TextStyle(
         height: 1.1,
-        fontSize: 13,
+        fontSize: AppTextSize.bodySmall,
         fontWeight: FontWeight.w500,
         color: theme.colorScheme.onSurfaceVariant,
       ),
-      strutStyle: const StrutStyle(height: 1.1, leading: 0, fontSize: 13),
+      strutStyle: const StrutStyle(height: 1.1, leading: 0, fontSize: AppTextSize.bodySmall),
       TextSpan(
         children: [
           TextSpan(text: moduleFold.statement ?? '展开'),
@@ -280,10 +280,10 @@ class DynamicPanel extends StatelessWidget {
             child: Text.rich(
               style: TextStyle(
                 height: 1.2,
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 color: theme.colorScheme.onSecondaryContainer,
               ),
-              strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: 14),
+              strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: AppTextSize.body),
               TextSpan(
                 children: [
                   WidgetSpan(

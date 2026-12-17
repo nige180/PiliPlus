@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -125,7 +126,7 @@ class HistoryItem extends StatelessWidget {
                           const SizedBox(width: 6),
                           Text(
                             '访问：${item.authorName}',
-                            style: const TextStyle(fontSize: 14),
+                            style: const TextStyle(fontSize: AppTextSize.body),
                           ),
                         ],
                       ),
@@ -143,7 +144,7 @@ class HistoryItem extends StatelessWidget {
                         children: [
                           Icon(AppIcons.watchLater, size: 16),
                           SizedBox(width: 6),
-                          Text('稍后再看', style: TextStyle(fontSize: 14)),
+                          Text('稍后再看', style: TextStyle(fontSize: AppTextSize.body)),
                         ],
                       ),
                     ),
@@ -154,7 +155,7 @@ class HistoryItem extends StatelessWidget {
                       children: [
                         Icon(AppIcons.close, size: 16),
                         SizedBox(width: 6),
-                        Text('删除记录', style: TextStyle(fontSize: 14)),
+                        Text('删除记录', style: TextStyle(fontSize: AppTextSize.body)),
                       ],
                     ),
                   ),
@@ -188,7 +189,7 @@ class HistoryItem extends StatelessWidget {
             Text(
               item.showTitle!,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
               maxLines: 2,

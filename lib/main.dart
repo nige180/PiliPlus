@@ -17,6 +17,7 @@ import 'package:PiliPlus/services/display_mode_service.dart';
 import 'package:PiliPlus/services/download/download_service.dart';
 import 'package:PiliPlus/services/logger.dart';
 import 'package:PiliPlus/services/service_locator.dart';
+import 'package:PiliPlus/utils/app_shortcuts.dart';
 import 'package:PiliPlus/utils/cache_manager.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/desktop/calc_window_position.dart';
@@ -325,13 +326,12 @@ class MyApp extends StatelessWidget {
         builder: _builder,
       ),
       navigatorObservers: [routeObserver, FlutterSmartDialog.observer],
-      scrollBehavior: PlatformUtils.isDesktop
-          ? const CustomScrollBehavior()
-          : null,
+      scrollBehavior: const CustomScrollBehavior(),
     );
   }
 
   static Widget _builder(BuildContext context, Widget? child) {
+    child = AppShortcutScope(child: child ?? const SizedBox.shrink());
     final uiScale = Pref.uiScale;
     final mediaQuery = MediaQuery.of(context);
     final textScaler = TextScaler.linear(Pref.defaultTextScale);

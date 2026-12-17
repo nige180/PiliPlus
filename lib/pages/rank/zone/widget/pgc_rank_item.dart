@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -63,7 +64,7 @@ class PgcRankItem extends StatelessWidget {
                         item.newEp!.indexShow!,
                         maxLines: 1,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: AppTextSize.bodySmall,
                           height: 1,
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                           overflow: TextOverflow.clip,

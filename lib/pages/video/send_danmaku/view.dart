@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
@@ -99,7 +100,6 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
         final bool isCustomColor = !_colorList.contains(_color.value);
         final int length = _colorList.length + (isCustomColor ? 1 : 0) + 1;
         return GridView.builder(
-          shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           padding: EdgeInsets.zero,
           gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -140,7 +140,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
 
   @override
   Widget build(BuildContext context) {
-    return ViewSafeArea(
+    return guardUnsavedLeave(ViewSafeArea(
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Container(
@@ -158,7 +158,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   @override
@@ -183,7 +183,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕字号',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppTextSize.title,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -199,7 +199,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕样式',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppTextSize.title,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -218,7 +218,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
             Text(
               '弹幕颜色',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppTextSize.title,
                 color: theme.colorScheme.onSurface,
               ),
             ),
@@ -371,7 +371,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                 hintText: "输入弹幕内容",
                 border: InputBorder.none,
                 hintStyle: TextStyle(
-                  fontSize: 16,
+                  fontSize: AppTextSize.title,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -409,7 +409,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
   }
 
   void _showColorPicker() {
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         clipBehavior: Clip.hardEdge,

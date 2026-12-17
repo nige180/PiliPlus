@@ -92,7 +92,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
             padding: const .all(14),
             decoration: BoxDecoration(
               color: c.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppMetric.cardRadius),
             ),
             child: Row(
               crossAxisAlignment: .start,
@@ -116,7 +116,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
                             : '当前运行 ${active.width}×${active.height} · '
                                   '${active.refreshRate.toInt()}Hz；默认选择当前分辨率下的最高刷新率。',
                         style: textTheme.labelMedium?.copyWith(
-                          fontSize: 13,
+                          fontSize: AppTextSize.bodySmall,
                           height: 1.45,
                           color: c.onSurfaceVariant,
                         ),
@@ -125,7 +125,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
                         Text(
                           '系统尚未切到 ${preferred.refreshRate.toInt()}Hz，请重启应用；仍无效时检查系统省电模式。',
                           style: textTheme.labelMedium?.copyWith(
-                            fontSize: 13,
+                            fontSize: AppTextSize.bodySmall,
                             height: 1.45,
                             color: c.primary,
                           ),

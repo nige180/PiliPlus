@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
@@ -38,7 +39,7 @@ class ReplyInputBar extends StatelessWidget {
                   button: true,
                   enabled: enabled,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(AppMetric.tagRadius),
                     onTap: enabled
                         ? () {
                             feedBack();
@@ -48,7 +49,7 @@ class ReplyInputBar extends StatelessWidget {
                     child: Ink(
                       decoration: BoxDecoration(
                         color: c.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(AppMetric.tagRadius),
                       ),
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 48),
@@ -62,7 +63,7 @@ class ReplyInputBar extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: AppTextSize.body,
                                     height: 1.4,
                                     color: ink,
                                   ),

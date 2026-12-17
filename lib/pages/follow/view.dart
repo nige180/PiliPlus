@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -204,7 +206,7 @@ class _FollowPageState extends State<FollowPage>
   }
 
   void _onHandleTag(int index, MemberTagItemModel item) {
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => SimpleDialog(
         clipBehavior: Clip.hardEdge,
@@ -233,7 +235,7 @@ class _FollowPageState extends State<FollowPage>
                 },
               );
             },
-            child: const Text('修改名称', style: TextStyle(fontSize: 15)),
+            child: const Text('修改名称', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
           ),
           DialogOption(
             onPressed: () {
@@ -245,7 +247,7 @@ class _FollowPageState extends State<FollowPage>
                 onConfirm: () => _followController.onDelTag(index, item.tagid!),
               );
             },
-            child: const Text('删除分组', style: TextStyle(fontSize: 15)),
+            child: const Text('删除分组', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -83,7 +84,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
             onTap: _controller.report,
             title: const Text(
               '举报',
-              style: TextStyle(fontSize: 15),
+              style: TextStyle(fontSize: AppTextSize.bodyLarge),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -104,7 +105,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
       onTap: () => _controller.setBlock(isBlocked),
       title: const Text(
         '加入黑名单',
-        style: TextStyle(fontSize: 15),
+        style: TextStyle(fontSize: AppTextSize.bodyLarge),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -148,7 +149,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                         title: Text(
                           item.name!,
                           style: TextStyle(
-                            fontSize: 15,
+                            fontSize: AppTextSize.bodyLarge,
                             color:
                                 item.vip?.status != null &&
                                     item.vip!.status > 0 &&
@@ -164,7 +165,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
@@ -195,7 +196,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
       Success(:final response) => Builder(
         builder: (context) {
           late final subTitleS = TextStyle(
-            fontSize: 14,
+            fontSize: AppTextSize.body,
             color: theme.colorScheme.onSurfaceVariant,
           );
           return Column(
@@ -208,7 +209,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                   onTap: () => _controller.setPush(response.pushSetting == 0),
                   title: const Text(
                     '接收消息推送',
-                    style: TextStyle(fontSize: 15),
+                    style: TextStyle(fontSize: AppTextSize.bodyLarge),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -233,7 +234,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                   onTap: _controller.setPin,
                   title: const Text(
                     '置顶聊天',
-                    style: TextStyle(fontSize: 15),
+                    style: TextStyle(fontSize: AppTextSize.bodyLarge),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -268,7 +269,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                 onTap: () => _controller.setMute(response.first.setting == 1),
                 title: const Text(
                   '消息免打扰',
-                  style: TextStyle(fontSize: 15),
+                  style: TextStyle(fontSize: AppTextSize.bodyLarge),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),

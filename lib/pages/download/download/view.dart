@@ -2,6 +2,7 @@ import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
 
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -19,6 +20,8 @@ import 'package:PiliPlus/services/download/download_service.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/storage.dart';
+import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -160,6 +163,80 @@ class _DownloadPageState extends State<DownloadPage>
     return isSuccess;
   }
 
+  Future<void> _onDownloadMenu(String value) async {
+    switch (value) {
+      case 'toggle':
+        if (downloadService.isQueuePaused) {
+          await downloadService.resumeAll();
+          SmartDialog.showToast('已继续全部下载');
+        } else {
+          await downloadService.pauseAll();
+          SmartDialog.showToast('已暂停全部下载');
+        }
+      case 'retry':
+        await downloadService.retryFailedTasks();
+      case 'cleanup':
+        final count = await downloadService.cleanupOrphanFiles();
+        SmartDialog.showToast(count > 0 ? '已清理 $count 个残留目录' : '没有发现残留文件');
+      case 'settings':
+        if (mounted) _showDownloadSettings();
+    }
+  }
+
+  void _showDownloadSettings() {
+    var wifiOnly = Pref.downloadWifiOnly;
+    var concurrency = Pref.downloadConcurrency;
+    showAppDialog<void>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('下载设置'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('仅 Wi-Fi 下载'),
+                subtitle: const Text('使用移动网络时自动暂停队列'),
+                value: wifiOnly,
+                onChanged: (value) {
+                  GStorage.setting.put(SettingBoxKey.downloadWifiOnly, value);
+                  setDialogState(() => wifiOnly = value);
+                },
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('批量任务并发数'),
+                subtitle: Text('$concurrency 个任务并行更新'),
+                trailing: DropdownButton<int>(
+                  value: concurrency,
+                  onChanged: (value) {
+                    if (value == null) return;
+                    GStorage.setting.put(
+                      SettingBoxKey.downloadConcurrency,
+                      value,
+                    );
+                    setDialogState(() => concurrency = value);
+                  },
+                  items: [
+                    for (var i = 1; i <= 10; i++)
+                      DropdownMenuItem(value: i, child: Text('$i')),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('完成'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.viewPaddingOf(context);
@@ -202,6 +279,31 @@ class _DownloadPageState extends State<DownloadPage>
                     }
                   },
                   icon: const Icon(AppIcons.editNote),
+                ),
+                PopupMenuButton<String>(
+                  tooltip: '下载管理',
+                  icon: const Icon(AppIcons.moreVert),
+                  onSelected: _onDownloadMenu,
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: 'toggle',
+                      child: Text(
+                        downloadService.isQueuePaused ? '继续全部任务' : '暂停全部任务',
+                      ),
+                    ),
+                    const PopupMenuItem(
+                      value: 'retry',
+                      child: Text('重试失败任务'),
+                    ),
+                    const PopupMenuItem(
+                      value: 'cleanup',
+                      child: Text('清理残留文件'),
+                    ),
+                    const PopupMenuItem(
+                      value: 'settings',
+                      child: Text('下载设置'),
+                    ),
+                  ],
                 ),
                 const SizedBox(width: 6),
               ],

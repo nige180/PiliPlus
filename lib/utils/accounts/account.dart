@@ -12,6 +12,8 @@ import 'package:dio/dio.dart' show Options;
 import 'package:hive_ce/hive.dart';
 
 sealed class Account {
+  static final _fallbackCookieJar = DefaultCookieJar();
+
   Map<String, dynamic>? toJson() => null;
 
   Future<void>? onChange() => null;
@@ -20,28 +22,28 @@ sealed class Account {
 
   bool get activated => false;
 
-  set activated(bool value) => throw UnimplementedError();
+  set activated(bool value) {}
 
-  String? get accessKey => throw UnimplementedError();
+  String? get accessKey => null;
 
-  DefaultCookieJar get cookieJar => throw UnimplementedError();
+  DefaultCookieJar get cookieJar => _fallbackCookieJar;
 
-  String get csrf => throw UnimplementedError();
+  String get csrf => '';
 
-  Future<void> delete() => throw UnimplementedError();
+  Future<void> delete() async {}
 
-  Map<String, String> get headers => throw UnimplementedError();
+  Map<String, String> get headers => Constants.baseHeaders;
 
-  Map<String, String> get grpcHeaders => throw UnimplementedError();
+  Map<String, String> get grpcHeaders => const {};
 
-  bool get isLogin => throw UnimplementedError();
+  bool get isLogin => false;
 
-  int get mid => throw UnimplementedError();
+  int get mid => 0;
 
-  String? get refresh => throw UnimplementedError();
+  String? get refresh => null;
 
-  set buvid(String value) => throw UnimplementedError();
-  String get buvid => throw UnimplementedError();
+  set buvid(String value) {}
+  String get buvid => Pref.buvid;
 
   const Account();
 }

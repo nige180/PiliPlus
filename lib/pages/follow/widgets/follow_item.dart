@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/models_new/follow/list.dart';
 import 'package:PiliPlus/pages/share/view.dart' show UserModel;
@@ -42,7 +43,7 @@ class FollowItem extends StatelessWidget {
         ),
         child: Text(
           '${isFollow ? '已' : ''}关注',
-          style: const TextStyle(fontSize: 13),
+          style: const TextStyle(fontSize: AppTextSize.bodySmall),
         ),
       );
     }
@@ -84,7 +85,7 @@ class FollowItem extends StatelessWidget {
                       item.uname!,
                       maxLines: 1,
                       overflow: .ellipsis,
-                      style: const TextStyle(fontSize: 15),
+                      style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                     ),
                     if (item.sign != null)
                       Text(
@@ -92,7 +93,7 @@ class FollowItem extends StatelessWidget {
                         maxLines: 1,
                         overflow: .ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),

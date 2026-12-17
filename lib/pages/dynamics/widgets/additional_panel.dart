@@ -23,7 +23,7 @@ Widget? addWidget(
   final Color bgColor = floor == 1
       ? theme.colorScheme.surfaceContainerHighest
       : theme.colorScheme.surface;
-  final borderRadius = BorderRadius.circular(8);
+  final borderRadius = BorderRadius.circular(AppMetric.chipRadius);
   Widget? child;
   try {
     switch (type) {
@@ -104,7 +104,7 @@ Widget? addWidget(
                           TextSpan(
                             style: TextStyle(
                               color: theme.colorScheme.onSurfaceVariant,
-                              fontSize: 14,
+                              fontSize: AppTextSize.body,
                             ),
                             children: [
                               if (reserve.desc1?.text?.isNotEmpty == true)
@@ -246,7 +246,7 @@ Widget? addWidget(
                           content.hint!.text!,
                           style: TextStyle(
                             color: theme.colorScheme.onSurfaceVariant,
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                           ),
                         ),
                       if (content.desc?.text?.isNotEmpty == true)
@@ -265,7 +265,7 @@ Widget? addWidget(
                                 text: ' ${content.desc!.text!}',
                                 style: TextStyle(
                                   color: theme.colorScheme.primary,
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                 ),
                                 recognizer: content.desc!.jumpUrl == null
                                     ? null
@@ -367,7 +367,7 @@ Widget? addWidget(
                                     ),
                                     const TextSpan(
                                       text: ' 起',
-                                      style: TextStyle(fontSize: 13),
+                                      style: TextStyle(fontSize: AppTextSize.bodySmall),
                                     ),
                                   ],
                                 ),
@@ -458,7 +458,7 @@ Widget? addWidget(
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -531,7 +531,7 @@ Widget? addWidget(
                           content.desc1!,
                           style: TextStyle(
                             color: theme.colorScheme.onSurfaceVariant,
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                           ),
                         ),
                       if (content.desc2?.isNotEmpty == true)
@@ -539,7 +539,7 @@ Widget? addWidget(
                           content.desc2!,
                           style: TextStyle(
                             color: theme.colorScheme.onSurfaceVariant,
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                           ),
                         ),
                     ],
@@ -594,7 +594,7 @@ Widget? addWidget(
                       maxLines: 1,
                       overflow: .ellipsis,
                       team.name!,
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: AppTextSize.body),
                     ),
                   ],
                 ),
@@ -606,7 +606,7 @@ Widget? addWidget(
         if (content.matchInfo?.title?.isNotEmpty == true) {
           title = Text(
             content.matchInfo!.title!,
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: AppTextSize.body),
           );
         }
         if (content.matchInfo?.subTitle?.isNotEmpty == true) {
@@ -617,7 +617,7 @@ Widget? addWidget(
               Text(
                 content.matchInfo!.subTitle!,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppTextSize.body,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -650,7 +650,7 @@ Widget? addWidget(
                           content.matchInfo!.centerTop!.join(' '),
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: 17,
+                            fontSize: AppTextSize.titleLarge,
                           ),
                         ),
                       ),
@@ -658,7 +658,7 @@ Widget? addWidget(
                       Text(
                         content.matchInfo!.centerBottom!,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/grpc/bilibili/app/dynamic/v2.pb.dart'
     show ModuleAuthor;
@@ -61,7 +62,7 @@ class DynLikeItem extends StatelessWidget {
                                           author.vip.type == 2)
                                       ? colorScheme.vipColor
                                       : null,
-                                  fontSize: 15,
+                                  fontSize: AppTextSize.bodyLarge,
                                 ),
                               ),
                             ),
@@ -78,7 +79,7 @@ class DynLikeItem extends StatelessWidget {
                             maxLines: 1,
                             overflow: .ellipsis,
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: AppTextSize.label,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -120,7 +121,7 @@ class VideoCardHLater extends StatelessWidget {
                       videoItem.subtitle!,
                       textAlign: TextAlign.start,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                       maxLines: 2,
@@ -146,7 +147,7 @@ class VideoCardHLater extends StatelessWidget {
                       videoItem.owner!.name!,
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppTextSize.bodySmall,
                         height: 1,
                         color: theme.colorScheme.onSurfaceVariant,
                         overflow: TextOverflow.clip,

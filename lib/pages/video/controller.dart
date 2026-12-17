@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
 import 'dart:async';
@@ -618,7 +619,7 @@ class VideoDetailController extends GetxController
               ),
               textColor: theme.colorScheme.onSecondaryContainer,
               padding: const .symmetric(horizontal: 8, vertical: 4),
-              fontSize: 15,
+              fontSize: AppTextSize.bodyLarge,
               text: item is SegmentModel
                   ? '跳过: ${item.segmentType.shortTitle}'
                   : '上次看到第${(item as int) + 1}P，点击跳转',
@@ -1528,7 +1529,7 @@ class VideoDetailController extends GetxController
       final targetCid = isUgc ? ugcIntroCtr.seasonCid ?? cid.value : cid.value;
       final index = episodes.indexWhere((e) => e.cid == targetCid);
 
-      showModalBottomSheet(
+      showAppBottomSheet(
         context: context,
         useSafeArea: true,
         isScrollControlled: true,
@@ -1581,7 +1582,7 @@ class VideoDetailController extends GetxController
         border: const OutlineInputBorder(),
       ),
     );
-    showDialog(
+    showAppDialog(
       context: Get.context!,
       builder: (context) => AlertDialog(
         constraints: Style.dialogFixedConstraints,

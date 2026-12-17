@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
@@ -81,7 +82,7 @@ class _SeasonPanelState extends State<SeasonPanel> {
                 Expanded(
                   child: Text(
                     '合集：${_ugcSeason.title}',
-                    style: const TextStyle(fontSize: 13),
+                    style: const TextStyle(fontSize: AppTextSize.bodySmall),
                     maxLines: 1,
                     overflow: .ellipsis,
                   ),
@@ -97,7 +98,7 @@ class _SeasonPanelState extends State<SeasonPanel> {
                 const SizedBox(width: 10),
                 Text(
                   '${_seasonIndex + 1}/${_ugcSeason.sections![_sectionIndex].episodes!.length}',
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: AppTextSize.bodySmall),
                 ),
                 const SizedBox(width: 6),
                 const Icon(

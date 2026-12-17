@@ -112,7 +112,7 @@ class _SearchResultPageState extends State<SearchResultPage>
                         child: Text(
                           _searchResultController.keyword,
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            fontSize: 15,
+                            fontSize: AppTextSize.bodyLarge,
                             color: theme.colorScheme.onSurface,
                           ),
                           maxLines: 1,

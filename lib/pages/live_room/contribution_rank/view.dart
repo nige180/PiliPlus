@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -230,7 +231,7 @@ class _Item extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: ColourUtils.index2Color(index, colorScheme.outline),
-                    fontSize: 17,
+                    fontSize: AppTextSize.titleLarge,
                     fontStyle: FontStyle.italic,
                   ),
                 ),

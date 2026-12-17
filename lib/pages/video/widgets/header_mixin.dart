@@ -1,8 +1,8 @@
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/menu_row.dart';
+import 'package:PiliPlus/pages/video/widgets/video_setting_slider.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/danmaku_options.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
@@ -42,13 +42,14 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
   }
 
   Widget resetBtn(ThemeData theme, Object def, VoidCallback onPressed) {
-    return iconButton(
+    return IconButton(
       tooltip: '默认值: $def',
       icon: const Icon(AppIcons.refresh),
       onPressed: onPressed,
-      iconColor: theme.colorScheme.onSurfaceVariant,
-      size: 24,
-      iconSize: 24,
+      color: theme.colorScheme.onSurfaceVariant,
+      iconSize: 22,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 40, height: 40),
     );
   }
 
@@ -181,7 +182,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     const SizedBox(
                       height: 45,
                       child: Center(
-                        child: Text('弹幕设置', style: TextStyle(fontSize: 15)),
+                        child: Text('弹幕设置', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -300,26 +301,19 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         onChanged: updateShowArea,
                       ),
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                    VideoSettingSlider(
+                      label:
                           '不透明度 ${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
-                        ),
-                        resetBtn(theme, '100.0%', () => updateOpacity(1.0)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0,
-                        max: 1,
-                        value: plPlayerController.danmakuOpacity.value,
-                        divisions: 100,
-                        label:
-                            '${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
-                        onChanged: updateOpacity,
-                      ),
+                      resetLabel: '100.0%',
+                      value: plPlayerController.danmakuOpacity.value,
+                      min: 0,
+                      max: 1,
+                      divisions: 100,
+                      valueLabel:
+                          '${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
+                      onChanged: updateOpacity,
+                      onReset: () => updateOpacity(1.0),
+                      sliderPadding: sliderPadding,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -4,10 +4,12 @@ import 'package:PiliPlus/pages/common/multi_select/base.dart';
 import 'package:PiliPlus/services/download/download_service.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/widgets/app_menu.dart';
 
-const kUpdateConcurrency = 10;
+int get kUpdateConcurrency => Pref.downloadConcurrency;
 
 const kMaxUpdateCount = 1000;
 bool checkUpdateCount(int count) {
@@ -142,7 +144,7 @@ mixin BaseDownloadActionMixin<
 
   void _showUpdateMenu(BuildContext context) {
     final renderBox = context.findRenderObject() as RenderBox;
-    showMenu(
+    showAppMenu(
       context: context,
       position: PageUtils.menuPosition(
         renderBox.localToGlobal(renderBox.size.bottomLeft(.zero)),

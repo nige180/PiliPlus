@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
@@ -149,7 +150,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                         TextSpan(
                           text: " 等人",
                           style: theme.textTheme.titleSmall!.copyWith(
-                            fontSize: 13,
+                            fontSize: AppTextSize.bodySmall,
                           ),
                         ),
                       TextSpan(
@@ -195,7 +196,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                     Text(
                       DateFormatUtils.dateFormat(item.replyTime),
                       style: theme.textTheme.bodyMedium!.copyWith(
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
@@ -170,7 +171,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,
-                  style: TextStyle(fontSize: 14, color: secondary),
+                  style: TextStyle(fontSize: AppTextSize.body, color: secondary),
                 ),
               ),
             ),
@@ -334,7 +335,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
 
   Widget ratioWidget(double maxWidth) => IconButton(
     tooltip: '页面比例调节',
-    onPressed: () => showDialog(
+    onPressed: () => showAppDialog(
       context: context,
       builder: (context) => Align(
         alignment: Alignment.topRight,

@@ -108,9 +108,9 @@ class WhisperLinkSettingController extends GetxController {
       dndUid: talkerUid,
     );
     if (res.isSuccess) {
-      msgDnd
-        ..value.data!.first.setting = setting
-        ..refresh();
+      final item = msgDnd.value.data?.firstOrNull;
+      if (item != null) item.setting = setting;
+      msgDnd.refresh();
     } else {
       res.toast();
     }

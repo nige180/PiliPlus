@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async' show Timer;
@@ -137,7 +138,7 @@ class _VolumeButtonState extends State<VolumeButton> {
                   children: [
                     Text(
                       '${(volume * 100).round()}',
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: AppTextSize.body),
                     ),
                     Expanded(
                       child: VerticalSlider(

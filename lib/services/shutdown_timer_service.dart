@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 // 定时关闭服务
 
 import 'package:PiliPlus/common/app_icons.dart';
@@ -185,7 +186,7 @@ class ShutdownTimerService {
     final hourController = FixedExtentScrollController(initialItem: hour);
     final minuteController = FixedExtentScrollController(initialItem: minute);
 
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         contentPadding: const .fromLTRB(20, 6, 20, 0),

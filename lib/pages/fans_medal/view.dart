@@ -1,3 +1,5 @@
+import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -112,7 +114,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
       medal: item.uinfoMedal,
       padding: const .symmetric(horizontal: 6, vertical: 4),
     );
-    const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: 13);
+    const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: AppTextSize.bodySmall);
     final child = Padding(
       padding: const .symmetric(horizontal: AppMetric.pagePaddingCompact),
       child: Row(
@@ -125,16 +127,19 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             flex: 6,
             child: GestureDetector(
               behavior: .translucent,
-              onTap: () => Get.toNamed(
-                '/member?mid=${item.uinfoMedal.ruid}',
-              ),
+              onTap: () {
+                feedBackSelection();
+                Get.toNamed(
+                  '/member?mid=${item.uinfoMedal.ruid}',
+                );
+              },
               child: Padding(
                 padding: const .symmetric(vertical: 12),
                 child: Text(
                   item.anchorInfo.nickName,
                   maxLines: 1,
                   overflow: .ellipsis,
-                  style: const TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: AppTextSize.body),
                 ),
               ),
             ),
@@ -144,7 +149,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             child: Text(
               '${medal.intimacy}/${NumUtils.numFormat(medal.nextIntimacy)}',
               style: TextStyle(
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
@@ -154,7 +159,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             child: Text(
               '${medal.todayFeed}/${NumUtils.numFormat(medal.dayLimit)}',
               style: TextStyle(
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
@@ -165,7 +170,10 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                 ? Align(
                     alignment: .centerLeft,
                     child: GestureDetector(
-                      onTap: () => _controller.onTakeOff(item),
+                      onTap: () {
+                        feedBackSelection();
+                        _controller.onTakeOff(item);
+                      },
                       behavior: .translucent,
                       child: Container(
                         padding: _kBtnPadding,
@@ -179,7 +187,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                           '取消佩戴',
                           style: TextStyle(
                             height: 1,
-                            fontSize: 13,
+                            fontSize: AppTextSize.bodySmall,
                             color: BiliColors.linkBlue,
                           ),
                           strutStyle: strutStyle,
@@ -192,7 +200,10 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                     mainAxisSize: .min,
                     children: [
                       GestureDetector(
-                        onTap: () => _controller.onWear(item),
+                        onTap: () {
+                        feedBackSelection();
+                        _controller.onWear(item);
+                      },
                         behavior: .translucent,
                         child: Container(
                           padding: _kBtnPadding,
@@ -208,7 +219,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                             '佩戴',
                             style: TextStyle(
                               height: 1,
-                              fontSize: 13,
+                              fontSize: AppTextSize.bodySmall,
                               color: BiliColors.linkPurple,
                             ),
                             strutStyle: strutStyle,
@@ -216,7 +227,10 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => _onDel(item, medalWidget),
+                        onTap: () {
+                        feedBackSelection();
+                        _onDel(item, medalWidget);
+                      },
                         behavior: .translucent,
                         child: Container(
                           padding: _kBtnPadding,
@@ -232,7 +246,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                             '删除',
                             style: TextStyle(
                               height: 1,
-                              fontSize: 13,
+                              fontSize: AppTextSize.bodySmall,
                               color: BiliColors.linkOrange,
                             ),
                             strutStyle: strutStyle,
@@ -250,7 +264,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
 
   Widget _header() {
     return DefaultTextStyle(
-      style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
+      style: TextStyle(fontSize: AppTextSize.body, color: colorScheme.onSurfaceVariant),
       child: const Padding(
         padding: .fromLTRB(AppMetric.pagePaddingCompact, 0, 12, 10),
         child: Row(
@@ -271,12 +285,12 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
 
   void _onDel(FansMedalItem item, MedalWidget medalWidget) {
     bool checked = false;
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
         final descStyle = TextStyle(
-          fontSize: 14,
+          fontSize: AppTextSize.body,
           color: colorScheme.onSurfaceVariant,
         );
         final color = checked ? colorScheme.primary : colorScheme.outline;
@@ -308,6 +322,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
               GestureDetector(
                 behavior: .translucent,
                 onTap: () {
+                  feedBackSelection();
                   checked = !checked;
                   (context as Element).markNeedsBuild();
                 },

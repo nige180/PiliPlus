@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
@@ -22,7 +23,7 @@ class ActionPanel extends StatelessWidget {
     final comment = moduleStat.comment!;
     final like = moduleStat.like!;
     final labelStyle = TextStyle(
-      fontSize: 13,
+      fontSize: AppTextSize.bodySmall,
       height: 1.2,
       letterSpacing: 0,
       color: outline,
@@ -53,7 +54,7 @@ class ActionPanel extends StatelessWidget {
                       color: outline,
                       labelStyle: labelStyle,
                       semanticLabel: '转发',
-                      onTap: () => showModalBottomSheet(
+                      onTap: () => showAppBottomSheet(
                         context: context,
                         isScrollControlled: true,
                         useSafeArea: true,
@@ -142,7 +143,7 @@ class _DynAction extends StatelessWidget {
       button: true,
       label: semanticLabel,
       child: InkWell(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppMetric.chipRadius),
         onTap: onTap,
         child: SizedBox(
           height: AppMetric.dynamicActionHeight,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
@@ -292,7 +294,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                         SmartDialog.showToast('数据加载中，请稍候');
                         return;
                       }
-                      showModalBottomSheet(
+                      showAppBottomSheet(
                         context: context,
                         isScrollControlled: true,
                         useSafeArea: true,
@@ -374,12 +376,17 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
       );
     }
     child = GestureDetector(
-      onTap: artist.mid == null || artist.mid == 0
-          ? () => Utils.copyText(artist.name!)
-          : () => Get.toNamed(
-              '/member',
-              parameters: {'mid': artist.mid!.toString()},
-            ),
+      onTap: () {
+        feedBackSelection();
+        if (artist.mid == null || artist.mid == 0) {
+          Utils.copyText(artist.name!);
+        } else {
+          Get.toNamed(
+            '/member',
+            parameters: {'mid': artist.mid!.toString()},
+          );
+        }
+      },
       child: child,
     );
     return child;
@@ -439,9 +446,12 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   GestureDetector(
-                    onTap: () => PageUtils.imageView(
-                      imgList: [SourceModel(url: item.mvCover!)],
-                    ),
+                    onTap: () {
+                      feedBackSelection();
+                      PageUtils.imageView(
+                        imgList: [SourceModel(url: item.mvCover!)],
+                      );
+                    },
                     child: fromHero(
                       tag: item.mvCover!,
                       child: NetworkImgLayer(
@@ -458,8 +468,14 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         GestureDetector(
-                          onTap: () => _searchMusic(item),
-                          onLongPress: () => Utils.copyText(item.musicTitle!),
+                          onTap: () {
+                            feedBackSelection();
+                            _searchMusic(item);
+                          },
+                          onLongPress: () {
+                            feedBackLongPress(context);
+                            Utils.copyText(item.musicTitle!);
+                          },
                           behavior: HitTestBehavior.opaque,
                           child: MarqueeText(
                             item.musicTitle!,
@@ -494,15 +510,18 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                     text: i,
                                     type: .secondary,
                                     isStack: false,
-                                    fontSize: 12,
+                                    fontSize: AppTextSize.label,
                                   ),
                             if (item.mvCid != 0)
                               GestureDetector(
-                                onTap: () => PageUtils.toVideoPage(
-                                  bvid: item.mvBvid,
-                                  cid: item.mvCid,
-                                  aid: item.mvAid,
-                                ),
+                                onTap: () {
+                                  feedBackSelection();
+                                  PageUtils.toVideoPage(
+                                    bvid: item.mvBvid,
+                                    cid: item.mvCid,
+                                    aid: item.mvAid,
+                                  );
+                                },
                                 child: DecoratedBox(
                                   decoration: BoxDecoration(
                                     borderRadius: const .all(.circular(4)),
@@ -531,13 +550,13 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                                 .colorScheme
                                                 .onSecondaryContainer,
                                             height: 1,
-                                            fontSize: 12,
+                                            fontSize: AppTextSize.label,
                                             fontWeight: FontWeight.bold,
                                           ),
                                           strutStyle: const StrutStyle(
                                             leading: 0,
                                             height: 1,
-                                            fontSize: 12,
+                                            fontSize: AppTextSize.label,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),

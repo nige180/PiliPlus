@@ -14,6 +14,7 @@ class ReplyThreadedIndentBox extends SingleChildRenderObjectWidget {
     this.onTapLine,
     this.onTapDot,
     this.onScrollLeft,
+    this.highlightColor,
     required Widget super.child,
   }) : assert(depth >= 0);
 
@@ -23,6 +24,7 @@ class ReplyThreadedIndentBox extends SingleChildRenderObjectWidget {
   final VoidCallback? onTapLine;
   final ValueChanged<int>? onTapDot;
   final VoidCallback? onScrollLeft;
+  final Color? highlightColor;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
@@ -33,6 +35,7 @@ class ReplyThreadedIndentBox extends SingleChildRenderObjectWidget {
         onTapLine: onTapLine,
         onTapDot: onTapDot,
         onScrollLeft: onScrollLeft,
+        highlightColor: highlightColor,
       );
 
   @override
@@ -46,7 +49,8 @@ class ReplyThreadedIndentBox extends SingleChildRenderObjectWidget {
       ..divColor = divColor
       ..onTapLine = onTapLine
       ..onTapDot = onTapDot
-      ..onScrollLeft = onScrollLeft;
+      ..onScrollLeft = onScrollLeft
+      ..highlightColor = highlightColor;
   }
 }
 
@@ -69,6 +73,7 @@ class RenderReplyThreadedIndentBox extends RenderBox
     this.onTapLine,
     this.onTapDot,
     this._onScrollLeft,
+    this._highlightColor,
   }) : assert(hitRadius < indentStep);
 
   /// 避免与 [RenderObject.depth] 重名
@@ -102,6 +107,14 @@ class RenderReplyThreadedIndentBox extends RenderBox
     if (_onScrollLeft != value) {
       _onScrollLeft = value;
       markNeedsSemanticsUpdate();
+    }
+  }
+
+  Color? _highlightColor;
+  set highlightColor(Color? value) {
+    if (_highlightColor != value) {
+      _highlightColor = value;
+      markNeedsPaint();
     }
   }
 
@@ -247,7 +260,12 @@ class RenderReplyThreadedIndentBox extends RenderBox
           ..relativeLineTo(40, 0)
           ..close();
         canvas
-          ..drawPath(path, paint..color = Colors.white)
+          ..drawPath(
+            path,
+            paint..color =
+                _highlightColor ??
+                _colors.elementAtLoop(_indentDepth).withValues(alpha: .92),
+          )
           ..drawLine(
             Offset(
               sX + indentStep + dragMaxOffset / 3,

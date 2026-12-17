@@ -1,6 +1,8 @@
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/selection_text.dart';
+import 'package:PiliPlus/common/widgets/app_empty_state.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'package:PiliPlus/common/design_tokens.dart';
 
 class HttpError extends StatelessWidget {
   const HttpError({
@@ -10,6 +12,8 @@ class HttpError extends StatelessWidget {
     this.onReload,
     this.btnText,
     this.safeArea = true,
+    this.icon = AppIcons.cloudOff,
+    this.description,
   });
 
   final bool isSliver;
@@ -17,50 +21,25 @@ class HttpError extends StatelessWidget {
   final VoidCallback? onReload;
   final String? btnText;
   final bool safeArea;
+  final IconData icon;
+  final String? description;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final bottom = MediaQuery.viewPaddingOf(context).bottom;
     final child = Column(
       mainAxisSize: .min,
       mainAxisAlignment: .center,
       crossAxisAlignment: .center,
       children: [
-        const SizedBox(height: 40),
-        Container(
-          width: 72,
-          height: 72,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHigh,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: theme.colorScheme.outlineVariant,
-              width: 0.6,
-            ),
-          ),
-          child: Icon(
-            AppIcons.cloudOff,
-            size: 36,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+        AppEmptyState(
+          message: errMsg,
+          description: description,
+          icon: icon,
+          onAction: onReload,
+          actionLabel: btnText,
         ),
-        const SizedBox(height: 30),
-        Padding(
-          padding: const .symmetric(horizontal: 16, vertical: 5),
-          child: SelectionText(
-            errMsg ?? '没有数据',
-            textAlign: .center,
-            style: theme.textTheme.titleSmall,
-          ),
-        ),
-        if (onReload != null)
-          FilledButton.tonalIcon(
-            onPressed: onReload,
-            icon: const Icon(AppIcons.refresh, size: 18),
-            label: Text(btnText ?? '点击重试'),
-          ),
-        if (safeArea)
-          SizedBox(height: 40 + MediaQuery.viewPaddingOf(context).bottom),
+        if (safeArea) SizedBox(height: 40 + bottom),
       ],
     );
 

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 /*
  * This file is part of PiliPlus
  *
@@ -207,7 +208,7 @@ class RenderViewPointProgressBar
               ),
             ),
           )
-          ..pushStyle(.new(color: Colors.white, fontSize: size, height: 1))
+          ..pushStyle(.new(color: AppOverlayPalette.white, fontSize: size, height: 1))
           ..addText(title);
     return builder.build()
       ..layout(const ui.ParagraphConstraints(width: double.infinity));
@@ -232,7 +233,7 @@ class RenderViewPointProgressBar
       paint..color = Colors.grey[600]!.withValues(alpha: 0.45),
     );
 
-    paint.color = Colors.black.withValues(alpha: 0.5);
+    paint.color = AppOverlayPalette.black.withValues(alpha: 0.5);
 
     double prevEnd = 0.0;
     for (final segment in segments) {

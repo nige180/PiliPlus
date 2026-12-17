@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -269,7 +270,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
           Expanded(
             child: Text(
               item.title!,
-              style: const TextStyle(fontSize: 17),
+              style: const TextStyle(fontSize: AppTextSize.titleLarge),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -280,19 +281,19 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
       List<Widget> desc() => [
         Text(
           item.newEp!.desc!,
-          style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+          style: TextStyle(fontSize: AppTextSize.bodySmall, color: colorScheme.onSurfaceVariant),
         ),
         Text.rich(
           TextSpan(
             children: [
-              if (item.areas?.isNotEmpty == true)
-                TextSpan(text: '${item.areas!.first.name!}  '),
+              if (item.areas?.firstOrNull?.name case final area?)
+                TextSpan(text: '$area  '),
               TextSpan(
                 text: item.publish!.pubTimeShow!,
               ),
             ],
           ),
-          style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+          style: TextStyle(fontSize: AppTextSize.bodySmall, color: colorScheme.onSurfaceVariant),
         ),
       ];
       Widget stat() => Wrap(
@@ -324,7 +325,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
                 child: Text(
                   '简介：${item.evaluate}',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppTextSize.body,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -359,7 +360,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
                     Text(
                       role,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppTextSize.bodySmall,
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -392,14 +393,14 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
         ],
         Text(
           item.title!,
-          style: const TextStyle(fontSize: 17),
+          style: const TextStyle(fontSize: AppTextSize.titleLarge),
         ),
         if (item.subtitle?.isNotEmpty == true) ...[
           const SizedBox(height: 5),
           Text(
             item.subtitle!,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: AppTextSize.body,
               color: colorScheme.onSurfaceVariant,
             ),
           ),

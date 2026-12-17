@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -100,8 +101,8 @@ class _LogPageState<T> extends State<LogPage<T>> {
             text,
             textAlign: TextAlign.center,
             style: isHeader
-                ? const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)
-                : const TextStyle(fontSize: 14),
+                ? const TextStyle(fontSize: AppTextSize.body, fontWeight: FontWeight.bold)
+                : const TextStyle(fontSize: AppTextSize.body),
           ),
         ),
       ),

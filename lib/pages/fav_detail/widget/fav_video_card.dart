@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -180,7 +182,7 @@ class FavVideoCardH extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppTextSize.body,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -191,7 +193,7 @@ class FavVideoCardH extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   height: 1,
-                  fontSize: 13,
+                  fontSize: AppTextSize.bodySmall,
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -219,7 +221,7 @@ class FavVideoCardH extends StatelessWidget {
                 icon: const Icon(AppIcons.clear),
                 tooltip: '取消收藏',
                 iconColor: colorScheme.onSurfaceVariant,
-                onPressed: () => showDialog(
+                onPressed: () => showAppDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('提示'),

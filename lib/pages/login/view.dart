@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/constants.dart';
@@ -291,7 +292,7 @@ class _LoginPageState extends State<LoginPage> {
               onPressed: () {
                 //https://passport.bilibili.com/h5-app/passport/login/findPassword
                 //https://passport.bilibili.com/passport/findPassword
-                showDialog(
+                showAppDialog(
                   context: context,
                   builder: (context) => SimpleDialog(
                     clipBehavior: Clip.hardEdge,
@@ -571,13 +572,13 @@ class _LoginPageState extends State<LoginPage> {
       labelColor: c.onPrimaryContainer,
       unselectedLabelColor: c.onSurfaceVariant,
       labelStyle: const TextStyle(
-        fontSize: 14,
+        fontSize: AppTextSize.body,
         fontWeight: FontWeight.w600,
         height: 1.2,
         letterSpacing: 0,
       ),
       unselectedLabelStyle: const TextStyle(
-        fontSize: 14,
+        fontSize: AppTextSize.body,
         fontWeight: FontWeight.w500,
         height: 1.2,
         letterSpacing: 0,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -54,7 +55,7 @@ class SearchActivityItem extends StatelessWidget {
                           Text(
                             item.desc!,
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: AppTextSize.bodySmall,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),

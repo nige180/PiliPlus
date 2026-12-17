@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
@@ -162,7 +163,7 @@ class _PagePanelState extends State<PagePanel> {
                 ' 正在播放：${_parts[_index].part}',
                 overflow: .ellipsis,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTextSize.bodySmall,
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -177,7 +178,7 @@ class _PagePanelState extends State<PagePanel> {
                 onPressed: () => widget.showEpisodes!(type: .part),
                 child: Text(
                   '共${_parts.length}集',
-                  style: const TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: AppTextSize.body),
                 ),
               ),
             ),
@@ -239,7 +240,7 @@ class _PagePanelState extends State<PagePanel> {
                   child: Text(
                     (index + 1).toString(),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: AppTextSize.caption,
                       color: colorScheme.onSecondaryContainer,
                     ),
                   ),
@@ -254,12 +255,12 @@ class _PagePanelState extends State<PagePanel> {
                     overflow: .ellipsis,
                     style: TextStyle(
                       height: 1.1,
-                      fontSize: 14,
+                      fontSize: AppTextSize.body,
                       color: isCurr
                           ? colorScheme.primary
                           : colorScheme.onSurface,
                     ),
-                    strutStyle: const .new(height: 1.1, fontSize: 14),
+                    strutStyle: const .new(height: 1.1, fontSize: AppTextSize.body),
                     TextSpan(
                       children: [
                         if (isCurr)

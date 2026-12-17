@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/http/video.dart';
 import 'package:PiliPlus/jade/home_grid.dart';
 import 'package:PiliPlus/models/common/rcmd_source.dart';
@@ -19,7 +20,7 @@ List<SettingsModel> get recommendSettings => [
   NormalModel(
     title: '首页推荐布局',
     getSubtitle: () => HomeGrid.modes[Pref.homeGridMode],
-    leading: const Icon(AppIcons.gridView),
+    leading: const SettingIcon(AppIcons.gridView),
     onTap: (context, setState) async {
       final value = await showDialog<int>(
         context: context,
@@ -36,32 +37,32 @@ List<SettingsModel> get recommendSettings => [
   ),
   const SwitchModel(
     title: '紧凑推荐卡片',
-    leading: Icon(AppIcons.viewCompact),
+    leading: SettingIcon(AppIcons.viewCompact),
     setKey: SettingBoxKey.homeCompact,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '推荐标题只显示一行',
-    leading: Icon(AppIcons.shortText),
+    leading: SettingIcon(AppIcons.shortText),
     setKey: SettingBoxKey.homeSingleTitle,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '封面显示播放量和弹幕数',
-    leading: Icon(AppIcons.barChart),
+    leading: SettingIcon(AppIcons.barChart),
     setKey: SettingBoxKey.homeShowStats,
     defaultVal: true,
   ),
   NormalModel(
     title: '首页推荐来源',
     getSubtitle: () => Pref.rcmdSource.label,
-    leading: const Icon(AppIcons.swapHoriz),
+    leading: const SettingIcon(AppIcons.swapHoriz),
     onTap: _showRcmdSourceDialog,
   ),
   SwitchModel(
     title: '保留首页推荐刷新',
     subtitle: '下拉刷新时保留上次内容',
-    leading: const Icon(AppIcons.refresh),
+    leading: const SettingIcon(AppIcons.refresh),
     setKey: SettingBoxKey.enableSaveLastData,
     defaultVal: true,
     onChanged: (value) {
@@ -77,7 +78,7 @@ List<SettingsModel> get recommendSettings => [
   SwitchModel(
     title: '显示上次看到位置提示',
     subtitle: '保留上次推荐时，在上次刷新位置显示提示',
-    leading: const Icon(AppIcons.tips),
+    leading: const SettingIcon(AppIcons.tips),
     setKey: SettingBoxKey.savedRcmdTip,
     defaultVal: true,
     onChanged: (value) {
@@ -142,7 +143,7 @@ List<SettingsModel> get recommendSettings => [
   SwitchModel(
     title: '过滤器也应用于详情页相关视频',
     subtitle: '其它（如热门视频、搜索等）均不受过滤器影响，无法豁免相关视频中的已关注UP',
-    leading: const Icon(AppIcons.explore),
+    leading: const SettingIcon(AppIcons.explore),
     setKey: SettingBoxKey.applyFilterToRelatedVideos,
     defaultVal: true,
     onChanged: (value) => RecommendFilter.applyFilterToRelatedVideos = value,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/hit_test.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/models/common/member/contribute_type.dart';
@@ -81,8 +82,8 @@ class _MemberContributeState extends State<MemberContribute>
                   labelStyle:
                       TabBarTheme.of(
                         context,
-                      ).labelStyle?.copyWith(fontSize: 15) ??
-                      const TextStyle(fontSize: 15),
+                      ).labelStyle?.copyWith(fontSize: AppTextSize.bodyLarge) ??
+                      const TextStyle(fontSize: AppTextSize.bodyLarge),
                   labelColor: theme.colorScheme.onSecondaryContainer,
                   unselectedLabelColor: theme.colorScheme.outline,
                 ),

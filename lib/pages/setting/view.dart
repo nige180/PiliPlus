@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
@@ -258,14 +259,14 @@ class _SettingPageState extends State<SettingPage> {
           height: 12,
           decoration: BoxDecoration(
             color: theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: BorderRadius.circular(AppMetric.hairlineRadius),
           ),
         ),
         const SizedBox(width: 8),
         Text(
           label,
           style: theme.textTheme.labelMedium?.copyWith(
-            fontSize: 12,
+            fontSize: AppTextSize.label,
             height: 1.3,
             fontWeight: FontWeight.w600,
             letterSpacing: .4,
@@ -374,7 +375,7 @@ class _SettingPageState extends State<SettingPage> {
     );
     if (!context.mounted || result == null || result.isEmpty) return;
 
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
@@ -469,7 +470,7 @@ class _SettingPageState extends State<SettingPage> {
                     child: Text(
                       '搜索设置',
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                         height: 1.35,
                         color: colors.onSurfaceVariant,
                       ),
@@ -487,7 +488,7 @@ class _SettingPageState extends State<SettingPage> {
                     child: Text(
                       '搜索',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: AppTextSize.caption,
                         height: 1.2,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0,

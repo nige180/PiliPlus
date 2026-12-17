@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -79,7 +80,7 @@ class FavPgcItem extends StatelessWidget {
                               top: 4,
                               text: item.badge,
                               size: PBadgeSize.small,
-                              fontSize: 11,
+                              fontSize: AppTextSize.caption,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 2,
                                 vertical: 1,
@@ -111,7 +112,7 @@ class FavPgcItem extends StatelessWidget {
                           Text(
                             '${item.newEp!.indexShow}${item.isFinish == 0 && item.renewalTime?.isNotEmpty == true ? '，${item.renewalTime}' : ''}',
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: AppTextSize.body,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),
@@ -123,7 +124,7 @@ class FavPgcItem extends StatelessWidget {
                           Text(
                             item.progress!,
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: AppTextSize.body,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),

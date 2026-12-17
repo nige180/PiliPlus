@@ -1,4 +1,6 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 
 import 'dart:io';
 
@@ -25,21 +27,21 @@ List<SettingsModel> get videoSettings => [
   const SwitchModel(
     title: '开启硬解',
     subtitle: '以较低功耗播放视频，若异常卡死请关闭',
-    leading: Icon(AppIcons.flashOn),
+    leading: SettingIcon(AppIcons.flashOn),
     setKey: SettingBoxKey.enableHA,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '免登录1080P',
     subtitle: '免登录查看1080P视频',
-    leading: Icon(AppIcons.hd),
+    leading: SettingIcon(AppIcons.hd),
     setKey: SettingBoxKey.p1080,
     defaultVal: true,
   ),
   NormalModel(
     title: 'B站定向流量支持',
     subtitle: '若套餐含B站定向流量，则会自动使用。可查阅运营商的流量记录确认。',
-    leading: const Icon(AppIcons.permDataSetting),
+    leading: const SettingIcon(AppIcons.permDataSetting),
     getTrailing: (theme) => IgnorePointer(
       child: Transform.scale(
         scale: 0.8,
@@ -56,20 +58,20 @@ List<SettingsModel> get videoSettings => [
   ),
   NormalModel(
     title: 'CDN 设置',
-    leading: const Icon(AppIcons.cloudOutlined),
+    leading: const SettingIcon(AppIcons.cloudOutlined),
     getSubtitle: () =>
         '当前使用：${VideoUtils.cdnService.desc}，部分 CDN 可能失效，如无法播放请尝试切换',
     onTap: _showCDNDialog,
   ),
   NormalModel(
     title: '直播 CDN 设置',
-    leading: const Icon(AppIcons.cloudOutlined),
+    leading: const SettingIcon(AppIcons.cloudOutlined),
     getSubtitle: () => '当前使用：${Pref.liveCdnUrl ?? "默认"}',
     onTap: _showLiveCDNDialog,
   ),
   const SwitchModel(
     title: 'CDN 测速',
-    leading: Icon(AppIcons.speed),
+    leading: SettingIcon(AppIcons.speed),
     subtitle: '测速通过模拟加载视频实现，注意流量消耗，结果仅供参考',
     setKey: SettingBoxKey.cdnSpeedTest,
     defaultVal: true,
@@ -77,62 +79,62 @@ List<SettingsModel> get videoSettings => [
   SwitchModel(
     title: '音频不跟随 CDN 设置',
     subtitle: '直接采用备用 URL，可解决部分视频无声',
-    leading: const Icon(AppIcons.musicAdd),
+    leading: const SettingIcon(AppIcons.musicAdd),
     setKey: SettingBoxKey.disableAudioCDN,
     defaultVal: false,
     onChanged: (value) => VideoUtils.disableAudioCDN = value,
   ),
   NormalModel(
     title: '默认画质',
-    leading: const Icon(AppIcons.video),
+    leading: const SettingIcon(AppIcons.video),
     getSubtitle: () =>
         '当前画质：${VideoQuality.fromCode(Pref.defaultVideoQa).desc}',
     onTap: _showVideoQaDialog,
   ),
   NormalModel(
     title: '蜂窝网络画质',
-    leading: const Icon(AppIcons.video),
+    leading: const SettingIcon(AppIcons.video),
     getSubtitle: () =>
         '当前画质：${VideoQuality.fromCode(Pref.defaultVideoQaCellular).desc}',
     onTap: _showVideoCellularQaDialog,
   ),
   NormalModel(
     title: '默认音质',
-    leading: const Icon(AppIcons.musicVideo),
+    leading: const SettingIcon(AppIcons.musicVideo),
     getSubtitle: () =>
         '当前音质：${AudioQuality.fromCode(Pref.defaultAudioQa).desc}',
     onTap: _showAudioQaDialog,
   ),
   NormalModel(
     title: '蜂窝网络音质',
-    leading: const Icon(AppIcons.musicVideo),
+    leading: const SettingIcon(AppIcons.musicVideo),
     getSubtitle: () =>
         '当前音质：${AudioQuality.fromCode(Pref.defaultAudioQaCellular).desc}',
     onTap: _showAudioCellularQaDialog,
   ),
   NormalModel(
     title: '直播默认画质',
-    leading: const Icon(AppIcons.video),
+    leading: const SettingIcon(AppIcons.video),
     getSubtitle: () => '当前画质：${LiveQuality.fromCode(Pref.liveQuality).desc}',
     onTap: _showLiveQaDialog,
   ),
   NormalModel(
     title: '蜂窝网络直播默认画质',
-    leading: const Icon(AppIcons.video),
+    leading: const SettingIcon(AppIcons.video),
     getSubtitle: () =>
         '当前画质：${LiveQuality.fromCode(Pref.liveQualityCellular).desc}',
     onTap: _showLiveCellularQaDialog,
   ),
   NormalModel(
     title: '首选解码格式',
-    leading: const Icon(AppIcons.movie),
+    leading: const SettingIcon(AppIcons.movie),
     getSubtitle: () =>
         '首选解码格式：${(Pref.preferCodecs.map((i) => i.name).join(","))}，请根据设备支持情况与需求调整',
     onTap: _showCodecsDialog,
   ),
   NormalModel(
     title: '蜂窝网络首选解码格式',
-    leading: const Icon(AppIcons.movie),
+    leading: const SettingIcon(AppIcons.movie),
     getSubtitle: () =>
         '首选解码格式：${(Pref.preferCodecsCellular.map((i) => i.name).join(","))}，请根据设备支持情况与需求调整',
     onTap: _showCellularCodecsDialog,
@@ -140,53 +142,53 @@ List<SettingsModel> get videoSettings => [
   if (kDebugMode || Platform.isAndroid)
     NormalModel(
       title: '音频输出设备',
-      leading: const Icon(AppIcons.speaker),
+      leading: const SettingIcon(AppIcons.speaker),
       getSubtitle: () => '当前：${Pref.audioOutput}',
       onTap: _showAudioOutputDialog,
     ),
   NormalModel(
     title: '缓冲大小',
-    leading: const Icon(AppIcons.storage),
+    leading: const SettingIcon(AppIcons.storage),
     getSubtitle: () =>
         '当前：${Pref.bufferSize}MB。点播视频的前向和后向缓冲区大小（此选项即mpv的--demuxer-max-bytes，--demuxer-max-back-bytes）。直播流请设置下方的直播缓冲大小',
     onTap: _showBufferSizeDialog,
   ),
   NormalModel(
     title: '缓冲时长',
-    leading: const Icon(AppIcons.avTimer),
+    leading: const SettingIcon(AppIcons.avTimer),
     getSubtitle: () =>
         '当前：${Pref.bufferSec}s。点播视频的实际缓冲为大小与时长二者的最小值（此选项即mpv的--cache-secs）。直播流该选项无效，请设置下方的直播缓冲时长',
     onTap: _showBufferSecDialog,
   ),
   NormalModel(
     title: '直播缓冲大小',
-    leading: const Icon(AppIcons.storage),
+    leading: const SettingIcon(AppIcons.storage),
     getSubtitle: () =>
         '当前：${Pref.liveBufferSize > 0 ? '${Pref.liveBufferSize}MB' : '跟随缓冲大小（${(Pref.bufferSize * 2).toStringAsFixed(0)}MB）'}。仅对直播流生效，小于等于0时使用缓冲大小的2倍（此选项即mpv的--demuxer-max-bytes）',
     onTap: _showLiveBufferSizeDialog,
   ),
   NormalModel(
     title: '直播缓冲时长',
-    leading: const Icon(AppIcons.avTimer),
+    leading: const SettingIcon(AppIcons.avTimer),
     getSubtitle: () =>
         '当前：${Pref.liveBufferSec > 0 ? '${Pref.liveBufferSec}s' : '不限制'}。仅对直播流生效，大于0时可限制直播缓冲时长以降低延迟（此选项即mpv的--cache-secs）',
     onTap: _showLiveBufferSecDialog,
   ),
   NormalModel(
     title: '自动同步',
-    leading: const Icon(AppIcons.sync),
+    leading: const SettingIcon(AppIcons.sync),
     getSubtitle: () => '当前：${Pref.autosync}（此项即mpv的--autosync）',
     onTap: _showAutoSyncDialog,
   ),
   NormalModel(
     title: '视频同步',
-    leading: const Icon(AppIcons.viewTimeline),
+    leading: const SettingIcon(AppIcons.viewTimeline),
     getSubtitle: () => '当前：${Pref.videoSync}（此项即mpv的--video-sync）',
     onTap: _showVideoSyncDialog,
   ),
   NormalModel(
     title: '硬解模式',
-    leading: const Icon(AppIcons.memory),
+    leading: const SettingIcon(AppIcons.memory),
     getSubtitle: () => '当前：${Pref.hardwareDecoding}（此项即mpv的--hwdec）',
     onTap: _showHwDecDialog,
   ),
@@ -480,7 +482,7 @@ Future<void> _showHwDecDialog(
 
 void _showAutoSyncDialog(BuildContext context, VoidCallback setState) {
   String autosync = Pref.autosync.toString();
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('自动同步'),
@@ -527,7 +529,7 @@ void _showDecimalDialog(
   required String? suffix,
 }) {
   String value = (GStorage.setting.get(key) ?? defVal).toString();
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(title),

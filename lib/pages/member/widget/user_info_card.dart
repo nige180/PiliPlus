@@ -134,13 +134,13 @@ class UserInfoCard extends StatelessWidget {
           children: [
             Text(
               NumUtils.numFormat(count),
-              style: const TextStyle(fontSize: 15),
+              style: const TextStyle(fontSize: AppTextSize.bodyLarge),
             ),
             Text(
               type.title,
               style: TextStyle(
                 height: 1.2,
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
@@ -187,7 +187,7 @@ class UserInfoCard extends StatelessWidget {
           button: true,
           label: '直播勋章',
           child: InkWell(
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(AppMetric.tagRadius),
             onTap: showLiveMedalWall,
             child: MedalWidget(
               medalName: detailV2.medalName!,
@@ -215,19 +215,19 @@ class UserInfoCard extends StatelessWidget {
             button: true,
             label: '复制昵称',
             child: InkWell(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(AppMetric.thumbRadius),
               onTap: () => Utils.copyText(card.name!),
               child: Text(
                 card.name!,
                 strutStyle: const StrutStyle(
                   height: 1,
                   leading: 0,
-                  fontSize: 18,
+                  fontSize: AppTextSize.headline,
                   fontWeight: .bold,
                 ),
                 style: TextStyle(
                   height: 1,
-                  fontSize: 18,
+                  fontSize: AppTextSize.headline,
                   fontWeight: .bold,
                   color: (card.vip?.status ?? -1) > 0 && card.vip?.type == 2
                       ? colorScheme.vipColor
@@ -253,13 +253,13 @@ class UserInfoCard extends StatelessWidget {
                 strutStyle: const StrutStyle(
                   height: 1,
                   leading: 0,
-                  fontSize: 11,
+                  fontSize: AppTextSize.caption,
                   fontWeight: .bold,
                 ),
                 style: const TextStyle(
                   height: 1,
-                  fontSize: 11,
-                  color: Colors.white,
+                  fontSize: AppTextSize.caption,
+                  color: AppOverlayPalette.white,
                   fontWeight: .bold,
                 ),
               ),
@@ -315,7 +315,7 @@ class UserInfoCard extends StatelessWidget {
             TextSpan(
               text: card.officialVerify!.spliceTitle!,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
                 fontWeight: .bold,
                 color: colorScheme.onSurface.withValues(alpha: 0.7),
               ),
@@ -331,18 +331,18 @@ class UserInfoCard extends StatelessWidget {
       padding: const .only(left: 20, top: 6, right: 20),
       child: SelectionText(
         card.sign!.trim().replaceAll(RegExp(r'\n{2,}'), '\n'),
-        style: const TextStyle(fontSize: 15),
+        style: const TextStyle(fontSize: AppTextSize.bodyLarge),
       ),
     );
   }
 
   Widget _buildExtraInfo(ColorScheme colorScheme) {
     final style = TextStyle(
-      fontSize: 13,
+      fontSize: AppTextSize.bodySmall,
       height: 1,
       color: colorScheme.onSurfaceVariant,
     );
-    const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: 13);
+    const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: AppTextSize.bodySmall);
     return Padding(
       padding: const .only(left: 20, top: 8, right: 20),
       child: Wrap(
@@ -354,7 +354,7 @@ class UserInfoCard extends StatelessWidget {
             button: true,
             label: '复制 UID',
             child: InkWell(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(AppMetric.thumbRadius),
               onTap: () => Utils.copyText(card.mid.toString()),
               child: Text(
                 'UID: ${card.mid}',
@@ -369,7 +369,7 @@ class UserInfoCard extends StatelessWidget {
               final child = Text(
                 item.title ?? '',
                 style: hasUri
-                    ? TextStyle(fontSize: 13, color: colorScheme.secondary)
+                    ? TextStyle(fontSize: AppTextSize.bodySmall, color: colorScheme.secondary)
                     : style,
                 strutStyle: strutStyle,
               );
@@ -378,7 +378,7 @@ class UserInfoCard extends StatelessWidget {
                   button: true,
                   label: item.title ?? '空间标签',
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(AppMetric.thumbRadius),
                     onTap: () => PiliScheme.routePushFromUrl(item.uri!),
                     child: child,
                   ),
@@ -396,7 +396,7 @@ class UserInfoCard extends StatelessWidget {
                   button: true,
                   label: '粉丝勋章',
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(AppMetric.thumbRadius),
                     onTap: hasMedalName
                         ? () => Utils.copyText(medalName)
                         : () async {
@@ -834,7 +834,7 @@ class UserInfoCard extends StatelessWidget {
           Expanded(
             child: Text(
               card.prInfo!.content!,
-              style: TextStyle(fontSize: 14, color: textColor),
+              style: TextStyle(fontSize: AppTextSize.body, color: textColor),
             ),
           ),
           if (prInfo.url?.isNotEmpty ?? false) ...[
@@ -853,7 +853,7 @@ class UserInfoCard extends StatelessWidget {
         link: true,
         label: '打开链接',
         child: InkWell(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(AppMetric.thumbRadius),
           onTap: () => PageUtils.handleWebview(prInfo.url!),
           child: child,
         ),
@@ -912,7 +912,7 @@ class UserInfoCard extends StatelessWidget {
       button: true,
       label: desc,
       child: InkWell(
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(AppMetric.tagRadius),
         onTap: onTap,
         child: Row(
           mainAxisSize: .min,
@@ -929,14 +929,14 @@ class UserInfoCard extends StatelessWidget {
                   TextSpan(
                     text: NumUtils.numFormat(count),
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: AppTextSize.bodySmall,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                   TextSpan(
                     text: desc,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: AppTextSize.body,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -1022,14 +1022,14 @@ class UserInfoCard extends StatelessWidget {
               maxLines: 1,
               overflow: .ellipsis,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: AppTextSize.body,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
           ),
           Text(
             '${flag ? '等${item.items!.length}人' : ''}也关注了TA',
-            style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
+            style: TextStyle(fontSize: AppTextSize.body, color: colorScheme.onSurfaceVariant),
           ),
           Icon(
             AppIcons.chevron,
@@ -1043,7 +1043,7 @@ class UserInfoCard extends StatelessWidget {
       button: true,
       label: '关注与粉丝',
       child: InkWell(
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(AppMetric.tagRadius),
         onTap: () =>
             FollowedPage.toFollowedPage(mid: card.mid, name: card.name),
         child: child,
@@ -1159,19 +1159,19 @@ Widget _headerTitle(TopTitle title) {
           title.title!,
           maxLines: 1,
           overflow: .ellipsis,
-          style: const TextStyle(fontSize: 13, color: Colors.white),
+          style: const TextStyle(fontSize: AppTextSize.bodySmall, color: AppOverlayPalette.white),
         ),
         if (title.subTitle?.isNotEmpty ?? false)
           Text(
             title.subTitle!,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: AppTextSize.bodySmall,
               fontFamily: Assets.digitalNum,
               color: title.subTitleColorFormat?.colors?.isNotEmpty == true
                   ? ColourUtils.parseMedalColor(
                       title.subTitleColorFormat!.colors!.last,
                     )
-                  : Colors.white,
+                  : AppOverlayPalette.white,
             ),
           ),
       ],
@@ -1195,9 +1195,9 @@ Widget _headerWrapper(Widget child) {
             end: .centerRight,
             colors: [
               Colors.transparent,
-              Colors.black12,
-              Colors.black38,
-              Colors.black45,
+              AppOverlayPalette.black12,
+              AppOverlayPalette.black38,
+              AppOverlayPalette.black45,
             ],
           ),
         ),

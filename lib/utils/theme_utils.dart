@@ -53,7 +53,7 @@ abstract final class ThemeUtils {
     // 默认列表页采用官方 Ga1 浅灰底衬托纯白卡片；视频详情/评论/文章/
     // 动态详情等阅读页会显式使用 Style.contentColor（白/中性墨）。
     final pageBg = black
-        ? Colors.black
+        ? AppOverlayPalette.black
         : isDark
         ? (neutral ? AppPalette.pageDark : scheme.surfaceContainerLow)
         : neutral
@@ -79,7 +79,7 @@ abstract final class ThemeUtils {
     );
 
     final disabledInk = scheme.onSurface.withValues(alpha: .38);
-    final shadowColor = Colors.black.withValues(alpha: dark ? .45 : .14);
+    final shadowColor = AppOverlayPalette.black.withValues(alpha: dark ? .45 : .14);
     final outlineSide = BorderSide(
       color: scheme.outlineVariant,
       width: AppMetric.cardBorderWidth,
@@ -497,7 +497,7 @@ abstract final class ThemeUtils {
         elevation: 6,
         shadowColor: shadowColor,
         iconColor: scheme.primary,
-        barrierColor: Colors.black.withValues(alpha: dark ? .62 : .42),
+        barrierColor: AppOverlayPalette.black.withValues(alpha: dark ? .62 : .42),
         shape: RoundedRectangleBorder(
           borderRadius: Style.dialogRadius,
           side: BorderSide(
@@ -587,7 +587,7 @@ abstract final class ThemeUtils {
         surfaceTintColor: Colors.transparent,
         shadowColor: shadowColor,
         elevation: 0,
-        scrimColor: Colors.black.withValues(alpha: dark ? .55 : .32),
+        scrimColor: AppOverlayPalette.black.withValues(alpha: dark ? .55 : .32),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.horizontal(
             right: Radius.circular(AppMetric.sheetRadius),
@@ -636,7 +636,7 @@ abstract final class ThemeUtils {
           fontSize: 12.5,
           height: AppTypography.heightCaption,
           letterSpacing: AppTypography.tracking,
-          color: Colors.white,
+          color: AppOverlayPalette.white,
           fontFamily: fontFamily,
           fontWeight: FontWeight.w500,
         ),

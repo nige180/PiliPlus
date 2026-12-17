@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart' show Color;
+import 'package:material_ui/material_ui.dart' show Color, Offset, Shadow;
 
 /// 全 App 统一的设计令牌。
 ///
@@ -102,6 +102,12 @@ abstract final class AppMetric {
   static const pagePaddingCompact = 12.0;
   static const cardInnerPad = 12.0;
   static const sectionGap = 12.0;
+  static const hairlineRadius = 2.0;
+  static const thumbRadius = 4.0;
+  static const miniRadius = 5.0;
+  static const tagRadius = 6.0;
+  static const chipRadius = 8.0;
+  static const bubbleRadius = 14.0;
   static const touchTarget = 44.0;
   static const touchTargetLarge = 48.0;
   static const gridGap = cardGap;
@@ -235,4 +241,63 @@ abstract final class AppMetric {
 
   /// 弹幕输入条高度
   static const dmBarHeight = 36.0;
+}
+
+/// 统一的字号刻度，供页面逐步替代散落的 `fontSize: 13.5` 等魔法数字。
+abstract final class AppTextSize {
+  static const double micro = 9.0;
+  static const double labelTiny = 10.0;
+  static const double caption = 11.0;
+  static const double captionWide = 11.5;
+  static const double label = 12.0;
+  static const double bodySmall = 13.0;
+  static const double bodyTight = 13.5;
+  static const double body = 14.0;
+  static const double bodyWide = 14.5;
+  static const double bodyLarge = 15.0;
+  static const double title = 16.0;
+  static const double titleLarge = 17.0;
+  static const double headline = 18.0;
+  static const double display = 20.0;
+  static const double displayLarge = 24.0;
+  static const double hero = 26.0;
+}
+
+/// 播放器、直播、截图等叠在视频画面上的浮层配色。
+/// 这些颜色不能跟随浅色/深色页面主题反色，否则会失去对视频画面的对比度；
+/// 统一收口在这里，避免各文件各写一套 `Colors.white.withValues(...)`。
+abstract final class AppOverlayPalette {
+  static const white = Color(0xFFFFFFFF);
+  static const white90 = Color(0xE6FFFFFF);
+  static const white70 = Color(0xB3FFFFFF);
+  static const white54 = Color(0x8AFFFFFF);
+  static const white38 = Color(0x61FFFFFF);
+  static const white24 = Color(0x3DFFFFFF);
+  static const white12 = Color(0x1FFFFFFF);
+  static const black = Color(0xFF000000);
+  static const black54 = Color(0x8A000000);
+  static const black45 = Color(0x73000000);
+  static const black38 = Color(0x61000000);
+  static const black26 = Color(0x42000000);
+  static const black12 = Color(0x1F000000);
+  static const scrimSoft = Color(0x66000000);
+  static const scrim = Color(0x99000000);
+  static const scrimStrong = Color(0xCC000000);
+  static const disabled = Color(0x66FFFFFF);
+
+  /// 浮层按钮的按下态 / 选中态背景
+  static const pressed = Color(0x33FFFFFF);
+  static const selected = Color(0x4DFFFFFF);
+
+  /// 浮层上的文字阴影，保证亮色画面上可读。
+  static const textShadows = <Shadow>[
+    Shadow(color: Color(0x99000000), blurRadius: 4, offset: Offset(0, 1)),
+  ];
+}
+
+/// 统一的动效时长，避免各页面分别写 120/150/200/250ms。
+abstract final class AppMotion {
+  static const fast = Duration(milliseconds: 120);
+  static const normal = Duration(milliseconds: 200);
+  static const slow = Duration(milliseconds: 280);
 }

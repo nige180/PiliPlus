@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -285,7 +287,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                   onVisibilityChanged: controller.showTitle.call,
                   child: Text(
                     controller.summary.title!,
-                    style: const TextStyle(fontSize: 18, fontWeight: .bold),
+                    style: const TextStyle(fontSize: AppTextSize.headline, fontWeight: .bold),
                   ),
                 ),
               SliverToBoxAdapter(child: _buildAuthor()),
@@ -343,7 +345,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                   Text(
                     '${tribee.dynCountText ?? ''} · ${tribee.latestTimeText ?? ''}',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: AppTextSize.body,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -561,7 +563,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                               return;
                             }
                             final summary = controller.summary;
-                            showModalBottomSheet(
+                            showAppBottomSheet(
                               context: context,
                               isScrollControlled: true,
                               useSafeArea: true,

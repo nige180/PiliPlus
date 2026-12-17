@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:convert' show jsonEncode;
@@ -168,7 +169,7 @@ abstract final class RequestUtils {
       if (context.mounted) {
         bool isSpecialFollowed = followStatus!.special == 1;
         String text = isSpecialFollowed ? '移除特别关注' : '加入特别关注';
-        showDialog(
+        showAppDialog(
           context: context,
           builder: (context) => SimpleDialog(
             clipBehavior: Clip.hardEdge,
@@ -193,7 +194,7 @@ abstract final class RequestUtils {
               DialogOption(
                 onPressed: () async {
                   Get.back();
-                  final result = await showModalBottomSheet<Set<int>>(
+                  final result = await showAppBottomSheet<Set<int>>(
                     context: context,
                     useSafeArea: true,
                     isScrollControlled: true,
@@ -330,7 +331,7 @@ abstract final class RequestUtils {
             clearCookie: true,
           );
           final isSuccess = res.isSuccess;
-          showDialog(
+          showAppDialog(
             context: Get.context!,
             barrierDismissible: isManual,
             builder: (context) {
@@ -445,7 +446,7 @@ abstract final class RequestUtils {
         final list = response.list;
         if (list == null || list.isEmpty) return;
         int? checkedId;
-        showDialog(
+        showAppDialog(
           context: context,
           builder: (context) {
             return AlertDialog(
@@ -616,7 +617,7 @@ abstract final class RequestUtils {
     final res = await UserHttp.getUserRealName(mid);
     if (res case Success(:final response)) {
       final show = !response.name.isNullOrEmpty;
-      showDialog(
+      showAppDialog(
         context: Get.context!,
         builder: (context) => AlertDialog(
           title: SelectionText(

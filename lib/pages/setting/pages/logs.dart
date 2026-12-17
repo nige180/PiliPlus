@@ -12,6 +12,7 @@ import 'package:PiliPlus/common/widgets/selection_text.dart';
 import 'package:PiliPlus/services/logger.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
+import 'package:PiliPlus/utils/feedback_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
@@ -83,24 +84,14 @@ class _LogsPageState extends State<LogsPage> {
       needToast: false,
     );
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('复制成功'),
-          duration: _snackBarDisplayDuration,
-        ),
-      );
+      showAppSnackBar(context, '复制成功', duration: _snackBarDisplayDuration);
     }
   }
 
   Future<void> clearLogs() async {
     if (await LoggerUtils.clearLogs()) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('已清空'),
-            duration: _snackBarDisplayDuration,
-          ),
-        );
+        showAppSnackBar(context, '已清空', duration: _snackBarDisplayDuration);
         logsContent.clear();
         setState(() {});
       }
@@ -135,11 +126,10 @@ class _LogsPageState extends State<LogsPage> {
                 onTap: () {
                   enableLog = !enableLog;
                   GStorage.setting.put(SettingBoxKey.enableLog, enableLog);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('已${enableLog ? '开启' : '关闭'}，重启生效'),
-                      duration: _snackBarDisplayDuration,
-                    ),
+                  showAppSnackBar(
+                    context,
+                    '已${enableLog ? '开启' : '关闭'}，重启生效',
+                    duration: _snackBarDisplayDuration,
                   );
                 },
                 child: Text('${enableLog ? '关闭' : '开启'}日志'),
@@ -221,7 +211,7 @@ class _InfoCard extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           title,
-          style: TextStyle(fontWeight: .bold, color: color, fontSize: 16),
+          style: TextStyle(fontWeight: .bold, color: color, fontSize: AppTextSize.title),
         ),
         ...map.entries.map(
           (entry) => Text.rich(
@@ -257,7 +247,7 @@ class _InfoCard extends StatelessWidget {
           const Expanded(
             child: Text(
               '相关信息',
-              style: TextStyle(fontWeight: .bold, fontSize: 16),
+              style: TextStyle(fontWeight: .bold, fontSize: AppTextSize.title),
               maxLines: 1,
               overflow: .ellipsis,
             ),
@@ -277,11 +267,10 @@ class _InfoCard extends StatelessWidget {
                 null,
               ).formatInfo();
               Utils.copyText('```\n$report```', needToast: false);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('已将相关信息复制至剪贴板'),
-                  duration: _snackBarDisplayDuration,
-                ),
+              showAppSnackBar(
+                context,
+                '已将相关信息复制至剪贴板',
+                duration: _snackBarDisplayDuration,
               );
             },
             icon: const Icon(AppIcons.copy, size: 16),
@@ -333,7 +322,7 @@ class _ReportCard extends StatelessWidget {
               children: [
                 Text(
                   report.item.error.toString(),
-                  style: const TextStyle(fontWeight: .bold, fontSize: 16),
+                  style: const TextStyle(fontWeight: .bold, fontSize: AppTextSize.title),
                   maxLines: 2,
                   overflow: .ellipsis,
                 ),
@@ -342,7 +331,7 @@ class _ReportCard extends StatelessWidget {
                   style: TextStyle(
                     height: 1.2,
                     color: colorScheme.onSurfaceVariant,
-                    fontSize: 14,
+                    fontSize: AppTextSize.body,
                   ),
                 ),
               ],
@@ -354,11 +343,10 @@ class _ReportCard extends StatelessWidget {
             tooltip: '复制',
             onPressed: () {
               Utils.copyText('```\n$report```', needToast: false);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('已将 $dateTime 复制至剪贴板'),
-                  duration: _snackBarDisplayDuration,
-                ),
+              showAppSnackBar(
+                context,
+                '已将 $dateTime 复制至剪贴板',
+                duration: _snackBarDisplayDuration,
               );
             },
             icon: const Icon(AppIcons.copy, size: 16),
@@ -384,7 +372,7 @@ class _ReportCard extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: colorScheme.error,
-            fontSize: 16,
+            fontSize: AppTextSize.title,
           ),
         ),
         const SizedBox(height: 8),
@@ -414,7 +402,7 @@ class _ReportCard extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: colorScheme.error,
-              fontSize: 16,
+              fontSize: AppTextSize.title,
             ),
           ),
           const SizedBox(height: 8),
@@ -444,7 +432,7 @@ class _ReportCard extends StatelessWidget {
                     )
                     .toList(),
               ),
-              style: const TextStyle(fontFamily: 'Monospace', fontSize: 14),
+              style: const TextStyle(fontFamily: 'Monospace', fontSize: AppTextSize.body),
             ),
           ),
         ],

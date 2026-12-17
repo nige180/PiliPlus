@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show FoldCard;
@@ -40,7 +41,7 @@ mixin ReplyFooterMixin<T extends StatefulWidget, R> on State<T> {
                 fold.bottomText,
                 textAlign: .center,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTextSize.bodySmall,
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -59,7 +60,7 @@ mixin ReplyFooterMixin<T extends StatefulWidget, R> on State<T> {
       child: Text(
         controller.isEnd ? '没有更多了' : '加载中...',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+        style: TextStyle(fontSize: AppTextSize.bodySmall, color: colorScheme.onSurfaceVariant),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -75,7 +76,7 @@ class CreateDynPanel extends CommonRichTextPubPage {
     Pair<int, String>? topic,
     ({Object dynId, Object? repostDynId})? editConfig,
     VoidCallback? onSuccess,
-  }) => showModalBottomSheet(
+  }) => showAppBottomSheet(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -132,7 +133,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return guardUnsavedLeave(Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildAppBar(),
@@ -285,7 +286,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         _buildToolbar,
         buildPanelContainer(Colors.transparent),
       ],
-    );
+    ));
   }
 
   Widget _buildImageList() => SizedBox(
@@ -360,7 +361,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         Center(
           child: Text(
             _isEdit ? '编辑动态' : '发布动态',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: AppTextSize.title, fontWeight: FontWeight.bold),
           ),
         ),
         Align(
@@ -626,7 +627,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             Text(
               title,
               maxLines: 1,
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: AppTextSize.body),
             ),
           ],
         ),

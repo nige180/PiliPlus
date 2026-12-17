@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:ui';
 
 import 'package:flutter/semantics.dart';
@@ -192,7 +193,7 @@ class RenderPlay extends RenderBox {
       ..close();
 
     final paint = Paint()
-      ..color = Colors.black.withValues(alpha: 0.3 * 0.8)
+      ..color = AppOverlayPalette.black.withValues(alpha: 0.3 * 0.8)
       ..maskFilter = const .blur(.normal, 1.0);
 
     // feOffset dy="2"
@@ -204,13 +205,13 @@ class RenderPlay extends RenderBox {
 
     // dy=0, blur=3.5
     paint
-      ..color = Colors.black.withValues(alpha: 0.2 * 0.8)
+      ..color = AppOverlayPalette.black.withValues(alpha: 0.2 * 0.8)
       ..maskFilter = const .blur(.normal, 3.5);
 
     canvas.drawPath(path, paint);
 
     paint
-      ..color = Colors.white.withValues(alpha: 0.8)
+      ..color = AppOverlayPalette.white.withValues(alpha: 0.8)
       ..maskFilter = null;
 
     canvas.drawPath(path, paint);

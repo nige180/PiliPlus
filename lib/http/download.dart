@@ -120,7 +120,10 @@ abstract final class DownloadHttp {
           userAgent: userAgent,
         );
       } else {
-        final first = response.durl!.first;
+        final first = response.durl?.firstOrNull;
+        if (first == null) {
+          throw StateError('视频地址为空，可能受版权或地区限制');
+        }
         final List<Type1Segment> segmentList = [
           Type1Segment(
             backupUrls: [],

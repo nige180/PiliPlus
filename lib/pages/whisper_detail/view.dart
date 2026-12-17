@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
@@ -33,6 +34,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart' hide TextField;
 import 'package:mime/mime.dart';
+import 'package:PiliPlus/common/widgets/app_menu.dart';
 
 const _kMaxExtent = 625.0;
 const _kConstraints = BoxConstraints(maxWidth: _kMaxExtent);
@@ -62,7 +64,7 @@ class _WhisperDetailPageState
       theme.hoverColor,
       1,
     );
-    return SimpleScaffold(
+    return guardUnsavedLeave(SimpleScaffold(
       appBar: AppBar(
         title: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -87,11 +89,11 @@ class _WhisperDetailPageState
                   _whisperDetailController.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(height: 1, fontSize: 17),
+                  style: const TextStyle(height: 1, fontSize: AppTextSize.titleLarge),
                   strutStyle: const StrutStyle(
                     leading: 0,
                     height: 1,
-                    fontSize: 17,
+                    fontSize: AppTextSize.titleLarge,
                   ),
                 ),
               ),
@@ -151,7 +153,7 @@ class _WhisperDetailPageState
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildBody(LoadingState<List<Msg>?> loadingState) {
@@ -196,7 +198,7 @@ class _WhisperDetailPageState
   }
 
   void _showMenu(Offset offset, int index, Msg item, bool isOwner) {
-    showMenu(
+    showAppMenu(
       context: context,
       position: PageUtils.menuPosition(offset),
       items: [
@@ -209,13 +211,13 @@ class _WhisperDetailPageState
               msgType: .EN_MSG_TYPE_DRAW_BACK,
               index: index,
             ),
-            child: const Text('撤回', style: TextStyle(fontSize: 15)),
+            child: const Text('撤回', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
           )
         else
           PopupMenuItem(
             height: 42,
             onTap: () => onReport(item),
-            child: const Text('举报', style: TextStyle(fontSize: 15)),
+            child: const Text('举报', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
           ),
       ],
     );
@@ -235,7 +237,7 @@ class _WhisperDetailPageState
 
   void onLongPress(int index, Msg item, bool isOwner) {
     Feedback.forLongPress(context);
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         clipBehavior: Clip.hardEdge,
@@ -254,7 +256,7 @@ class _WhisperDetailPageState
                 dense: true,
                 title: const Text(
                   '撤回',
-                  style: TextStyle(fontSize: 15),
+                  style: TextStyle(fontSize: AppTextSize.bodyLarge),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -267,7 +269,7 @@ class _WhisperDetailPageState
                 dense: true,
                 title: const Text(
                   '举报',
-                  style: TextStyle(fontSize: 15),
+                  style: TextStyle(fontSize: AppTextSize.bodyLarge),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),

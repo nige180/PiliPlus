@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
@@ -63,7 +64,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                         Text(
                           '点击屏蔽词即可删除',
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
@@ -72,7 +73,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                             () => Text(
                               '${_controller.count.value}/${_controller.listLimit}',
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -133,7 +134,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     const Text(
                       '还未添加屏蔽词',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: AppTextSize.title,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -163,7 +164,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
 
   void _onAdd() {
     String keyword = '';
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       enableDrag: false,
       useSafeArea: true,
@@ -185,7 +186,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     const Text(
                       '添加消息屏蔽词',
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -207,7 +208,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                     isDense: true,
                     hintText: '请输入',
                     visualDensity: .standard,
-                    hintStyle: const TextStyle(fontSize: 15),
+                    hintStyle: const TextStyle(fontSize: AppTextSize.bodyLarge),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 12,
                       vertical: 8,

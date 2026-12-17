@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -76,7 +77,7 @@ class SubItem extends StatelessWidget {
   Widget content(BuildContext context) {
     final theme = Theme.of(context);
     final style = TextStyle(
-      fontSize: 14,
+      fontSize: AppTextSize.body,
       color: theme.colorScheme.onSurfaceVariant,
     );
     return Expanded(

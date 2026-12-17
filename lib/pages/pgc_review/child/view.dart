@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
@@ -126,7 +127,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
 
   Widget _itemWidget(ThemeData theme, int index, PgcReviewItemModel item) {
     final author = item.author!;
-    void showMore() => showDialog(
+    void showMore() => showAppDialog(
       context: context,
       builder: (context) => SimpleDialog(
         clipBehavior: Clip.hardEdge,
@@ -134,10 +135,10 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
         children: [
           if (author.mid == Accounts.main.mid) ...[
             DialogOption(
-              child: const Text('编辑', style: TextStyle(fontSize: 15)),
+              child: const Text('编辑', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               onPressed: () {
                 Get.back();
-                showModalBottomSheet(
+                showAppBottomSheet(
                   context: context,
                   useSafeArea: true,
                   isScrollControlled: true,
@@ -154,7 +155,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
               },
             ),
             DialogOption(
-              child: const Text('删除', style: TextStyle(fontSize: 15)),
+              child: const Text('删除', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               onPressed: () {
                 Get.back();
                 showConfirmDialog(
@@ -166,7 +167,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
             ),
           ],
           DialogOption(
-            child: const Text('举报', style: TextStyle(fontSize: 15)),
+            child: const Text('举报', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             onPressed: () => Get
               ..back()
               ..toNamed(
@@ -230,7 +231,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                         author.vip!.type == 2
                                     ? theme.colorScheme.vipColor
                                     : theme.colorScheme.outline,
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                               ),
                             ),
                             BiliUtils.levelPicture(author.level!, height: 11),
@@ -243,7 +244,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                 item.pushTimeStr!,
                                 style: TextStyle(
                                   color: theme.colorScheme.onSurfaceVariant,
-                                  fontSize: 13,
+                                  fontSize: AppTextSize.bodySmall,
                                 ),
                               ),
                               const SizedBox(width: 10),
@@ -275,7 +276,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                   item.title!,
                   style: const TextStyle(
                     height: 1.75,
-                    fontSize: 16,
+                    fontSize: AppTextSize.title,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -348,7 +349,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                 NumUtils.numFormat(item.stat?.likes ?? 0),
                                 style: TextStyle(
                                   color: isLike ? primary : color,
-                                  fontSize: 13,
+                                  fontSize: AppTextSize.bodySmall,
                                 ),
                               ),
                             ],
@@ -379,7 +380,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                 ? const SizedBox.shrink()
                 : Text(
                     '${NumUtils.numFormat(count)}条点评',
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(fontSize: AppTextSize.body),
                   );
           }),
           TextButton.icon(
@@ -394,7 +395,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
               () => Text(
                 _controller.sortType.value.label,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppTextSize.body,
                   color: theme.colorScheme.secondary,
                 ),
               ),

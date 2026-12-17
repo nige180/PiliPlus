@@ -1,6 +1,8 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart';
 import 'package:PiliPlus/models/common/audio_normalization.dart';
 import 'package:PiliPlus/models/common/super_chat_type.dart';
@@ -31,21 +33,21 @@ import 'package:material_ui/material_ui.dart';
 List<SettingsModel> get playSettings => [
   NormalModel(
     onTap: (context, setState) => Get.toNamed('/playSpeedSet'),
-    leading: const Icon(AppIcons.speed),
+    leading: const SettingIcon(AppIcons.speed),
     title: '倍速设置',
     subtitle: '设置视频播放速度',
   ),
   if (kDebugMode || Platform.isAndroid)
     NormalModel(
       onTap: _showAngleDegreesDialog,
-      leading: const Icon(AppIcons.screenRotationAlt),
+      leading: const SettingIcon(AppIcons.screenRotationAlt),
       title: '倾斜角度阈值',
       getSubtitle: () => '当前:「${Pref.angleDegrees}°」',
     ),
   if (kDebugMode || Platform.isAndroid)
     NormalModel(
       title: '音量均衡',
-      leading: const Icon(AppIcons.multitrackAudio),
+      leading: const SettingIcon(AppIcons.multitrackAudio),
       getSubtitle: () {
         final audioNormalization = AudioNormalization.getTitleFromConfig(
           Pref.audioNormalization,
@@ -63,7 +65,7 @@ List<SettingsModel> get playSettings => [
     ),
   NormalModel(
     title: '超分辨率',
-    leading: const Icon(AppIcons.stayLandscape),
+    leading: const SettingIcon(AppIcons.stayLandscape),
     getSubtitle: () =>
         '当前:「${Pref.superResolutionType.label}」\n默认设置对番剧生效, 其他视频默认关闭\n超分辨率需要启用硬件解码, 若启用硬件解码后仍然不生效, 尝试切换硬件解码器为 auto-copy',
     onTap: _showSuperResolutionDialog,
@@ -71,165 +73,165 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '自动播放',
     subtitle: '进入详情页自动播放',
-    leading: Icon(AppIcons.motionAuto),
+    leading: SettingIcon(AppIcons.motionAuto),
     setKey: SettingBoxKey.autoPlayEnable,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '全屏显示锁定按钮',
-    leading: Icon(AppIcons.lock),
+    leading: SettingIcon(AppIcons.lock),
     setKey: SettingBoxKey.showFsLockBtn,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '全屏显示截图按钮',
-    leading: Icon(AppIcons.photoCamera),
+    leading: SettingIcon(AppIcons.photoCamera),
     setKey: SettingBoxKey.showFsScreenshotBtn,
     defaultVal: true,
   ),
   SwitchModel(
     title: '全屏显示电池电量',
-    leading: const Icon(AppIcons.battery3Bar),
+    leading: const SettingIcon(AppIcons.battery3Bar),
     setKey: SettingBoxKey.showBatteryLevel,
     defaultVal: PlatformUtils.isMobile,
   ),
   const SwitchModel(
     title: '双击快退/快进',
     subtitle: '左侧双击快退/右侧双击快进，关闭则双击均为暂停/播放',
-    leading: Icon(AppIcons.gesture),
+    leading: SettingIcon(AppIcons.gesture),
     setKey: SettingBoxKey.enableQuickDouble,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '左右侧滑动调节亮度/音量',
-    leading: Icon(AppIcons.tune),
+    leading: SettingIcon(AppIcons.tune),
     setKey: SettingBoxKey.enableSlideVolumeBrightness,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '滚轮调节音量',
-    leading: Icon(AppIcons.mouse),
+    leading: SettingIcon(AppIcons.mouse),
     setKey: SettingBoxKey.enableScrollVolume,
     defaultVal: true,
   ),
   if (Platform.isAndroid)
     const SwitchModel(
       title: '调节系统亮度',
-      leading: Icon(AppIcons.brightness6),
+      leading: SettingIcon(AppIcons.brightness6),
       setKey: SettingBoxKey.setSystemBrightness,
       defaultVal: false,
     ),
   const SwitchModel(
     title: '中间滑动进入/退出全屏',
-    leading: Icon(AppIcons.swapVert),
+    leading: SettingIcon(AppIcons.swapVert),
     setKey: SettingBoxKey.enableSlideFS,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '提前初始化播放器',
     subtitle: '相对减少手动播放加载时间',
-    leading: Icon(AppIcons.playCircle),
+    leading: SettingIcon(AppIcons.playCircle),
     setKey: SettingBoxKey.preInitPlayer,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '滑动跳转预览视频缩略图',
-    leading: Icon(AppIcons.preview),
+    leading: SettingIcon(AppIcons.preview),
     setKey: SettingBoxKey.showSeekPreview,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示高能进度条',
     subtitle: '高能进度条反应了在时域上，单位时间内弹幕发送量的变化趋势',
-    leading: Icon(AppIcons.showChart),
+    leading: SettingIcon(AppIcons.showChart),
     setKey: SettingBoxKey.showDmChart,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '启用双指缩小视频',
-    leading: Icon(AppIcons.pinch),
+    leading: SettingIcon(AppIcons.pinch),
     setKey: SettingBoxKey.enableShrinkVideoSize,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '启用拖拽字幕调整底部边距',
-    leading: Icon(AppIcons.dragHandle),
+    leading: SettingIcon(AppIcons.dragHandle),
     setKey: SettingBoxKey.enableDragSubtitle,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '视频页显示相关视频',
-    leading: Icon(AppIcons.playCircle),
+    leading: SettingIcon(AppIcons.playCircle),
     setKey: SettingBoxKey.showRelatedVideo,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '默认展开视频简介',
-    leading: Icon(AppIcons.expandMore),
+    leading: SettingIcon(AppIcons.expandMore),
     setKey: SettingBoxKey.alwaysExpandIntroPanel,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '横屏自动展开视频简介',
-    leading: Icon(AppIcons.expandMore),
+    leading: SettingIcon(AppIcons.expandMore),
     setKey: SettingBoxKey.expandIntroPanelH,
     defaultVal: false,
   ),
   SwitchModel(
     title: '横屏分P/合集列表显示在Tab栏',
-    leading: const Icon(AppIcons.formatListNumberedRtlSharp),
+    leading: const SettingIcon(AppIcons.formatListNumberedRtlSharp),
     setKey: SettingBoxKey.horizontalSeasonPanel,
     defaultVal: Pref.horizontalScreen,
   ),
   SwitchModel(
     title: '横屏播放页在侧栏打开UP主页',
-    leading: const Icon(AppIcons.accountCircle),
+    leading: const SettingIcon(AppIcons.accountCircle),
     setKey: SettingBoxKey.horizontalMemberPage,
     defaultVal: Pref.horizontalScreen,
   ),
   SwitchModel(
     title: '横屏在侧栏打开图片预览',
-    leading: const Icon(AppIcons.photo),
+    leading: const SettingIcon(AppIcons.photo),
     setKey: SettingBoxKey.horizontalPreview,
     defaultVal: false,
     onChanged: (value) => ImageGridView.horizontalPreview = value,
   ),
   const SwitchModel(
     title: '显示视频警告/争议信息',
-    leading: Icon(AppIcons.warning),
+    leading: SettingIcon(AppIcons.warning),
     setKey: SettingBoxKey.showArgueMsg,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示视频分段信息',
-    leading: Icon(AppIcons.formatLineSpacing),
+    leading: SettingIcon(AppIcons.formatLineSpacing),
     setKey: SettingBoxKey.showViewPoints,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示继续播放分P提示',
-    leading: Icon(AppIcons.localParking),
+    leading: SettingIcon(AppIcons.localParking),
     setKey: SettingBoxKey.continuePlayingPart,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '分P/合集：倒序播放从首集开始播放',
     subtitle: '开启则自动切换为倒序首集，否则保持当前集',
-    leading: Icon(AppIcons.sort),
+    leading: SettingIcon(AppIcons.sort),
     setKey: SettingBoxKey.reverseFromFirst,
     defaultVal: true,
   ),
   if (kDebugMode || PlatformUtils.isMobile)
     NormalModel(
       title: '播放器音量',
-      leading: const Icon(AppIcons.volumeUp),
+      leading: const SettingIcon(AppIcons.volumeUp),
       getSubtitle: () => '当前:「${Pref.playerVolume.toStringAsFixed(0)}%」',
       onTap: showPlayerVolumeDialog,
     )
   else
     NormalModel(
       title: '最高音量',
-      leading: const Icon(AppIcons.volumeUp),
+      leading: const SettingIcon(AppIcons.volumeUp),
       getSubtitle: () => '当前:「${(Pref.maxVolume * 100).toStringAsFixed(0)}%」',
       onTap: _showMaxVolumeDialog,
     ),
@@ -243,7 +245,7 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '滑动快进/快退使用相对时长',
-    leading: Icon(AppIcons.swapHoriz),
+    leading: SettingIcon(AppIcons.swapHoriz),
     setKey: SettingBoxKey.useRelativeSlide,
     defaultVal: false,
   ),
@@ -257,34 +259,50 @@ List<SettingsModel> get playSettings => [
     isFilter: false,
   ),
   NormalModel(
+    title: '进度拖动灵敏度',
+    subtitle: '调整全屏横向滑动快进/快退的灵敏度',
+    leading: const SettingIcon(AppIcons.gesture),
+    getSubtitle: () =>
+        '当前:「${Pref.gestureSeekSensitivity.toStringAsFixed(1)}x」',
+    onTap: _showGestureSeekSensitivityDialog,
+  ),
+  NormalModel(
+    title: '音量/亮度手势灵敏度',
+    subtitle: '调整全屏上下滑动调节音量、亮度的灵敏度',
+    leading: const SettingIcon(AppIcons.tune),
+    getSubtitle: () =>
+        '当前:「${Pref.gestureDragSensitivity.toStringAsFixed(1)}x」',
+    onTap: _showGestureDragSensitivityDialog,
+  ),
+  NormalModel(
     title: '自动启用字幕',
-    leading: const Icon(AppIcons.closedCaption),
+    leading: const SettingIcon(AppIcons.closedCaption),
     getSubtitle: () => '当前选择偏好：${Pref.subtitlePreferenceV2.desc}',
     onTap: _showSubtitleDialog,
   ),
   if (PlatformUtils.isDesktop)
     SwitchModel(
       title: '最小化时暂停/还原时播放',
-      leading: const Icon(AppIcons.pauseCircle),
+      leading: const SettingIcon(AppIcons.pauseCircle),
       setKey: SettingBoxKey.pauseOnMinimize,
       defaultVal: false,
       onChanged: (value) => WindowController.instance.pauseOnMinimize = value,
     ),
   const SwitchModel(
     title: '启用键盘控制',
-    leading: Icon(AppIcons.keyboard),
+    leading: SettingIcon(AppIcons.keyboard),
     setKey: SettingBoxKey.keyboardControl,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '自动佩戴直播间粉丝牌',
-    leading: Icon(AppIcons.medal),
+    leading: SettingIcon(AppIcons.medal),
     setKey: SettingBoxKey.autoWearMedal,
     defaultVal: false,
   ),
   PopupModel(
     title: 'SuperChat (醒目留言) 显示类型',
-    leading: const Icon(AppIcons.liveTv),
+    leading: const SettingIcon(AppIcons.liveTv),
     value: () => Pref.superChatType,
     items: SuperChatType.values,
     onSelected: (value, setState) => GStorage.setting
@@ -294,34 +312,34 @@ List<SettingsModel> get playSettings => [
   NormalModel(
     title: '全屏 SuperChat 设置',
     subtitle: '全屏 SuperChat (醒目留言) 大小、不透明度、缩放设置',
-    leading: const Icon(AppIcons.openInFull),
+    leading: const SettingIcon(AppIcons.openInFull),
     onTap: (_, _) => Get.to(const FullScreenSc()),
   ),
   const SwitchModel(
     title: '竖屏扩大展示',
     subtitle: '小屏竖屏视频宽高比由16:9扩大至1:1（不支持收起）；横屏适配时，扩大至9:16',
-    leading: Icon(AppIcons.expandOutlined),
+    leading: SettingIcon(AppIcons.expandOutlined),
     setKey: SettingBoxKey.enableVerticalExpand,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '自动全屏',
     subtitle: '视频开始播放时进入全屏',
-    leading: Icon(AppIcons.fullscreen),
+    leading: SettingIcon(AppIcons.fullscreen),
     setKey: SettingBoxKey.enableAutoEnter,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '自动退出全屏',
     subtitle: '视频结束播放时退出全屏',
-    leading: Icon(AppIcons.fullscreenExit),
+    leading: SettingIcon(AppIcons.fullscreenExit),
     setKey: SettingBoxKey.enableAutoExit,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '延长播放控件显示时间',
     subtitle: '开启后延长至30秒，便于屏幕阅读器滑动切换控件焦点',
-    leading: Icon(AppIcons.timer),
+    leading: SettingIcon(AppIcons.timer),
     setKey: SettingBoxKey.enableLongShowControl,
     defaultVal: false,
   ),
@@ -329,7 +347,7 @@ List<SettingsModel> get playSettings => [
     const SwitchModel(
       title: '后台播放',
       subtitle: '进入后台时继续播放',
-      leading: Icon(AppIcons.motionPhotosPauseOutlined),
+      leading: SettingIcon(AppIcons.motionPhotosPauseOutlined),
       setKey: SettingBoxKey.continuePlayInBackground,
       defaultVal: false,
     ),
@@ -338,7 +356,7 @@ List<SettingsModel> get playSettings => [
     SwitchModel(
       title: '后台画中画',
       subtitle: '进入后台时以小窗形式（PiP）播放',
-      leading: const Icon(AppIcons.pictureInPicture),
+      leading: const SettingIcon(AppIcons.pictureInPicture),
       setKey: SettingBoxKey.autoPiP,
       defaultVal: false,
       onChanged: Platform.isAndroid
@@ -354,14 +372,14 @@ List<SettingsModel> get playSettings => [
     const SwitchModel(
       title: '画中画不加载弹幕',
       subtitle: '当弹幕开关开启时，小窗屏蔽弹幕以获得较好的体验',
-      leading: Icon(AppIcons.subtitlesOffOutlined),
+      leading: SettingIcon(AppIcons.subtitlesOffOutlined),
       setKey: SettingBoxKey.pipNoDanmaku,
       defaultVal: false,
     ),
   const SwitchModel(
     title: '全屏手势反向',
     subtitle: '默认播放器中部向上滑动进入全屏，向下退出\n开启后向下全屏，向上退出',
-    leading: Icon(AppIcons.swapVert),
+    leading: SettingIcon(AppIcons.swapVert),
     setKey: SettingBoxKey.fullScreenGestureReverse,
     defaultVal: false,
   ),
@@ -374,19 +392,19 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '观看人数',
     subtitle: '展示同时在看人数',
-    leading: Icon(AppIcons.people),
+    leading: SettingIcon(AppIcons.people),
     setKey: SettingBoxKey.enableOnlineTotal,
     defaultVal: false,
   ),
   NormalModel(
     title: '默认全屏方向',
-    leading: const Icon(AppIcons.openWith),
+    leading: const SettingIcon(AppIcons.openWith),
     getSubtitle: () => '当前全屏方向：${Pref.fullScreenMode.desc}',
     onTap: _showFullScreenModeDialog,
   ),
   PopupModel(
     title: '底部进度条展示',
-    leading: const Icon(AppIcons.borderBottomOutlined),
+    leading: const SettingIcon(AppIcons.borderBottomOutlined),
     value: () => Pref.btmProgressBehavior,
     items: BtmProgressBehavior.values,
     onSelected: (value, setState) => GStorage.setting
@@ -397,7 +415,7 @@ List<SettingsModel> get playSettings => [
     SwitchModel(
       title: '后台音频服务',
       subtitle: '避免画中画没有播放暂停功能',
-      leading: const Icon(AppIcons.volumeUp),
+      leading: const SettingIcon(AppIcons.volumeUp),
       setKey: SettingBoxKey.enableBackgroundPlay,
       defaultVal: true,
       onChanged: (value) =>
@@ -405,7 +423,7 @@ List<SettingsModel> get playSettings => [
     ),
   PopupModel(
     title: '播放顺序',
-    leading: const Icon(AppIcons.repeat),
+    leading: const SettingIcon(AppIcons.repeat),
     value: () => Pref.playRepeat,
     items: PlayRepeat.values,
     onSelected: (value, setState) => GStorage.video
@@ -415,7 +433,7 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '播放器设置仅对当前生效',
     subtitle: '弹幕、字幕及部分设置中没有的设置除外',
-    leading: Icon(AppIcons.video),
+    leading: SettingIcon(AppIcons.video),
     setKey: SettingBoxKey.tempPlayerConf,
     defaultVal: false,
   ),
@@ -498,6 +516,56 @@ Future<void> showPlayerVolumeDialog(
           onChanged?.call(value);
         }),
   );
+}
+
+Future<void> _showGestureSeekSensitivityDialog(
+  BuildContext context,
+  VoidCallback setState,
+) async {
+  final res = await showDialog<double>(
+    context: context,
+    builder: (context) => SliderDialog(
+      title: const Text('进度拖动灵敏度'),
+      min: 0.5,
+      max: 2.0,
+      divisions: 15,
+      precise: 1,
+      value: Pref.gestureSeekSensitivity,
+      suffix: 'x',
+    ),
+  );
+  if (res != null) {
+    await GStorage.setting.put(
+      SettingBoxKey.gestureSeekSensitivity,
+      double.parse(res.toStringAsFixed(1)),
+    );
+    setState();
+  }
+}
+
+Future<void> _showGestureDragSensitivityDialog(
+  BuildContext context,
+  VoidCallback setState,
+) async {
+  final res = await showDialog<double>(
+    context: context,
+    builder: (context) => SliderDialog(
+      title: const Text('音量/亮度手势灵敏度'),
+      min: 0.5,
+      max: 2.0,
+      divisions: 15,
+      precise: 1,
+      value: Pref.gestureDragSensitivity,
+      suffix: 'x',
+    ),
+  );
+  if (res != null) {
+    await GStorage.setting.put(
+      SettingBoxKey.gestureDragSensitivity,
+      double.parse(res.toStringAsFixed(1)),
+    );
+    setState();
+  }
 }
 
 Future<void> _showMaxVolumeDialog(
@@ -612,7 +680,7 @@ Future<void> audioNormalization(
   if (res != null && context.mounted) {
     if (res == '3') {
       String param = '';
-      await showDialog(
+      await showAppDialog(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('自定义参数'),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -37,6 +38,7 @@ import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/menu_row.dart';
 import 'package:PiliPlus/pages/video/widgets/header_mixin.dart';
+import 'package:PiliPlus/pages/video/widgets/video_setting_slider.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/models/data_source.dart';
 import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
@@ -101,16 +103,24 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
 
   void startClock() {
     if (!_showCurrTime) return;
-    if (_clock == null) {
-      now.value = _format.format(DateTime.now());
-      _clock ??= Timer.periodic(const Duration(seconds: 1), (Timer t) {
-        if (!mounted) {
-          stopClock();
-          return;
-        }
-        now.value = _format.format(DateTime.now());
-      });
-    }
+    if (_clock == null) _scheduleClockTick();
+  }
+
+  void _scheduleClockTick() {
+    final nowTime = DateTime.now();
+    now.value = _format.format(nowTime);
+    // 只显示到分钟：对齐到下一分钟边界刷新，避免每秒重建顶栏。
+    final delay = Duration(
+      seconds: 59 - nowTime.second,
+      milliseconds: 1000 - nowTime.millisecond,
+    );
+    _clock = Timer(delay, () {
+      if (!mounted) {
+        stopClock();
+        return;
+      }
+      _scheduleClockTick();
+    });
   }
 
   void stopClock() {
@@ -155,8 +165,8 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
               return Text(
                 '$batteryLevel%',
                 style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
+                  color: AppOverlayPalette.white,
+                  fontSize: AppTextSize.body,
                 ),
               );
             },
@@ -167,8 +177,8 @@ mixin TimeBatteryMixin<T extends StatefulWidget> on State<T> {
           () => Text(
             now.value,
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 14,
+              color: AppOverlayPalette.white,
+              fontSize: AppTextSize.body,
             ),
           ),
         ),
@@ -331,8 +341,8 @@ class HeaderControlState extends State<HeaderControl>
   late final PlPlayerController plPlayerController = widget.controller;
   late final VideoDetailController videoDetailCtr = widget.videoDetailCtr;
   late final PlayUrlModel videoInfo = videoDetailCtr.data;
-  static const TextStyle subTitleStyle = TextStyle(fontSize: 13);
-  static const TextStyle titleStyle = TextStyle(fontSize: 15);
+  static const TextStyle subTitleStyle = TextStyle(fontSize: AppTextSize.bodySmall);
+  static const TextStyle titleStyle = TextStyle(fontSize: AppTextSize.bodyLarge);
 
   String get heroTag => widget.heroTag;
   late final UgcIntroController ugcIntroController;
@@ -887,7 +897,7 @@ class HeaderControlState extends State<HeaderControl>
   }) {
     final hwdec = player.getProperty('hwdec-current');
     final volume = player.getProperty('volume');
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) {
         final state = player.state;
@@ -1289,7 +1299,7 @@ class HeaderControlState extends State<HeaderControl>
   }
 
   void onExportSubtitle() {
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) {
         SubtitleFormat format = .vtt;
@@ -1302,7 +1312,7 @@ class HeaderControlState extends State<HeaderControl>
           title: Row(
             children: [
               const Expanded(child: Text('保存字幕')),
-              const Text('格式: ', style: TextStyle(fontSize: 15)),
+              const Text('格式: ', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
               Builder(
                 builder: (context) => PopupMenuButton<SubtitleFormat>(
                   tooltip: '',
@@ -1323,7 +1333,7 @@ class HeaderControlState extends State<HeaderControl>
                   child: Padding(
                     padding: const .symmetric(horizontal: 2, vertical: 5),
                     child: Text.rich(
-                      style: .new(fontSize: 15, color: secondary),
+                      style: .new(fontSize: AppTextSize.bodyLarge, color: secondary),
                       TextSpan(
                         children: [
                           TextSpan(text: format.label),
@@ -1609,24 +1619,17 @@ class HeaderControlState extends State<HeaderControl>
                         onChanged: updateBottomPadding,
                       ),
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                    VideoSettingSlider(
+                      label:
                           '背景不透明度 ${(subtitleBgOpacity * 100).toStringAsFixed(1)}%',
-                        ),
-                        resetBtn(theme, '67%', () => updateOpacity(0.67)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0,
-                        max: 1,
-                        divisions: 100,
-                        value: subtitleBgOpacity,
-                        onChanged: updateOpacity,
-                      ),
+                      resetLabel: '67%',
+                      value: subtitleBgOpacity,
+                      min: 0,
+                      max: 1,
+                      divisions: 100,
+                      onChanged: updateOpacity,
+                      onReset: () => updateOpacity(0.67),
+                      sliderPadding: sliderPadding,
                     ),
                   ],
                 ),
@@ -1717,7 +1720,7 @@ class HeaderControlState extends State<HeaderControl>
           onLongPress: () => Utils.copyText(item.content.text),
           title: Text(
             item.content.text,
-            style: const TextStyle(fontSize: 15),
+            style: const TextStyle(fontSize: AppTextSize.bodyLarge),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -1749,7 +1752,7 @@ class HeaderControlState extends State<HeaderControl>
                         child: Text(
                           extra.like.toString(),
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: AppTextSize.caption,
                             letterSpacing: 0,
                             // fontWeight: FontWeight.bold,
                           ),
@@ -1829,8 +1832,8 @@ class HeaderControlState extends State<HeaderControl>
               title,
               spacing: 30,
               velocity: 30,
-              strutStyle: const StrutStyle(fontSize: 17, leading: 0),
-              style: const TextStyle(color: Colors.white, fontSize: 17),
+              strutStyle: const StrutStyle(fontSize: AppTextSize.titleLarge, leading: 0),
+              style: const TextStyle(color: AppOverlayPalette.white, fontSize: AppTextSize.titleLarge),
               provider: effectiveProvider,
             );
           },
@@ -1846,8 +1849,8 @@ class HeaderControlState extends State<HeaderControl>
               () => Text(
                 '${introController.total.value}人正在看',
                 style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
+                  color: AppOverlayPalette.white,
+                  fontSize: AppTextSize.label,
                 ),
               ),
             ),
@@ -1874,7 +1877,7 @@ class HeaderControlState extends State<HeaderControl>
                     icon: const Icon(
                       AppIcons.back,
                       size: 15,
-                      color: Colors.white,
+                      color: AppOverlayPalette.white,
                     ),
                     onPressed: () =>
                         plPlayerController.onPopInvokedWithResult(false, null),
@@ -1905,12 +1908,12 @@ class HeaderControlState extends State<HeaderControl>
                             ? const Icon(
                                 size: 19,
                                 AppIcons.pushPin,
-                                color: Colors.white,
+                                color: AppOverlayPalette.white,
                               )
                             : const Icon(
                                 size: 19,
                                 AppIcons.pushPin,
-                                color: Colors.white,
+                                color: AppOverlayPalette.white,
                               ),
                       ),
                     );
@@ -1928,7 +1931,7 @@ class HeaderControlState extends State<HeaderControl>
                           icon: const Icon(
                             AppIcons.headset,
                             size: 19,
-                            color: Colors.white,
+                            color: AppOverlayPalette.white,
                           ),
                         ),
                       ),
@@ -1942,7 +1945,7 @@ class HeaderControlState extends State<HeaderControl>
                         icon: const Icon(
                           AppIcons.cast,
                           size: 19,
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                         ),
                       ),
                     ),
@@ -1958,7 +1961,7 @@ class HeaderControlState extends State<HeaderControl>
                         icon: const Icon(
                           AppIcons.security,
                           size: 20,
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                         ),
                       ),
                     ),
@@ -1976,7 +1979,7 @@ class HeaderControlState extends State<HeaderControl>
                               icon: const Icon(
                                 AppIcons.campaign,
                                 size: 19,
-                                color: Colors.white,
+                                color: AppOverlayPalette.white,
                               ),
                             ),
                           )
@@ -1993,7 +1996,7 @@ class HeaderControlState extends State<HeaderControl>
                       icon: const BiliOfficialIcon(
                         AppIcons.comment,
                         size: 19,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       ),
                     ),
                   ),
@@ -2017,7 +2020,7 @@ class HeaderControlState extends State<HeaderControl>
                       icon: const Icon(
                         AppIcons.pictureInPicture,
                         size: 19,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       ),
                     ),
                   ),
@@ -2095,7 +2098,7 @@ class HeaderControlState extends State<HeaderControl>
                     icon: const BiliOfficialIcon(
                       AppIcons.moreVert,
                       size: 19,
-                      color: Colors.white,
+                      color: AppOverlayPalette.white,
                     ),
                   ),
                 ),
@@ -2149,8 +2152,8 @@ class HeaderControlState extends State<HeaderControl>
               maxLines: 1,
               overflow: .ellipsis,
               style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
+                color: AppOverlayPalette.white,
+                fontSize: AppTextSize.label,
                 height: 1.2,
                 shadows: [Shadow(blurRadius: 3, color: Color(0x99000000))],
               ),
@@ -2166,19 +2169,19 @@ class HeaderControlState extends State<HeaderControl>
                 decoration: BoxDecoration(
                   // 官方未关注是品牌粉胶囊，已关注是半透明描边
                   color: isFollowed
-                      ? Colors.white.withValues(alpha: .18)
+                      ? AppOverlayPalette.white.withValues(alpha: .18)
                       : Theme.of(context).colorScheme.primary,
                   borderRadius: const .all(.circular(12)),
                   border: isFollowed
-                      ? Border.all(color: Colors.white.withValues(alpha: .5))
+                      ? Border.all(color: AppOverlayPalette.white.withValues(alpha: .5))
                       : null,
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   isFollowed ? '已关注' : '关注',
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
+                    color: AppOverlayPalette.white,
+                    fontSize: AppTextSize.caption,
                     height: 1,
                   ),
                 ),
@@ -2208,7 +2211,7 @@ class HeaderControlState extends State<HeaderControl>
       height: AppMetric.fsBtnHeight,
       child: ActionItem(
         expand: false,
-        icon: const BiliOfficialIcon(AppIcons.like, color: Colors.white),
+        icon: const BiliOfficialIcon(AppIcons.like, color: AppOverlayPalette.white),
         selectIcon: const BiliOfficialIcon(AppIcons.likeActive),
         // 官方：未选中线条、选中实心
         toolbarIcon: toolbarIcon.resolve(selectStatus),
@@ -2238,9 +2241,9 @@ class HeaderControlState extends State<HeaderControl>
             child: Text(
               NumUtils.numFormat(count),
               style: const TextStyle(
-                fontSize: 10,
+                fontSize: AppTextSize.labelTiny,
                 height: 1,
-                color: Colors.white,
+                color: AppOverlayPalette.white,
                 shadows: [Shadow(blurRadius: 3, color: Color(0x99000000))],
               ),
             ),

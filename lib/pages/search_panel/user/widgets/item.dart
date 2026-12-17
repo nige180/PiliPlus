@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/models/search/result.dart';
 import 'package:PiliPlus/utils/bili_utils.dart';
@@ -47,7 +48,7 @@ class SearchUserItem extends StatelessWidget {
                     Text(
                       item.uname!,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                       ),
                     ),
                     const SizedBox(width: 6),

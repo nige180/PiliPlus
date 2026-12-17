@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -339,7 +341,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
     final playedTimePos = videoDetailCtr.playedTimePos(addIndex);
     final videoUrl =
         '${HttpString.baseUrl}/video/$bvid/${addIndex ? '?p=${partIndex + 1}' : ''}';
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (_) => SimpleDialog(
         clipBehavior: Clip.hardEdge,
@@ -349,7 +351,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             dense: true,
             title: const Text(
               '复制链接',
-              style: TextStyle(fontSize: 15),
+              style: TextStyle(fontSize: AppTextSize.bodyLarge),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -372,7 +374,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             dense: true,
             title: const Text(
               '复制视频标题',
-              style: TextStyle(fontSize: 15),
+              style: TextStyle(fontSize: AppTextSize.bodyLarge),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -385,7 +387,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             dense: true,
             title: const Text(
               '其它app打开',
-              style: TextStyle(fontSize: 15),
+              style: TextStyle(fontSize: AppTextSize.bodyLarge),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -399,7 +401,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               dense: true,
               title: const Text(
                 '分享视频',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -417,13 +419,13 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               dense: true,
               title: const Text(
                 '分享至动态',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
               onTap: () {
                 Get.back();
-                showModalBottomSheet(
+                showAppBottomSheet(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,
@@ -447,7 +449,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               dense: true,
               title: const Text(
                 '分享至消息',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),

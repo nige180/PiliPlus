@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -129,7 +131,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
         final controller = ScrollController(
           initialScrollOffset: max(0, currIndex * 44 + 34 - width / 2),
         );
-        showDialog(
+        showAppDialog(
           context: context,
           builder: (context) => Dialog(
             clipBehavior: Clip.hardEdge,
@@ -158,7 +160,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
                     },
                     title: Text(
                       item.name!,
-                      style: const TextStyle(fontSize: 15),
+                      style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -178,10 +180,10 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
       child: Text.rich(
         style: TextStyle(
           height: 1,
-          fontSize: 15,
+          fontSize: AppTextSize.bodyLarge,
           color: colorScheme.onSurfaceVariant,
         ),
-        strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 15),
+        strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: AppTextSize.bodyLarge),
         TextSpan(
           children: [
             TextSpan(text: config.label!),

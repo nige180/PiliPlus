@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -49,7 +51,7 @@ class SeasonInfoItem extends StatelessWidget {
 
     void onLongPress() => enableMultiSelect
         ? null
-        : showDialog(
+        : showAppDialog(
             context: context,
             builder: (context) => SimpleDialog(
               clipBehavior: Clip.hardEdge,
@@ -190,7 +192,7 @@ class SeasonInfoItem extends StatelessWidget {
                         Text(
                           seasonInfo.uname,
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppTextSize.bodySmall,
                             height: 1.6,
                             color: colorScheme.onSurfaceVariant,
                           ),

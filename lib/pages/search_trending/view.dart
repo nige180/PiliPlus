@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -95,14 +96,14 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                     child: Text(
                       'bilibili热搜',
                       style: TextStyle(
-                        color: flag ? null : Colors.white,
+                        color: flag ? null : AppOverlayPalette.white,
                       ),
                     ),
                   ),
                   backgroundColor: theme.scaffoldBackgroundColor.withValues(
                     alpha: scrollRatio,
                   ),
-                  foregroundColor: flag ? null : Colors.white,
+                  foregroundColor: flag ? null : AppOverlayPalette.white,
                   systemOverlayStyle: flag
                       ? null
                       : const SystemUiOverlayStyle(
@@ -166,7 +167,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                             index - _controller.topCount,
                             theme.colorScheme.outline,
                           ),
-                          fontSize: 18,
+                          fontSize: AppTextSize.headline,
                           fontStyle: FontStyle.italic,
                         ),
                       ),
@@ -178,7 +179,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                         maxLines: 1,
                         overflow: .ellipsis,
                         strutStyle: const StrutStyle(height: 1, leading: 0),
-                        style: const TextStyle(height: 1, fontSize: 16),
+                        style: const TextStyle(height: 1, fontSize: AppTextSize.title),
                       ),
                     ),
                     if (item.icon?.isNotEmpty == true) ...[

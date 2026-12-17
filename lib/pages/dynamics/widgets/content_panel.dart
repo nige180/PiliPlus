@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 // 内容
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/common/app_icons.dart';
@@ -92,8 +93,8 @@ Widget content(
               ? SelectionText.rich(
                   richNodes,
                   style: isSave
-                      ? const TextStyle(fontSize: 16)
-                      : const TextStyle(fontSize: 17),
+                      ? const TextStyle(fontSize: AppTextSize.title)
+                      : const TextStyle(fontSize: AppTextSize.titleLarge),
                   contextMenuBuilder: text == null || text.isEmpty
                       ? null
                       : (_, state) => dynTextMenuBuilder(
@@ -105,12 +106,12 @@ Widget content(
               : TextMore.rich(
                   style: floor == 1
                       ? TextStyle(
-                          fontSize: 15,
+                          fontSize: AppTextSize.bodyLarge,
                           height: 1.5,
                           color: theme.colorScheme.onSurface,
                         )
                       : TextStyle(
-                          fontSize: 14,
+                          fontSize: AppTextSize.body,
                           height: 1.5,
                           color: theme.colorScheme.onSurface,
                         ),

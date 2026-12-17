@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models_new/live/live_config_plugs/data.dart';
 import 'package:PiliPlus/pages/fans_medal/controller.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -13,7 +15,7 @@ mixin MedalSettingMixin<T extends StatefulWidget> on State<T> {
       if (!res || !mounted) return;
     }
     final config = medalController.config!;
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) {
         void onChanged(String key, bool value) => medalController
@@ -33,7 +35,7 @@ mixin MedalSettingMixin<T extends StatefulWidget> on State<T> {
               controlAffinity: .trailing,
               title: const Text(
                 '个人空间公开显示佩戴的粉丝勋章',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
               value: !config.closeSpaceMedal,
               onChanged: (value) =>
@@ -44,7 +46,7 @@ mixin MedalSettingMixin<T extends StatefulWidget> on State<T> {
               controlAffinity: .trailing,
               title: const Text(
                 '勋章墙公开显示所有的粉丝勋章',
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
               subtitle: const Text('关闭后，勋章墙仅显示佩戴中的勋章'),
               value: !config.closeSpaceMedal && !config.onlyShowWearing,

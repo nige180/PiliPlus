@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -92,7 +93,7 @@ class SeasonSeriesCard extends StatelessWidget {
             DateFormatUtils.dateFormat(item.meta!.ptime),
             maxLines: 1,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: AppTextSize.bodySmall,
               height: 1,
               color: theme.colorScheme.onSurfaceVariant,
               overflow: TextOverflow.clip,

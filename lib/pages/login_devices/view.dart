@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -74,12 +75,12 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
   }
 
   Widget _buildItem(ColorScheme colorScheme, LoginDevice item) {
-    final style = TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant);
+    final style = TextStyle(fontSize: AppTextSize.body, color: colorScheme.onSurfaceVariant);
     return ListTile(
       dense: true,
       title: Text(
         item.deviceName ?? '',
-        style: const TextStyle(fontSize: 15),
+        style: const TextStyle(fontSize: AppTextSize.bodyLarge),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'dart:math';
 
 import 'package:PiliPlus/http/loading_state.dart';
@@ -117,7 +118,7 @@ class MemberController extends CommonDataController<SpaceData, SpaceData?>
     }
     tab2?.retainWhere((item) => MemberTabType.contains(item.param!));
     if (tab2?.isNotEmpty == true) {
-      if (data.hasItem != true && tab2!.first.param == 'home') {
+      if (data.hasItem != true && tab2!.firstOrNull?.param == 'home') {
         // remove empty home tab
         tab2!.removeAt(0);
       }
@@ -198,7 +199,7 @@ class MemberController extends CommonDataController<SpaceData, SpaceData?>
       SmartDialog.showToast('屏蔽成功');
       return;
     }
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('提示'),

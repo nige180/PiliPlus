@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -45,8 +46,10 @@ class MemberArticleItem extends StatelessWidget {
                   child: LayoutBuilder(
                     builder:
                         (BuildContext context, BoxConstraints boxConstraints) {
+                          final src = item.originImageUrls?.firstOrNull;
+                          if (src == null) return const SizedBox.shrink();
                           return NetworkImgLayer(
-                            src: item.originImageUrls!.first,
+                            src: src,
                             width: boxConstraints.maxWidth,
                             height: boxConstraints.maxHeight,
                           );
@@ -77,7 +80,7 @@ class MemberArticleItem extends StatelessWidget {
                     Text(
                       '${item.publishTimeText}',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppTextSize.bodySmall,
                         height: 1,
                         color: outline,
                       ),

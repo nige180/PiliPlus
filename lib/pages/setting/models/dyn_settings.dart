@@ -1,4 +1,6 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
 import 'package:PiliPlus/models/dynamics/result.dart'
     show DynamicsDataModel, ItemModulesModel;
@@ -18,7 +20,7 @@ List<SettingsModel> get dynSettings => [
     normalModel: const NormalModel.split(
       title: '检查未读动态',
       subtitle: '点击设置检查周期(min)',
-      leading: Icon(AppIcons.notifications),
+      leading: SettingIcon(AppIcons.notifications),
     ),
     switchModel: SwitchModel.split(
       defaultVal: true,
@@ -29,7 +31,7 @@ List<SettingsModel> get dynSettings => [
   ),
   SwitchModel(
     title: '显示动态警告/争议信息',
-    leading: const Icon(AppIcons.warning),
+    leading: const SettingIcon(AppIcons.warning),
     setKey: SettingBoxKey.showDynDispute,
     defaultVal: false,
     onChanged: (val) => ItemModulesModel.showDynDispute = val,
@@ -45,13 +47,13 @@ List<SettingsModel> get dynSettings => [
   const SwitchModel(
     title: '发布/转发动态反诈',
     subtitle: '发布/转发动态后检查动态是否可见',
-    leading: Icon(AppIcons.verifiedUser),
+    leading: SettingIcon(AppIcons.verifiedUser),
     setKey: SettingBoxKey.enableCreateDynAntifraud,
     defaultVal: false,
   ),
   SwitchModel(
     title: '屏蔽带货动态',
-    leading: const Icon(AppIcons.shoppingBag),
+    leading: const SettingIcon(AppIcons.shoppingBag),
     setKey: SettingBoxKey.antiGoodsDyn,
     defaultVal: false,
     onChanged: (value) => DynamicsDataModel.antiGoodsDyn = value,
@@ -64,7 +66,7 @@ List<SettingsModel> get dynSettings => [
   ),
   PopupModel(
     title: '动态展示',
-    leading: const Icon(AppIcons.dynamicsActive),
+    leading: const SettingIcon(AppIcons.dynamicsActive),
     value: () => Pref.defaultDynamicType,
     items: DynamicsTabType.values.take(4),
     onSelected: (value, setState) => GStorage.setting
@@ -74,7 +76,7 @@ List<SettingsModel> get dynSettings => [
   SwitchModel(
     title: '显示动态互动内容',
     subtitle: '开启后则在动态卡片底部显示互动内容（如关注的人点赞、热评等）',
-    leading: const Icon(AppIcons.quickreplyOutlined),
+    leading: const SettingIcon(AppIcons.quickreplyOutlined),
     setKey: SettingBoxKey.showDynInteraction,
     defaultVal: true,
     onChanged: (val) => ItemModulesModel.showDynInteraction = val,
@@ -83,7 +85,7 @@ List<SettingsModel> get dynSettings => [
 
 void _showDynDialog(BuildContext context) {
   String dynamicPeriod = Pref.dynamicPeriod.toString();
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('检查周期'),

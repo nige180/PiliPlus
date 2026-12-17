@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:math';
 
 import 'package:PiliPlus/models/common/search/article_search_type.dart';
@@ -38,7 +40,7 @@ class SearchArticleController
   Rx<ArticleOrderType> articleOrderType = ArticleOrderType.totalrank.obs;
 
   void onShowFilterDialog(BuildContext context) {
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -59,7 +61,7 @@ class SearchArticleController
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 10),
-              const Text('排序', style: TextStyle(fontSize: 17)),
+              const Text('排序', style: TextStyle(fontSize: AppTextSize.titleLarge)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -85,7 +87,7 @@ class SearchArticleController
                 ).toList(),
               ),
               const SizedBox(height: 20),
-              const Text('分区', style: TextStyle(fontSize: 17)),
+              const Text('分区', style: TextStyle(fontSize: AppTextSize.titleLarge)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,

@@ -1,6 +1,9 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:io' show Platform, Directory;
 
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
     show RefreshIndicator, displacement, refreshDragExtent;
@@ -40,7 +43,7 @@ List<SettingsModel> get extraSettings => [
   if (PlatformUtils.isDesktop) ...[
     SwitchModel(
       title: '退出时最小化',
-      leading: const Icon(AppIcons.exitToApp),
+      leading: const SettingIcon(AppIcons.exitToApp),
       setKey: SettingBoxKey.minimizeOnExit,
       defaultVal: true,
       onChanged: (value) => WindowController.instance.minimizeOnExit = value,
@@ -48,14 +51,14 @@ List<SettingsModel> get extraSettings => [
     NormalModel(
       title: '缓存路径',
       getSubtitle: () => downloadPath,
-      leading: const Icon(AppIcons.storage),
+      leading: const SettingIcon(AppIcons.storage),
       onTap: _showDownPathDialog,
     ),
   ] else if (Platform.isAndroid)
     SwitchModel(
       title: '允许三方APP访问私有存储',
       subtitle: '允许三方APP（例如MT管理器）通过访问外部存储的方式访问私有存储下的文件',
-      leading: const Icon(AppIcons.storage),
+      leading: const SettingIcon(AppIcons.storage),
       setKey: SettingBoxKey.enableDocProvider,
       defaultVal: Pref.enableDocProvider,
       onChanged: AndroidHelper.updateDocProvider,
@@ -64,7 +67,7 @@ List<SettingsModel> get extraSettings => [
     normalModel: const NormalModel.split(
       title: '空降助手',
       subtitle: '点击配置',
-      leading: Icon(AppIcons.security),
+      leading: SettingIcon(AppIcons.security),
     ),
     switchModel: SwitchModel.split(
       defaultVal: false,
@@ -74,7 +77,7 @@ List<SettingsModel> get extraSettings => [
   ),
   PopupModel<SkipType>(
     title: '番剧片头/片尾跳过类型',
-    leading: const Icon(AppIcons.skipNextRounded),
+    leading: const SettingIcon(AppIcons.skipNextRounded),
     value: () => Pref.pgcSkipType,
     items: SkipType.values,
     onSelected: (value, setState) => GStorage.setting
@@ -84,13 +87,13 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '禁用 SSL 证书验证',
     subtitle: '谨慎开启，禁用容易受到中间人攻击',
-    leading: Icon(AppIcons.security),
+    leading: SettingIcon(AppIcons.security),
     needReboot: true,
     setKey: SettingBoxKey.badCertificateCallback,
   ),
   const SwitchModel(
     title: '使用外部浏览器打开链接',
-    leading: Icon(AppIcons.openInBrowser),
+    leading: SettingIcon(AppIcons.openInBrowser),
     setKey: SettingBoxKey.openInBrowser,
     defaultVal: false,
   ),
@@ -98,11 +101,11 @@ List<SettingsModel> get extraSettings => [
     title: '横向滑动阈值',
     getSubtitle: () => '当前:「${Pref.touchSlopH}」，系统默认值: $deviceTouchSlop',
     onTap: _showTouchSlopDialog,
-    leading: const Icon(AppIcons.panToolAltOutlined),
+    leading: const SettingIcon(AppIcons.panToolAltOutlined),
   ),
   NormalModel(
     title: '刷新指示器高度',
-    leading: const Icon(AppIcons.height),
+    leading: const SettingIcon(AppIcons.height),
     getSubtitle: () =>
         '当前指示器高度: ${Pref.refreshDisplacement}, 刷新滑动距离: $refreshDragExtent',
     onTap: _showRefreshDialog,
@@ -110,41 +113,41 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '显示热门推荐',
     subtitle: '热门页面显示每周必看等推荐内容入口',
-    leading: Icon(AppIcons.fire),
+    leading: SettingIcon(AppIcons.fire),
     setKey: SettingBoxKey.showHotRcmd,
     defaultVal: false,
     needReboot: true,
   ),
   const SwitchModel(
     title: '搜索建议',
-    leading: Icon(AppIcons.search),
+    leading: SettingIcon(AppIcons.search),
     setKey: SettingBoxKey.searchSuggestion,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '记录搜索历史',
-    leading: Icon(AppIcons.history),
+    leading: SettingIcon(AppIcons.history),
     setKey: SettingBoxKey.recordSearchHistory,
     defaultVal: true,
   ),
   SwitchModel(
     title: '预览 Live Photo',
     subtitle: '开启则以视频形式预览 Live Photo，否则预览静态图片',
-    leading: const Icon(AppIcons.image),
+    leading: const SettingIcon(AppIcons.image),
     setKey: SettingBoxKey.enableLivePhoto,
     defaultVal: true,
     onChanged: (value) => ImageModel.enableLivePhoto = value,
   ),
   SwitchModel(
     title: '侧滑关闭二级页面',
-    leading: const Icon(AppIcons.touchApp),
+    leading: const SettingIcon(AppIcons.touchApp),
     setKey: SettingBoxKey.slideDismissReplyPage,
     defaultVal: Platform.isIOS,
     onChanged: (value) => CommonSlideMixin.slideDismissReplyPage = value,
   ),
   const SwitchModel(
     title: '展示追番时间表',
-    leading: Icon(AppIcons.timeline),
+    leading: SettingIcon(AppIcons.timeline),
     setKey: SettingBoxKey.showPgcTimeline,
     defaultVal: true,
     needReboot: true,
@@ -152,14 +155,14 @@ List<SettingsModel> get extraSettings => [
   SwitchModel(
     title: '静默下载图片',
     subtitle: '不显示下载 Loading 弹窗',
-    leading: const Icon(AppIcons.downloadOffline),
+    leading: const SettingIcon(AppIcons.downloadOffline),
     setKey: SettingBoxKey.silentDownImg,
     defaultVal: false,
     onChanged: (value) => ImageUtils.silentDownImg = value,
   ),
   SwitchModel(
     title: '长按/右键显示图片菜单',
-    leading: const Icon(AppIcons.menu),
+    leading: const SettingIcon(AppIcons.menu),
     setKey: SettingBoxKey.enableImgMenu,
     defaultVal: false,
     onChanged: (value) => ImageGridView.enableImgMenu = value,
@@ -170,28 +173,28 @@ List<SettingsModel> get extraSettings => [
       enableFeedback = value;
       feedBack();
     },
-    leading: const Icon(AppIcons.vibration),
+    leading: const SettingIcon(AppIcons.vibration),
     title: '震动反馈',
     subtitle: '请确定手机设置中已开启震动反馈',
   ),
   const SwitchModel(
     title: '大家都在搜',
     subtitle: '是否展示「大家都在搜」',
-    leading: Icon(AppIcons.dataThresholding),
+    leading: SettingIcon(AppIcons.dataThresholding),
     setKey: SettingBoxKey.enableHotKey,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '搜索发现',
     subtitle: '是否展示「搜索发现」',
-    leading: Icon(AppIcons.search),
+    leading: SettingIcon(AppIcons.search),
     setKey: SettingBoxKey.enableSearchRcmd,
     defaultVal: true,
   ),
   SwitchModel(
     title: '搜索默认词',
     subtitle: '是否展示搜索框默认词',
-    leading: const Icon(AppIcons.whatshot),
+    leading: const SettingIcon(AppIcons.whatshot),
     setKey: SettingBoxKey.enableSearchWord,
     defaultVal: false,
     onChanged: (val) {
@@ -208,7 +211,7 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '快速收藏',
     subtitle: '点击设置默认收藏夹\n点按收藏至默认，长按选择文件夹',
-    leading: Icon(AppIcons.bookmarkAdd),
+    leading: SettingIcon(AppIcons.bookmarkAdd),
     setKey: SettingBoxKey.enableQuickFav,
     onTap: _showFavDialog,
     defaultVal: false,
@@ -216,20 +219,20 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '启用AI总结',
     subtitle: '视频详情页开启AI总结',
-    leading: Icon(AppIcons.engineering),
+    leading: SettingIcon(AppIcons.engineering),
     setKey: SettingBoxKey.enableAi,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '消息页禁用"收到的赞"功能',
     subtitle: '禁止打开入口，降低网络社交依赖',
-    leading: Icon(AppIcons.beach),
+    leading: SettingIcon(AppIcons.beach),
     setKey: SettingBoxKey.disableLikeMsg,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '启用HTTP/2',
-    leading: Icon(AppIcons.swapHorizontalCircle),
+    leading: SettingIcon(AppIcons.swapHorizontalCircle),
     setKey: SettingBoxKey.enableHttp2,
     defaultVal: false,
     needReboot: true,
@@ -237,20 +240,20 @@ List<SettingsModel> get extraSettings => [
   const NormalModel(
     title: '连接重试次数',
     subtitle: '为0时禁用',
-    leading: Icon(AppIcons.repeat),
+    leading: SettingIcon(AppIcons.repeat),
     onTap: _showReplyCountDialog,
   ),
   const NormalModel(
     title: '连接重试间隔',
     subtitle: '实际间隔 = 间隔 * 第x次重试',
-    leading: Icon(AppIcons.moreTime),
+    leading: SettingIcon(AppIcons.moreTime),
     onTap: _showReplyDelayDialog,
   ),
   const SplitModel(
     normalModel: NormalModel.split(
       title: '设置代理',
       subtitle: '设置代理 host:port',
-      leading: Icon(AppIcons.airplaneTicket),
+      leading: SettingIcon(AppIcons.airplaneTicket),
     ),
     switchModel: SwitchModel.split(
       defaultVal: false,
@@ -261,13 +264,13 @@ List<SettingsModel> get extraSettings => [
   NormalModel(
     title: '最大缓存大小',
     getSubtitle: () => '当前最大缓存大小: 「${Pref.maxCacheSize.formatSize}」',
-    leading: const Icon(AppIcons.delete),
+    leading: const SettingIcon(AppIcons.delete),
     onTap: _showCacheDialog,
   ),
   SwitchModel(
     title: '检查更新',
     subtitle: '每次启动时检查是否需要更新',
-    leading: const Icon(AppIcons.systemUpdate),
+    leading: const SettingIcon(AppIcons.systemUpdate),
     setKey: SettingBoxKey.autoUpdate,
     defaultVal: true,
     onChanged: (val) {
@@ -279,7 +282,7 @@ List<SettingsModel> get extraSettings => [
 ];
 
 void _showDownPathDialog(BuildContext context, VoidCallback setState) {
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => SimpleDialog(
       clipBehavior: Clip.hardEdge,
@@ -297,7 +300,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.back();
             Utils.copyText(downloadPath);
           },
-          child: const Text('复制', style: TextStyle(fontSize: 15)),
+          child: const Text('复制', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
         ),
         DialogOption(
           onPressed: () {
@@ -309,7 +312,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.find<DownloadService>().initDownloadList();
             GStorage.setting.delete(SettingBoxKey.downloadPath);
           },
-          child: const Text('重置', style: TextStyle(fontSize: 15)),
+          child: const Text('重置', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
         ),
         DialogOption(
           onPressed: () async {
@@ -325,7 +328,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
             Get.find<DownloadService>().initDownloadList();
             GStorage.setting.put(SettingBoxKey.downloadPath, path);
           },
-          child: const Text('设置新路径', style: TextStyle(fontSize: 15)),
+          child: const Text('设置新路径', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
         ),
       ],
     ),
@@ -334,7 +337,7 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
 
 void _showTouchSlopDialog(BuildContext context, VoidCallback setState) {
   String initialValue = Pref.touchSlopH.toString();
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('横向滑动阈值'),
@@ -415,7 +418,7 @@ Future<void> _showFavDialog(BuildContext context) async {
       }
       final quickFavId = Pref.quickFavId;
       if (!context.mounted) return;
-      showDialog(
+      showAppDialog(
         context: context,
         builder: (context) => AlertDialog(
           clipBehavior: Clip.hardEdge,
@@ -500,7 +503,7 @@ void _showProxyDialog(BuildContext context) {
   String systemProxyHost = Pref.systemProxyHost;
   String systemProxyPort = Pref.systemProxyPort;
 
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('设置代理'),
@@ -562,7 +565,7 @@ void _showProxyDialog(BuildContext context) {
 
 void _showCacheDialog(BuildContext context, VoidCallback setState) {
   String valueStr = '';
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('最大缓存大小'),

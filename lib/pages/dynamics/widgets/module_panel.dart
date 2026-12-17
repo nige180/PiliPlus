@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -113,10 +114,10 @@ Widget module(
           color: floor == 1
               ? theme.colorScheme.surfaceContainerHighest
               : theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppMetric.chipRadius),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppMetric.chipRadius),
             onTap: () {
               try {
                 String url = common.jumpUrl!;
@@ -134,7 +135,7 @@ Widget module(
                 children: [
                   if (common.cover?.isNotEmpty ?? false)
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppMetric.chipRadius),
                       child: CachedNetworkImage(
                         width: 45,
                         height: 45,
@@ -162,7 +163,7 @@ Widget module(
                             common.desc!,
                             style: TextStyle(
                               color: theme.colorScheme.onSurfaceVariant,
-                              fontSize: 12,
+                              fontSize: AppTextSize.label,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -178,7 +179,7 @@ Widget module(
       );
     case 'DYNAMIC_TYPE_MUSIC':
       final music = major!.music!;
-      final borderRadius = BorderRadius.circular(8);
+      final borderRadius = BorderRadius.circular(AppMetric.chipRadius);
       final Color bgColor = floor == 1
           ? theme.colorScheme.surfaceContainerHighest
           : theme.colorScheme.surface;
@@ -204,7 +205,7 @@ Widget module(
                     width: 45,
                     height: 45,
                     src: music.cover,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppMetric.chipRadius),
                   ),
                   Expanded(
                     child: Column(
@@ -224,7 +225,7 @@ Widget module(
                           music.label!,
                           style: TextStyle(
                             color: theme.colorScheme.onSurfaceVariant,
-                            fontSize: 12,
+                            fontSize: AppTextSize.label,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

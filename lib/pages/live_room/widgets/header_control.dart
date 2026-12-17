@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:io' show Platform;
@@ -77,8 +79,8 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
         liveController.title.value,
         spacing: 30,
         velocity: 30,
-        strutStyle: const StrutStyle(fontSize: 16, leading: 0),
-        style: const TextStyle(fontSize: 16, height: 1, color: Colors.white),
+        strutStyle: const StrutStyle(fontSize: AppTextSize.title, leading: 0),
+        style: const TextStyle(fontSize: AppTextSize.title, height: 1, color: AppOverlayPalette.white),
       ),
     );
     if (isFullScreen) {
@@ -95,8 +97,8 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                 Text(
                   upName,
                   style: const TextStyle(
-                    fontSize: 13,
-                    color: Colors.white,
+                    fontSize: AppTextSize.bodySmall,
+                    color: AppOverlayPalette.white,
                   ),
                 ),
               liveController.watchedWidget,
@@ -141,12 +143,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                     ? const Icon(
                         size: 18,
                         AppIcons.pushPin,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       )
                     : const Icon(
                         size: 18,
                         AppIcons.pushPin,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       ),
                 onTap: () => plPlayerController.setAlwaysOnTop(!isAlwaysOnTop),
               );
@@ -158,7 +160,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               icon: const BiliOfficialIcon(
                 size: 18,
                 AppIcons.comment,
-                color: Colors.white,
+                color: AppOverlayPalette.white,
               ),
               onTap: widget.onSendDanmaku,
             ),
@@ -178,7 +180,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               icon: const Icon(
                 size: 18,
                 AppIcons.pictureInPicture,
-                color: Colors.white,
+                color: AppOverlayPalette.white,
               ),
             ),
           Obx(
@@ -193,12 +195,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                   ? const Icon(
                       size: 18,
                       AppIcons.musicNote,
-                      color: Colors.white,
+                      color: AppOverlayPalette.white,
                     )
                   : const Icon(
                       size: 18,
                       AppIcons.musicOff,
-                      color: Colors.white,
+                      color: AppOverlayPalette.white,
                     ),
             ),
           ),
@@ -214,12 +216,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                     ? const Icon(
                         size: 18,
                         AppIcons.playCircle,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       )
                     : const Icon(
                         size: 18,
                         AppIcons.playCircle,
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       ),
               );
             }),
@@ -234,7 +236,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             icon: const Icon(
               size: 18,
               AppIcons.schedule,
-              color: Colors.white,
+              color: AppOverlayPalette.white,
             ),
           ),
           if (plPlayerController.videoPlayerController case final player?)
@@ -244,7 +246,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                 tooltip: '直播设置',
                 iconSize: 18,
                 padding: .zero,
-                iconColor: Colors.white,
+                iconColor: AppOverlayPalette.white,
                 itemBuilder: (context) => [
                   PopupMenuItem(
                     height: 35,
@@ -253,9 +255,42 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       spacing: 8,
                       children: [
                         Icon(AppIcons.altRoute, size: 17),
-                        Text('切换路线', style: TextStyle(fontSize: 15)),
+                        Text('切换路线', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
                       ],
                     ),
+                  ),
+                  PopupMenuItem(
+                    height: 35,
+                    onTap: liveController.reconnectLive,
+                    child: const Row(
+                      spacing: 8,
+                      children: [
+                        Icon(AppIcons.refresh, size: 17),
+                        Text('重新连接', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
+                      ],
+                    ),
+                  ),
+                  PopupMenuItem(
+                    height: 35,
+                    onTap: liveController.measureLiveLatency,
+                    child: Obx(() {
+                      final ms = liveController.liveLatencyMs.value;
+                      final status = ms > 0
+                          ? '${ms}ms'
+                          : ms < 0
+                          ? '连接失败'
+                          : '点击测速';
+                      return Row(
+                        spacing: 8,
+                        children: [
+                          const Icon(AppIcons.speed, size: 17),
+                          Text(
+                            '网络质量：$status',
+                            style: const TextStyle(fontSize: AppTextSize.bodyLarge),
+                          ),
+                        ],
+                      );
+                    }),
                   ),
                   PopupMenuItem(
                     height: 35,
@@ -263,7 +298,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       spacing: 8,
                       children: [
                         Icon(AppIcons.info, size: 17),
-                        Text('播放信息', style: TextStyle(fontSize: 15)),
+                        Text('播放信息', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
                       ],
                     ),
                     onTap: () => HeaderControlState.showPlayerInfo(
@@ -280,7 +315,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                           const Icon(AppIcons.volumeUp, size: 17),
                           Text(
                             '播放器音量: ${player.getProperty('volume').subLength(3)}%',
-                            style: const TextStyle(fontSize: 15),
+                            style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                           ),
                         ],
                       ),
@@ -300,7 +335,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
 
   void _showLiveStreamDialog() {
     final controller = widget.liveController;
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -323,7 +358,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             final colorScheme = ColorScheme.of(context);
             final secondary = colorScheme.secondary;
             final onSurfaceVariant = colorScheme.onSurfaceVariant;
-            final currStyle = TextStyle(fontSize: 15, color: secondary);
+            final currStyle = TextStyle(fontSize: AppTextSize.bodyLarge, color: secondary);
             return Column(
               children: [
                 InkWell(
@@ -362,7 +397,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                           stream.protocolName ?? si.toString(),
                           style: isCurrStream
                               ? currStyle
-                              : const TextStyle(fontSize: 15),
+                              : const TextStyle(fontSize: AppTextSize.bodyLarge),
                         ),
                         children: stream.format.mapIndexed((fi, format) {
                           final isCurrFormat =
@@ -378,7 +413,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                               format.formatName ?? fi.toString(),
                               style: isCurrFormat
                                   ? currStyle
-                                  : const TextStyle(fontSize: 15),
+                                  : const TextStyle(fontSize: AppTextSize.bodyLarge),
                             ),
                             children: format.codec.mapIndexed((ci, codec) {
                               final isCurrCodec =
@@ -394,7 +429,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                                   '${codec.codecName ?? ci.toString()} (${codec.currentQn.desc})',
                                   style: isCurrCodec
                                       ? currStyle
-                                      : const TextStyle(fontSize: 15),
+                                      : const TextStyle(fontSize: AppTextSize.bodyLarge),
                                 ),
                                 children: codec.urlInfo.mapIndexed((ui, url) {
                                   final isCurrUrl =
@@ -405,9 +440,9 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                                     title: Text(
                                       '${url.host}...',
                                       style: isCurrUrl
-                                          ? const TextStyle(fontSize: 15)
+                                          ? const TextStyle(fontSize: AppTextSize.bodyLarge)
                                           : TextStyle(
-                                              fontSize: 15,
+                                              fontSize: AppTextSize.bodyLarge,
                                               color: onSurfaceVariant,
                                             ),
                                       maxLines: 2,

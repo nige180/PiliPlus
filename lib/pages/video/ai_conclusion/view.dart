@@ -42,7 +42,7 @@ class AiConclusionPanel extends CommonSlidePage {
                 ),
                 child: Text(
                   res.summary!,
-                  style: const TextStyle(fontSize: 16, height: 1.5),
+                  style: const TextStyle(fontSize: AppTextSize.title, height: 1.5),
                 ),
               ),
             ),
@@ -75,7 +75,7 @@ class AiConclusionPanel extends CommonSlidePage {
                       Text(
                         item.title!,
                         style: const TextStyle(
-                          fontSize: 15,
+                          fontSize: AppTextSize.bodyLarge,
                           fontWeight: FontWeight.bold,
                           height: 1.5,
                         ),
@@ -87,7 +87,7 @@ class AiConclusionPanel extends CommonSlidePage {
                             Text.rich(
                               TextSpan(
                                 style: TextStyle(
-                                  fontSize: 15,
+                                  fontSize: AppTextSize.bodyLarge,
                                   color: theme.colorScheme.onSurface,
                                   height: 1.5,
                                 ),

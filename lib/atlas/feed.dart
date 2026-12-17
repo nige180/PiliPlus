@@ -3,6 +3,7 @@ import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/widgets/app_empty_state.dart';
 
 class AtlasDestination extends StatelessWidget {
   const AtlasDestination({
@@ -86,63 +87,15 @@ class AtlasFeedNotice extends StatelessWidget {
   final String? error;
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: error == null
-                    ? Theme.of(context).cardTheme.color ?? c.surface
-                    : c.errorContainer,
-                borderRadius: BorderRadius.circular(22),
-                border: error == null
-                    ? Border.all(
-                        color: c.outlineVariant,
-                        width: 0.6,
-                      )
-                    : null,
-              ),
-              child: Icon(
-                error == null ? AppIcons.inbox : AppIcons.cloudOff,
-                color: error == null ? c.onSurfaceVariant : c.onErrorContainer,
-                size: 30,
-              ),
-            ),
-            const SizedBox(height: 18),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-            ),
-            if (error?.isNotEmpty == true)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  error!,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: c.onSurfaceVariant,
-                    fontSize: 13,
-                    height: 1.5,
-                  ),
-                ),
-              ),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: reload,
-              icon: const Icon(AppIcons.refresh),
-              label: Text(error == null ? '刷新' : '重试'),
-            ),
-          ],
+        child: AppEmptyState(
+          message: title,
+          description: error,
+          icon: error?.isNotEmpty == true ? AppIcons.cloudOff : AppIcons.inbox,
+          actionLabel: error?.isNotEmpty == true ? '重试' : '刷新',
+          onAction: reload,
         ),
       ),
     );

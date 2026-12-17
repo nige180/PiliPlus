@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -123,7 +124,7 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
           onTap: onChanged,
           title: Text(
             item.name,
-            style: const TextStyle(fontSize: 15),
+            style: const TextStyle(fontSize: AppTextSize.bodyLarge),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),

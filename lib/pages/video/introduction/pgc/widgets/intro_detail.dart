@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -112,7 +113,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
 
   Widget _buildInfo() {
     final TextStyle smallTitle = TextStyle(
-      fontSize: 13,
+      fontSize: AppTextSize.bodySmall,
       color: theme.colorScheme.onSurface,
     );
     final TextStyle textStyle = TextStyle(
@@ -130,7 +131,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
       children: [
         SelectionText(
           widget.item.title!,
-          style: const TextStyle(fontSize: 17),
+          style: const TextStyle(fontSize: AppTextSize.titleLarge),
         ),
         const SizedBox(height: 4),
         Row(
@@ -150,9 +151,9 @@ class _IntroDetailState extends State<PgcIntroPanel>
         Row(
           spacing: 6,
           children: [
-            if (widget.item.areas?.isNotEmpty ?? false)
+            if (widget.item.areas?.firstOrNull?.name case final area?)
               Text(
-                widget.item.areas!.first.name!,
+                area,
                 style: smallTitle,
               ),
             Text(
@@ -197,7 +198,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
             children: widget.videoTags!
                 .map(
                   (item) => SearchText(
-                    fontSize: 14,
+                    fontSize: AppTextSize.body,
                     text: item.tagName!,
                     onTap: (tagName) => Get.toNamed(
                       '/searchResult',

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/models_new/live/live_medal_wall/uinfo_medal.dart';
 import 'package:PiliPlus/utils/color_utils.dart';
@@ -70,6 +71,37 @@ class MedalWidget extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 粉丝勋章列表中「佩戴中」的统一胶囊标签，勋章墙与直播间勋章列表共用。
+class MedalWearingBadge extends StatelessWidget {
+  const MedalWearingBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = ColorScheme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppMetric.hairlineRadius),
+        color: scheme.primaryContainer,
+      ),
+      child: Text(
+        '佩戴中',
+        style: TextStyle(
+          height: 1,
+          fontSize: AppTextSize.caption,
+          fontWeight: FontWeight.w500,
+          color: scheme.onPrimaryContainer,
+        ),
+        strutStyle: const StrutStyle(
+          height: 1,
+          leading: 0,
+          fontSize: AppTextSize.caption,
         ),
       ),
     );

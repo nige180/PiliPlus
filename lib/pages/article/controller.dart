@@ -54,10 +54,12 @@ class ArticleController extends CommonDynController
       opusData?.modules.moduleContent ?? articleData?.opus?.content;
 
   List<SourceModel>? _images;
-  List<SourceModel> images() => _images ??= opus!
-      .where((e) => e.paraType == 2 && e.pic != null)
-      .map((e) => SourceModel(url: e.pic!.pics!.first.url!))
-      .toList();
+  List<SourceModel> images() => _images ??= [
+    for (final e in opus ?? const <ArticleContentModel>[])
+      if (e.paraType == 2)
+        if (e.pic?.pics?.firstOrNull?.url case final url?)
+          SourceModel(url: url),
+  ];
 
   @override
   void onInit() {

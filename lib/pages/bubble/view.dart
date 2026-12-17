@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -92,7 +94,7 @@ class _BubblePageState extends State<BubblePage>
               if (item != null) {
                 return FloatingActionButton.extended(
                   tooltip: '排序',
-                  onPressed: () => showDialog(
+                  onPressed: () => showAppDialog(
                     context: context,
                     builder: (context) => SimpleDialog(
                       clipBehavior: .hardEdge,
@@ -111,7 +113,7 @@ class _BubblePageState extends State<BubblePage>
                             },
                             title: Text(
                               e.text!,
-                              style: const TextStyle(fontSize: 15),
+                              style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -217,7 +219,7 @@ class _BubblePageState extends State<BubblePage>
                       ? null
                       : Text(
                           item.meta!.timeText!,
-                          style: const TextStyle(fontSize: 14),
+                          style: const TextStyle(fontSize: AppTextSize.body),
                         ),
                 ),
               );

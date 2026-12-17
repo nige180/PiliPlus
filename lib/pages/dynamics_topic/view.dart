@@ -107,13 +107,13 @@ class _DynTopicPageState extends State<DynTopicPage>
                               return Text(
                                 e.sortName!,
                                 style: const TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   height: 1,
                                 ),
                                 strutStyle: const StrutStyle(
                                   height: 1,
                                   leading: 0,
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                 ),
                                 textScaler: TextScaler.noScaling,
                               );
@@ -241,7 +241,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               Text(
                 response.topicItem!.name,
                 style: const TextStyle(
-                  fontSize: 17,
+                  fontSize: AppTextSize.titleLarge,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -256,7 +256,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                   Text(
                     '${NumUtils.numFormat(response.topicItem!.view)}浏览 · ${NumUtils.numFormat(response.topicItem!.discuss)}讨论',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: AppTextSize.body,
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -287,7 +287,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                         : const BiliOfficialIcon(AppIcons.like, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.like),
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: AppTextSize.body),
                       textScaler: TextScaler.noScaling,
                     ),
                   ),
@@ -315,7 +315,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                         : const BiliOfficialIcon(AppIcons.favorite, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.fav),
-                      style: const TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: AppTextSize.body),
                       textScaler: TextScaler.noScaling,
                     ),
                   ),

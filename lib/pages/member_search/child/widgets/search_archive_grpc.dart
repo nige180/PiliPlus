@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -134,7 +135,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                     spacing: 6,
                     children: [
                       const Icon(AppIcons.badge, size: 16),
-                      Text(bvid, style: const TextStyle(fontSize: 14)),
+                      Text(bvid, style: const TextStyle(fontSize: AppTextSize.body)),
                     ],
                   ),
                 ),
@@ -145,7 +146,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                     spacing: 6,
                     children: [
                       Icon(AppIcons.watchLater, size: 16),
-                      Text('稍后再看', style: TextStyle(fontSize: 14)),
+                      Text('稍后再看', style: TextStyle(fontSize: AppTextSize.body)),
                     ],
                   ),
                 ),
@@ -196,7 +197,7 @@ class SearchArchiveGrpc extends StatelessWidget {
             "$pubdate${arc.author.name}",
             maxLines: 1,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: AppTextSize.bodySmall,
               height: 1,
               color: theme.colorScheme.onSurfaceVariant,
               overflow: TextOverflow.clip,

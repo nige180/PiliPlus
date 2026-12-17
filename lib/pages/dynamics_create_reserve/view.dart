@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/time_picker.dart';
 import 'package:PiliPlus/pages/dynamics_create_reserve/controller.dart';
@@ -35,7 +36,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     _leadingStyle = TextStyle(
-      fontSize: 16,
+      fontSize: AppTextSize.title,
       color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
     );
     final padding = MediaQuery.viewPaddingOf(context);
@@ -211,7 +212,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
               contentPadding: EdgeInsets.zero,
               hintText: hintText ?? desc,
               hintStyle: TextStyle(
-                fontSize: 16,
+                fontSize: AppTextSize.title,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),

@@ -286,6 +286,7 @@ class Request {
     Map<String, dynamic>? queryParameters,
     Options? options,
     CancelToken? cancelToken,
+    void Function(int sent, int total)? onSendProgress,
   }) async {
     // if (kDebugMode) debugPrint('post-data: $data');
     try {
@@ -295,6 +296,7 @@ class Request {
         queryParameters: queryParameters,
         options: options,
         cancelToken: cancelToken,
+        onSendProgress: onSendProgress,
       );
     } on DioException catch (e) {
       AccountManager.toast(e);

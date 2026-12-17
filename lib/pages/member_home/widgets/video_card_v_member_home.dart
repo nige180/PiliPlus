@@ -120,7 +120,7 @@ class VideoCardVMemberHome extends StatelessWidget {
                               .join('|'),
                           top: 6,
                           right: 6,
-                          type: videoItem.badges!.first.text == '充电专属'
+                          type: videoItem.badges?.firstOrNull?.text == '充电专属'
                               ? PBadgeType.error
                               : PBadgeType.primary,
                         )

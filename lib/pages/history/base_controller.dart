@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -16,7 +17,7 @@ class HistoryBaseController extends GetxController {
 
   // 清空观看历史
   void onClearHistory(BuildContext context, VoidCallback onSuccess) {
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('提示'),
@@ -54,7 +55,7 @@ class HistoryBaseController extends GetxController {
   // 暂停观看历史
   void onPauseHistory(BuildContext context) {
     final pauseStatus = !this.pauseStatus.value;
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('提示'),

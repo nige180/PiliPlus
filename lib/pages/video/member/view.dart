@@ -195,7 +195,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
     if (count != null) {
       return Text(
         '共$count视频',
-        style: const TextStyle(fontSize: 14),
+        style: const TextStyle(fontSize: AppTextSize.body),
       );
     }
     return null;
@@ -215,7 +215,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
       label: Text(
         _controller.order.label,
         style: TextStyle(
-          fontSize: 14,
+          fontSize: AppTextSize.body,
           color: colorScheme.secondary,
         ),
       ),
@@ -299,7 +299,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
             child: Text(
               memberInfoModel.name ?? '',
               style: TextStyle(
-                fontSize: 17,
+                fontSize: AppTextSize.titleLarge,
                 fontWeight: FontWeight.bold,
                 color:
                     (memberInfoModel.vip?.status ?? -1) > 0 &&
@@ -387,7 +387,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
                     ? '已关注'
                     : '关注',
                 maxLines: 1,
-                style: const TextStyle(fontSize: 15),
+                style: const TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
             ),
           ),
@@ -402,7 +402,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
               child: const Text(
                 '查看主页',
                 maxLines: 1,
-                style: TextStyle(fontSize: 15),
+                style: TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
             ),
           ),
@@ -443,7 +443,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
       child: Text(
         '$num${type.title}',
         style: TextStyle(
-          fontSize: 15,
+          fontSize: AppTextSize.bodyLarge,
           color: colorScheme.onSurfaceVariant,
         ),
       ),

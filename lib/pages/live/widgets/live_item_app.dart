@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -101,7 +102,7 @@ class LiveCardVApp extends StatelessWidget {
                 );
 
                 final feedback = item.feedback!;
-                showDialog(
+                showAppDialog(
                   context: context,
                   builder: (context) {
                     return SimpleDialog(
@@ -200,7 +201,7 @@ class LiveCardVApp extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: <Color>[Colors.transparent, Colors.black54],
+          colors: <Color>[Colors.transparent, AppOverlayPalette.black54],
           tileMode: TileMode.mirror,
         ),
       ),
@@ -209,12 +210,12 @@ class LiveCardVApp extends StatelessWidget {
         children: [
           Text(
             item.areaName.toString(),
-            style: const TextStyle(fontSize: 12, color: Colors.white),
+            style: const TextStyle(fontSize: AppTextSize.label, color: AppOverlayPalette.white),
           ),
           if (item.watchedShow?.textLarge case final textLarge?)
             Text(
               textLarge,
-              style: const TextStyle(fontSize: 12, color: Colors.white),
+              style: const TextStyle(fontSize: AppTextSize.label, color: AppOverlayPalette.white),
             ),
         ],
       ),

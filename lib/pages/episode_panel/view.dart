@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async' show StreamSubscription;
@@ -620,7 +621,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                               child: Text(
                                 (index + 1).toString(),
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: AppTextSize.bodySmall,
                                   color: colorScheme.onSecondaryContainer,
                                 ),
                               ),
@@ -673,7 +674,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                             DateFormatUtils.format(pubdate),
                             maxLines: 1,
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: AppTextSize.bodySmall,
                               height: 1,
                               color: colorScheme.onSurfaceVariant,
                               overflow: .clip,
@@ -781,7 +782,7 @@ class _EpisodePanelState extends State<EpisodePanel>
         if (!_isSidePanel)
           Text(
             _type.title,
-            style: const TextStyle(fontSize: 17),
+            style: const TextStyle(fontSize: AppTextSize.titleLarge),
           ),
         if (_favState != null) Obx(() => _buildFavBtn(_favState!.value)),
         iconButton(

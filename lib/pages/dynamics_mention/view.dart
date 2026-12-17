@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -37,7 +39,7 @@ class DynMentionPanel extends StatefulWidget {
     ValueChanged<double>? onCachePos,
     MentionItem? top,
   }) {
-    return showModalBottomSheet(
+    return showAppBottomSheet(
       context: Get.context!,
       useSafeArea: true,
       isScrollControlled: true,
@@ -124,7 +126,7 @@ class _DynMentionPanelState
               filled: true,
               fillColor: theme.colorScheme.onInverseSurface,
               hintText: '输入你想@的人',
-              hintStyle: const TextStyle(fontSize: 15),
+              hintStyle: const TextStyle(fontSize: AppTextSize.bodyLarge),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
                 child: Icon(AppIcons.search, size: 20),

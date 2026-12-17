@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
@@ -247,7 +248,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                       borderRadius: Style.pillRadius,
                       onTap: () {
                         feedBack();
-                        showDialog(
+                        showAppDialog(
                           context: context,
                           builder: (context) => AlertDialog(
                             clipBehavior: .hardEdge,
@@ -283,7 +284,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                             Text(
                               '自定义',
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: AppTextSize.bodySmall,
                                 color: isCurr
                                     ? theme.colorScheme.primary
                                     : theme.colorScheme.onSurfaceVariant,
@@ -322,7 +323,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                             Text(
                               e.label,
                               style: TextStyle(
-                                fontSize: 13,
+                                fontSize: AppTextSize.bodySmall,
                                 color: isCurr
                                     ? theme.colorScheme.primary
                                     : theme.colorScheme.onSurfaceVariant,

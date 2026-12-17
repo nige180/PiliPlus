@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 /*
  * This file is part of PiliPlus
  *
@@ -84,7 +85,7 @@ class RenderReserveBtn extends RenderProxyBox {
       text: count.toString(),
       style: TextStyle(
         height: 1,
-        fontSize: 13,
+        fontSize: AppTextSize.bodySmall,
         color: _color,
         fontWeight: .bold,
       ),

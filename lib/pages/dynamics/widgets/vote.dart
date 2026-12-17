@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -48,11 +50,31 @@ class _VotePanelState extends State<VotePanel> {
   late final _maxCnt = _voteInfo.choiceCnt ?? _voteInfo.options.length;
   final isLogin = Accounts.main.isLogin;
   late final followeeVote = Rxn<List<FolloweeVote>>();
+  Timer? _deadlineTimer;
+
+  void _scheduleDeadlineCheck() {
+    _deadlineTimer?.cancel();
+    final endTime = _voteInfo.endTime;
+    if (endTime == null) return;
+    final remaining =
+        endTime * 1000 - DateTime.now().millisecondsSinceEpoch;
+    if (remaining <= 0) return;
+    _deadlineTimer = Timer(Duration(milliseconds: remaining + 100), () {
+      if (!mounted) return;
+      if (_enabled) {
+        setState(() {
+          _enabled = false;
+          _showPercentage = true;
+        });
+      }
+    });
+  }
 
   @override
   void initState() {
     super.initState();
     _voteInfo = widget.voteInfo;
+    _scheduleDeadlineCheck();
     if (isLogin) {
       DynamicsHttp.followeeVotes(voteId: _voteInfo.voteId).then((res) {
         if (!mounted) return;
@@ -61,6 +83,12 @@ class _VotePanelState extends State<VotePanel> {
         }
       });
     }
+  }
+
+  @override
+  void dispose() {
+    _deadlineTimer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -99,13 +127,16 @@ class _VotePanelState extends State<VotePanel> {
                   itemBuilder: (context, index) =>
                       _buildPicOptions(index, theme.colorScheme),
                 )
-              : ListView.separated(
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  itemCount: _voteInfo.options.length,
-                  itemBuilder: (context, index) => _buildOptions(index),
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 8),
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var index = 0;
+                        index < _voteInfo.options.length;
+                        index++) ...[
+                      if (index > 0) const SizedBox(height: 8),
+                      _buildOptions(index),
+                    ],
+                  ],
                 ),
         ),
       ),
@@ -155,7 +186,7 @@ class _VotePanelState extends State<VotePanel> {
               return GestureDetector(
                 behavior: .opaque,
                 onTap: () {
-                  showDialog(
+                  showAppDialog(
                     context: context,
                     builder: (context) {
                       final colorScheme = ColorScheme.of(context);
@@ -177,14 +208,14 @@ class _VotePanelState extends State<VotePanel> {
                                   type: .avatar,
                                 ),
                                 title: Text.rich(
-                                  style: const TextStyle(fontSize: 14),
+                                  style: const TextStyle(fontSize: AppTextSize.body),
                                   TextSpan(
                                     children: [
                                       TextSpan(text: e.name),
                                       TextSpan(
                                         text: ' 投给了',
                                         style: TextStyle(
-                                          fontSize: 13,
+                                          fontSize: AppTextSize.bodySmall,
                                           color: colorScheme.onSurfaceVariant,
                                         ),
                                       ),
@@ -192,7 +223,7 @@ class _VotePanelState extends State<VotePanel> {
                                   ),
                                 ),
                                 subtitle: Text(
-                                  style: const TextStyle(fontSize: 14),
+                                  style: const TextStyle(fontSize: AppTextSize.body),
                                   e.votes
                                       .map(
                                         (vote) => _voteInfo.options
@@ -409,7 +440,7 @@ class _VotePanelState extends State<VotePanel> {
                     opt.optDesc!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(fontSize: AppTextSize.body),
                   ),
                 ),
               ],
@@ -541,7 +572,7 @@ Future<void> showVoteDialog(
   final voteInfo = await DynamicsHttp.voteInfo(voteId);
   if (context.mounted) {
     if (voteInfo case Success(:final response)) {
-      showDialog(
+      showAppDialog(
         context: context,
         builder: (context) => Dialog(
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 625),

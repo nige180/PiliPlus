@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/more_btn.dart';
@@ -199,7 +200,7 @@ class _MemberHomeState extends State<MemberHome>
                   TextSpan(text: '$title '),
                   TextSpan(
                     text: count.toString(),
-                    style: TextStyle(fontSize: 14, color: outline),
+                    style: TextStyle(fontSize: AppTextSize.body, color: outline),
                   ),
                   if (visible != null)
                     WidgetSpan(

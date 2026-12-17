@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/space_opus.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
@@ -92,7 +94,7 @@ class _MemberOpusState extends State<MemberOpus>
                   bottom: kFloatingActionButtonMargin + bottom,
                 ),
                 child: FloatingActionButton.extended(
-                  onPressed: () => showDialog(
+                  onPressed: () => showAppDialog(
                     context: context,
                     builder: (context) => SimpleDialog(
                       clipBehavior: Clip.hardEdge,
@@ -115,7 +117,7 @@ class _MemberOpusState extends State<MemberOpus>
                                   : null,
                               title: Text(
                                 e.text ?? e.tabName!,
-                                style: const TextStyle(fontSize: 15),
+                                style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),

@@ -136,7 +136,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                   _ => '轻触评分',
                 },
                 style: TextStyle(
-                  fontSize: 17,
+                  fontSize: AppTextSize.titleLarge,
                   color: score == 0
                       ? theme.colorScheme.outline
                       : const Color(0xFFFFAD35),

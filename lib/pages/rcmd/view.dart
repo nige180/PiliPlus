@@ -201,7 +201,7 @@ class _RcmdPageState extends State<RcmdPage>
                             height: math.min(12, titleHeight),
                             decoration: BoxDecoration(
                               color: placeholder,
-                              borderRadius: BorderRadius.circular(6),
+                              borderRadius: BorderRadius.circular(AppMetric.tagRadius),
                             ),
                           ),
                         ),
@@ -215,7 +215,7 @@ class _RcmdPageState extends State<RcmdPage>
                             height: 10,
                             decoration: BoxDecoration(
                               color: placeholder,
-                              borderRadius: BorderRadius.circular(5),
+                              borderRadius: BorderRadius.circular(AppMetric.miniRadius),
                             ),
                           ),
                         ),

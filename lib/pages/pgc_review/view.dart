@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -74,8 +76,8 @@ class _PgcReviewPageState extends State<PgcReviewPage>
             labelStyle:
                 TabBarTheme.of(
                   context,
-                ).labelStyle?.copyWith(fontSize: 14) ??
-                const TextStyle(fontSize: 14),
+                ).labelStyle?.copyWith(fontSize: AppTextSize.body) ??
+                const TextStyle(fontSize: AppTextSize.body),
             dividerColor: Colors.transparent,
             tabs: PgcReviewType.values.map((e) => Tab(text: e.label)).toList(),
             onTap: (index) {
@@ -114,17 +116,17 @@ class _PgcReviewPageState extends State<PgcReviewPage>
               kFloatingActionButtonMargin,
         ),
         child: FloatingActionButton(
-          onPressed: () => showDialog(
+          onPressed: () => showAppDialog(
             context: context,
             builder: (context) => SimpleDialog(
               clipBehavior: Clip.hardEdge,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               children: [
                 DialogOption(
-                  child: const Text('写短评', style: TextStyle(fontSize: 15)),
+                  child: const Text('写短评', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
                   onPressed: () {
                     Get.back();
-                    showModalBottomSheet(
+                    showAppBottomSheet(
                       context: context,
                       useSafeArea: true,
                       isScrollControlled: true,
@@ -138,7 +140,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
                   },
                 ),
                 DialogOption(
-                  child: const Text('写长评', style: TextStyle(fontSize: 15)),
+                  child: const Text('写长评', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
                   onPressed: () => Get
                     ..back()
                     ..toNamed(

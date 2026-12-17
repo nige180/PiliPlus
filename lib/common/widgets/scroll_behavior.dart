@@ -20,7 +20,18 @@ class CustomScrollBehavior extends MaterialScrollBehavior {
     BuildContext context,
     Widget child,
     ScrollableDetails details,
-  ) => child;
+  ) {
+    // 桌面与移动端统一提供页面级滚动条：仅在滚动时自动显现，不抢占内容区。
+    if (details.direction == AxisDirection.left ||
+        details.direction == AxisDirection.right) {
+      return child;
+    }
+    return Scrollbar(
+      controller: details.controller,
+      interactive: true,
+      child: child,
+    );
+  }
 
   @override
   Widget buildOverscrollIndicator(

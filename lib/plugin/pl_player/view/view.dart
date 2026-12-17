@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/widgets/cropped_image.dart';
 import 'package:PiliPlus/common/widgets/disabled_icon.dart';
 import 'package:PiliPlus/common/widgets/gesture/immediate_tap_gesture_recognizer.dart';
@@ -32,6 +33,7 @@ import 'package:PiliPlus/pages/live_room/widgets/bottom_control.dart'
     as live_bottom;
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/pages/video/controller.dart';
+import 'package:PiliPlus/pages/video/introduction/local/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/pages/video/post_panel/popup_menu_text.dart';
@@ -66,6 +68,7 @@ import 'package:PiliPlus/utils/path_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:PiliPlus/plugin/pl_player/widgets/danmaku_input_bar.dart';
 import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
@@ -100,7 +103,7 @@ class PLVideoPlayer extends StatefulWidget {
     this.danmuWidget,
     this.showEpisodes,
     this.showViewPoints,
-    this.fill = Colors.black,
+    this.fill = AppOverlayPalette.black,
     this.alignment = Alignment.center,
     super.key,
   });
@@ -437,7 +440,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
           icon: Icon(
             on ? AppIcons.subtitles : AppIcons.subtitlesOffOutlined,
             size: AppMetric.fsBarIconSize,
-            color: Colors.white,
+            color: AppOverlayPalette.white,
           ),
           onTap: () {
             final next = !on;
@@ -457,7 +460,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         icon: const Icon(
           AppIcons.dmSettings,
           size: AppMetric.fsBarIconSize,
-          color: Colors.white,
+          color: AppOverlayPalette.white,
         ),
         onTap: () => videoDetailController.openDanmakuSetting?.call(),
       ),
@@ -470,7 +473,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         icon: const Icon(
           AppIcons.skipPrevious,
           size: 22,
-          color: Colors.white,
+          color: AppOverlayPalette.white,
         ),
         onTap: () {
           if (!introController.prevPlay()) {
@@ -487,7 +490,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         icon: const Icon(
           AppIcons.skipNext,
           size: 22,
-          color: Colors.white,
+          color: AppOverlayPalette.white,
         ),
         onTap: () {
           if (!introController.nextPlay()) {
@@ -523,7 +526,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 child: const Icon(
                   AppIcons.showChartAlias,
                   size: 22,
-                  color: Colors.white,
+                  color: AppOverlayPalette.white,
                 ),
               ),
               onTap: () => videoDetailController.showDmTrendChart.value = !show,
@@ -541,7 +544,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             tooltip: '超分辨率',
             requestFocus: false,
             initialValue: type,
-            color: Colors.black.withValues(alpha: 0.8),
+            color: AppOverlayPalette.black.withValues(alpha: 0.8),
             itemBuilder: (context) {
               return SuperResolutionType.values
                   .map(
@@ -553,7 +556,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       child: Text(
                         type.label,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                           fontSize: 14,
                         ),
                       ),
@@ -565,7 +568,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 type.label,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: const TextStyle(color: AppOverlayPalette.white, fontSize: 14),
               ),
             ),
           );
@@ -585,7 +588,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 child: const Icon(
                   AppIcons.formatLineSpacing,
                   size: 22,
-                  color: Colors.white,
+                  color: AppOverlayPalette.white,
                 ),
               ),
               onTap: widget.showViewPoints,
@@ -610,11 +613,75 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         icon: const Icon(
           AppIcons.list,
           size: 22,
-          color: Colors.white,
+          color: AppOverlayPalette.white,
         ),
         onTap: () {
           if (videoDetailController.isFileSource) {
-            // TODO
+            LocalIntroController? localCtr;
+            try {
+              localCtr = Get.find<LocalIntroController>(
+                tag: videoDetailController.heroTag,
+              );
+            } catch (_) {}
+            final entries = localCtr?.list ?? const [];
+            if (localCtr == null || entries.isEmpty) {
+              SmartDialog.showToast('暂无可切换的离线视频');
+              return;
+            }
+            final currentCid = videoDetailController.cid.value;
+            final currentIndex = localCtr.index.value;
+            showAppBottomSheet<void>(
+              context: context,
+              useSafeArea: true,
+              isScrollControlled: true,
+              builder: (ctx) => SafeArea(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ListTile(
+                      title: const Text('离线视频选集'),
+                      subtitle: Text('共 ${entries.length} 个视频'),
+                      trailing: IconButton(
+                        tooltip: '关闭',
+                        icon: const Icon(AppIcons.close),
+                        onPressed: () => Navigator.of(ctx).pop(),
+                      ),
+                    ),
+                    const Divider(height: 1),
+                    Flexible(
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: entries.length,
+                        itemBuilder: (_, index) {
+                          final entry = entries[index];
+                          final selected =
+                              entry.cid == currentCid || index == currentIndex;
+                          return ListTile(
+                            selected: selected,
+                            leading: selected
+                                ? Icon(
+                                    AppIcons.playArrow,
+                                    color: Theme.of(ctx).colorScheme.primary,
+                                  )
+                                : Text('${index + 1}'),
+                            title: Text(
+                              entry.showTitle,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: Text(entry.qualityPithyDescription),
+                            onTap: () {
+                              Navigator.of(ctx).pop();
+                              if (!selected) localCtr!.playIndex(index);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
             return;
           }
           // part -> playAll -> season(pgc)
@@ -640,7 +707,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             tooltip: '画面比例',
             requestFocus: false,
             initialValue: fit,
-            color: Colors.black.withValues(alpha: 0.8),
+            color: AppOverlayPalette.black.withValues(alpha: 0.8),
             itemBuilder: (context) {
               return VideoFitType.values
                   .map(
@@ -652,7 +719,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       child: Text(
                         boxFit.desc,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                           fontSize: 14,
                         ),
                       ),
@@ -664,7 +731,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Text(
                 fit.desc,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: const TextStyle(color: AppOverlayPalette.white, fontSize: 14),
               ),
             ),
           );
@@ -680,14 +747,14 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               requestFocus: false,
               initialValue: videoDetailController.currLang.value,
               onSelected: videoDetailController.setLanguage,
-              color: Colors.black.withValues(alpha: 0.8),
+              color: AppOverlayPalette.black.withValues(alpha: 0.8),
               itemBuilder: (context) => [
                 const PopupMenuItem<String>(
                   height: 35,
                   value: '',
                   child: Text(
                     "关闭翻译",
-                    style: TextStyle(color: Colors.white, fontSize: 14),
+                    style: TextStyle(color: AppOverlayPalette.white, fontSize: 14),
                   ),
                 ),
                 ...list.map(
@@ -696,7 +763,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     value: e.lang,
                     child: Text(
                       e.title!,
-                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                      style: const TextStyle(color: AppOverlayPalette.white, fontSize: 14),
                     ),
                   ),
                 ),
@@ -707,7 +774,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 child: Icon(
                   AppIcons.translate,
                   size: 18,
-                  color: Colors.white,
+                  color: AppOverlayPalette.white,
                 ),
               ),
             );
@@ -725,7 +792,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               tooltip: '字幕',
               requestFocus: false,
               initialValue: val,
-              color: Colors.black.withValues(alpha: 0.8),
+              color: AppOverlayPalette.black.withValues(alpha: 0.8),
               itemBuilder: (context) {
                 return [
                   PopupMenuItem<int>(
@@ -735,7 +802,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     child: const Text(
                       "关闭字幕",
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                         fontSize: 14,
                       ),
                     ),
@@ -749,7 +816,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         e.lanDoc ?? e.lan,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const .new(color: Colors.white, fontSize: 14),
+                        style: const .new(color: AppOverlayPalette.white, fontSize: 14),
                       ),
                     );
                   }),
@@ -772,7 +839,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
           tooltip: '倍速',
           requestFocus: false,
           initialValue: plPlayerController.playbackSpeed,
-          color: Colors.black.withValues(alpha: 0.8),
+          color: AppOverlayPalette.black.withValues(alpha: 0.8),
           itemBuilder: (context) {
             return plPlayerController.speedList
                 .map(
@@ -783,7 +850,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     onTap: () => plPlayerController.setPlaybackSpeed(speed),
                     child: Text(
                       "${speed}X",
-                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                      style: const TextStyle(color: AppOverlayPalette.white, fontSize: 14),
                       semanticsLabel: "$speed倍速",
                     ),
                   ),
@@ -814,7 +881,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             tooltip: '画质',
             requestFocus: false,
             initialValue: currentVideoQa.code,
-            color: Colors.black.withValues(alpha: 0.8),
+            color: AppOverlayPalette.black.withValues(alpha: 0.8),
             itemBuilder: (context) {
               return List.generate(
                 videoFormat.length,
@@ -852,7 +919,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     child: Text(
                       item.newDesc ?? item.quality.toString(),
                       style: enabled
-                          ? const TextStyle(color: Colors.white, fontSize: 14)
+                          ? const TextStyle(color: AppOverlayPalette.white, fontSize: 14)
                           : const TextStyle(
                               color: Color(0x62FFFFFF),
                               fontSize: 14,
@@ -875,8 +942,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: isFullScreen ? '退出全屏' : '全屏',
         icon: isFullScreen
-            ? const Icon(AppIcons.fullscreenExit, size: 24, color: Colors.white)
-            : const Icon(AppIcons.fullscreen, size: 24, color: Colors.white),
+            ? const Icon(AppIcons.fullscreenExit, size: 24, color: AppOverlayPalette.white)
+            : const Icon(AppIcons.fullscreen, size: 24, color: AppOverlayPalette.white),
         onTap: () =>
             plPlayerController.triggerFullScreen(status: !isFullScreen),
         onSecondaryTap: () => plPlayerController.triggerFullScreen(
@@ -984,7 +1051,11 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     final curPos =
         plPlayerController.seekToPos?.inMilliseconds ??
         plPlayerController.seekPosition.value * 1000;
-    final posDelta = (plPlayerController.sliderScale * dx / maxWidth).round();
+    final posDelta = (plPlayerController.sliderScale *
+            dx /
+            maxWidth *
+            Pref.gestureSeekSensitivity)
+        .round();
     final newPos = (curPos + posDelta).clamp(
       0,
       plPlayerController.durationInMilliseconds,
@@ -1102,7 +1173,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       _onHorizontalDragUpdate(delta.dx);
     } else if (_gestureType == .left) {
       // 左边区域 👈
-      final double level = maxHeight * 3;
+      final double level = maxHeight * 3 / Pref.gestureDragSensitivity;
       final double brightness = (_brightnessValue.value - delta.dy / level)
           .clamp(0.0, 1.0);
       setBrightness(brightness);
@@ -1137,7 +1208,9 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         const Duration(milliseconds: 20),
         () => plPlayerController.setVolume(
           clampDouble(
-            plPlayerController.volume.value - delta.dy / (maxHeight * 0.5),
+            plPlayerController.volume.value -
+                delta.dy /
+                    (maxHeight * 0.5 / Pref.gestureDragSensitivity),
             0.0,
             plPlayerController.maxVolume,
           ),
@@ -1338,7 +1411,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         () => plPlayerController.setVolume(
           clampDouble(
             plPlayerController.volume.value -
-                event.localPanDelta.dy / (maxHeight * 0.5),
+                event.localPanDelta.dy / (maxHeight * 0.5 / Pref.gestureDragSensitivity),
             0.0,
             plPlayerController.maxVolume,
           ),
@@ -1377,7 +1450,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     late final thumbGlowColor = primary.withAlpha(80);
     late final bufferedBarColor = primary.withValues(alpha: 0.4);
     const TextStyle textStyle = TextStyle(
-      color: Colors.white,
+      color: AppOverlayPalette.white,
       fontSize: 13,
     );
     final isLive = plPlayerController.isLive;
@@ -1437,18 +1510,23 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         ? 1.0
                         : 0.0,
                     duration: const Duration(milliseconds: 150),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: const BoxDecoration(
-                        color: Color(0x88000000),
-                        borderRadius: BorderRadius.all(Radius.circular(16)),
-                      ),
-                      child: Obx(
-                        () => Text(
-                          '${plPlayerController.enableAutoLongPressSpeed ? (plPlayerController.longPressStatus.value ? plPlayerController.lastPlaybackSpeed : plPlayerController.playbackSpeed) * 2 : plPlayerController.longPressSpeed}倍速中',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: const BoxDecoration(
+                          color: AppOverlayPalette.black54,
+                          borderRadius: BorderRadius.all(
+                            Radius.circular(AppMetric.bubbleRadius),
+                          ),
+                        ),
+                        child: Obx(
+                          () => Text(
+                            '${plPlayerController.enableAutoLongPressSpeed ? (plPlayerController.longPressStatus.value ? plPlayerController.lastPlaybackSpeed : plPlayerController.playbackSpeed) * 2 : plPlayerController.longPressSpeed}倍速中',
+                            style: const TextStyle(
+                              color: AppOverlayPalette.white,
+                              fontSize: AppTextSize.body,
+                            ),
                           ),
                         ),
                       ),
@@ -1478,38 +1556,42 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         ? 1.0
                         : 0.0,
                     duration: const Duration(milliseconds: 150),
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        color: Color(0x88000000),
-                        borderRadius: BorderRadius.all(Radius.circular(64)),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      child: Row(
-                        spacing: 2,
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Obx(
-                            () => Text(
-                              DurationUtils.formatDuration(
-                                plPlayerController.seekPosition.value,
+                    child: Semantics(
+                      liveRegion: true,
+                      label: '播放进度',
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          color: AppOverlayPalette.black54,
+                          borderRadius: BorderRadius.all(Radius.circular(64)),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        child: Row(
+                          spacing: 2,
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Obx(
+                              () => Text(
+                                DurationUtils.formatDuration(
+                                  plPlayerController.seekPosition.value,
+                                ),
+                                style: textStyle,
                               ),
-                              style: textStyle,
                             ),
-                          ),
-                          const Text('/', style: textStyle),
-                          Obx(
-                            () => Text(
-                              DurationUtils.formatDuration(
-                                plPlayerController.duration.value,
+                            const Text('/', style: textStyle),
+                            Obx(
+                              () => Text(
+                                DurationUtils.formatDuration(
+                                  plPlayerController.duration.value,
+                                ),
+                                style: textStyle,
                               ),
-                              style: textStyle,
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -1530,37 +1612,43 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   curve: Curves.easeInOut,
                   opacity: plPlayerController.volumeIndicator.value ? 1.0 : 0.0,
                   duration: const Duration(milliseconds: 150),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: const BoxDecoration(
-                      color: Color(0x88000000),
-                      borderRadius: BorderRadius.all(Radius.circular(64)),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Icon(
-                          volume == 0.0
-                              ? AppIcons.volumeOff
-                              : volume < 0.5
-                              ? AppIcons.volumeDown
-                              : AppIcons.volumeUp,
-                          color: Colors.white,
-                          size: 20.0,
+                  child: Semantics(
+                    liveRegion: true,
+                    label: '音量 ${(volume * 100.0).round()}%',
+                    child: ExcludeSemantics(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
                         ),
-                        const SizedBox(width: 2.0),
-                        Text(
-                          '${(volume * 100.0).round()}%',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.white,
-                          ),
+                        decoration: const BoxDecoration(
+                          color: AppOverlayPalette.black54,
+                          borderRadius: BorderRadius.all(Radius.circular(64)),
                         ),
-                      ],
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Icon(
+                              volume == 0.0
+                                  ? AppIcons.volumeOff
+                                  : volume < 0.5
+                                  ? AppIcons.volumeDown
+                                  : AppIcons.volumeUp,
+                              color: AppOverlayPalette.white,
+                              size: 20.0,
+                            ),
+                            const SizedBox(width: 2.0),
+                            Text(
+                              '${(volume * 100.0).round()}%',
+                              style: const TextStyle(
+                                fontSize: AppTextSize.body,
+                                color: AppOverlayPalette.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 );
@@ -1579,37 +1667,43 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 curve: Curves.easeInOut,
                 opacity: _brightnessIndicator.value ? 1.0 : 0.0,
                 duration: const Duration(milliseconds: 150),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  decoration: const BoxDecoration(
-                    color: Color(0x88000000),
-                    borderRadius: BorderRadius.all(Radius.circular(64)),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Icon(
-                        _brightnessValue.value < 1.0 / 3.0
-                            ? AppIcons.brightnessLow
-                            : _brightnessValue.value < 2.0 / 3.0
-                            ? AppIcons.brightnessMedium
-                            : AppIcons.brightnessHigh,
-                        color: Colors.white,
-                        size: 18.0,
+                child: Semantics(
+                  liveRegion: true,
+                  label: '亮度 ${(_brightnessValue.value * 100.0).round()}%',
+                  child: ExcludeSemantics(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
                       ),
-                      const SizedBox(width: 2.0),
-                      Text(
-                        '${(_brightnessValue.value * 100.0).round()}%',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: Colors.white,
-                        ),
+                      decoration: const BoxDecoration(
+                        color: AppOverlayPalette.black54,
+                        borderRadius: BorderRadius.all(Radius.circular(64)),
                       ),
-                    ],
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Icon(
+                            _brightnessValue.value < 1.0 / 3.0
+                                ? AppIcons.brightnessLow
+                                : _brightnessValue.value < 2.0 / 3.0
+                                ? AppIcons.brightnessMedium
+                                : AppIcons.brightnessHigh,
+                            color: AppOverlayPalette.white,
+                            size: 18.0,
+                          ),
+                          const SizedBox(width: 2.0),
+                          Text(
+                            '${(_brightnessValue.value * 100.0).round()}%',
+                            style: const TextStyle(
+                              fontSize: AppTextSize.body,
+                              color: AppOverlayPalette.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -1851,12 +1945,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                                 ? const Icon(
                                     AppIcons.lock,
                                     size: 15,
-                                    color: Colors.white,
+                                    color: AppOverlayPalette.white,
                                   )
                                 : const Icon(
                                     AppIcons.lockOpen,
                                     size: 15,
-                                    color: Colors.white,
+                                    color: AppOverlayPalette.white,
                                   ),
                             onTap: () =>
                                 plPlayerController.onLockControl(!controlsLock),
@@ -1891,7 +1985,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                           icon: const Icon(
                             AppIcons.photoCameraAlias,
                             size: 20,
-                            color: Colors.white,
+                            color: AppOverlayPalette.white,
                           ),
                           onLongPress:
                               (Platform.isAndroid || kDebugMode) && !isLive
@@ -1919,7 +2013,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   decoration: const BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
-                      colors: [Colors.black26, Colors.transparent],
+                      colors: [AppOverlayPalette.black26, Colors.transparent],
                     ),
                   ),
                   child: Column(
@@ -1930,7 +2024,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         height: 25,
                         cacheHeight: 25.cacheSize(context),
                         semanticLabel: "加载中",
-                        color: Colors.white,
+                        color: AppOverlayPalette.white,
                       ),
                       if (plPlayerController.isBuffering.value)
                         Obx(() {
@@ -1939,7 +2033,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                             return const Text(
                               '加载中...',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppOverlayPalette.white,
                                 fontSize: 13,
                               ),
                             );
@@ -1947,7 +2041,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                           return Text(
                             DurationUtils.formatDuration(buffered),
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppOverlayPalette.white,
                               fontSize: 13,
                             ),
                           );
@@ -2336,12 +2430,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         ? const BiliOfficialIcon(
                             size: 20,
                             AppIcons.likeActive,
-                            color: Colors.white,
+                            color: AppOverlayPalette.white,
                           )
                         : const BiliOfficialIcon(
                             size: 20,
                             AppIcons.like,
-                            color: Colors.white,
+                            color: AppOverlayPalette.white,
                           ),
                     onTap: () => HeaderControl.likeDanmaku(
                       extra,
@@ -2356,7 +2450,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         extra.like.toString(),
                         style: const TextStyle(
                           fontSize: 11,
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                         ),
                       ),
                     ),
@@ -2367,7 +2461,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 const Icon(
                   size: 19,
                   AppIcons.copy,
-                  color: Colors.white,
+                  color: AppOverlayPalette.white,
                 ),
                 onTap: () => Utils.copyText(item.content.text),
               ),
@@ -2376,7 +2470,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   const Icon(
                     size: 20,
                     AppIcons.undo,
-                    color: Colors.white,
+                    color: AppOverlayPalette.white,
                   ),
                   onTap: () => HeaderControl.deleteDanmaku(
                     extra.id,
@@ -2388,7 +2482,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   const Icon(
                     size: 20,
                     AppIcons.undo,
-                    color: Colors.white,
+                    color: AppOverlayPalette.white,
                   ),
                   onTap: () => HeaderControl.reportDanmaku(
                     context,
@@ -2401,7 +2495,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   const Icon(
                     size: 18,
                     AppIcons.gpsFixedOutlined,
-                    color: Colors.white,
+                    color: AppOverlayPalette.white,
                   ),
                   onTap: () =>
                       plPlayerController.seekTo(Duration(seconds: seekOffset)),
@@ -2412,7 +2506,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 const Icon(
                   size: 20,
                   AppIcons.mine,
-                  color: Colors.white,
+                  color: AppOverlayPalette.white,
                 ),
                 onTap: () => Get.toNamed('/member?mid=${extra.mid}'),
               ),
@@ -2420,7 +2514,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 const Icon(
                   size: 19,
                   AppIcons.copy,
-                  color: Colors.white,
+                  color: AppOverlayPalette.white,
                 ),
                 onTap: () => Utils.copyText(item.content.text),
               ),
@@ -2428,7 +2522,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 const Icon(
                   size: 20,
                   AppIcons.undo,
-                  color: Colors.white,
+                  color: AppOverlayPalette.white,
                 ),
                 onTap: () => HeaderControl.reportLiveDanmaku(
                   context,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:math';
 
 import 'package:PiliPlus/models/common/search/user_search_type.dart';
@@ -23,7 +25,7 @@ class SearchUserController
   }
 
   void onShowFilterDialog(BuildContext context) {
-    showModalBottomSheet(
+    showAppBottomSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -44,7 +46,7 @@ class SearchUserController
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 10),
-              const Text('用户粉丝数及等级排序顺序', style: TextStyle(fontSize: 17)),
+              const Text('用户粉丝数及等级排序顺序', style: TextStyle(fontSize: AppTextSize.titleLarge)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -70,7 +72,7 @@ class SearchUserController
                 ).toList(),
               ),
               const SizedBox(height: 20),
-              const Text('用户分类', style: TextStyle(fontSize: 17)),
+              const Text('用户分类', style: TextStyle(fontSize: AppTextSize.titleLarge)),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,

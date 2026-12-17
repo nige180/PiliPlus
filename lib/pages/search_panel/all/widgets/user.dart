@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/style.dart';
@@ -36,7 +37,7 @@ class SearchAllUserItem extends StatelessWidget {
     final colorScheme = ColorScheme.of(context);
     final descStyle = TextStyle(
       color: colorScheme.onSurfaceVariant,
-      fontSize: 13,
+      fontSize: AppTextSize.bodySmall,
     );
     return Material(
       type: .transparency,
@@ -191,7 +192,7 @@ Widget _buildVideoItem(
                       gradient: LinearGradient(
                         begin: .bottomCenter,
                         end: .topCenter,
-                        colors: [Colors.black54, Colors.transparent],
+                        colors: [AppOverlayPalette.black54, Colors.transparent],
                       ),
                       borderRadius: .vertical(bottom: _kRadius),
                     ),
@@ -202,13 +203,13 @@ Widget _buildVideoItem(
                         StatWidget(
                           type: .play,
                           value: video.stat.view,
-                          color: Colors.white,
+                          color: AppOverlayPalette.white,
                         ),
                         Text(
                           DurationUtils.formatDuration(video.duration),
                           style: const TextStyle(
-                            fontSize: 13,
-                            color: Colors.white,
+                            fontSize: AppTextSize.bodySmall,
+                            color: AppOverlayPalette.white,
                           ),
                         ),
                       ],
@@ -223,14 +224,14 @@ Widget _buildVideoItem(
                 video.title,
                 maxLines: 2,
                 overflow: .ellipsis,
-                style: const TextStyle(height: 1.4, fontSize: 13),
+                style: const TextStyle(height: 1.4, fontSize: AppTextSize.bodySmall),
               ),
             ),
             Text(
               DateFormatUtils.dateFormat(video.pubdate),
               style: TextStyle(
                 color: colorScheme.onSurfaceVariant,
-                fontSize: 13,
+                fontSize: AppTextSize.bodySmall,
               ),
             ),
           ],

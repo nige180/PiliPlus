@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
@@ -41,8 +42,10 @@ class ArticleListItem extends StatelessWidget {
                   aspectRatio: Style.aspectRatio,
                   child: LayoutBuilder(
                     builder: (context, boxConstraints) {
+                      final src = item.imageUrls?.firstOrNull;
+                      if (src == null) return const SizedBox.shrink();
                       return NetworkImgLayer(
-                        src: item.imageUrls!.first,
+                        src: src,
                         width: boxConstraints.maxWidth,
                         height: boxConstraints.maxHeight,
                       );
@@ -57,7 +60,7 @@ class ArticleListItem extends StatelessWidget {
                     Text(
                       item.title!,
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: AppTextSize.bodyLarge,
                         height: 1.42,
                         letterSpacing: 0.3,
                       ),
@@ -69,7 +72,7 @@ class ArticleListItem extends StatelessWidget {
                       Text(
                         item.summary!,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: AppTextSize.bodySmall,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                         maxLines: 1,

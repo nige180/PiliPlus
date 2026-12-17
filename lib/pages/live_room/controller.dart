@@ -1,6 +1,8 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async' show Timer, StreamSubscription;
-import 'dart:convert' show jsonDecode;
-import 'dart:io' show Platform;
+import 'dart:convert' show jsonDecode, jsonEncode;
+import 'dart:io' show Platform, Socket;
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
@@ -244,6 +246,57 @@ class LiveRoomController extends GetxController
     return playerInit()?.whenComplete(_startSizeSub);
   }
 
+  final RxInt liveLatencyMs = 0.obs;
+
+  Future<void> reconnectLive() async {
+    SmartDialog.showToast('正在重新连接直播...');
+    try {
+      await plPlayerController.pause();
+    } catch (_) {}
+    await queryLiveUrl();
+    if (videoUrl != null) {
+      SmartDialog.showToast('已重新连接');
+    }
+  }
+
+  Future<void> measureLiveLatency() async {
+    final url = videoUrl;
+    if (url == null || url.isEmpty) {
+      SmartDialog.showToast('尚未获取到直播流地址');
+      return;
+    }
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.host.isEmpty) {
+      SmartDialog.showToast('直播流地址无效');
+      return;
+    }
+    final port = uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80);
+    final stopwatch = Stopwatch()..start();
+    try {
+      final socket = await Socket.connect(
+        uri.host,
+        port,
+        timeout: const Duration(seconds: 4),
+      );
+      stopwatch.stop();
+      socket.destroy();
+      final ms = stopwatch.elapsedMilliseconds;
+      liveLatencyMs.value = ms;
+      final quality = ms < 80
+          ? '极佳'
+          : ms < 180
+          ? '良好'
+          : ms < 350
+          ? '一般'
+          : '较差';
+      SmartDialog.showToast('当前网络$quality（${ms}ms）');
+    } catch (_) {
+      stopwatch.stop();
+      liveLatencyMs.value = -1;
+      SmartDialog.showToast('无法连接直播服务器，请检查网络');
+    }
+  }
+
   Future<void> queryLiveInfoH5() async {
     final res = await LiveHttp.liveRoomInfoH5(roomId: roomId);
     if (res case Success(:final response)) {
@@ -257,7 +310,7 @@ class LiveRoomController extends GetxController
   }
 
   void _showDialog(String title) {
-    showDialog(
+    showAppDialog(
       context: Get.context!,
       builder: (_) => AlertDialog(
         title: Text(title),

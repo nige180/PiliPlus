@@ -4,6 +4,7 @@ import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:flutter/services.dart' show Clipboard;
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/utils/feedback_utils.dart';
 
 class AtlasQuery extends StatelessWidget {
   const AtlasQuery({
@@ -26,9 +27,7 @@ class AtlasQuery extends StatelessWidget {
     final text = data?.text?.trim();
     if (text == null || text.isEmpty) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('剪贴板为空')));
+        showAppSnackBar(context, '剪贴板为空');
       }
       return;
     }

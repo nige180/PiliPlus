@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -130,7 +131,7 @@ class MemberCoinLikeItem extends StatelessWidget {
                           long: VideoCardV.longFormat,
                         ),
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: AppTextSize.label,
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),

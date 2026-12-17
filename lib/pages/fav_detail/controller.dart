@@ -219,10 +219,6 @@ class FavDetailController
   void onSort() {
     if (loadingState.value case Success(:final response)) {
       if (response != null && response.isNotEmpty) {
-        if (folderInfo.value.mediaCount > 1000) {
-          SmartDialog.showToast('内容太多啦！超过1000不支持排序');
-          return;
-        }
         Get.to(FavSortPage(favDetailController: this));
       }
     }
@@ -231,10 +227,15 @@ class FavDetailController
   @override
   void onViewFav(FavDetailItemModel item, int? index) {
     final folder = folderInfo.value;
+    final cid = item.ugc?.firstCid;
+    if (cid == null) {
+      SmartDialog.showToast('该收藏内容暂不支持直接播放');
+      return;
+    }
     // TODO: dimension
     PageUtils.toVideoPage(
       bvid: item.bvid,
-      cid: item.ugc!.firstCid!,
+      cid: cid,
       cover: item.cover,
       title: item.title,
       extraArguments: isPlayAll.value

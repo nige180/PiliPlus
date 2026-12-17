@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,8 +39,8 @@ class PopupMenuText<T> extends StatelessWidget {
           },
           itemBuilder: itemBuilder,
           child: Text.rich(
-            style: TextStyle(height: 1, fontSize: 15, color: secondary),
-            strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 15),
+            style: TextStyle(height: 1, fontSize: AppTextSize.bodyLarge, color: secondary),
+            strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: AppTextSize.bodyLarge),
             TextSpan(
               text: getSelectTitle(select),
               children: [

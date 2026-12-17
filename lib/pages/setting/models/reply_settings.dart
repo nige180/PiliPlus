@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/app_icons.dart';
@@ -32,7 +33,7 @@ List<SettingsModel> get replySettings => [
   NormalModel(
     title: '评论折叠行数',
     subtitle: '0行为不折叠',
-    leading: const Icon(AppIcons.compress),
+    leading: const SettingIcon(AppIcons.compress),
     getTrailing: (theme) => Text(
       '${ReplyItemGrpc.replyLengthLimit}行',
       style: SettingStyle.value(theme),
@@ -49,7 +50,7 @@ List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '发评反诈',
     subtitle: '发送评论后检查评论是否可见',
-    leading: Icon(AppIcons.reply),
+    leading: SettingIcon(AppIcons.reply),
     setKey: SettingBoxKey.enableCommAntifraud,
     defaultVal: false,
   ),
@@ -62,7 +63,7 @@ List<SettingsModel> get replySettings => [
     ),
   SwitchModel(
     title: '屏蔽带货评论',
-    leading: const Icon(AppIcons.shoppingBag),
+    leading: const SettingIcon(AppIcons.shoppingBag),
     setKey: SettingBoxKey.antiGoodsReply,
     defaultVal: false,
     onChanged: (value) => ReplyGrpc.antiGoodsReply = value,
@@ -70,18 +71,18 @@ List<SettingsModel> get replySettings => [
   const NormalModel(
     title: '屏蔽评论@数量',
     getSubtitle: _replyAtBlockSubtitle,
-    leading: Icon(AppIcons.pin),
+    leading: SettingIcon(AppIcons.pin),
     onTap: _showReplyAtBlockDialog,
   ),
   const SwitchModel(
     title: '屏蔽只包含@的评论',
-    leading: Icon(AppIcons.alternateEmail),
+    leading: SettingIcon(AppIcons.alternateEmail),
     setKey: SettingBoxKey.blockAtOnlyReply,
     onChanged: _onBlockAtOnlyReplyChanged,
   ),
   const SwitchModel(
     title: '屏蔽复制简介评论',
-    leading: Icon(AppIcons.summarize),
+    leading: SettingIcon(AppIcons.summarize),
     setKey: SettingBoxKey.filterIntro,
     defaultVal: false,
   ),
@@ -96,13 +97,13 @@ List<SettingsModel> get replySettings => [
   NormalModel(
     title: '线程式评论折叠阈值',
     getSubtitle: () => '当前：「${Pref.foldDepth}」，0为不折叠',
-    leading: const Icon(AppIcons.compress),
+    leading: const SettingIcon(AppIcons.compress),
     onTap: _showReplyDepthDialog,
   ),
   SwitchModel(
     title: '评论区搜索关键词',
     subtitle: '展示评论区搜索关键词',
-    leading: const Icon(AppIcons.search),
+    leading: const SettingIcon(AppIcons.search),
     setKey: SettingBoxKey.enableWordRe,
     defaultVal: false,
     onChanged: (value) => ReplyItemGrpc.enableWordRe = value,
@@ -110,13 +111,13 @@ List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '默认展示评论区',
     subtitle: '在视频详情页默认切换至评论区页（仅Tab型布局）',
-    leading: Icon(AppIcons.modeComment),
+    leading: SettingIcon(AppIcons.modeComment),
     setKey: SettingBoxKey.defaultShowComment,
     defaultVal: false,
   ),
   PopupModel(
     title: '评论展示',
-    leading: const Icon(AppIcons.whatshot),
+    leading: const SettingIcon(AppIcons.whatshot),
     value: () => Pref.replySortType,
     items: ReplySortType.values.take(2),
     onSelected: (value, setState) => GStorage.setting
@@ -125,7 +126,7 @@ List<SettingsModel> get replySettings => [
   ),
   PopupModel(
     title: '楼中楼评论展示',
-    leading: const Icon(AppIcons.subdirectoryArrowRightOutlined),
+    leading: const SettingIcon(AppIcons.subdirectoryArrowRightOutlined),
     value: () => Pref.reply2SortType,
     items: ReplySortType.values.take(2),
     onSelected: (value, setState) => GStorage.setting
@@ -136,7 +137,7 @@ List<SettingsModel> get replySettings => [
 
 void _showReplyLengthDialog(BuildContext context, VoidCallback setState) {
   String replyLengthLimit = ReplyItemGrpc.replyLengthLimit.toString();
-  showDialog(
+  showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('评论折叠行数'),

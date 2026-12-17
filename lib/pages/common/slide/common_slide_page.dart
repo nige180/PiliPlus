@@ -105,7 +105,7 @@ mixin CommonSlideMixin<T extends CommonSlidePage> on State<T>, TickerProvider {
 
   Widget buildPage();
 
-  Widget buildList() => throw UnimplementedError();
+  Widget buildList() => const SizedBox.shrink();
 
   void _onDragEnd([_]) {
     if (_downDx == null) return;

@@ -3,6 +3,7 @@ import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models_new/search/search_trending/list.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:PiliPlus/utils/feedback_utils.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
@@ -22,7 +23,7 @@ class SliverHotKeyword extends StatelessWidget {
     final colors = ColorScheme.of(context);
     final cardColor = Theme.of(context).cardTheme.color ?? colors.surface;
     final style = TextStyle(
-      fontSize: 12,
+      fontSize: AppTextSize.label,
       color: colors.onSurfaceVariant,
     );
 
@@ -46,7 +47,7 @@ class SliverHotKeyword extends StatelessWidget {
                   child: Material(
                     color: cardColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppMetric.cardRadius),
                       side: BorderSide(
                         color: colors.outlineVariant,
                         width: AppMetric.cardBorderWidth,
@@ -57,7 +58,7 @@ class SliverHotKeyword extends StatelessWidget {
                       button: true,
                       label: '搜索热词 ${i.showName}',
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppMetric.cardRadius),
                         onTap: () {
                           feedBack();
                           onClick?.call(i.keyword);
@@ -68,11 +69,10 @@ class SliverHotKeyword extends StatelessWidget {
                             ClipboardData(text: i.keyword),
                           );
                           if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text('已复制热词「${i.showName}」'),
-                                duration: const Duration(seconds: 1),
-                              ),
+                            showAppSnackBar(
+                              context,
+                              '已复制热词「${i.showName}」',
+                              duration: const Duration(seconds: 1),
                             );
                           }
                         },
@@ -90,7 +90,7 @@ class SliverHotKeyword extends StatelessWidget {
                                       overflow: TextOverflow.ellipsis,
                                       maxLines: 1,
                                       style: TextStyle(
-                                        fontSize: 14,
+                                        fontSize: AppTextSize.body,
                                         height: 1.35,
                                         color: colors.onSurface,
                                       ),

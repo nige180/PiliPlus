@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'dart:async' show Timer;
 
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -18,8 +19,32 @@ import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/common/widgets/app_menu.dart';
 
 part 'package:PiliPlus/common/widgets/context_menu/live_menu_helper.dart';
+
+/// 所有 SuperChat 卡片共享一个 1 秒计时器，避免每张卡各自 Timer.periodic。
+abstract final class _SuperChatClock {
+  static Timer? _timer;
+  static final Set<VoidCallback> _listeners = <VoidCallback>{};
+
+  static void add(VoidCallback listener) {
+    _listeners.add(listener);
+    _timer ??= Timer.periodic(const Duration(seconds: 1), (_) {
+      for (final callback in List<VoidCallback>.of(_listeners)) {
+        callback();
+      }
+    });
+  }
+
+  static void remove(VoidCallback listener) {
+    _listeners.remove(listener);
+    if (_listeners.isEmpty) {
+      _timer?.cancel();
+      _timer = null;
+    }
+  }
+}
 
 class SuperChatCard extends StatefulWidget {
   const SuperChatCard({
@@ -40,7 +65,7 @@ class SuperChatCard extends StatefulWidget {
 }
 
 class _SuperChatCardState extends State<SuperChatCard> {
-  Timer? _timer;
+  bool _clockRunning = false;
   RxInt? _remains;
 
   @override
@@ -74,8 +99,9 @@ class _SuperChatCardState extends State<SuperChatCard> {
       ..onRemove?.call();
   }
 
-  void _callback(_) {
-    final remains = _remains!.value;
+  void _callback() {
+    final remains = _remains?.value;
+    if (remains == null) return;
     if (remains > 0) {
       _remains!.value = remains - 1;
     } else {
@@ -85,12 +111,15 @@ class _SuperChatCardState extends State<SuperChatCard> {
   }
 
   void _startTimer() {
-    _timer = Timer.periodic(const Duration(seconds: 1), _callback);
+    if (_clockRunning) return;
+    _clockRunning = true;
+    _SuperChatClock.add(_callback);
   }
 
   void _cancelTimer() {
-    _timer?.cancel();
-    _timer = null;
+    if (!_clockRunning) return;
+    _clockRunning = false;
+    _SuperChatClock.remove(_callback);
   }
 
   @override
@@ -100,11 +129,11 @@ class _SuperChatCardState extends State<SuperChatCard> {
   }
 
   void _showMenu(Offset offset, SuperChatItem item) {
-    final flag = _timer != null;
+    final flag = _clockRunning;
     if (flag) {
       _cancelTimer();
     }
-    showMenu(
+    showAppMenu(
       context: context,
       position: PageUtils.menuPosition(offset),
       items: [
@@ -113,7 +142,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           onTap: () => Get.toNamed('/member?mid=${item.uid}'),
           child: Text(
             '访问: ${item.userInfo.uname}',
-            style: const TextStyle(fontSize: 14),
+            style: const TextStyle(fontSize: AppTextSize.body),
           ),
         ),
         PopupMenuItem(
@@ -121,7 +150,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           onTap: () => Utils.copyText(Utils.jsonEncoder.convert(item.toJson())),
           child: const Text(
             '复制 SC 信息',
-            style: TextStyle(fontSize: 14),
+            style: TextStyle(fontSize: AppTextSize.body),
           ),
         ),
         PopupMenuItem(
@@ -132,7 +161,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           },
           child: const Text(
             '保存为图片',
-            style: TextStyle(fontSize: 14),
+            style: TextStyle(fontSize: AppTextSize.body),
           ),
         ),
         PopupMenuItem(
@@ -140,7 +169,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
           onTap: widget.onReport,
           child: const Text(
             '举报',
-            style: TextStyle(fontSize: 14),
+            style: TextStyle(fontSize: AppTextSize.body),
           ),
         ),
       ],
@@ -198,7 +227,7 @@ Widget _build({
     remains_ = Obx(
       () => Text(
         remains.toString(),
-        style: const TextStyle(fontSize: 15, color: Colors.grey),
+        style: const TextStyle(fontSize: AppTextSize.bodyLarge, color: AppOverlayPalette.white70),
       ),
     );
   } else {
@@ -212,7 +241,7 @@ Widget _build({
             item.startSime,
             format: DateFormatUtils.longFormatDs,
           ),
-          style: TextStyle(color: bottomColor, fontSize: 14),
+          style: TextStyle(color: bottomColor, fontSize: AppTextSize.body),
         ),
       ],
     );
@@ -258,7 +287,7 @@ Widget _build({
     //     : null,
     // decorationThickness: 1.5,
     // decorationStyle: .double,
-    // decorationColor: Colors.white,
+    // decorationColor: AppOverlayPalette.white,
   );
 
   if (showMenu != null) {
@@ -270,10 +299,10 @@ Widget _build({
     );
     msg = TextSelectionTheme(
       data: TextSelectionThemeData(
-        selectionColor: Color.lerp(bottomColor, Colors.black, .26),
+        selectionColor: Color.lerp(bottomColor, AppOverlayPalette.black, .26),
         selectionHandleColor: Color.lerp(
           bottomColor,
-          Colors.white,
+          AppOverlayPalette.white,
           .26,
         ),
       ),

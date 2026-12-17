@@ -89,7 +89,7 @@ Widget forwardPanel(
   // B 站转发动态：卡片内嵌中性浅灰圆角引用块，与主内容形成层级。
   final quote = Material(
     color: theme.colorScheme.surfaceContainerHighest,
-    borderRadius: BorderRadius.circular(8),
+    borderRadius: BorderRadius.circular(AppMetric.chipRadius),
     clipBehavior: Clip.antiAlias,
     child: isNoneMajor
         ? Padding(
@@ -133,7 +133,7 @@ Widget _forwardAuthor({
         child: Text(
           '${isNormalAuth ? '@' : ''}${moduleAuthor.name}',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: AppTextSize.body,
             height: 1.35,
             fontWeight: FontWeight.w500,
             color: theme.colorScheme.blue,
@@ -150,7 +150,7 @@ Widget _forwardAuthor({
             : DateFormatUtils.dateFormat(moduleAuthor.pubTs),
         style: TextStyle(
           color: theme.colorScheme.onSurfaceVariant,
-          fontSize: 12,
+          fontSize: AppTextSize.label,
           height: 1.35,
         ),
       ),

@@ -3,10 +3,12 @@ import 'package:PiliPlus/common/app_icons.dart';
 import 'dart:io' show File, HttpException;
 
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/button/toolbar_icon_button.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/text_field.dart';
+import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/msg.dart';
 import 'package:PiliPlus/models/common/image_preview_type.dart';
 import 'package:PiliPlus/models/common/publish_panel_type.dart';
@@ -77,8 +79,18 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
   }
 
   @override
+  bool get hasUnsavedDraft {
+    if (hasPub) return false;
+    if (editController.text.trim() != initialDraftText) {
+      return true;
+    }
+    return imageList.length != (widget.pics?.length ?? 0);
+  }
+
+  @override
   void dispose() {
-    if (PlatformUtils.isMobile) {
+    // 未发布时本地图片路径已写入草稿，删除会导致草稿裂图；发布/显式清空后再清理。
+    if (PlatformUtils.isMobile && hasPub) {
       for (final img in imageList) {
         if (img is FilePicModel) {
           File(img.path).tryDel();
@@ -86,6 +98,63 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
       }
     }
     super.dispose();
+  }
+
+  @override
+  bool get hasDraftExtra => imageList.isNotEmpty;
+
+  @override
+  Map<String, dynamic> collectDraftExtra() {
+    if (imageList.isEmpty) return const {};
+    return {
+      'images': imageList.map((img) {
+        if (img is FilePicModel) {
+          return {'type': 'file', 'path': img.path};
+        } else if (img is OpusPicModel) {
+          return {
+            'type': 'opus',
+            'width': img.width,
+            'height': img.height,
+            'src': img.src,
+            'url': img.url,
+            'liveUrl': img.liveUrl,
+            'size': img.size,
+          };
+        }
+        return null;
+      }).whereType<Map<String, dynamic>>().toList(),
+    };
+  }
+
+  @override
+  void restoreDraft(Map<String, dynamic> data) {
+    super.restoreDraft(data);
+    final rawImages = data['images'];
+    if (rawImages is List && imageList.isEmpty) {
+      final restored = <PicModel>[];
+      for (final raw in rawImages) {
+        if (raw is! Map) continue;
+        final map = Map<String, dynamic>.from(raw);
+        if (map['type'] == 'file') {
+          final path = map['path'];
+          if (path is String && File(path).existsSync()) {
+            restored.add(FilePicModel(path: path));
+          }
+        } else if (map['type'] == 'opus') {
+          restored.add(
+            OpusPicModel.fromJson({
+              'img_width': map['width'],
+              'img_height': map['height'],
+              'img_src': map['url'],
+              'img_size': map['size'],
+            }),
+          );
+        }
+      }
+      if (restored.isNotEmpty) {
+        imageList.addAll(restored.take(limit));
+      }
+    }
   }
 
   @override
@@ -507,32 +576,87 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
     feedBack();
     List<Map<String, dynamic>>? pictures;
     if (imageList.isNotEmpty) {
-      SmartDialog.showLoading(msg: '正在上传图片...');
+      final total = imageList.length;
+      var finished = 0;
+      var lastProgress = -1;
+      SmartDialog.showLoading(msg: '正在上传图片 0/$total');
       final cancelToken = CancelToken();
       try {
-        pictures = await Future.wait<Map<String, dynamic>>(
-          imageList.map((img) async {
-            switch (img) {
-              case FilePicModel e:
-                final result = await MsgHttp.uploadBfs(
-                  path: e.path,
-                  category: 'daily',
-                  biz: 'new_dyn',
-                  cancelToken: cancelToken,
-                );
-                final data = result.data;
-                return {
-                  'img_width': data.imageWidth,
-                  'img_height': data.imageHeight,
-                  'img_size': data.imgSize,
-                  'img_src': data.imageUrl,
-                };
-              case OpusPicModel e:
-                return e.toJson();
-            }
-          }),
-          eagerError: true,
-        );
+        final uploaded = <Map<String, dynamic>?>[];
+        for (final img in imageList) {
+          switch (img) {
+            case FilePicModel e:
+              var retried = false;
+              while (true) {
+                try {
+                  final result = await MsgHttp.uploadBfs(
+                    path: e.path,
+                    category: 'daily',
+                    biz: 'new_dyn',
+                    cancelToken: cancelToken,
+                    onSendProgress: (sent, totalBytes) {
+                      if (totalBytes <= 0 || !mounted) return;
+                      final progress = ((finished + sent / totalBytes) / total *
+                              100)
+                          .clamp(0, 100)
+                          .round();
+                      if (progress != lastProgress) {
+                        lastProgress = progress;
+                        SmartDialog.showLoading(
+                          msg: '正在上传图片 ${finished + 1}/$total ($progress%)',
+                        );
+                      }
+                    },
+                  );
+                  if (result is! Success) {
+                    throw HttpException(result.toString());
+                  }
+                  final data = result.data;
+                  uploaded.add({
+                    'img_width': data.imageWidth,
+                    'img_height': data.imageHeight,
+                    'img_size': data.imgSize,
+                    'img_src': data.imageUrl,
+                  });
+                  finished++;
+                  break;
+                } on HttpException catch (err) {
+                  if (retried) rethrow;
+                  SmartDialog.dismiss();
+                  final retry = await showAppDialog<bool>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: const Text('图片上传失败'),
+                      content: Text('${err.message}\n是否重试上传当前图片？'),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(ctx).pop(false),
+                          child: const Text('取消发布'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.of(ctx).pop(true),
+                          child: const Text('重试'),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (retry != true) {
+                    cancelToken.cancel();
+                    SmartDialog.dismiss();
+                    SmartDialog.showToast('已取消上传');
+                    return;
+                  }
+                  retried = true;
+                  lastProgress = -1;
+                  SmartDialog.showLoading(msg: '正在重试上传图片...');
+                }
+              }
+            case OpusPicModel e:
+              uploaded.add(e.toJson());
+              finished++;
+          }
+        }
+        pictures = uploaded.whereType<Map<String, dynamic>>().toList();
         SmartDialog.dismiss();
       } on HttpException catch (e) {
         cancelToken.cancel();

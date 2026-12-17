@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models_new/dynamic/dyn_mention/item.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
@@ -31,7 +32,7 @@ class DynMentionItem extends StatelessWidget {
         ),
         title: Text(
           item.name!,
-          style: const TextStyle(fontSize: 15),
+          style: const TextStyle(fontSize: AppTextSize.bodyLarge),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),

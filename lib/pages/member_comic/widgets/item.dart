@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -17,7 +18,7 @@ class MemberComicItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     late final style = TextStyle(
-      fontSize: 14,
+      fontSize: AppTextSize.body,
       color: theme.colorScheme.onSurfaceVariant,
     );
     return Material(

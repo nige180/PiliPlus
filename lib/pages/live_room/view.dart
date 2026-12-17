@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
@@ -281,7 +282,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     required double width,
     required double height,
     bool isPipMode = false,
-    Color fill = Colors.black,
+    Color fill = AppOverlayPalette.black,
     Alignment alignment = Alignment.center,
     bool needDm = true,
   }) {
@@ -291,7 +292,8 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       liveController.fsSC.value = null;
     }
     liveController.isFullScreen = isFullScreen;
-    Widget player = Obx(
+    Widget player = RepaintBoundary(
+      child: Obx(
       key: playerKey,
       () {
         if (liveController.isLoaded.value && plPlayerController.isLive) {
@@ -331,6 +333,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         }
         return const SizedBox.shrink();
       },
+      ),
     );
     if (liveController.showSuperChat &&
         liveController.enableFSSC &&
@@ -339,31 +342,6 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         clipBehavior: Clip.none,
         children: [
           Positioned.fill(child: player),
-          if (kDebugMode) ...[
-            Positioned(
-              top: 50,
-              right: 0,
-              child: TextButton(
-                onPressed: () {
-                  final item = SuperChatItem.random;
-                  liveController
-                    ..fsSC.value = item
-                    ..addDm(item);
-                },
-                child: const Text('add superchat'),
-              ),
-            ),
-            Positioned(
-              right: 0,
-              top: 90,
-              child: TextButton(
-                onPressed: () {
-                  liveController.fsSC.value = null;
-                },
-                child: const Text('remove superchat'),
-              ),
-            ),
-          ],
           Positioned(
             left: padding.left + 25,
             bottom: 25,
@@ -390,7 +368,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                         size: 24,
                         iconSize: 14,
                         bgColor: const Color(0xEEFFFFFF),
-                        iconColor: Colors.black54,
+                        iconColor: AppOverlayPalette.black54,
                         icon: const Icon(AppIcons.clear),
                         onPressed: () => liveController.fsSC.value = null,
                       ),
@@ -398,8 +376,9 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                   ],
                 );
                 if (liveController.fsSCOpacity != 1.0) {
-                  child = Opacity(
+                  child = AnimatedOpacity(
                     opacity: liveController.fsSCOpacity,
+                    duration: AppMotion.fast,
                     child: child,
                   );
                 }
@@ -433,7 +412,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       return Stack(
         clipBehavior: Clip.none,
         children: [
-          const SizedBox.expand(child: ColoredBox(color: Colors.black)),
+          const SizedBox.expand(child: ColoredBox(color: AppOverlayPalette.black)),
           if (!isFullScreen)
             Obx(
               () {
@@ -563,7 +542,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       if (liveController.onlineCount.value case final onlineCount?) {
         return Text(
           '高能观众($onlineCount)',
-          style: const TextStyle(fontSize: 13, color: Colors.white),
+          style: const TextStyle(fontSize: AppTextSize.bodySmall, color: AppOverlayPalette.white),
         );
       }
       return const SizedBox.shrink();
@@ -574,7 +553,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     if (liveController.ruid case final ruid?) {
       _onPushPopupRoute();
       final heightFactor = PlatformUtils.isMobile && !isPortrait ? 1.0 : 0.7;
-      showModalBottomSheet(
+      showAppBottomSheet(
         context: context,
         useSafeArea: true,
         clipBehavior: .hardEdge,
@@ -597,8 +576,8 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       primary: !plPlayerController.removeSafeArea,
       toolbarHeight: isFullScreen ? 0 : null,
       backgroundColor: Colors.transparent,
-      foregroundColor: Colors.white,
-      titleTextStyle: const TextStyle(color: Colors.white),
+      foregroundColor: AppOverlayPalette.white,
+      titleTextStyle: const TextStyle(color: AppOverlayPalette.white),
       title: isFullScreen || plPlayerController.isDesktopPip
           ? null
           : Obx(
@@ -635,8 +614,8 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                                   child: Text(
                                     roomInfoH5.anchorInfo!.baseInfo!.uname!,
                                     style: const TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.white,
+                                      fontSize: AppTextSize.bodyLarge,
+                                      color: AppOverlayPalette.white,
                                     ),
                                   ),
                                 ),
@@ -847,10 +826,12 @@ class _LiveRoomPageState extends State<LiveRoomPage>
   );
 
   Widget _buildChatWidget([bool isPP = false]) {
-    Widget chat() => LiveRoomChatPanel(
-      key: chatKey,
-      isPP: isPP,
-      liveRoomController: liveController,
+    Widget chat() => RepaintBoundary(
+      child: LiveRoomChatPanel(
+        key: chatKey,
+        isPP: isPP,
+        liveRoomController: liveController,
+      ),
     );
     return Padding(
       padding: .only(bottom: 12, top: isPortrait ? 12 : 0),
@@ -977,7 +958,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                                   key: ValueKey(likeClickTime),
                                   'x$likeClickTime',
                                   style: TextStyle(
-                                    fontSize: 17,
+                                    fontSize: AppTextSize.titleLarge,
                                     color: colorScheme.isDark
                                         ? colorScheme.primary
                                         : colorScheme.inversePrimary,
@@ -1124,7 +1105,7 @@ class _RenderBorderIndicator extends RenderBox {
       ),
       textDirection: null,
       top: const BorderSide(),
-      color: Colors.white38,
+      color: AppOverlayPalette.white38,
     );
   }
 }

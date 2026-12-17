@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -50,7 +51,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
 
   @override
   Widget build(BuildContext context) {
-    return ViewSafeArea(
+    return guardUnsavedLeave(ViewSafeArea(
       child: Align(
         alignment: Alignment.bottomCenter,
         child: Container(
@@ -68,7 +69,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
           ),
         ),
       ),
-    );
+    ));
   }
 
   @override
@@ -126,7 +127,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
               decoration: const InputDecoration(
                 hintText: "输入弹幕内容",
                 border: InputBorder.none,
-                hintStyle: TextStyle(fontSize: 15),
+                hintStyle: TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
               style: theme.textTheme.bodyLarge,
               // inputFormatters: [LengthLimitingTextInputFormatter(20)],

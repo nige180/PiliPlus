@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/live/live_fans_medal/item.dart';
 import 'package:PiliPlus/pages/common/publish/publish_route.dart';
@@ -5,6 +7,7 @@ import 'package:PiliPlus/pages/fans_medal/medal_setting_mixin.dart';
 import 'package:PiliPlus/pages/fans_medal/view.dart';
 import 'package:PiliPlus/pages/live_room/controller.dart';
 import 'package:PiliPlus/pages/member/widget/medal_widget.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -47,8 +50,8 @@ mixin LiveMedalMixin<T extends StatefulWidget>
           ),
           child: const Text(
             '未佩戴',
-            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1),
-            strutStyle: StrutStyle(fontSize: 13, height: 1, leading: 0),
+            style: TextStyle(color: Colors.white70, fontSize: AppTextSize.bodySmall, height: 1),
+            strutStyle: StrutStyle(fontSize: AppTextSize.bodySmall, height: 1, leading: 0),
           ),
         ),
       );
@@ -64,7 +67,7 @@ mixin LiveMedalMixin<T extends StatefulWidget>
     switch (medalController.loadingState.rawValue) {
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          showDialog(
+          showAppDialog(
             context: context,
             builder: (context) => Theme(
               data: ThemeUtils.darkTheme,
@@ -73,7 +76,7 @@ mixin LiveMedalMixin<T extends StatefulWidget>
                 constraints: const BoxConstraints(
                   minWidth: 380,
                   maxWidth: 380,
-                  maxHeight: 420,
+                  maxHeight: 460,
                 ),
                 title: const Text('我的粉丝勋章'),
                 content: showMedalList(context, response),
@@ -88,8 +91,9 @@ mixin LiveMedalMixin<T extends StatefulWidget>
 
   Widget? showMedalList(BuildContext dialogCtx, List<FansMedalItem> response) {
     var length = response.length;
-    final list = CustomScrollView(
-      shrinkWrap: true,
+    final list = SizedBox(
+      height: (response.length * 56).clamp(120, 300).toDouble(),
+      child: CustomScrollView(
       slivers: [
         SliverList.builder(
           itemCount: response.length,
@@ -103,19 +107,14 @@ mixin LiveMedalMixin<T extends StatefulWidget>
             }
 
             final item = response[index];
+            final isWearing = item.medal.wearingStatus == 1;
             return ListTile(
               dense: true,
-              leading: Radio(
-                value: item.medal.wearingStatus,
-                // ignore: deprecated_member_use
-                groupValue: 1,
-                // ignore: deprecated_member_use
-                onChanged: (value) {},
-                visualDensity: .compact,
-                materialTapTargetSize: .shrinkWrap,
-              ),
+              visualDensity: .compact,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              trailing: isWearing ? const MedalWearingBadge() : null,
               onTap: () async {
-                final isWearing = item.medal.wearingStatus == 1;
+                feedBackSelection();
                 final updated = isWearing
                     ? await medalController.onTakeOff(item, refresh: false)
                     : await medalController.onWear(item, refresh: false);
@@ -148,7 +147,7 @@ mixin LiveMedalMixin<T extends StatefulWidget>
                   ),
                   Text(
                     item.anchorInfo.nickName,
-                    style: const TextStyle(fontSize: 15),
+                    style: const TextStyle(fontSize: AppTextSize.bodyLarge),
                   ),
                 ],
               ),
@@ -156,13 +155,14 @@ mixin LiveMedalMixin<T extends StatefulWidget>
           },
         ),
       ],
+      ),
     );
 
     return Column(
       mainAxisSize: .min,
       crossAxisAlignment: .start,
       children: [
-        Flexible(child: list),
+        list,
         Padding(
           padding: const .symmetric(horizontal: 24),
           child: Row(

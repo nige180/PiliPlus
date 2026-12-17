@@ -79,6 +79,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
+import 'package:PiliPlus/common/widgets/app_loading_placeholder.dart';
 
 class VideoDetailPageV extends StatefulWidget {
   const VideoDetailPageV({super.key});
@@ -633,14 +634,19 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         Text('$playStat播放', style: TextStyle(color: colorScheme.primary)),
       ],
     );
-    return Opacity(
-      opacity: videoDetailController.scrollRatio.value,
-      child: Container(
-        color: Style.contentColor(Theme.of(context)),
-        alignment: .topCenter,
-        child: SizedBox(
-          height: AppMetric.topBarHeight,
-          child: Stack(
+    final ratio = videoDetailController.scrollRatio.value;
+    return IgnorePointer(
+      ignoring: ratio < 0.05,
+      child: ExcludeSemantics(
+        excluding: ratio < 0.05,
+        child: Opacity(
+          opacity: ratio,
+          child: Container(
+            color: Style.contentColor(Theme.of(context)),
+            alignment: .topCenter,
+            child: SizedBox(
+              height: AppMetric.topBarHeight,
+              child: Stack(
             clipBehavior: .none,
             children: [
               Align(
@@ -649,8 +655,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   mainAxisSize: .min,
                   children: [
                     SizedBox(
-                      width: 42,
-                      height: 34,
+                      width: AppMetric.touchTarget,
+                      height: AppMetric.touchTarget,
                       child: IconButton(
                         tooltip: '返回',
                         icon: Icon(
@@ -662,8 +668,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       ),
                     ),
                     SizedBox(
-                      width: 42,
-                      height: 34,
+                      width: AppMetric.touchTarget,
+                      height: AppMetric.touchTarget,
                       child: IconButton(
                         tooltip: '返回主页',
                         icon: Icon(
@@ -678,14 +684,20 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   ],
                 ),
               ),
-              Center(child: playBtn),
+              Center(
+                child: Semantics(
+                  button: true,
+                  label: '$playStat播放',
+                  child: ExcludeSemantics(child: playBtn),
+                ),
+              ),
               Align(
                 alignment: .centerRight,
                 child: videoDetailController.playedTime == null
                     ? _moreBtn(colorScheme.onSurface)
                     : SizedBox(
-                        width: 42,
-                        height: 34,
+                        width: AppMetric.touchTarget,
+                        height: AppMetric.touchTarget,
                         child: IconButton(
                           tooltip: "更多设置",
                           style: const ButtonStyle(
@@ -703,7 +715,9 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                         ),
                       ),
               ),
-            ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -1116,29 +1130,61 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     itemBuilder: (BuildContext context) => <PopupMenuEntry>[
       PopupMenuItem(
         onTap: introController.viewLater,
-        child: const Text('稍后再看'),
+        child: const Row(
+          spacing: 10,
+          children: [
+            Icon(AppIcons.watchLater, size: 19),
+            Text('稍后再看'),
+          ],
+        ),
       ),
       if (videoDetailController.epId == null)
         PopupMenuItem(
           onTap: () => videoDetailController.showNoteList(context),
-          child: const Text('查看笔记'),
+          child: const Row(
+            spacing: 10,
+            children: [
+              Icon(AppIcons.editNote, size: 19),
+              Text('查看笔记'),
+            ],
+          ),
         ),
       if (!videoDetailController.isFileSource)
         PopupMenuItem(
           onTap: () => videoDetailController.onDownload(this.context),
-          child: const Text('缓存视频'),
+          child: const Row(
+            spacing: 10,
+            children: [
+              Icon(AppIcons.fileDownloadOutlined, size: 19),
+              Text('缓存视频'),
+            ],
+          ),
         ),
+      const PopupMenuDivider(),
       if (videoDetailController.cover.value.isNotEmpty)
         PopupMenuItem(
           onTap: () =>
               ImageUtils.downloadImg([videoDetailController.cover.value]),
-          child: const Text('保存封面'),
+          child: const Row(
+            spacing: 10,
+            children: [
+              Icon(AppIcons.image, size: 19),
+              Text('保存封面'),
+            ],
+          ),
         ),
       if (!videoDetailController.isFileSource && videoDetailController.isUgc)
         PopupMenuItem(
           onTap: videoDetailController.toAudioPage,
-          child: const Text('听音频'),
+          child: const Row(
+            spacing: 10,
+            children: [
+              Icon(AppIcons.headset, size: 19),
+              Text('听音频'),
+            ],
+          ),
         ),
+      const PopupMenuDivider(),
       PopupMenuItem(
         onTap: () {
           if (!Accounts.main.isLogin) {
@@ -1147,7 +1193,13 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             PageUtils.reportVideo(videoDetailController.aid);
           }
         },
-        child: const Text('举报'),
+        child: const Row(
+          spacing: 10,
+          children: [
+            Icon(AppIcons.flag, size: 19),
+            Text('举报'),
+          ],
+        ),
       ),
     ],
   );
@@ -1301,8 +1353,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           colorScheme.primary.withValues(alpha: .06),
         ),
         labelStyle:
-            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: 14) ??
-            const TextStyle(fontSize: 14),
+            TabBarTheme.of(context).labelStyle?.copyWith(fontSize: AppTextSize.body) ??
+            const TextStyle(fontSize: AppTextSize.body),
         onTap: (value) {
           void animToTop() {
             if (onTap != null) {
@@ -1383,7 +1435,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 child: Text(
                   '发弹幕',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: AppTextSize.bodySmall,
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -1449,7 +1501,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     height: height,
                     cacheWidth: true,
                     getPlaceHolder: () =>
-                        Center(child: Image.asset(Assets.loading)),
+                        Center(child: const AppLoadingPlaceholder()),
                   ),
                 ),
               ),
@@ -1465,18 +1517,20 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             left: 16,
             bottom: isFullScreen ? max(75, maxHeight * 0.25) : 75,
             width: MediaQuery.textScalerOf(context).scale(120),
-            child: AnimatedList(
-              padding: EdgeInsets.zero,
-              key: videoDetailController.listKey,
-              reverse: true,
-              shrinkWrap: true,
-              initialItemCount: videoDetailController.listData.length,
-              itemBuilder: (context, index, animation) {
-                return videoDetailController.buildItem(
-                  videoDetailController.listData[index],
-                  animation,
-                );
-              },
+            child: SizedBox(
+              height: 160,
+              child: AnimatedList(
+                padding: EdgeInsets.zero,
+                key: videoDetailController.listKey,
+                reverse: true,
+                initialItemCount: videoDetailController.listData.length,
+                itemBuilder: (context, index, animation) {
+                  return videoDetailController.buildItem(
+                    videoDetailController.listData[index],
+                    animation,
+                  );
+                },
+              ),
             ),
           ),
 
@@ -1859,12 +1913,17 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
     if (isSeason) {
       if (!videoDetail.hasSeason) return;
+      final sections = videoDetail.ugcSeason?.sections;
+      if (sections == null || sections.isEmpty) return;
+      final sectionIndex = ugcIntroController.sectionIndex;
+      if (sectionIndex < 0 || sectionIndex >= sections.length) return;
       // reverse season
-      final section =
-          videoDetail.ugcSeason!.sections![ugcIntroController.sectionIndex];
+      final section = sections[sectionIndex];
+      final episodes = section.episodes;
+      if (episodes == null || episodes.isEmpty) return;
       section
         ..isReversed = !section.isReversed
-        ..episodes = section.episodes!.reversed.toList();
+        ..episodes = episodes.reversed.toList();
 
       if (!videoDetailController.plPlayerController.reverseFromFirst) {
         // keep current episode
@@ -1880,10 +1939,12 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       }
     } else {
       if (!videoDetail.hasParts) return;
+      final pages = videoDetail.pages;
+      if (pages == null || pages.isEmpty) return;
       // reverse part
       videoDetail
         ..isPageReversed = !videoDetail.isPageReversed
-        ..pages = videoDetail.pages!.reversed.toList();
+        ..pages = pages.reversed.toList();
       if (!videoDetailController.plPlayerController.reverseFromFirst) {
         // keep current episode
         updateIndex();

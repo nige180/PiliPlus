@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -81,7 +83,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
       );
     } else if (item.redirect.hasWindowSelect()) {
       String? selected;
-      showDialog(
+      showAppDialog(
         context: context,
         builder: (context) => SimpleDialog(
           clipBehavior: Clip.hardEdge,
@@ -115,7 +117,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
                 child: Text(
                   e.text,
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: AppTextSize.bodyLarge,
                     color: e.selected ? theme.colorScheme.primary : null,
                   ),
                 ),

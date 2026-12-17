@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -107,7 +108,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
                                       '上次观看',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 16,
+                                        fontSize: AppTextSize.title,
                                         letterSpacing: 5,
                                       ),
                                     ),
@@ -121,7 +122,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
                                     .join('|'),
                                 right: 6.0,
                                 top: 6.0,
-                                type: videoItem.badges!.first.text == '充电专属'
+                                type: videoItem.badges?.firstOrNull?.text == '充电专属'
                                     ? PBadgeType.error
                                     : PBadgeType.primary,
                               ),
@@ -237,7 +238,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
                 : videoItem.publishTimeText ?? '',
             maxLines: 1,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: AppTextSize.bodySmall,
               height: 1,
               color: theme.colorScheme.onSurfaceVariant,
               overflow: TextOverflow.clip,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/constants.dart';
@@ -79,7 +81,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         dense: true,
         onTap: () {
           _textController.text = _blockLimit.toString();
-          showDialog(
+          showAppDialog(
             context: context,
             builder: (_) => AlertDialog(
               title: Text(
@@ -132,7 +134,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         ),
         trailing: Text(
           '${_blockLimit}s',
-          style: const TextStyle(fontSize: 14),
+          style: const TextStyle(fontSize: AppTextSize.body),
         ),
       );
     },
@@ -168,7 +170,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         onTap: () {
           final key = GlobalKey<FormFieldState<String>>();
           _textController.text = _userId;
-          showDialog(
+          showAppDialog(
             context: context,
             builder: (_) {
               return AlertDialog(
@@ -345,7 +347,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         dense: true,
         onTap: () {
           _textController.text = _blockServer;
-          showDialog(
+          showAppDialog(
             context: context,
             builder: (_) => AlertDialog(
               title: Text(
@@ -437,7 +439,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         ),
         trailing: Text(
           status,
-          style: TextStyle(fontSize: 14, color: color),
+          style: TextStyle(fontSize: AppTextSize.body, color: color),
         ),
       );
     },
@@ -449,7 +451,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     Color color,
     Pair<SegmentType, SkipType> item,
   ) {
-    showDialog(
+    showAppDialog(
       context: context,
       builder: (_) => AlertDialog(
         clipBehavior: Clip.hardEdge,
@@ -459,7 +461,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
             children: [
               const TextSpan(
                 text: 'Color Picker ',
-                style: TextStyle(fontSize: 16),
+                style: TextStyle(fontSize: AppTextSize.title),
               ),
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
@@ -471,11 +473,11 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     color: color,
                   ),
                 ),
-                style: const TextStyle(fontSize: 14, height: 1),
+                style: const TextStyle(fontSize: AppTextSize.body, height: 1),
               ),
               TextSpan(
                 text: ' ${item.first.title}',
-                style: const TextStyle(fontSize: 14, height: 1),
+                style: const TextStyle(fontSize: AppTextSize.body, height: 1),
               ),
             ],
           ),
@@ -502,10 +504,10 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    const titleStyle = TextStyle(fontSize: 16);
+    const titleStyle = TextStyle(fontSize: AppTextSize.title);
 
     final subTitleStyle = TextStyle(
-      fontSize: 14,
+      fontSize: AppTextSize.body,
       color: theme.colorScheme.onSurfaceVariant,
     );
 
@@ -600,11 +602,11 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                           color: color,
                         ),
                       ),
-                      style: const TextStyle(fontSize: 15, height: 1),
+                      style: const TextStyle(fontSize: AppTextSize.bodyLarge, height: 1),
                     ),
                     TextSpan(
                       text: ' ${item.first.title}',
-                      style: const TextStyle(fontSize: 15, height: 1),
+                      style: const TextStyle(fontSize: AppTextSize.bodyLarge, height: 1),
                     ),
                   ],
                 ),
@@ -640,7 +642,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                       child: Text.rich(
                         style: TextStyle(
                           height: 1,
-                          fontSize: 15,
+                          fontSize: AppTextSize.bodyLarge,
                           color: isDisable
                               ? theme.colorScheme.outline.withValues(
                                   alpha: 0.7,
@@ -650,7 +652,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                         strutStyle: const StrutStyle(
                           height: 1,
                           leading: 0,
-                          fontSize: 15,
+                          fontSize: AppTextSize.bodyLarge,
                         ),
                         TextSpan(
                           children: [
@@ -679,7 +681,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           subtitle: Text(
             item.first.description,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: AppTextSize.bodySmall,
               color: isDisable ? null : theme.colorScheme.outline,
             ),
           ),

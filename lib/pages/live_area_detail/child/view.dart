@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -130,7 +131,7 @@ class _LiveAreaChildPageState extends State<LiveAreaChildPage>
                         final isCurr = index == tagIndex;
                         return SearchText(
                           height: 1,
-                          fontSize: 15,
+                          fontSize: AppTextSize.bodyLarge,
                           padding: const .symmetric(horizontal: 8, vertical: 5),
                           text: item.name!,
                           bgColor: isCurr

@@ -201,7 +201,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                         button: true,
                         label: entry.title,
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(AppMetric.bubbleRadius),
                           onTap: () {
                             feedBack();
                             entry.onTap();
@@ -220,7 +220,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     color: c.surfaceContainerHigh,
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(AppMetric.cardRadius),
                                   ),
                                   child: BiliOfficialIcon(
                                     entry.icon,
@@ -688,7 +688,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                 TextSpan(
                   text: '${tab.label}  ',
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: AppTextSize.bodyLarge,
                     height: 1.4,
                     fontWeight: FontWeight.w500,
                   ),

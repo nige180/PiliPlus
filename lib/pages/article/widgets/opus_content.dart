@@ -38,6 +38,7 @@ import 'package:re_highlight/languages/all.dart';
 import 'package:re_highlight/re_highlight.dart';
 import 'package:re_highlight/styles/github-dark.dart';
 import 'package:re_highlight/styles/github.dart';
+import 'package:PiliPlus/common/widgets/app_loading_placeholder.dart';
 
 class OpusContent extends StatelessWidget {
   final List<ArticleContentModel> opus;
@@ -45,6 +46,9 @@ class OpusContent extends StatelessWidget {
   final double maxWidth;
   final String opusId;
   final bool reverse;
+
+  static final Highlight _highlight = Highlight()
+    ..registerLanguages(builtinAllLanguages);
 
   const OpusContent({
     super.key,
@@ -299,8 +303,6 @@ class OpusContent extends StatelessWidget {
     double getSurfaceLuminance() =>
         surfaceLuminance ??= colorScheme.surface.computeLuminance();
 
-    late final highlight = Highlight()..registerLanguages(builtinAllLanguages);
-
     return SliverListReverse.separated(
       reverse: reverse,
       itemCount: opus.length,
@@ -379,7 +381,7 @@ class OpusContent extends StatelessWidget {
                   imageUrl: ImageUtils.thumbnailUrl(pic.url!, 60),
                   fadeInDuration: const Duration(milliseconds: 120),
                   fadeOutDuration: const Duration(milliseconds: 120),
-                  placeholder: (_, _) => Image.asset(Assets.loading),
+                  placeholder: (_, _) => const AppLoadingPlaceholder(),
                 );
                 if (!(pic.isLongPic ?? false)) {
                   child = fromHero(
@@ -533,7 +535,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -590,7 +592,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -600,7 +602,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -649,7 +651,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -659,7 +661,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -695,7 +697,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -738,7 +740,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -775,7 +777,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -817,7 +819,7 @@ class OpusContent extends StatelessWidget {
                                       maxLines: 1,
                                       overflow: .ellipsis,
                                       style: TextStyle(
-                                        fontSize: 14,
+                                        fontSize: AppTextSize.body,
                                         color: colorScheme.onSurfaceVariant,
                                       ),
                                     ),
@@ -827,7 +829,7 @@ class OpusContent extends StatelessWidget {
                                       maxLines: 1,
                                       overflow: .ellipsis,
                                       style: TextStyle(
-                                        fontSize: 14,
+                                        fontSize: AppTextSize.body,
                                         color: colorScheme.onSurfaceVariant,
                                       ),
                                     ),
@@ -890,7 +892,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -929,7 +931,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -958,7 +960,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -1000,7 +1002,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -1010,7 +1012,7 @@ class OpusContent extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: AppTextSize.body,
                                   color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
@@ -1054,7 +1056,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -1095,7 +1097,7 @@ class OpusContent extends StatelessWidget {
                               maxLines: 1,
                               overflow: .ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 color: colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -1179,7 +1181,7 @@ class OpusContent extends StatelessWidget {
                 null,
                 isDarkMode ? githubDarkTheme : githubTheme,
               );
-              highlight
+              _highlight
                   .highlightAuto(
                     element.code!.content!,
                     element.code!.lang == 'language-clike'
@@ -1401,7 +1403,7 @@ Widget moduleBlockedItem(
                     Text(
                       moduleBlocked.hintMessage!,
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: AppTextSize.body,
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -1463,7 +1465,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                           TextSpan(
                             text: '${item.name} · ${item.count}',
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: AppTextSize.body,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),

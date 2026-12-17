@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -65,7 +67,7 @@ class _AboutPageState extends State<AboutPage> {
     });
   }
 
-  void _showDialog() => showDialog(
+  void _showDialog() => showAppDialog(
     context: context,
     builder: (context) => AlertDialog(
       constraints: Style.dialogFixedConstraints,
@@ -84,9 +86,9 @@ class _AboutPageState extends State<AboutPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const style = TextStyle(fontSize: 16);
+    const style = TextStyle(fontSize: AppTextSize.title);
     final outline = theme.colorScheme.outline;
-    final subTitleStyle = TextStyle(fontSize: 14, color: outline);
+    final subTitleStyle = TextStyle(fontSize: AppTextSize.body, color: outline);
     final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
@@ -168,7 +170,7 @@ class _AboutPageState extends State<AboutPage> {
               '''
 Build Time: ${DateFormatUtils.format(BuildConfig.buildTime, format: DateFormatUtils.longFormatDs)}
 Commit Hash: ${BuildConfig.commitHash}''',
-              style: const TextStyle(fontSize: 15),
+              style: const TextStyle(fontSize: AppTextSize.bodyLarge),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -325,7 +327,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
               overflow: TextOverflow.ellipsis,
             ),
             leading: const Icon(AppIcons.settingsBackupRestoreOutlined),
-            onTap: () => showDialog(
+            onTap: () => showAppDialog(
               context: context,
               builder: (context) {
                 return SimpleDialog(

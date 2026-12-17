@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -85,12 +86,12 @@ class LiveCardVSearch extends StatelessWidget {
         children: [
           Text(
             item.name.toString(),
-            style: const TextStyle(fontSize: 12, color: Colors.white),
+            style: const TextStyle(fontSize: AppTextSize.label, color: Colors.white),
           ),
           if (item.watchedShow?.textLarge case final textLarge?)
             Text(
               textLarge,
-              style: const TextStyle(fontSize: 12, color: Colors.white),
+              style: const TextStyle(fontSize: AppTextSize.label, color: Colors.white),
             ),
         ],
       ),

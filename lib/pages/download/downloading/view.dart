@@ -64,6 +64,36 @@ class _DownloadingPageState extends State<DownloadingPage>
                   },
                   icon: const Icon(AppIcons.editNote),
                 ),
+                PopupMenuButton<String>(
+                  tooltip: '任务管理',
+                  icon: const Icon(AppIcons.moreVert),
+                  onSelected: (value) async {
+                    switch (value) {
+                      case 'pause':
+                        await _downloadService.pauseAll();
+                        SmartDialog.showToast('已暂停全部下载');
+                      case 'resume':
+                        await _downloadService.resumeAll();
+                        SmartDialog.showToast('已继续全部下载');
+                      case 'retry':
+                        await _downloadService.retryFailedTasks();
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    const PopupMenuItem(
+                      value: 'pause',
+                      child: Text('暂停全部任务'),
+                    ),
+                    const PopupMenuItem(
+                      value: 'resume',
+                      child: Text('继续全部任务'),
+                    ),
+                    const PopupMenuItem(
+                      value: 'retry',
+                      child: Text('重试失败任务'),
+                    ),
+                  ],
+                ),
                 const SizedBox(width: 6),
               ],
             ),

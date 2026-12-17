@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -75,7 +76,7 @@ class FavArticleItem extends StatelessWidget {
                           item.author!.name!,
                           maxLines: 1,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppTextSize.body,
                             height: 1,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -92,7 +93,7 @@ class FavArticleItem extends StatelessWidget {
                               '  ·  ${item.pubTime}',
                               maxLines: 1,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppTextSize.body,
                                 height: 1,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),

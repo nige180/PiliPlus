@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/widgets/app_sheet.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
@@ -205,7 +207,7 @@ class _LikeMePageState extends State<LikeMePage> {
         ),
       );
     }
-    void onLongPress() => showDialog(
+    void onLongPress() => showAppDialog(
       context: context,
       builder: (context) {
         final isNotice = item.noticeState == 0;
@@ -223,7 +225,7 @@ class _LikeMePageState extends State<LikeMePage> {
                   onConfirm: () => onRemove(item.id),
                 );
               },
-              child: const Text('删除', style: TextStyle(fontSize: 15)),
+              child: const Text('删除', style: TextStyle(fontSize: AppTextSize.bodyLarge)),
             ),
             DialogOption(
               onPressed: () {
@@ -242,7 +244,7 @@ class _LikeMePageState extends State<LikeMePage> {
               },
               child: Text(
                 isNotice ? '不再通知' : '接收通知',
-                style: const TextStyle(fontSize: 15),
+                style: const TextStyle(fontSize: AppTextSize.bodyLarge),
               ),
             ),
           ],
@@ -288,7 +290,7 @@ class _LikeMePageState extends State<LikeMePage> {
               TextSpan(
                 text: ' 等${item.counts}人',
                 style: theme.textTheme.titleSmall!.copyWith(
-                  fontSize: 13,
+                  fontSize: AppTextSize.bodySmall,
                   height: 1.5,
                 ),
               ),
@@ -323,7 +325,7 @@ class _LikeMePageState extends State<LikeMePage> {
           Text(
             DateFormatUtils.dateFormat(item.likeTime),
             style: theme.textTheme.bodyMedium!.copyWith(
-              fontSize: 14,
+              fontSize: AppTextSize.body,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
