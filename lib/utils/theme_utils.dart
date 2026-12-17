@@ -49,13 +49,15 @@ abstract final class ThemeUtils {
       neutral: neutral,
       strongText: Pref.strongText,
     );
+    // 正文页保持纯白/中性近黑；动态取色时也只跟随 surface，
+    // 不再用 surfaceContainerLow 把整页评论/详情/动态染成灰色。
     final pageBg = black
         ? Colors.black
-        : !neutral
-        ? scheme.surfaceContainerLow
         : isDark
         ? AppPalette.pageDark
-        : AppPalette.pageLight;
+        : neutral
+        ? AppPalette.pageLight
+        : scheme.surface;
     final cardBg = black ? scheme.surfaceContainer : scheme.surface;
     final dark = isDark || scheme.brightness == Brightness.dark;
 

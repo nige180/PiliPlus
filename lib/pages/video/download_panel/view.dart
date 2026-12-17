@@ -595,7 +595,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
 
   Widget _buildFooter(Color dividerColor) {
     return Ink(
-      color: colorScheme.surfaceContainer,
+      color: Style.cardColor(Theme.of(context)),
       padding: EdgeInsets.only(
         bottom: MediaQuery.viewPaddingOf(context).bottom,
       ),

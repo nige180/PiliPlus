@@ -38,6 +38,16 @@ void main() {
           scheme.surface == Colors.black,
           black && brightness == Brightness.dark,
         );
+        // 浅色正文页/评论区/视频详情必须是纯白；夜间容器与卡片同系，
+        // 不允许退回冷灰整页底。
+        if (!black) {
+          final card = brightness == Brightness.dark
+              ? AppPalette.cardDark
+              : AppPalette.cardLight;
+          expect(scheme.surface, card);
+          expect(scheme.surfaceContainerLow, card);
+          expect(scheme.surfaceContainer, card);
+        }
         for (final surface in [
           scheme.surface,
           scheme.surfaceContainerHighest,

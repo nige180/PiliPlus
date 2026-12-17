@@ -10,7 +10,6 @@ import 'package:PiliPlus/pages/fans_medal/medal_setting_mixin.dart';
 import 'package:PiliPlus/pages/member/widget/medal_widget.dart';
 import 'package:PiliPlus/utils/bili_colors.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -245,14 +244,6 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
         ],
       ),
     );
-    if (index.isOdd) {
-      return ColoredBox(
-        color: colorScheme.isDark
-            ? colorScheme.surfaceContainerHigh
-            : colorScheme.surfaceContainer,
-        child: child,
-      );
-    }
     return child;
   }
 

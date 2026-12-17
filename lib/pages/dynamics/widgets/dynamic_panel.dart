@@ -116,7 +116,7 @@ class DynamicPanel extends StatelessWidget {
               if (item.modules.moduleFold case final moduleFold?) ...[
                 Divider(
                   height: 1,
-                  color: theme.dividerColor.withValues(alpha: 0.1),
+                  color: theme.dividerColor,
                 ),
                 _buildFoldItem(theme, moduleFold),
               ],
@@ -140,17 +140,7 @@ class DynamicPanel extends StatelessWidget {
         ),
       );
     }
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            width: 8,
-            color: theme.dividerColor.withValues(alpha: 0.05),
-          ),
-        ),
-      ),
-      child: Padding(padding: const EdgeInsets.only(bottom: 8), child: child),
-    );
+    return Padding(padding: const EdgeInsets.only(bottom: 8), child: child);
   }
 
   void _imageSaveDialog(

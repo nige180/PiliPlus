@@ -17,44 +17,46 @@ abstract final class AppPalette {
   static const accentDark = Color(0xFF46B9E6);
 
   // ---------- 页面 / 卡片 / 导航 三层 ----------
-  /// 页面底色：带一点冷调的雾白，让纯白卡片与描边自然浮起。
-  static const pageLight = Color(0xFFF3F4F8);
-  static const pageDark = Color(0xFF0B0C11);
+  /// 页面底色：纯白（大厂浅色模式惯例：正文页/评论/动态保持纯白，
+  /// 由细分割线与输入框浅底区分层级，不再整页铺灰）。
+  static const pageLight = Color(0xFFFFFFFF);
+  /// 夜间页面底色：中性近黑，去掉冷蓝灰倾向。
+  static const pageDark = Color(0xFF101012);
 
-  /// 卡片、导航栏、搜索框底色：纯白（夜间为抬升的墨色）。
+  /// 卡片、导航栏、搜索框底色：纯白（夜间为中性抬升墨色）。
   static const cardLight = Color(0xFFFFFFFF);
-  static const cardDark = Color(0xFF15171E);
+  static const cardDark = Color(0xFF19191B);
 
   // ---------- 中间容器层级（输入条、标签底板、浮层）----------
-  static const containerLight = Color(0xFFF8F9FC);
-  static const containerDark = Color(0xFF1B1E27);
-  static const highestLight = Color(0xFFE7ECF5);
-  static const highestDark = Color(0xFF2A2F3C);
+  static const containerLight = Color(0xFFF7F7F8);
+  static const containerDark = Color(0xFF1F2022);
+  static const highestLight = Color(0xFFF1F2F4);
+  static const highestDark = Color(0xFF26282C);
 
-  // ---------- 文字 ----------
+  // ---------- 文字（官方 Ga 中性阶）----------
   /// 一级：标题、正文
-  static const text1Light = Color(0xFF151722);
-  static const text1Dark = Color(0xFFF0F2F8);
+  static const text1Light = Color(0xFF18191C);
+  static const text1Dark = Color(0xFFE7E9EB);
 
   /// 二级：UP 主名、辅助信息
-  static const text2Light = Color(0xFF565C6B);
-  static const text2Dark = Color(0xFFB0B6C4);
+  static const text2Light = Color(0xFF61666D);
+  static const text2Dark = Color(0xFFA2A7AE);
 
   /// 三级：播放量、弹幕数、时长等计数（对最高层表面仍保持 4.5:1）
-  static const text3Light = Color(0xFF5F677A);
-  static const text3Dark = Color(0xFFA9B0C0);
+  static const text3Light = Color(0xFF696F79);
+  static const text3Dark = Color(0xFFA6ADB8);
 
-  /// 分割线 / 描边：冷调细线，比旧版更轻、更干净
-  static const lineLight = Color(0xFFE2E7F0);
-  static const lineDark = Color(0xFF2D3240);
+  /// 分割线 / 描边：官方中性细线，不使用冷蓝色。
+  static const lineLight = Color(0xFFE3E5E7);
+  static const lineDark = Color(0xFF303134);
 
-  /// 嵌套区块（评论回复、引用块）的背景
-  static const nestedLight = Color(0xFFF1F3F8);
-  static const nestedDark = Color(0xFF1D2029);
+  /// 嵌套区块（评论回复、引用块）的背景：中性浅灰，不能带任何色相
+  static const nestedLight = Color(0xFFF4F5F7);
+  static const nestedDark = Color(0xFF24262A);
 
   /// 输入条 / 搜索框底
-  static const fieldLight = Color(0xFFEEF1F7);
-  static const fieldDark = Color(0xFF222632);
+  static const fieldLight = Color(0xFFF1F2F4);
+  static const fieldDark = Color(0xFF26282C);
 
   /// 封面上的半透明黑底（时长、播放量的压暗衬底）
   static const coverScrim = Color(0x99000000);
@@ -63,10 +65,10 @@ abstract final class AppPalette {
   /// 官方截图超放大取样：灰色圆角空心框 + 灰字，框内透明。
   /// 描边/字色与次级文字同阶，不是粉色。
   /// 全站 UP 标只用这一组，不允许任何页面自己写颜色。
-  static const upBorderLight = Color(0xFF646C7E);
-  static const upTextLight = Color(0xFF646C7E);
-  static const upBorderDark = Color(0xFFA2A8B6);
-  static const upTextDark = Color(0xFFA2A8B6);
+  static const upBorderLight = Color(0xFF666D78);
+  static const upTextLight = Color(0xFF666D78);
+  static const upBorderDark = Color(0xFF9A9DA2);
+  static const upTextDark = Color(0xFF9A9DA2);
 }
 
 /// 三连图标的尺寸，详情页与全屏各一档，统一定义避免各写各的。
