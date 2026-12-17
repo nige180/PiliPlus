@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -60,7 +62,7 @@ Widget? addWidget(
                       Text(
                         ugc.descSecond!,
                         style: TextStyle(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           fontSize: theme.textTheme.labelMedium!.fontSize,
                         ),
                       ),
@@ -95,7 +97,7 @@ Widget? addWidget(
                         Text.rich(
                           TextSpan(
                             style: TextStyle(
-                              color: theme.colorScheme.outline,
+                              color: theme.colorScheme.onSurfaceVariant,
                               fontSize: 14,
                             ),
                             children: [
@@ -237,7 +239,7 @@ Widget? addWidget(
                         Text(
                           content.hint!.text!,
                           style: TextStyle(
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                             fontSize: 14,
                           ),
                         ),
@@ -289,7 +291,9 @@ Widget? addWidget(
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppMetric.pagePaddingCompact,
+                      ),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
                         vertical: -3,
@@ -428,7 +432,7 @@ Widget? addWidget(
                   width: 70,
                   height: 50,
                   child: Icon(
-                    Icons.bar_chart_rounded,
+                    AppIcons.barChart,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -449,7 +453,7 @@ Widget? addWidget(
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 14,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -470,7 +474,9 @@ Widget? addWidget(
                     shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(Radius.circular(6)),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppMetric.pagePaddingCompact,
+                    ),
                     visualDensity: const VisualDensity(
                       horizontal: -2,
                       vertical: -3,
@@ -518,7 +524,7 @@ Widget? addWidget(
                         Text(
                           content.desc1!,
                           style: TextStyle(
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                             fontSize: 14,
                           ),
                         ),
@@ -526,7 +532,7 @@ Widget? addWidget(
                         Text(
                           content.desc2!,
                           style: TextStyle(
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                             fontSize: 14,
                           ),
                         ),
@@ -543,7 +549,9 @@ Widget? addWidget(
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppMetric.pagePaddingCompact,
+                      ),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
                         vertical: -3,
@@ -604,7 +612,7 @@ Widget? addWidget(
                 content.matchInfo!.subTitle!,
                 style: TextStyle(
                   fontSize: 14,
-                  color: theme.colorScheme.outline,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ],
@@ -645,7 +653,7 @@ Widget? addWidget(
                         content.matchInfo!.centerBottom!,
                         style: TextStyle(
                           fontSize: 14,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                   ],
@@ -664,7 +672,9 @@ Widget? addWidget(
                       shape: const RoundedRectangleBorder(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppMetric.pagePaddingCompact,
+                      ),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
                         vertical: -3,
@@ -692,7 +702,7 @@ Widget? addWidget(
     }
   } catch (e) {
     return Padding(
-      padding: const .all(12),
+      padding: const .all(AppMetric.cardInnerPad),
       child: SelectionText(
         '''
 additional panel error

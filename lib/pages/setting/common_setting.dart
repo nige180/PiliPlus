@@ -53,7 +53,15 @@ class _CommonSettingState extends State<CommonSetting> {
     final colors = theme.colorScheme;
     final cardColor = theme.cardTheme.color ?? colors.surface;
     return SimpleScaffold(
-      appBar: showAppBar ? AppBar(title: Text(widget.settingType.title)) : null,
+      appBar: showAppBar
+          ? AppBar(
+              title: Text(
+                widget.settingType.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            )
+          : null,
       body: ListView(
         key: ValueKey(widget.settingType),
         padding: EdgeInsets.fromLTRB(

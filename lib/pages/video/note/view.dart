@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -66,7 +68,9 @@ class _NoteListPageState extends State<NoteListPage>
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                    color: theme.colorScheme.onSurfaceVariant.withValues(
+                      alpha: 0.1,
+                    ),
                   ),
                 ),
               ),
@@ -84,7 +88,7 @@ class _NoteListPageState extends State<NoteListPage>
                   ),
                   IconButton(
                     tooltip: '关闭',
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: const Icon(AppIcons.close, size: 20),
                     onPressed: Get.back,
                   ),
                   const SizedBox(width: 2),
@@ -116,7 +120,9 @@ class _NoteListPageState extends State<NoteListPage>
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: const .only(bottom: 100),
+            padding: .only(
+              bottom: 100 + MediaQuery.viewPaddingOf(context).bottom,
+            ),
             sliver: Obx(
               () => _buildBody(_controller.loadingState.value),
             ),
@@ -143,7 +149,9 @@ class _NoteListPageState extends State<NoteListPage>
             border: Border(
               top: BorderSide(
                 width: 0.5,
-                color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                color: theme.colorScheme.onSurfaceVariant.withValues(
+                  alpha: 0.1,
+                ),
               ),
             ),
           ),
@@ -181,7 +189,7 @@ class _NoteListPageState extends State<NoteListPage>
         if (response != null && response.isNotEmpty) {
           final divider = Divider(
             height: 1,
-            color: theme.colorScheme.outline.withValues(alpha: 0.1),
+            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
           );
           return SliverList.separated(
             itemBuilder: (context, index) {
@@ -212,7 +220,7 @@ class _NoteListPageState extends State<NoteListPage>
           type: .read,
         ),
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppMetric.cardInnerPad),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -262,7 +270,7 @@ class _NoteListPageState extends State<NoteListPage>
                       Text(
                         item.pubtime!,
                         style: TextStyle(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           fontSize: 13,
                         ),
                       ),

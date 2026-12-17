@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -68,7 +69,11 @@ class VideoReplyReplyPanel extends CommonSlidePage {
       },
       () => SimpleScaffold(
         appBar: AppBar(
-          title: const Text('评论详情'),
+          title: const Text(
+            '评论详情',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           actions: [
             IconButton(
               tooltip: '前往',
@@ -166,7 +171,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                         Text(isDialogue ? '对话列表' : '评论详情'),
                         IconButton(
                           tooltip: '关闭',
-                          icon: const Icon(Icons.close, size: 20),
+                          icon: const Icon(AppIcons.close, size: 20),
                           onPressed: Get.back,
                         ),
                       ],
@@ -241,15 +246,27 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
 
   Widget _sortWidget(ColorScheme colorScheme) {
     return SliverPinnedHeader(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal:16),
-        child: Row(children:[
-          Expanded(child:Obx(() {
-            final count=controller.count.value;
-            return Text(count<0?'回复':'回复  ${NumUtils.numFormat(count)}',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontSize:16,fontWeight:FontWeight.w600,color:colorScheme.onSurface));
-          })),
-          IconButton(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: Obx(() {
+                final count = controller.count.value;
+                return Text(
+                  count < 0 ? '回复' : '回复  ${NumUtils.numFormat(count)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurface,
+                  ),
+                );
+              }),
+            ),
+            IconButton(
               onPressed: () {
                 if (controller.replyTree.rawValue != null) {
                   controller
@@ -285,7 +302,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                 }
               },
               icon: const Icon(Icons.view_comfortable_outlined, size: 22),
-              color: colorScheme.outline,
+              color: colorScheme.onSurfaceVariant,
               tooltip: '线程化展示',
             ),
             Obx(
@@ -314,7 +331,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                   mainAxisSize: .min,
                   spacing: 4,
                   children: [
-                    Icon(Icons.sort_rounded, size: 20, color: colorScheme.primary),
+                    Icon(AppIcons.sort, size: 20, color: colorScheme.primary),
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 76),
                       child: Obx(
@@ -325,7 +342,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                           style: TextStyle(
                             fontSize: 14,
                             height: 1.3,
-                            color: colorScheme.outline,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ),

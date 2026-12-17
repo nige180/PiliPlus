@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/style.dart';
@@ -182,7 +185,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
       behavior: HitTestBehavior.opaque,
       onTap: controller.queryPgcTimeline,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppMetric.pagePadding),
         alignment: Alignment.center,
         child: Text(errMsg ?? '', textAlign: TextAlign.center),
       ),
@@ -219,7 +222,13 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                 List<int> types = const [102, 2, 5, 3, 7];
                 Get.to(
                   SimpleScaffold(
-                    appBar: AppBar(title: const Text('索引')),
+                    appBar: AppBar(
+                      title: const Text(
+                        '索引',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                     body: DefaultTabController(
                       length: types.length,
                       child: Builder(
@@ -337,12 +346,14 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
             ..followPage = 1
             ..followEnd = false
             ..queryPgcFollow(),
-          icon: const Icon(Icons.refresh, size: 20),
+          icon: const Icon(AppIcons.refresh, size: 20),
         ),
         Obx(
           () => controller.accountService.isLogin.value
               ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppMetric.pagePaddingCompact,
+                  ),
                   child: moreTextButton(
                     text: '查看全部',
                     onTap: () => Get.toNamed(
@@ -391,7 +402,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                 ),
               ),
       Error(:final errMsg) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppMetric.pagePadding),
         alignment: Alignment.center,
         child: Text(errMsg ?? '', textAlign: TextAlign.center),
       ),

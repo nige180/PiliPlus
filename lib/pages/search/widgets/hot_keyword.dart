@@ -2,8 +2,10 @@ import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models_new/search/search_trending/list.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 
 class SliverHotKeyword extends StatelessWidget {
@@ -51,69 +53,90 @@ class SliverHotKeyword extends StatelessWidget {
                       ),
                     ),
                     clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: () => onClick?.call(i.keyword),
-                      child: Padding(
-                        padding: const .only(left: 4, right: 10),
-                        child: Tooltip(
-                          message: i.showName,
-                          child: Row(
-                            children: [
-                              Flexible(
-                                child: Padding(
-                                  padding: const .only(left: 6, right: 2),
-                                  child: Text(
-                                    i.showName,
-                                    overflow: TextOverflow.ellipsis,
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      height: 1.35,
-                                      color: colors.onSurface,
-                                    ),
-                                  ),
-                                ),
+                    child: Semantics(
+                      button: true,
+                      label: '搜索热词 ${i.showName}',
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () {
+                          feedBack();
+                          onClick?.call(i.keyword);
+                        },
+                        onLongPress: () async {
+                          feedBack();
+                          await Clipboard.setData(
+                            ClipboardData(text: i.keyword),
+                          );
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('已复制热词「${i.showName}」'),
+                                duration: const Duration(seconds: 1),
                               ),
-                              if (!i.icon.isNullOrEmpty)
-                                Padding(
-                                  padding: const .only(left: 4),
-                                  child: ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                      maxWidth: 48,
-                                    ),
-                                    child: CachedNetworkImage(
-                                      fit: BoxFit.contain,
-                                      height: 15,
-                                      memCacheHeight: cacheHeight,
-                                      imageUrl: ImageUtils.thumbnailUrl(
-                                        i.icon!,
-                                      ),
-                                      placeholder: (_, _) =>
-                                          const SizedBox.shrink(),
-                                    ),
-                                  ),
-                                )
-                              else if (i.showLiveIcon == true)
-                                Padding(
-                                  padding: const .only(left: 4),
-                                  child: Image.asset(
-                                    Assets.livingRect,
-                                    width: 48,
-                                    height: 15,
-                                    cacheHeight: cacheHeight,
-                                  ),
-                                )
-                              else if (i.recommendReason?.isNotEmpty == true)
+                            );
+                          }
+                        },
+                        child: Padding(
+                          padding: const .only(left: 4, right: 10),
+                          child: Tooltip(
+                            message: i.showName,
+                            child: Row(
+                              children: [
                                 Flexible(
-                                  child: Text(
-                                    i.recommendReason!,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: style,
+                                  child: Padding(
+                                    padding: const .only(left: 6, right: 2),
+                                    child: Text(
+                                      i.showName,
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        height: 1.35,
+                                        color: colors.onSurface,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                            ],
+                                if (!i.icon.isNullOrEmpty)
+                                  Padding(
+                                    padding: const .only(left: 4),
+                                    child: ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        maxWidth: 48,
+                                      ),
+                                      child: CachedNetworkImage(
+                                        fit: BoxFit.contain,
+                                        height: 15,
+                                        memCacheHeight: cacheHeight,
+                                        imageUrl: ImageUtils.thumbnailUrl(
+                                          i.icon!,
+                                        ),
+                                        placeholder: (_, _) =>
+                                            const SizedBox.shrink(),
+                                      ),
+                                    ),
+                                  )
+                                else if (i.showLiveIcon == true)
+                                  Padding(
+                                    padding: const .only(left: 4),
+                                    child: Image.asset(
+                                      Assets.livingRect,
+                                      width: 48,
+                                      height: 15,
+                                      cacheHeight: cacheHeight,
+                                    ),
+                                  )
+                                else if (i.recommendReason?.isNotEmpty == true)
+                                  Flexible(
+                                    child: Text(
+                                      i.recommendReason!,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: style,
+                                    ),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

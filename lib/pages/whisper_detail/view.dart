@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:async';
 import 'dart:io' show File;
 
@@ -249,7 +251,12 @@ class _WhisperDetailPageState
                   );
                 },
                 dense: true,
-                title: const Text('撤回', style: TextStyle(fontSize: 15)),
+                title: const Text(
+                  '撤回',
+                  style: TextStyle(fontSize: 15),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               )
             : ListTile(
                 onTap: () {
@@ -257,7 +264,12 @@ class _WhisperDetailPageState
                   onReport(item);
                 },
                 dense: true,
-                title: const Text('举报', style: TextStyle(fontSize: 15)),
+                title: const Text(
+                  '举报',
+                  style: TextStyle(fontSize: 15),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
       ),
     );
@@ -298,7 +310,7 @@ class _WhisperDetailPageState
                   borderRadius: BorderRadius.all(Radius.circular(6)),
                   gapPadding: 0,
                 ),
-                contentPadding: const EdgeInsets.all(12),
+                contentPadding: const EdgeInsets.all(AppMetric.cardInnerPad),
               ),
               // inputFormatters: [LengthLimitingTextInputFormatter(500)],
             ),

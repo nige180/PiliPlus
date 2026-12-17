@@ -60,7 +60,7 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
     return SliverFloatingHeaderWidget(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
-        padding: const .fromLTRB(12, 4, 8, 4),
+        padding: const .fromLTRB(AppMetric.pagePaddingCompact, 4, 8, 4),
         child: Row(
           children: [
             Expanded(
@@ -104,13 +104,13 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
             const VerticalDivider(indent: 5, endIndent: 6),
             const SizedBox(width: 3),
             SizedBox(
-              width: 36,
-              height: 36,
+              width: 44,
+              height: 44,
               child: IconButton(
                 tooltip: '筛选',
                 style: IconButton.styleFrom(
                   backgroundColor: colorScheme.surfaceContainerHigh,
-                  minimumSize: const Size.square(36),
+                  minimumSize: const Size.square(44),
                   padding: EdgeInsets.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),

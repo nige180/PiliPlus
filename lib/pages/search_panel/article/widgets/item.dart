@@ -17,7 +17,7 @@ class SearchArticleItem extends StatelessWidget {
     final theme = Theme.of(context);
     final textStyle = TextStyle(
       fontSize: theme.textTheme.labelSmall!.fontSize,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     void onLongPress() => imageSaveDialog(
       title: item.title.map((item) => item.text).join(),

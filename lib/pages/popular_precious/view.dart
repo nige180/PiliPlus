@@ -26,7 +26,9 @@ class _PopularPreciousPageState extends State<PopularPreciousPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('入站必刷')),
+      appBar: AppBar(
+        title: const Text('入站必刷', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(

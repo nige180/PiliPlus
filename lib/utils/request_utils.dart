@@ -355,7 +355,7 @@ abstract final class RequestUtils {
                     onPressed: Get.back,
                     child: Text(
                       '关闭',
-                      style: TextStyle(color: colorScheme.outline),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     ),
                   ),
               ];
@@ -473,7 +473,7 @@ abstract final class RequestUtils {
                   child: Text(
                     '取消',
                     style: TextStyle(
-                      color: Theme.of(context).colorScheme.outline,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),

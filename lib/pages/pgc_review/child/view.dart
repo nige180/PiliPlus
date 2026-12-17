@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -104,7 +106,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
         if (response != null && response.isNotEmpty) {
           final divider = Divider(
             height: 1,
-            color: theme.colorScheme.outline.withValues(alpha: 0.1),
+            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
           );
           return SliverList.separated(
             itemBuilder: (context, index) {
@@ -194,7 +196,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
             ? showMore
             : null,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppMetric.cardInnerPad),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -241,7 +243,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                               Text(
                                 item.pushTimeStr!,
                                 style: TextStyle(
-                                  color: theme.colorScheme.outline,
+                                  color: theme.colorScheme.onSurfaceVariant,
                                   fontSize: 13,
                                 ),
                               ),
@@ -370,9 +372,9 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
   }
 
   Widget _buildHeader(ThemeData theme) => SliverFloatingHeaderWidget(
-    backgroundColor: theme.colorScheme.surface,
+    backgroundColor: theme.scaffoldBackgroundColor,
     child: Padding(
-      padding: const EdgeInsets.fromLTRB(12, 2, 8, 2),
+      padding: const EdgeInsets.fromLTRB(AppMetric.pagePaddingCompact, 2, 8, 2),
       child: Row(
         mainAxisAlignment: .spaceBetween,
         children: [
@@ -389,7 +391,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
             style: Style.buttonStyle,
             onPressed: _controller.queryBySort,
             icon: Icon(
-              Icons.sort,
+              AppIcons.sort,
               size: 16,
               color: theme.colorScheme.secondary,
             ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -113,7 +114,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
     );
     const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: 13);
     final child = Padding(
-      padding: const .symmetric(horizontal: 12),
+      padding: const .symmetric(horizontal: AppMetric.pagePaddingCompact),
       child: Row(
         children: [
           Expanded(
@@ -142,14 +143,20 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             flex: 3,
             child: Text(
               '${medal.intimacy}/${NumUtils.numFormat(medal.nextIntimacy)}',
-              style: TextStyle(fontSize: 14, color: colorScheme.outline),
+              style: TextStyle(
+                fontSize: 14,
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           Expanded(
             flex: 3,
             child: Text(
               '${medal.todayFeed}/${NumUtils.numFormat(medal.dayLimit)}',
-              style: TextStyle(fontSize: 14, color: colorScheme.outline),
+              style: TextStyle(
+                fontSize: 14,
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           Expanded(
@@ -253,7 +260,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
     return DefaultTextStyle(
       style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
       child: const Padding(
-        padding: .fromLTRB(12, 0, 12, 10),
+        padding: .fromLTRB(AppMetric.pagePaddingCompact, 0, 12, 10),
         child: Row(
           children: [
             Expanded(
@@ -330,7 +337,10 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
           actions: [
             TextButton(
               onPressed: Get.back,
-              child: Text('取消', style: TextStyle(color: colorScheme.outline)),
+              child: Text(
+                '取消',
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
+              ),
             ),
             TextButton(
               onPressed: checked

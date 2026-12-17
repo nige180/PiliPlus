@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
@@ -51,7 +52,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
   @override
   Widget buildPage() {
     return Material(
-      color: theme.colorScheme.surface,
+      color: theme.scaffoldBackgroundColor,
       child: Column(
         children: [
           Row(
@@ -78,7 +79,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
               ),
               IconButton(
                 tooltip: '关闭',
-                icon: const Icon(Icons.close, size: 20),
+                icon: const Icon(AppIcons.close, size: 20),
                 onPressed: Get.back,
               ),
               const SizedBox(width: 2),

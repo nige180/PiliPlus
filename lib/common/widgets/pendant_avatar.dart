@@ -162,7 +162,7 @@ class PendantAvatar extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: colorScheme.surface,
+            color: Style.cardColor(Theme.of(context)),
           ),
           child: child,
         ),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -70,7 +72,13 @@ class _BlackListPageState extends State<BlackListPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('黑名单管理')),
+      appBar: AppBar(
+        title: const Text(
+          '黑名单管理',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: Column(
         children: [
           TabBar(
@@ -184,7 +192,7 @@ class _BlackListPageState extends State<BlackListPage>
             FloatingActionButton(
               tooltip: '添加',
               onPressed: _showAddMidDialog,
-              child: const Icon(Icons.add),
+              child: const Icon(AppIcons.add),
             ),
           ],
         ),
@@ -196,7 +204,7 @@ class _BlackListPageState extends State<BlackListPage>
           ViewSliverSafeArea(
             bottom: 180,
             sliver: SliverPadding(
-              padding: const .fromLTRB(12, 12, 12, 0),
+              padding: const .fromLTRB(AppMetric.pagePaddingCompact, 12, 12, 0),
               sliver: SliverFixedWrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -235,7 +243,9 @@ class _BlackListPageState extends State<BlackListPage>
   }
 
   Widget _buildBody(LoadingState<List<BlackListItem>?> loadingState) {
-    late final style = TextStyle(color: Theme.of(context).colorScheme.outline);
+    late final style = TextStyle(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
     return switch (loadingState) {
       Loading() => const SliverPrototypeExtentList(
         prototypeItem: MsgFeedTopSkeleton(),

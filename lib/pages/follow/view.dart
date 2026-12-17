@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
@@ -103,7 +104,7 @@ class _FollowPageState extends State<FollowPage>
                 context,
                 _followController.onCreateFavTag,
               ),
-              icon: const Icon(Icons.add),
+              icon: const Icon(AppIcons.add),
               tooltip: '新建分组',
             ),
             IconButton(
@@ -113,7 +114,7 @@ class _FollowPageState extends State<FollowPage>
                 }
                 Get.to(FollowTagSortPage(controller: _followController));
               },
-              icon: const Icon(Icons.sort),
+              icon: const Icon(AppIcons.sort),
               tooltip: '分组排序',
             ),
             IconButton(
@@ -123,10 +124,11 @@ class _FollowPageState extends State<FollowPage>
                   'mid': _followController.mid,
                 },
               ),
-              icon: const Icon(Icons.search_outlined),
+              icon: const Icon(AppIcons.search),
               tooltip: '搜索',
             ),
             PopupMenuButton(
+              tooltip: '更多操作',
               icon: const Icon(Icons.more_vert),
               itemBuilder: (context) => [
                 PopupMenuItem(
@@ -161,30 +163,32 @@ class _FollowPageState extends State<FollowPage>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ViewSafeArea(
-            child: Obx(() => AtlasLibraryFilter(
-              controller: _followController.tabController,
-              labels: [
-                for (final item in _followController.tabs)
-                  '${item.name ?? ''}'
-                      '${item.count != null ? '(${item.count})' : ''}',
-              ],
-              onTap: (value) {
-                if (!_followController.tabController!.indexIsChanging) {
-                  final item = _followController.tabs[value];
-                  try {
-                    Get.find<FollowChildController>(
-                      tag: '$_tag${item.tagid}',
-                    ).animateToTop();
-                  } catch (_) {}
-                }
-              },
-              onLongTap: (index) {
-                final item = _followController.tabs[index];
-                if (!BiliUtils.isCustomFollowTag(item.tagid)) return;
-                Feedback.forLongPress(context);
-                _onHandleTag(index, item);
-              },
-            )),
+            child: Obx(
+              () => AtlasLibraryFilter(
+                controller: _followController.tabController,
+                labels: [
+                  for (final item in _followController.tabs)
+                    '${item.name ?? ''}'
+                        '${item.count != null ? '(${item.count})' : ''}',
+                ],
+                onTap: (value) {
+                  if (!_followController.tabController!.indexIsChanging) {
+                    final item = _followController.tabs[value];
+                    try {
+                      Get.find<FollowChildController>(
+                        tag: '$_tag${item.tagid}',
+                      ).animateToTop();
+                    } catch (_) {}
+                  }
+                },
+                onLongTap: (index) {
+                  final item = _followController.tabs[index];
+                  if (!BiliUtils.isCustomFollowTag(item.tagid)) return;
+                  Feedback.forLongPress(context);
+                  _onHandleTag(index, item);
+                },
+              ),
+            ),
           ),
           Expanded(
             child: tabBarView(

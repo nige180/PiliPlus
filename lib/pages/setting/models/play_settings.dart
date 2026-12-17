@@ -32,7 +32,7 @@ import 'package:material_ui/material_ui.dart';
 List<SettingsModel> get playSettings => [
   NormalModel(
     onTap: (context, setState) => Get.toNamed('/playSpeedSet'),
-    leading: const Icon(Icons.speed_outlined),
+    leading: const Icon(AppIcons.speed),
     title: '倍速设置',
     subtitle: '设置视频播放速度',
   ),
@@ -64,7 +64,7 @@ List<SettingsModel> get playSettings => [
     ),
   NormalModel(
     title: '超分辨率',
-    leading: const Icon(Icons.stay_current_landscape_outlined),
+    leading: const Icon(AppIcons.stayLandscape),
     getSubtitle: () =>
         '当前:「${Pref.superResolutionType.label}」\n默认设置对番剧生效, 其他视频默认关闭\n超分辨率需要启用硬件解码, 若启用硬件解码后仍然不生效, 尝试切换硬件解码器为 auto-copy',
     onTap: _showSuperResolutionDialog,
@@ -72,19 +72,19 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '自动播放',
     subtitle: '进入详情页自动播放',
-    leading: Icon(Icons.motion_photos_auto_outlined),
+    leading: Icon(AppIcons.motionAuto),
     setKey: SettingBoxKey.autoPlayEnable,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '全屏显示锁定按钮',
-    leading: Icon(Icons.lock_outline),
+    leading: Icon(AppIcons.lock),
     setKey: SettingBoxKey.showFsLockBtn,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '全屏显示截图按钮',
-    leading: Icon(Icons.photo_camera_outlined),
+    leading: Icon(AppIcons.photoCamera),
     setKey: SettingBoxKey.showFsScreenshotBtn,
     defaultVal: true,
   ),
@@ -97,7 +97,7 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '双击快退/快进',
     subtitle: '左侧双击快退/右侧双击快进，关闭则双击均为暂停/播放',
-    leading: Icon(Icons.touch_app_outlined),
+    leading: Icon(AppIcons.gesture),
     setKey: SettingBoxKey.enableQuickDouble,
     defaultVal: true,
   ),
@@ -109,14 +109,14 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '滚轮调节音量',
-    leading: Icon(Icons.mouse_outlined),
+    leading: Icon(AppIcons.mouse),
     setKey: SettingBoxKey.enableScrollVolume,
     defaultVal: true,
   ),
   if (Platform.isAndroid)
     const SwitchModel(
       title: '调节系统亮度',
-      leading: Icon(Icons.brightness_6_outlined),
+      leading: Icon(AppIcons.brightness6),
       setKey: SettingBoxKey.setSystemBrightness,
       defaultVal: false,
     ),
@@ -129,20 +129,20 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '提前初始化播放器',
     subtitle: '相对减少手动播放加载时间',
-    leading: Icon(Icons.play_circle_outlined),
+    leading: Icon(AppIcons.playCircle),
     setKey: SettingBoxKey.preInitPlayer,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '滑动跳转预览视频缩略图',
-    leading: Icon(Icons.preview_outlined),
+    leading: Icon(AppIcons.preview),
     setKey: SettingBoxKey.showSeekPreview,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示高能进度条',
     subtitle: '高能进度条反应了在时域上，单位时间内弹幕发送量的变化趋势',
-    leading: Icon(Icons.show_chart),
+    leading: Icon(AppIcons.showChart),
     setKey: SettingBoxKey.showDmChart,
     defaultVal: false,
   ),
@@ -166,13 +166,13 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '默认展开视频简介',
-    leading: Icon(Icons.expand_more),
+    leading: Icon(AppIcons.expandMore),
     setKey: SettingBoxKey.alwaysExpandIntroPanel,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '横屏自动展开视频简介',
-    leading: Icon(Icons.expand_more),
+    leading: Icon(AppIcons.expandMore),
     setKey: SettingBoxKey.expandIntroPanelH,
     defaultVal: false,
   ),
@@ -184,20 +184,20 @@ List<SettingsModel> get playSettings => [
   ),
   SwitchModel(
     title: '横屏播放页在侧栏打开UP主页',
-    leading: const Icon(Icons.account_circle_outlined),
+    leading: const Icon(AppIcons.accountCircle),
     setKey: SettingBoxKey.horizontalMemberPage,
     defaultVal: Pref.horizontalScreen,
   ),
   SwitchModel(
     title: '横屏在侧栏打开图片预览',
-    leading: const Icon(Icons.photo_outlined),
+    leading: const Icon(AppIcons.photo),
     setKey: SettingBoxKey.horizontalPreview,
     defaultVal: false,
     onChanged: (value) => ImageGridView.horizontalPreview = value,
   ),
   const SwitchModel(
     title: '显示视频警告/争议信息',
-    leading: Icon(Icons.warning_amber_rounded),
+    leading: Icon(AppIcons.warning),
     setKey: SettingBoxKey.showArgueMsg,
     defaultVal: true,
   ),
@@ -223,14 +223,14 @@ List<SettingsModel> get playSettings => [
   if (kDebugMode || PlatformUtils.isMobile)
     NormalModel(
       title: '播放器音量',
-      leading: const Icon(Icons.volume_up),
+      leading: const Icon(AppIcons.volumeUp),
       getSubtitle: () => '当前:「${Pref.playerVolume.toStringAsFixed(0)}%」',
       onTap: showPlayerVolumeDialog,
     )
   else
     NormalModel(
       title: '最高音量',
-      leading: const Icon(Icons.volume_up),
+      leading: const Icon(AppIcons.volumeUp),
       getSubtitle: () => '当前:「${(Pref.maxVolume * 100).toStringAsFixed(0)}%」',
       onTap: _showMaxVolumeDialog,
     ),
@@ -244,7 +244,7 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '滑动快进/快退使用相对时长',
-    leading: Icon(Icons.swap_horiz_outlined),
+    leading: Icon(AppIcons.swapHoriz),
     setKey: SettingBoxKey.useRelativeSlide,
     defaultVal: false,
   ),
@@ -259,21 +259,21 @@ List<SettingsModel> get playSettings => [
   ),
   NormalModel(
     title: '自动启用字幕',
-    leading: const Icon(Icons.closed_caption_outlined),
+    leading: const Icon(AppIcons.closedCaption),
     getSubtitle: () => '当前选择偏好：${Pref.subtitlePreferenceV2.desc}',
     onTap: _showSubtitleDialog,
   ),
   if (PlatformUtils.isDesktop)
     SwitchModel(
       title: '最小化时暂停/还原时播放',
-      leading: const Icon(Icons.pause_circle_outline),
+      leading: const Icon(AppIcons.pauseCircle),
       setKey: SettingBoxKey.pauseOnMinimize,
       defaultVal: false,
       onChanged: (value) => WindowController.instance.pauseOnMinimize = value,
     ),
   const SwitchModel(
     title: '启用键盘控制',
-    leading: Icon(Icons.keyboard_alt_outlined),
+    leading: Icon(AppIcons.keyboard),
     setKey: SettingBoxKey.keyboardControl,
     defaultVal: true,
   ),
@@ -285,7 +285,7 @@ List<SettingsModel> get playSettings => [
   ),
   PopupModel(
     title: 'SuperChat (醒目留言) 显示类型',
-    leading: const Icon(Icons.live_tv),
+    leading: const Icon(AppIcons.liveTv),
     value: () => Pref.superChatType,
     items: SuperChatType.values,
     onSelected: (value, setState) => GStorage.setting
@@ -308,21 +308,21 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '自动全屏',
     subtitle: '视频开始播放时进入全屏',
-    leading: Icon(Icons.fullscreen_outlined),
+    leading: Icon(AppIcons.fullscreen),
     setKey: SettingBoxKey.enableAutoEnter,
     defaultVal: false,
   ),
   const SwitchModel(
     title: '自动退出全屏',
     subtitle: '视频结束播放时退出全屏',
-    leading: Icon(Icons.fullscreen_exit_outlined),
+    leading: Icon(AppIcons.fullscreenExit),
     setKey: SettingBoxKey.enableAutoExit,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '延长播放控件显示时间',
     subtitle: '开启后延长至30秒，便于屏幕阅读器滑动切换控件焦点',
-    leading: Icon(Icons.timer_outlined),
+    leading: Icon(AppIcons.timer),
     setKey: SettingBoxKey.enableLongShowControl,
     defaultVal: false,
   ),
@@ -339,7 +339,7 @@ List<SettingsModel> get playSettings => [
     SwitchModel(
       title: '后台画中画',
       subtitle: '进入后台时以小窗形式（PiP）播放',
-      leading: const Icon(Icons.picture_in_picture_outlined),
+      leading: const Icon(AppIcons.pictureInPicture),
       setKey: SettingBoxKey.autoPiP,
       defaultVal: false,
       onChanged: Platform.isAndroid
@@ -375,13 +375,13 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '观看人数',
     subtitle: '展示同时在看人数',
-    leading: Icon(Icons.people_outlined),
+    leading: Icon(AppIcons.people),
     setKey: SettingBoxKey.enableOnlineTotal,
     defaultVal: false,
   ),
   NormalModel(
     title: '默认全屏方向',
-    leading: const Icon(Icons.open_with_outlined),
+    leading: const Icon(AppIcons.openWith),
     getSubtitle: () => '当前全屏方向：${Pref.fullScreenMode.desc}',
     onTap: _showFullScreenModeDialog,
   ),
@@ -398,7 +398,7 @@ List<SettingsModel> get playSettings => [
     SwitchModel(
       title: '后台音频服务',
       subtitle: '避免画中画没有播放暂停功能',
-      leading: const Icon(Icons.volume_up_outlined),
+      leading: const Icon(AppIcons.volumeUp),
       setKey: SettingBoxKey.enableBackgroundPlay,
       defaultVal: true,
       onChanged: (value) =>
@@ -406,7 +406,7 @@ List<SettingsModel> get playSettings => [
     ),
   PopupModel(
     title: '播放顺序',
-    leading: const Icon(Icons.repeat),
+    leading: const Icon(AppIcons.repeat),
     value: () => Pref.playRepeat,
     items: PlayRepeat.values,
     onSelected: (value, setState) => GStorage.video
@@ -416,7 +416,7 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '播放器设置仅对当前生效',
     subtitle: '弹幕、字幕及部分设置中没有的设置除外',
-    leading: Icon(Icons.video_settings_outlined),
+    leading: Icon(AppIcons.video),
     setKey: SettingBoxKey.tempPlayerConf,
     defaultVal: false,
   ),
@@ -633,7 +633,9 @@ Future<void> audioNormalization(
               onPressed: Get.back,
               child: Text(
                 '取消',
-                style: TextStyle(color: ColorScheme.of(context).outline),
+                style: TextStyle(
+                  color: ColorScheme.of(context).onSurfaceVariant,
+                ),
               ),
             ),
             TextButton(

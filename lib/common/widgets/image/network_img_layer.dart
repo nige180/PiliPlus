@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
@@ -145,7 +146,7 @@ class NetworkImgLayer extends StatelessWidget {
       child: isAvatar
           ? Center(
               child: Icon(
-                Icons.person_rounded,
+                AppIcons.mineActive,
                 size: width * .58,
                 color: colorScheme.onSurfaceVariant,
               ),

@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,6 +19,7 @@ class AtlasDestination extends StatelessWidget {
     final c = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
+      label: title,
       child: Material(
         color: Theme.of(context).cardTheme.color ?? c.surface,
         shape: RoundedRectangleBorder(
@@ -29,7 +31,10 @@ class AtlasDestination extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onTap,
+          onTap: () {
+            feedBack();
+            onTap();
+          },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
             child: Column(
@@ -49,6 +54,8 @@ class AtlasDestination extends StatelessWidget {
                 Text(
                   title,
                   textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.35,

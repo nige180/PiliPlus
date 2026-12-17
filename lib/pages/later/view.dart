@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -119,9 +120,7 @@ class _LaterPageState extends State<LaterPage>
                     labels: [
                       for (final item in LaterViewType.values)
                         '${item.title}'
-                            '${_baseCtr.counts[item.index] != -1
-                                ? '($_baseCtr.counts[item.index])'
-                                : ''}',
+                            '${_baseCtr.counts[item.index] != -1 ? '($_baseCtr.counts[item.index])' : ''}',
                     ],
                     onTap: (_) {
                       if (!_tabController.indexIsChanging) {
@@ -192,7 +191,7 @@ class _LaterPageState extends State<LaterPage>
         ),
       ],
       child: AppBar(
-        title: const Text('稍后再看'),
+        title: const Text('稍后再看', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
             tooltip: '搜索',
@@ -209,7 +208,7 @@ class _LaterPageState extends State<LaterPage>
                 },
               );
             },
-            icon: const Icon(Icons.search),
+            icon: const Icon(AppIcons.search),
           ),
           Builder(
             key: _sortKey,

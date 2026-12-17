@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
@@ -199,7 +201,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
                 tooltip: '${isFav ? '取消' : ''}收藏',
                 onPressed: () => introController.onFavPugv(isFav),
                 icon: isFav
-                    ? const Icon(Icons.star_rounded)
+                    ? const Icon(AppIcons.favoriteActive)
                     : const Icon(Icons.star_border_rounded),
                 bgColor: isFav
                     ? colorScheme.secondaryContainer
@@ -279,7 +281,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
       List<Widget> desc() => [
         Text(
           item.newEp!.desc!,
-          style: TextStyle(fontSize: 13, color: colorScheme.outline),
+          style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
         ),
         Text.rich(
           TextSpan(
@@ -291,7 +293,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
               ),
             ],
           ),
-          style: TextStyle(fontSize: 13, color: colorScheme.outline),
+          style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
         ),
       ];
       Widget stat() => Wrap(
@@ -322,7 +324,10 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
               Expanded(
                 child: Text(
                   '简介：${item.evaluate}',
-                  style: TextStyle(fontSize: 14, color: colorScheme.outline),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ],
@@ -356,7 +361,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
                       role,
                       style: TextStyle(
                         fontSize: 13,
-                        color: colorScheme.outline,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                 ],

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_card_h.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -115,7 +117,7 @@ class _MemberFavoriteState extends State<MemberFavorite>
       slivers: [
         SliverPinnedHeader(
           child: Material(
-            color: theme.colorScheme.surface,
+            color: Style.cardColor(theme),
             child: Builder(
               builder: (context) {
                 return InkWell(
@@ -136,9 +138,9 @@ class _MemberFavoriteState extends State<MemberFavorite>
                             alignment: .middle,
                             child: Icon(
                               _controller.isExpand(isFav)
-                                  ? Icons.expand_less
-                                  : Icons.expand_more,
-                              color: theme.colorScheme.outline,
+                                  ? AppIcons.expandLess
+                                  : AppIcons.expandMore,
+                              color: theme.colorScheme.onSurfaceVariant,
                             ),
                           ),
                           TextSpan(
@@ -149,7 +151,7 @@ class _MemberFavoriteState extends State<MemberFavorite>
                             text: ' ${data.value.mediaListResponse?.count}',
                             style: TextStyle(
                               fontSize: 14,
-                              color: theme.colorScheme.outline,
+                              color: theme.colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],

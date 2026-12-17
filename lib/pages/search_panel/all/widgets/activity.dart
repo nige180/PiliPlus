@@ -55,7 +55,7 @@ class SearchActivityItem extends StatelessWidget {
                             item.desc!,
                             style: TextStyle(
                               fontSize: 13,
-                              color: colorScheme.outline,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                           ),
                       ],
@@ -67,7 +67,7 @@ class SearchActivityItem extends StatelessWidget {
           ),
           Divider(
             height: 14,
-            color: colorScheme.outline.withValues(alpha: 0.1),
+            color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
           ),
         ],
       ),

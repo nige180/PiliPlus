@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart' as app_style;
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/assets.dart';
@@ -91,7 +95,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.link,
+                    AppIcons.link,
                     color: color,
                     size: iconSize,
                   ),
@@ -100,7 +104,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.play_circle_outline_rounded,
+                    AppIcons.playCircle,
                     color: color,
                     size: iconSize,
                   ),
@@ -109,7 +113,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.bar_chart_rounded,
+                    AppIcons.barChart,
                     size: iconSize,
                     color: colorScheme.primary,
                   ),
@@ -127,7 +131,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.live_tv,
+                    AppIcons.liveTv,
                     color: color,
                     size: iconSize,
                   ),
@@ -530,7 +534,7 @@ class OpusContent extends StatelessWidget {
                               overflow: .ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: colorScheme.outline,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -549,7 +553,7 @@ class OpusContent extends StatelessWidget {
                           child: Icon(
                             Icons.error,
                             size: 18,
-                            color: colorScheme.outline,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                         TextSpan(
@@ -587,7 +591,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             if (common.desc2 != null)
@@ -597,7 +601,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                           ],
@@ -646,7 +650,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             if (live.descSecond != null)
@@ -656,7 +660,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                           ],
@@ -692,7 +696,7 @@ class OpusContent extends StatelessWidget {
                               overflow: .ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: colorScheme.outline,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -714,7 +718,7 @@ class OpusContent extends StatelessWidget {
                         height: 50,
                         alignment: .center,
                         child: Icon(
-                          Icons.bar_chart_rounded,
+                          AppIcons.barChart,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -735,7 +739,7 @@ class OpusContent extends StatelessWidget {
                               overflow: .ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: colorScheme.outline,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -772,7 +776,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                           ],
@@ -814,7 +818,7 @@ class OpusContent extends StatelessWidget {
                                       overflow: .ellipsis,
                                       style: TextStyle(
                                         fontSize: 14,
-                                        color: colorScheme.outline,
+                                        color: colorScheme.onSurfaceVariant,
                                       ),
                                     ),
                                   if (e.price?.isNotEmpty == true)
@@ -824,7 +828,7 @@ class OpusContent extends StatelessWidget {
                                       overflow: .ellipsis,
                                       style: TextStyle(
                                         fontSize: 14,
-                                        color: colorScheme.outline,
+                                        color: colorScheme.onSurfaceVariant,
                                       ),
                                     ),
                                 ],
@@ -887,7 +891,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                           ],
@@ -926,7 +930,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             Text.rich(
@@ -955,7 +959,7 @@ class OpusContent extends StatelessWidget {
                               overflow: .ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: colorScheme.outline,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -997,7 +1001,7 @@ class OpusContent extends StatelessWidget {
                               overflow: .ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: colorScheme.outline,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                             if (info.desc != null)
@@ -1007,7 +1011,7 @@ class OpusContent extends StatelessWidget {
                                 overflow: .ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 ),
                               ),
                           ],
@@ -1051,7 +1055,7 @@ class OpusContent extends StatelessWidget {
                               overflow: .ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: colorScheme.outline,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -1067,13 +1071,13 @@ class OpusContent extends StatelessWidget {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          color: colorScheme.surface,
+                          color: app_style.Style.cardColor(Theme.of(context)),
                           borderRadius: const .all(.circular(8)),
                         ),
                         width: 60,
                         height: 42,
                         child: Icon(
-                          Icons.bar_chart_rounded,
+                          AppIcons.barChart,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -1092,7 +1096,7 @@ class OpusContent extends StatelessWidget {
                               overflow: .ellipsis,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: colorScheme.outline,
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -1186,7 +1190,7 @@ class OpusContent extends StatelessWidget {
                   )
                   .render(renderer);
               return Container(
-                padding: const .all(12),
+                padding: const .all(AppMetric.cardInnerPad),
                 decoration: BoxDecoration(
                   borderRadius: const .all(.circular(8)),
                   color: colorScheme.onInverseSurface,
@@ -1346,7 +1350,7 @@ Widget moduleBlockedItem(
             width: maxWidth,
             height: maxWidth,
             decoration: bgImg(maxWidth),
-            padding: const .all(12),
+            padding: const .all(AppMetric.cardInnerPad),
             child: Column(
               mainAxisAlignment: .center,
               children: [
@@ -1357,7 +1361,7 @@ Widget moduleBlockedItem(
                   Text(
                     moduleBlocked.hintMessage!,
                     textAlign: .center,
-                    style: TextStyle(color: colorScheme.outline),
+                    style: TextStyle(color: colorScheme.onSurfaceVariant),
                   ),
                 ],
                 if (moduleBlocked.button != null) ...[
@@ -1378,7 +1382,7 @@ Widget moduleBlockedItem(
     builder: (context, constraints) {
       return Container(
         decoration: bgImg(constraints.maxWidth),
-        padding: const .all(12),
+        padding: const .all(AppMetric.cardInnerPad),
         child: Row(
           spacing: 8,
           children: [
@@ -1396,7 +1400,7 @@ Widget moduleBlockedItem(
                       moduleBlocked.hintMessage!,
                       style: TextStyle(
                         fontSize: 14,
-                        color: colorScheme.outline,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                 ],
@@ -1451,14 +1455,14 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                             child: Icon(
                               size: 18,
                               Icons.article_outlined,
-                              color: colorScheme.outline,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                           ),
                           TextSpan(
                             text: '${item.name} · ${item.count}',
                             style: TextStyle(
                               fontSize: 14,
-                              color: colorScheme.outline,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -1469,7 +1473,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
               ),
               Icon(
                 Icons.keyboard_arrow_right,
-                color: colorScheme.outline,
+                color: colorScheme.onSurfaceVariant,
               ),
             ],
           ),

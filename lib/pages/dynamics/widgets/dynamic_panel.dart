@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -86,7 +87,12 @@ class DynamicPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              padding: const EdgeInsets.fromLTRB(
+                AppMetric.pagePaddingCompact,
+                12,
+                12,
+                8,
+              ),
               child: authorWidget,
             ),
             if (item.modules.moduleDispute case final moduleDispute?)
@@ -214,7 +220,7 @@ class DynamicPanel extends StatelessWidget {
       style: TextStyle(
         height: 1,
         fontSize: 14,
-        color: theme.colorScheme.outline,
+        color: theme.colorScheme.onSurfaceVariant,
       ),
       strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 14),
       TextSpan(
@@ -224,8 +230,8 @@ class DynamicPanel extends StatelessWidget {
             alignment: PlaceholderAlignment.middle,
             child: Icon(
               size: 19,
-              Icons.keyboard_arrow_down,
-              color: theme.colorScheme.outline,
+              AppIcons.keyboardArrowDown,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -255,7 +261,7 @@ class DynamicPanel extends StatelessWidget {
   Widget _buildDispute(ThemeData theme, ModuleDispute moduleDispute) {
     final jumpUrl = moduleDispute.jumpUrl;
     return Padding(
-      padding: const .fromLTRB(12, 2, 12, 6),
+      padding: const .fromLTRB(AppMetric.pagePaddingCompact, 2, 12, 6),
       child: Material(
         color: theme.colorScheme.secondaryContainer.withValues(
           alpha: theme.isLight ? 0.5 : 0.7,

@@ -22,7 +22,9 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('空间设置')),
+      appBar: AppBar(
+        title: const Text('空间设置', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: Obx(() => _buildBody(theme, _controller.loadingState.value)),
     );
   }
@@ -45,13 +47,17 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
                   final divider = Divider(
                     height: 1,
                     indent: max(16, padding.left),
-                    color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                    color: theme.colorScheme.onSurfaceVariant.withValues(
+                      alpha: 0.1,
+                    ),
                   );
                   final dividerL = SliverToBoxAdapter(
                     child: Divider(
                       height: 12,
                       thickness: 12,
-                      color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                      color: theme.colorScheme.onSurfaceVariant.withValues(
+                        alpha: 0.1,
+                      ),
                     ),
                   );
                   return CustomScrollView(
@@ -118,6 +124,8 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
           title: Text(
             item.name,
             style: const TextStyle(fontSize: 15),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
           trailing: Transform.scale(
             alignment: Alignment.centerRight,

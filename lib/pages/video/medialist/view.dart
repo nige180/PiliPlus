@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -81,7 +83,7 @@ class _MediaListPanelState extends State<MediaListPanel>
   @override
   Widget buildPage() {
     return Material(
-      color: theme.colorScheme.surface,
+      color: theme.scaffoldBackgroundColor,
       child: Column(
         children: [
           Container(
@@ -89,7 +91,9 @@ class _MediaListPanelState extends State<MediaListPanel>
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
+                    alpha: 0.1,
+                  ),
                 ),
               ),
             ),
@@ -116,7 +120,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                 iconButton(
                   iconSize: 20,
                   tooltip: '关闭',
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(AppIcons.close),
                   onPressed: Get.back,
                 ),
                 const SizedBox(width: 14),
@@ -264,7 +268,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: theme.colorScheme.outline,
+                                  color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ],
@@ -275,7 +279,7 @@ class _MediaListPanelState extends State<MediaListPanel>
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 13,
-                                color: theme.colorScheme.outline,
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
                             if (item.type == 2) ...[
@@ -315,9 +319,9 @@ class _MediaListPanelState extends State<MediaListPanel>
                       child: Padding(
                         padding: const EdgeInsets.all(8),
                         child: Icon(
-                          Icons.clear,
+                          AppIcons.clear,
                           size: 18,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ),

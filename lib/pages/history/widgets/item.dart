@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/select_mask.dart';
@@ -96,16 +97,16 @@ class HistoryItem extends StatelessWidget {
               ),
             ),
             Positioned(
-              right: 12,
-              bottom: 0,
-              width: 29,
-              height: 29,
+              right: 4,
+              bottom: -6,
+              width: 44,
+              height: 44,
               child: PopupMenuButton(
                 padding: EdgeInsets.zero,
                 tooltip: '功能菜单',
                 icon: Icon(
                   Icons.more_vert_outlined,
-                  color: theme.colorScheme.outline,
+                  color: theme.colorScheme.onSurfaceVariant,
                   size: 18,
                 ),
                 position: PopupMenuPosition.under,
@@ -140,7 +141,7 @@ class HistoryItem extends StatelessWidget {
                       height: 38,
                       child: const Row(
                         children: [
-                          Icon(Icons.watch_later_outlined, size: 16),
+                          Icon(AppIcons.watchLater, size: 16),
                           SizedBox(width: 6),
                           Text('稍后再看', style: TextStyle(fontSize: 14)),
                         ],
@@ -188,7 +189,7 @@ class HistoryItem extends StatelessWidget {
               item.showTitle!,
               style: TextStyle(
                 fontSize: 14,
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -201,14 +202,14 @@ class HistoryItem extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: theme.textTheme.labelMedium!.fontSize,
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           Text(
             DateFormatUtils.chatFormat(item.viewAt!, isHistory: true),
             style: TextStyle(
               fontSize: theme.textTheme.labelMedium!.fontSize,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],

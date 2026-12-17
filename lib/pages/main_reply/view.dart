@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -66,7 +68,9 @@ class _MainReplyPageState extends State<MainReplyPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('查看评论')),
+      appBar: AppBar(
+        title: const Text('查看评论', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: fabAnimWrapper(
         child: refreshIndicator(
           onRefresh: controller.onRefresh,
@@ -159,9 +163,9 @@ class _MainReplyPageState extends State<MainReplyPage>
   Widget buildReplyHeader() {
     final secondary = colorScheme.secondary;
     return SliverFloatingHeaderWidget(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
-        padding: const .fromLTRB(12, 2.5, 6, 2.5),
+        padding: const .fromLTRB(AppMetric.pagePaddingCompact, 2.5, 6, 2.5),
         child: Row(
           mainAxisAlignment: .spaceBetween,
           children: [
@@ -176,7 +180,7 @@ class _MainReplyPageState extends State<MainReplyPage>
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: secondary),
+              icon: Icon(AppIcons.sort, size: 16, color: secondary),
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,
@@ -205,7 +209,7 @@ class _MainReplyPageState extends State<MainReplyPage>
           title: const Text('评论详情'),
           shape: Border(
             bottom: BorderSide(
-              color: colorScheme.outline.withValues(alpha: 0.1),
+              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
             ),
           ),
         ),

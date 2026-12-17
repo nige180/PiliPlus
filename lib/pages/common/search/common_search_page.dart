@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -60,7 +61,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
         IconButton(
           tooltip: '搜索',
           onPressed: controller.onRefresh,
-          icon: const Icon(Icons.search_outlined, size: 22),
+          icon: const Icon(AppIcons.search, size: 22),
         ),
         ...?extraActions,
         const SizedBox(width: 10),
@@ -77,7 +78,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
           border: InputBorder.none,
           suffixIcon: IconButton(
             tooltip: '清空',
-            icon: const Icon(Icons.clear, size: 22),
+            icon: const Icon(AppIcons.clear, size: 22),
             onPressed: () => controller
               ..loadingState.value = LoadingState.loading()
               ..onClear()

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math' show max;
 
 import 'package:PiliPlus/common/style.dart';
@@ -140,7 +143,9 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             physics: platformClampingPhysics,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppMetric.pagePadding,
+                ),
                 child: Obx(
                   () {
                     final hasTopic = _topic.value != null;
@@ -169,7 +174,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                             minimumSize: Size.zero,
                             padding: hasTopic
                                 ? const EdgeInsets.symmetric(vertical: 12)
-                                : const EdgeInsets.all(12),
+                                : const EdgeInsets.all(AppMetric.cardInnerPad),
                             visualDensity: VisualDensity.compact,
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
@@ -208,7 +213,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                           iconButton(
                             size: 22,
                             iconSize: 16,
-                            icon: const Icon(Icons.clear),
+                            icon: const Icon(AppIcons.clear),
                             bgColor: theme.colorScheme.onInverseSurface,
                             iconColor: theme.colorScheme.onSurfaceVariant,
                             onPressed: () => _topic.value = null,
@@ -220,7 +225,9 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               ),
               const SizedBox(height: 5),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppMetric.pagePadding,
+                ),
                 child: TextField(
                   controller: _titleEditCtr,
                   style: const TextStyle(fontWeight: FontWeight.bold),
@@ -235,7 +242,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                     ),
                     hintStyle: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: theme.colorScheme.outline.withValues(alpha: 0.7),
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                   inputFormatters: [LengthLimitingTextInputFormatter(20)],
@@ -243,13 +250,17 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               ),
               const SizedBox(height: 5),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppMetric.pagePadding,
+                ),
                 child: _buildEditWidget(),
               ),
               const SizedBox(height: 16),
               _buildReserveItem(),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppMetric.pagePadding,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -307,7 +318,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                   }),
                   child: const SizedBox.square(
                     dimension: 100,
-                    child: Icon(Icons.add, size: 35),
+                    child: Icon(AppIcons.add, size: 35),
                   ),
                 ),
               ),
@@ -320,15 +331,15 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
 
   Widget _buildAppBar() => Container(
     height: 66,
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
     child: Stack(
       clipBehavior: Clip.none,
       children: [
         Align(
           alignment: Alignment.centerLeft,
           child: SizedBox(
-            width: 34,
-            height: 34,
+            width: 44,
+            height: 44,
             child: IconButton(
               tooltip: '返回',
               style: ButtonStyle(
@@ -378,6 +389,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         ? theme.colorScheme.error
         : theme.colorScheme.secondary;
     return PopupMenuButton<bool>(
+      tooltip: '发布设置',
       requestFocus: false,
       initialValue: _isPrivate.value,
       onSelected: _isPrivate.call,
@@ -434,6 +446,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         ? theme.colorScheme.error
         : theme.colorScheme.secondary;
     return PopupMenuButton<ReplyOptionType>(
+      tooltip: '发布设置',
       requestFocus: false,
       initialValue: _replyOption.value,
       onSelected: (item) => _replyOption.value = item,
@@ -555,7 +568,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           ),
           onPressed: () => _publishTime.value = null,
           label: Text(DateFormatUtils.longFormatD.format(_publishTime.value!)),
-          icon: const Icon(Icons.clear, size: 20),
+          icon: const Icon(AppIcons.clear, size: 20),
           iconAlignment: IconAlignment.end,
         );
 
@@ -573,7 +586,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         // if (kDebugMode)
         //   ToolbarIconButton(
         //     onPressed: editController.clear,
-        //     icon: const Icon(Icons.clear, size: 22),
+        //     icon: const Icon(AppIcons.clear, size: 22),
         //     selected: false,
         //   ),
       ],
@@ -691,7 +704,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         }
       }
     },
-    icon: const Icon(Icons.bar_chart_rounded, size: 24),
+    icon: const Icon(AppIcons.barChart, size: 24),
     tooltip: '投票',
     selected: false,
   );
@@ -707,7 +720,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
     decoration: InputDecoration(
       hintText: '说点什么吧',
       visualDensity: .standard,
-      hintStyle: TextStyle(color: theme.colorScheme.outline),
+      hintStyle: TextStyle(color: theme.colorScheme.onSurfaceVariant),
       border: const OutlineInputBorder(
         borderSide: BorderSide.none,
         gapPadding: 0,
@@ -827,7 +840,12 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                   color: theme.colorScheme.onInverseSurface,
                 ),
                 margin: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
-                padding: const EdgeInsets.fromLTRB(12, 12, 32, 12),
+                padding: const EdgeInsets.fromLTRB(
+                  AppMetric.pagePaddingCompact,
+                  12,
+                  32,
+                  12,
+                ),
                 child: Column(
                   spacing: 3,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -848,7 +866,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               child: iconButton(
                 size: 30,
                 iconSize: 18,
-                icon: const Icon(Icons.clear),
+                icon: const Icon(AppIcons.clear),
                 onPressed: () => _reserveCard.value = null,
                 iconColor: theme.colorScheme.onSurfaceVariant,
               ),

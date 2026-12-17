@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -128,7 +129,7 @@ class DynRepostItem extends StatelessWidget {
                           moduleAuthor.ptimeLabelText,
                           style: TextStyle(
                             fontSize: 12,
-                            color: colorScheme.outline,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                         if (moduleOpusSummary != null) ...[
@@ -165,7 +166,7 @@ class DynRepostItem extends StatelessWidget {
               indent: 60,
               endIndent: 15,
               height: 0.3,
-              color: colorScheme.outline.withValues(alpha: 0.08),
+              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.08),
             ),
           ],
         ),
@@ -235,7 +236,7 @@ List<InlineSpan> _parseSummary(
                     alignment: .middle,
                     child: Icon(
                       size: 20,
-                      Icons.bar_chart_rounded,
+                      AppIcons.barChart,
                       color: colorScheme.primary,
                     ),
                   ),
@@ -259,7 +260,7 @@ List<InlineSpan> _parseSummary(
                     WidgetSpan(
                       alignment: .middle,
                       child: Icon(
-                        Icons.link,
+                        AppIcons.link,
                         size: 20,
                         color: colorScheme.primary,
                       ),

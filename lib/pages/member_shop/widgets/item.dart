@@ -97,7 +97,7 @@ class MemberShopItem extends StatelessWidget {
                               .join('|'),
                           style: TextStyle(
                             fontSize: 12,
-                            color: colorScheme.outline,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                     ],

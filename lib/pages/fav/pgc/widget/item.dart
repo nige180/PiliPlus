@@ -140,7 +140,7 @@ class FavPgcItem extends StatelessWidget {
               iconSize: 18,
               onPressed: onUpdateStatus,
               icon: const Icon(Icons.more_vert),
-              iconColor: colorScheme.outline,
+              iconColor: colorScheme.onSurfaceVariant,
             ),
           ),
         ],

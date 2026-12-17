@@ -46,7 +46,10 @@ class MedalWall extends StatelessWidget {
               child: Padding(
                 padding: const .only(top: 5, bottom: 8),
                 child: Text.rich(
-                  style: TextStyle(fontSize: 13, color: colorScheme.outline),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                   TextSpan(
                     children: [
                       const TextSpan(text: '共拥有 '),

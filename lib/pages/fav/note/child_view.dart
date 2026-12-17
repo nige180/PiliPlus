@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -66,8 +68,8 @@ class _FavNoteChildPageState extends State<FavNoteChildPage>
               color: theme.colorScheme.onInverseSurface,
               border: Border(
                 top: BorderSide(
-                  width: 0.5,
-                  color: theme.colorScheme.outline.withValues(alpha: 0.5),
+                  width: AppMetric.cardBorderWidth,
+                  color: theme.colorScheme.outlineVariant,
                 ),
               ),
             ),
@@ -78,7 +80,7 @@ class _FavNoteChildPageState extends State<FavNoteChildPage>
                   size: 32,
                   tooltip: '取消',
                   context: context,
-                  icon: const Icon(Icons.clear),
+                  icon: const Icon(AppIcons.clear),
                   onPressed: _favNoteController.onDisable,
                 ),
                 const SizedBox(width: 12),

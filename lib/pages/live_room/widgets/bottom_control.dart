@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
 import 'package:PiliPlus/pages/live_room/controller.dart';
@@ -56,7 +58,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               height: 30,
               tooltip: '刷新',
               icon: const Icon(
-                Icons.refresh,
+                AppIcons.refresh,
                 size: 18,
                 color: Colors.white,
               ),
@@ -153,7 +155,9 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                       .toList();
                 },
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppMetric.pagePaddingCompact,
+                  ),
                   child: Text(
                     plPlayerController.videoFit.value.desc,
                     style: const TextStyle(color: Colors.white, fontSize: 14),
@@ -192,7 +196,9 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                         .toList();
                   },
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppMetric.pagePaddingCompact,
+                    ),
                     child: Text(
                       quality.desc,
                       style: const TextStyle(color: Colors.white, fontSize: 14),
@@ -207,12 +213,12 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                 tooltip: isFullScreen ? '退出全屏' : '全屏',
                 icon: isFullScreen
                     ? const Icon(
-                        Icons.fullscreen_exit,
+                        AppIcons.fullscreenExit,
                         size: 24,
                         color: Colors.white,
                       )
                     : const Icon(
-                        Icons.fullscreen,
+                        AppIcons.fullscreen,
                         size: 24,
                         color: Colors.white,
                       ),

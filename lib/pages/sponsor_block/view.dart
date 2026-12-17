@@ -82,7 +82,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           showDialog(
             context: context,
             builder: (_) => AlertDialog(
-              title: Text('最短片段时长', style: titleStyle),
+              title: Text(
+                '最短片段时长',
+                style: titleStyle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
               content: TextFormField(
                 keyboardType: const .numberWithOptions(decimal: true),
                 controller: _textController,
@@ -95,7 +100,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                   onPressed: Get.back,
                   child: Text(
                     '取消',
-                    style: TextStyle(color: theme.colorScheme.outline),
+                    style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                   ),
                 ),
                 TextButton(
@@ -115,7 +120,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
             ),
           );
         },
-        title: Text('最短片段时长', style: titleStyle),
+        title: Text(
+          '最短片段时长',
+          style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
         subtitle: Text(
           '忽略短于此时长的片段',
           style: subTitleStyle,
@@ -130,7 +140,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
 
   Widget _aboutItem(TextStyle titleStyle, TextStyle subTitleStyle) => ListTile(
     dense: true,
-    title: Text('关于空降助手', style: titleStyle),
+    title: Text(
+      '关于空降助手',
+      style: titleStyle,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+    ),
     subtitle: Text(_url, style: subTitleStyle),
     onTap: () => PageUtils.launchURL(_url),
   );
@@ -143,7 +158,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     builder: (context) {
       return ListTile(
         dense: true,
-        title: Text('用户ID', style: titleStyle),
+        title: Text(
+          '用户ID',
+          style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
         subtitle: Text(_userId, style: subTitleStyle),
         onTap: () {
           final key = GlobalKey<FormFieldState<String>>();
@@ -152,7 +172,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
             context: context,
             builder: (_) {
               return AlertDialog(
-                title: Text('用户ID', style: titleStyle),
+                title: Text(
+                  '用户ID',
+                  style: titleStyle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 content: TextFormField(
                   key: key,
                   minLines: 1,
@@ -187,7 +212,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     child: Text(
                       '取消',
                       style: TextStyle(
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -225,6 +250,8 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         title: Text(
           '显示跳过Toast',
           style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         trailing: Transform.scale(
           alignment: Alignment.centerRight,
@@ -255,6 +282,8 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         title: Text(
           '跳过次数统计跟踪',
           style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: Text(
           // from origin extension
@@ -288,6 +317,8 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         title: Text(
           '您的信息',
           style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: switch (_userInfo.value) {
           Loading() => const SizedBox.shrink(),
@@ -317,7 +348,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           showDialog(
             context: context,
             builder: (_) => AlertDialog(
-              title: Text('服务器地址', style: titleStyle),
+              title: Text(
+                '服务器地址',
+                style: titleStyle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
               content: TextFormField(
                 keyboardType: TextInputType.url,
                 controller: _textController,
@@ -339,7 +375,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                   child: Text(
                     '取消',
                     style: TextStyle(
-                      color: theme.colorScheme.outline,
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -362,6 +398,8 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         title: Text(
           '服务器地址',
           style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: Text(
           _blockServer,
@@ -391,7 +429,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           _serverStatus.value = null;
           _checkServerStatus();
         },
-        title: Text('服务器状态', style: titleStyle),
+        title: Text(
+          '服务器状态',
+          style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
         trailing: Text(
           status,
           style: TextStyle(fontSize: 14, color: color),
@@ -463,12 +506,12 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
 
     final subTitleStyle = TextStyle(
       fontSize: 14,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
 
     final divider = Divider(
       height: 1,
-      color: theme.colorScheme.outline.withValues(alpha: 0.1),
+      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
     );
 
     final sliverDivider = SliverToBoxAdapter(child: divider);
@@ -476,12 +519,14 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     final dividerL = SliverToBoxAdapter(
       child: Divider(
         thickness: 16,
-        color: theme.colorScheme.outline.withValues(alpha: 0.1),
+        color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
       ),
     );
 
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('空降助手')),
+      appBar: AppBar(
+        title: const Text('空降助手', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: CustomScrollView(
         slivers: [
           dividerL,
@@ -567,6 +612,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
               Builder(
                 builder: (btnContext) {
                   return PopupMenuButton<SkipType>(
+                    tooltip: '更多操作',
                     initialValue: item.second,
                     onSelected: (e) {
                       final updateItem = isDisable || e == SkipType.disable;

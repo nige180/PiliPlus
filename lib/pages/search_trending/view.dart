@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
@@ -97,7 +100,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                       ),
                     ),
                   ),
-                  backgroundColor: theme.colorScheme.surface.withValues(
+                  backgroundColor: theme.scaffoldBackgroundColor.withValues(
                     alpha: scrollRatio,
                   ),
                   foregroundColor: flag ? null : Colors.white,
@@ -110,9 +113,10 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                   shape: scrollRatio == 1
                       ? Border(
                           bottom: BorderSide(
-                            color: theme.colorScheme.outline.withValues(
-                              alpha: 0.1,
-                            ),
+                            color: theme.colorScheme.onSurfaceVariant
+                                .withValues(
+                                  alpha: 0.1,
+                                ),
                           ),
                         )
                       : null,
@@ -137,7 +141,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
           final divider = Divider(
             height: 1,
             indent: 48,
-            color: theme.colorScheme.outline.withValues(alpha: 0.1),
+            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
           );
           return SliverList.separated(
             itemCount: response.length,
@@ -152,7 +156,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                 leading: index < _controller.topCount
                     ? const Icon(
                         size: 17,
-                        Icons.vertical_align_top_outlined,
+                        AppIcons.verticalAlignTop,
                         color: Color(0xFFd1403e),
                       )
                     : Text(

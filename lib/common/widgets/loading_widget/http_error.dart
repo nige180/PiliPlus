@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +52,7 @@ class HttpError extends StatelessWidget {
         if (onReload != null)
           FilledButton.tonalIcon(
             onPressed: onReload,
-            icon: const Icon(Icons.refresh_rounded, size: 18),
+            icon: const Icon(AppIcons.refresh, size: 18),
             label: Text(btnText ?? '点击重试'),
           ),
         if (safeArea)

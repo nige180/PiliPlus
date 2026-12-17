@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
@@ -156,7 +158,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               tooltip: '发弹幕',
               icon: const Icon(
                 size: 18,
-                Icons.comment_outlined,
+                AppIcons.comment,
                 color: Colors.white,
               ),
               onTap: widget.onSendDanmaku,
@@ -176,7 +178,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
               },
               icon: const Icon(
                 size: 18,
-                Icons.picture_in_picture_outlined,
+                AppIcons.pictureInPicture,
                 color: Colors.white,
               ),
             ),
@@ -217,7 +219,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       )
                     : const Icon(
                         size: 18,
-                        Icons.play_circle_outline,
+                        AppIcons.playCircle,
                         color: Colors.white,
                       ),
               );
@@ -240,6 +242,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             SizedBox.square(
               dimension: 30,
               child: PopupMenuButton(
+                tooltip: '直播设置',
                 iconSize: 18,
                 padding: .zero,
                 iconColor: Colors.white,
@@ -260,7 +263,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                     child: const Row(
                       spacing: 8,
                       children: [
-                        Icon(Icons.info_outline, size: 17),
+                        Icon(AppIcons.info, size: 17),
                         Text('播放信息', style: TextStyle(fontSize: 15)),
                       ],
                     ),
@@ -275,7 +278,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       child: Row(
                         spacing: 8,
                         children: [
-                          const Icon(Icons.volume_up, size: 17),
+                          const Icon(AppIcons.volumeUp, size: 17),
                           Text(
                             '播放器音量: ${player.getProperty('volume').subLength(3)}%',
                             style: const TextStyle(fontSize: 15),
@@ -334,7 +337,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                         width: 32,
                         height: 3,
                         decoration: BoxDecoration(
-                          color: colorScheme.outline,
+                          color: colorScheme.onSurfaceVariant,
                           borderRadius: const .all(.circular(1.5)),
                         ),
                       ),
@@ -408,6 +411,8 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                                               fontSize: 15,
                                               color: onSurfaceVariant,
                                             ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                     selected: isCurrUrl,
                                     onTap: isCurrUrl

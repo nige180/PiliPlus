@@ -79,7 +79,7 @@ class DynLikeItem extends StatelessWidget {
                             overflow: .ellipsis,
                             style: TextStyle(
                               fontSize: 12,
-                              color: colorScheme.outline,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                           ),
                       ],
@@ -92,7 +92,7 @@ class DynLikeItem extends StatelessWidget {
               indent: 60,
               endIndent: 15,
               height: 0.3,
-              color: colorScheme.outline.withValues(alpha: 0.08),
+              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.08),
             ),
           ],
         ),

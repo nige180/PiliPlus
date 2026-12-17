@@ -130,7 +130,7 @@ class MemberCoinLikeItem extends StatelessWidget {
                         ),
                         style: TextStyle(
                           fontSize: 12,
-                          color: Theme.of(context).colorScheme.outline,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(width: 6),

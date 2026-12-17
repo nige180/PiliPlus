@@ -34,9 +34,10 @@ class _ReplyMePageState extends State<ReplyMePage> {
     final theme = Theme.of(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('回复我的'),
+        title: const Text('回复我的', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
+            tooltip: '消息设置',
             onPressed: () => Get.to(
               const WhisperSettingsPage(
                 imSettingType: IMSettingType.SETTING_TYPE_OLD_REPLY_ME,
@@ -173,7 +174,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.labelMedium!.copyWith(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           height: 1.5,
                         ),
                       ),
@@ -184,7 +185,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.labelMedium!.copyWith(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           height: 1.5,
                         ),
                       ),
@@ -192,7 +193,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                       DateFormatUtils.dateFormat(item.replyTime),
                       style: theme.textTheme.bodyMedium!.copyWith(
                         fontSize: 14,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

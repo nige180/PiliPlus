@@ -49,7 +49,7 @@ class _MainAppState extends PopScopeState<MainApp>
   void initState() {
     super.initState();
     addObserverMobile(this);
-    if (Platform.isMacOS) {
+    if (PlatformUtils.isDesktop) {
       HardwareKeyboard.instance.addHandler(_handleKeyEvent);
     }
     if (PlatformUtils.isDesktop) {
@@ -113,7 +113,7 @@ class _MainAppState extends PopScopeState<MainApp>
 
   @override
   void dispose() {
-    if (Platform.isMacOS) {
+    if (PlatformUtils.isDesktop) {
       HardwareKeyboard.instance.removeHandler(_handleKeyEvent);
     }
     if (PlatformUtils.isDesktop) {
@@ -127,10 +127,76 @@ class _MainAppState extends PopScopeState<MainApp>
   }
 
   bool _handleKeyEvent(KeyEvent event) {
-    return event is KeyDownEvent &&
-        event.logicalKey == LogicalKeyboardKey.keyR &&
-        HardwareKeyboard.instance.isMetaPressed &&
-        _mainController.refreshRecommendations();
+    if (event is! KeyDownEvent) return false;
+    final keyboard = HardwareKeyboard.instance;
+    final command = keyboard.isMetaPressed || keyboard.isControlPressed;
+    if (!command) return false;
+    if (FocusManager.instance.primaryFocus?.context?.widget is EditableText) {
+      return false;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyR) {
+      return _mainController.refreshRecommendations();
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyF) {
+      unawaited(Get.toNamed('/search'));
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.comma) {
+      unawaited(Get.toNamed('/setting'));
+      return true;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyH) {
+      final homeIndex = _mainController.navigationBars.indexOf(
+        NavigationBarType.home,
+      );
+      if (homeIndex != -1) {
+        _mainController.setIndex(homeIndex);
+        return true;
+      }
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyD) {
+      final dynIndex = _mainController.navigationBars.indexOf(
+        NavigationBarType.dynamics,
+      );
+      if (dynIndex != -1) {
+        _mainController.setIndex(dynIndex);
+        return true;
+      }
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyM) {
+      final mineIndex = _mainController.navigationBars.indexOf(
+        NavigationBarType.mine,
+      );
+      if (mineIndex != -1) {
+        _mainController.setIndex(mineIndex);
+        return true;
+      }
+    }
+    final digitKeys = <LogicalKeyboardKey, int>{
+      LogicalKeyboardKey.digit1: 0,
+      LogicalKeyboardKey.digit2: 1,
+      LogicalKeyboardKey.digit3: 2,
+      LogicalKeyboardKey.digit4: 3,
+      LogicalKeyboardKey.digit5: 4,
+      LogicalKeyboardKey.digit6: 5,
+      LogicalKeyboardKey.digit7: 6,
+      LogicalKeyboardKey.digit8: 7,
+      LogicalKeyboardKey.digit9: 8,
+    };
+    if (digitKeys[event.logicalKey] case final index?) {
+      if (index < _mainController.navigationBars.length) {
+        _mainController.setIndex(index);
+        return true;
+      }
+    }
+    if (event.logicalKey == LogicalKeyboardKey.keyB) {
+      final navigator = Get.key.currentState;
+      if (navigator != null && navigator.canPop()) {
+        unawaited(navigator.maybePop());
+        return true;
+      }
+    }
+    return false;
   }
 
   @pragma('vm:prefer-inline')
@@ -165,6 +231,9 @@ class _MainAppState extends PopScopeState<MainApp>
           () => FloatingNavigationBar(
             onDestinationSelected: _mainController.setIndex,
             selectedIndex: _mainController.selectedIndex.value,
+            labelBehavior: _mainController.hideBottomNavLabel.value
+                ? NavigationDestinationLabelBehavior.alwaysHide
+                : NavigationDestinationLabelBehavior.alwaysShow,
             destinations: _mainController.navigationBars
                 .map(
                   (e) => FloatingNavigationDestination(
@@ -181,6 +250,7 @@ class _MainAppState extends PopScopeState<MainApp>
         bottomNav = Obx(
           () => JadeDock(
             index: _mainController.selectedIndex.value,
+            showLabels: !_mainController.hideBottomNavLabel.value,
             labels: [
               for (final item in _mainController.navigationBars) item.label,
             ],
@@ -338,7 +408,7 @@ class _MainAppState extends PopScopeState<MainApp>
         decoration: BoxDecoration(
           border: Border(
             right: BorderSide(
-              color: _colorScheme.outline.withValues(alpha: 0.06),
+              color: _colorScheme.onSurfaceVariant.withValues(alpha: 0.06),
             ),
           ),
         ),

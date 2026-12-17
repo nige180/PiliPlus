@@ -34,9 +34,10 @@ class _AtMePageState extends State<AtMePage> {
     final theme = Theme.of(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('@我的'),
+        title: const Text('@我的', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
+            tooltip: '消息设置',
             onPressed: () => Get.to(
               const WhisperSettingsPage(
                 imSettingType: IMSettingType.SETTING_TYPE_OLD_AT_ME,
@@ -153,7 +154,7 @@ class _AtMePageState extends State<AtMePage> {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodyMedium!.copyWith(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -162,7 +163,7 @@ class _AtMePageState extends State<AtMePage> {
                       DateFormatUtils.dateFormat(item.atTime),
                       style: theme.textTheme.bodyMedium!.copyWith(
                         fontSize: 14,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

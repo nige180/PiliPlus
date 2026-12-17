@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/flutter/live_list_view.dart';
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
@@ -51,7 +52,7 @@ class LiveRoomChatPanel extends StatelessWidget {
             key: const PageStorageKey(LiveRoomChatPanel),
             // multiply by 2 to account for separators
             initialIndex: liveRoomController.trimDmIndex * 2,
-            padding: const .symmetric(horizontal: 12),
+            padding: const .symmetric(horizontal: AppMetric.pagePaddingCompact),
             controller: liveRoomController.scrollController,
             separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemCount: liveRoomController.builtLength =
@@ -201,7 +202,12 @@ class LiveRoomChatPanel extends StatelessWidget {
                       color: const Color(0x2FFFFFFF),
                       border: Border.all(color: Colors.white24, width: 0.7),
                     ),
-                    padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+                    padding: const EdgeInsets.fromLTRB(
+                      AppMetric.pagePaddingCompact,
+                      4,
+                      4,
+                      4,
+                    ),
                     child: Text.rich(
                       style: const TextStyle(color: Colors.white, height: 1),
                       strutStyle: const StrutStyle(height: 1, leading: 0),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -46,11 +47,16 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: Text(widget.parentName),
+        title: Text(
+          widget.parentName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           IconButton(
+            tooltip: '搜索直播间',
             onPressed: () => Get.to(const LiveSearchPage()),
-            icon: const Icon(Icons.search),
+            icon: const Icon(AppIcons.search),
           ),
           const SizedBox(width: 16),
         ],
@@ -207,11 +213,16 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                   centerTitle: true,
                   backgroundColor: Colors.transparent,
                   automaticallyImplyLeading: false,
-                  title: Text(widget.parentName),
+                  title: Text(
+                    widget.parentName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   actions: [
                     IconButton(
+                      tooltip: '清空搜索',
                       onPressed: Get.back,
-                      icon: const Icon(Icons.clear),
+                      icon: const Icon(AppIcons.clear),
                     ),
                     const SizedBox(width: 12),
                   ],

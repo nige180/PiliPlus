@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -28,7 +29,7 @@ class _LiveSearchPageState extends State<LiveSearchPage> {
           IconButton(
             tooltip: '搜索',
             onPressed: _controller.submit,
-            icon: const Icon(Icons.search, size: 22),
+            icon: const Icon(AppIcons.search, size: 22),
           ),
           const SizedBox(width: 10),
         ],
@@ -44,7 +45,7 @@ class _LiveSearchPageState extends State<LiveSearchPage> {
             border: InputBorder.none,
             suffixIcon: IconButton(
               tooltip: '清空',
-              icon: const Icon(Icons.clear, size: 22),
+              icon: const Icon(AppIcons.clear, size: 22),
               onPressed: _controller.onClear,
             ),
           ),

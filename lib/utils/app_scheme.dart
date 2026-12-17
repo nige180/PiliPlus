@@ -389,7 +389,13 @@ abstract final class PiliScheme {
           case 'livearea':
             Get.to(
               SimpleScaffold(
-                appBar: AppBar(title: const Text('直播')),
+                appBar: AppBar(
+                  title: const Text(
+                    '直播',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 body: const ViewSafeArea(child: LivePage()),
               ),
             );
@@ -397,7 +403,13 @@ abstract final class PiliScheme {
           case 'rank':
             Get.to(
               SimpleScaffold(
-                appBar: AppBar(title: const Text('排行榜')),
+                appBar: AppBar(
+                  title: const Text(
+                    '排行榜',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 body: const ViewSafeArea(child: RankPage()),
               ),
             );

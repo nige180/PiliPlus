@@ -48,6 +48,8 @@ class _MemberLikeArcPageState extends State<MemberLikeArcPage> {
       appBar: AppBar(
         title: Text(
           '${widget.mid == mid ? '我' : '${widget.name}'}的推荐',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
       body: refreshIndicator(

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/space_opus.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -115,13 +116,15 @@ class _MemberOpusState extends State<MemberOpus>
                               title: Text(
                                 e.text ?? e.tabName!,
                                 style: const TextStyle(fontSize: 15),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           )
                           .toList(),
                     ),
                   ),
-                  icon: const Icon(size: 20, Icons.sort),
+                  icon: const Icon(size: 20, AppIcons.sort),
                   label: Obx(() {
                     final type = _controller.type.value;
                     return Text(type.text ?? type.tabName!);
@@ -171,7 +174,7 @@ class _MemberOpusState extends State<MemberOpus>
                     padding: const .only(bottom: 10),
                     child: Text(
                       collection.title,
-                      style: TextStyle(color: colorScheme.outline),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     ),
                   ),
                 ),

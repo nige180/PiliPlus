@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -89,7 +91,15 @@ class _AboutPageState extends State<AboutPage> {
     final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: showAppBar ? AppBar(title: const Text('关于')) : null,
+      appBar: showAppBar
+          ? AppBar(
+              title: const Text(
+                '关于',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            )
+          : null,
       body: ListView(
         padding: EdgeInsets.only(
           left: showAppBar ? padding.left : 0,
@@ -118,6 +128,8 @@ class _AboutPageState extends State<AboutPage> {
               Constants.appName,
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium!.copyWith(height: 2),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
             subtitle: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -141,7 +153,11 @@ class _AboutPageState extends State<AboutPage> {
             onSecondaryTap: PlatformUtils.isMobile
                 ? null
                 : () => Utils.copyText(currentVersion),
-            title: const Text('当前版本'),
+            title: const Text(
+              '当前版本',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             leading: const Icon(Icons.commit_outlined),
             trailing: Text(
               currentVersion,
@@ -154,8 +170,10 @@ class _AboutPageState extends State<AboutPage> {
 Build Time: ${DateFormatUtils.format(BuildConfig.buildTime, format: DateFormatUtils.longFormatDs)}
 Commit Hash: ${BuildConfig.commitHash}''',
               style: const TextStyle(fontSize: 15),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-            leading: const Icon(Icons.info_outline),
+            leading: const Icon(AppIcons.info),
             onTap: () => PageUtils.launchURL(
               '${Constants.sourceCodeUrl}/commit/${BuildConfig.commitHash}',
             ),
@@ -172,21 +190,33 @@ Commit Hash: ${BuildConfig.commitHash}''',
           ListTile(
             onTap: () => PageUtils.launchURL(Constants.sourceCodeUrl),
             leading: const Icon(Icons.code),
-            title: const Text('Source Code'),
+            title: const Text(
+              'Source Code',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Text(Constants.sourceCodeUrl, style: subTitleStyle),
           ),
           if (Platform.isAndroid)
             ListTile(
               onTap: AndroidHelper.openLinkVerifySettings,
               leading: const Icon(MdiIcons.linkBoxOutline),
-              title: const Text('打开受支持的链接'),
+              title: const Text(
+                '打开受支持的链接',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
               trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
             ),
           ListTile(
             onTap: () =>
                 PageUtils.launchURL('${Constants.sourceCodeUrl}/issues'),
             leading: const Icon(Icons.feedback_outlined),
-            title: const Text('问题反馈'),
+            title: const Text(
+              '问题反馈',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
           ),
           ListTile(
@@ -196,7 +226,11 @@ Commit Hash: ${BuildConfig.commitHash}''',
                 ? null
                 : LoggerUtils.clearLogs,
             leading: const Icon(Icons.bug_report_outlined),
-            title: const Text('错误日志'),
+            title: const Text(
+              '错误日志',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Text('长按清除日志', style: subTitleStyle),
             trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
           ),
@@ -205,7 +239,11 @@ Commit Hash: ${BuildConfig.commitHash}''',
               if (cacheSize.value.isNotEmpty) {
                 showConfirmDialog(
                   context: context,
-                  title: const Text('提示'),
+                  title: const Text(
+                    '提示',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   content: const Text('该操作将清除图片及网络请求缓存数据，确认清除？'),
                   onConfirm: () async {
                     SmartDialog.showLoading(msg: '正在清除...');
@@ -222,8 +260,12 @@ Commit Hash: ${BuildConfig.commitHash}''',
                 );
               }
             },
-            leading: const Icon(Icons.delete_outline),
-            title: const Text('清除缓存'),
+            leading: const Icon(AppIcons.delete),
+            title: const Text(
+              '清除缓存',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Obx(
               () => Text(
                 '图片及网络缓存 ${cacheSize.value}',
@@ -232,7 +274,11 @@ Commit Hash: ${BuildConfig.commitHash}''',
             ),
           ),
           ListTile(
-            title: const Text('导入/导出登录信息'),
+            title: const Text(
+              '导入/导出登录信息',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             leading: const Icon(Icons.import_export_outlined),
             onTap: () => showImportExportDialog<Map<String, dynamic>>(
               context,
@@ -244,7 +290,11 @@ Commit Hash: ${BuildConfig.commitHash}''',
             ),
           ),
           ListTile(
-            title: const Text('导入/导出设置'),
+            title: const Text(
+              '导入/导出设置',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             dense: false,
             leading: const Icon(Icons.import_export_outlined),
             onTap: () => showImportExportDialog<Map<String, dynamic>>(
@@ -256,20 +306,32 @@ Commit Hash: ${BuildConfig.commitHash}''',
             ),
           ),
           ListTile(
-            title: const Text('导入/导出所有数据'),
+            title: const Text(
+              '导入/导出所有数据',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             dense: false,
             leading: const Icon(Icons.archive_outlined),
             onTap: () => showDataImportExportDialog(context),
           ),
           ListTile(
-            title: const Text('重置所有设置'),
+            title: const Text(
+              '重置所有设置',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             leading: const Icon(Icons.settings_backup_restore_outlined),
             onTap: () => showDialog(
               context: context,
               builder: (context) {
                 return SimpleDialog(
                   clipBehavior: Clip.hardEdge,
-                  title: const Text('是否重置所有设置？'),
+                  title: const Text(
+                    '是否重置所有设置？',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   children: [
                     DialogOption(
                       onPressed: () async {

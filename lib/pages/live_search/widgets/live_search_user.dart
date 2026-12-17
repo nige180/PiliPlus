@@ -20,7 +20,7 @@ class LiveSearchUserItem extends StatelessWidget {
     final theme = Theme.of(context);
     final style = TextStyle(
       fontSize: 14,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     return Material(
       type: MaterialType.transparency,

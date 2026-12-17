@@ -165,7 +165,7 @@ Future<void> showMemberReportDialog(
             onPressed: Get.back,
             child: Text(
               '取消',
-              style: TextStyle(color: theme.colorScheme.outline),
+              style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
           TextButton(

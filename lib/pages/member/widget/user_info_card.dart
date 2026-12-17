@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -140,7 +141,7 @@ class UserInfoCard extends StatelessWidget {
               style: TextStyle(
                 height: 1.2,
                 fontSize: 13,
-                color: colorScheme.outline,
+                color: colorScheme.onSurfaceVariant,
               ),
             ),
           ],
@@ -182,13 +183,19 @@ class UserInfoCard extends StatelessWidget {
         }
       }
       try {
-        liveMedal = GestureDetector(
-          onTap: showLiveMedalWall,
-          child: MedalWidget(
-            medalName: detailV2.medalName!,
-            level: detailV2.level!,
-            backgroundColor: backgroundColor ?? colorScheme.secondaryContainer,
-            nameColor: nameColor ?? colorScheme.onSecondaryContainer,
+        liveMedal = Semantics(
+          button: true,
+          label: '直播勋章',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(6),
+            onTap: showLiveMedalWall,
+            child: MedalWidget(
+              medalName: detailV2.medalName!,
+              level: detailV2.level!,
+              backgroundColor:
+                  backgroundColor ?? colorScheme.secondaryContainer,
+              nameColor: nameColor ?? colorScheme.onSecondaryContainer,
+            ),
           ),
         );
       } catch (e, s) {
@@ -204,23 +211,28 @@ class UserInfoCard extends StatelessWidget {
         runSpacing: 8,
         crossAxisAlignment: .center,
         children: [
-          GestureDetector(
-            onTap: () => Utils.copyText(card.name!),
-            child: Text(
-              card.name!,
-              strutStyle: const StrutStyle(
-                height: 1,
-                leading: 0,
-                fontSize: 18,
-                fontWeight: .bold,
-              ),
-              style: TextStyle(
-                height: 1,
-                fontSize: 18,
-                fontWeight: .bold,
-                color: (card.vip?.status ?? -1) > 0 && card.vip?.type == 2
-                    ? colorScheme.vipColor
-                    : null,
+          Semantics(
+            button: true,
+            label: '复制昵称',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(4),
+              onTap: () => Utils.copyText(card.name!),
+              child: Text(
+                card.name!,
+                strutStyle: const StrutStyle(
+                  height: 1,
+                  leading: 0,
+                  fontSize: 18,
+                  fontWeight: .bold,
+                ),
+                style: TextStyle(
+                  height: 1,
+                  fontSize: 18,
+                  fontWeight: .bold,
+                  color: (card.vip?.status ?? -1) > 0 && card.vip?.type == 2
+                      ? colorScheme.vipColor
+                      : null,
+                ),
               ),
             ),
           ),
@@ -328,7 +340,7 @@ class UserInfoCard extends StatelessWidget {
     final style = TextStyle(
       fontSize: 13,
       height: 1,
-      color: colorScheme.outline,
+      color: colorScheme.onSurfaceVariant,
     );
     const strutStyle = StrutStyle(leading: 0, height: 1, fontSize: 13);
     return Padding(
@@ -338,12 +350,17 @@ class UserInfoCard extends StatelessWidget {
         runSpacing: 8,
         crossAxisAlignment: .center,
         children: [
-          GestureDetector(
-            onTap: () => Utils.copyText(card.mid.toString()),
-            child: Text(
-              'UID: ${card.mid}',
-              style: style,
-              strutStyle: strutStyle,
+          Semantics(
+            button: true,
+            label: '复制 UID',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(4),
+              onTap: () => Utils.copyText(card.mid.toString()),
+              child: Text(
+                'UID: ${card.mid}',
+                style: style,
+                strutStyle: strutStyle,
+              ),
             ),
           ),
           ...?card.spaceTag?.map(
@@ -357,9 +374,14 @@ class UserInfoCard extends StatelessWidget {
                 strutStyle: strutStyle,
               );
               if (hasUri) {
-                return GestureDetector(
-                  onTap: () => PiliScheme.routePushFromUrl(item.uri!),
-                  child: child,
+                return Semantics(
+                  button: true,
+                  label: item.title ?? '空间标签',
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(4),
+                    onTap: () => PiliScheme.routePushFromUrl(item.uri!),
+                    child: child,
+                  ),
                 );
               }
               return child;
@@ -370,26 +392,31 @@ class UserInfoCard extends StatelessWidget {
               builder: (context) {
                 final medalName = card.medalName;
                 final hasMedalName = medalName != null;
-                return GestureDetector(
-                  onTap: hasMedalName
-                      ? () => Utils.copyText(medalName)
-                      : () async {
-                          final res = await LiveHttp.liveMedalName(card.mid!);
-                          if (res case Success(:final response)) {
-                            if (response != null) {
-                              card.medalName = response;
-                              if (context.mounted) {
-                                (context as Element).markNeedsBuild();
+                return Semantics(
+                  button: true,
+                  label: '粉丝勋章',
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(4),
+                    onTap: hasMedalName
+                        ? () => Utils.copyText(medalName)
+                        : () async {
+                            final res = await LiveHttp.liveMedalName(card.mid!);
+                            if (res case Success(:final response)) {
+                              if (response != null) {
+                                card.medalName = response;
+                                if (context.mounted) {
+                                  (context as Element).markNeedsBuild();
+                                }
                               }
+                            } else {
+                              res.toast();
                             }
-                          } else {
-                            res.toast();
-                          }
-                        },
-                  child: Text(
-                    '粉丝勋章${hasMedalName ? ': $medalName' : ''}',
-                    style: style,
-                    strutStyle: strutStyle,
+                          },
+                    child: Text(
+                      '粉丝勋章${hasMedalName ? ': $medalName' : ''}',
+                      style: style,
+                      strutStyle: strutStyle,
+                    ),
                   ),
                 );
               },
@@ -414,7 +441,7 @@ class UserInfoCard extends StatelessWidget {
             WidgetSpan(
               alignment: .middle,
               child: Icon(
-                Icons.info,
+                AppIcons.info,
                 size: 17,
                 color: isLight
                     ? colorScheme.onErrorContainer
@@ -486,7 +513,7 @@ class UserInfoCard extends StatelessWidget {
                 side: WidgetStatePropertyAll(
                   BorderSide(
                     width: 1.0,
-                    color: colorScheme.outline.withValues(alpha: 0.3),
+                    color: colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
                   ),
                 ),
                 padding: const WidgetStatePropertyAll(.zero),
@@ -507,7 +534,7 @@ class UserInfoCard extends StatelessWidget {
               ),
               child: Text.rich(
                 style: relation != 0
-                    ? TextStyle(color: colorScheme.outline)
+                    ? TextStyle(color: colorScheme.onSurfaceVariant)
                     : null,
                 TextSpan(
                   children: [
@@ -517,7 +544,7 @@ class UserInfoCard extends StatelessWidget {
                         child: Icon(
                           Icons.block,
                           size: 16,
-                          color: colorScheme.outline,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const TextSpan(text: ' '),
@@ -525,9 +552,9 @@ class UserInfoCard extends StatelessWidget {
                       WidgetSpan(
                         alignment: .middle,
                         child: Icon(
-                          Icons.sort,
+                          AppIcons.sort,
                           size: 16,
-                          color: colorScheme.outline,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const TextSpan(text: ' '),
@@ -575,7 +602,7 @@ class UserInfoCard extends StatelessWidget {
     if (pendant == null || pendant.isEmpty) {
       child = DecoratedBox(
         decoration: BoxDecoration(
-          border: .all(width: 2, color: scheme.surface),
+          border: .all(width: 2, color: scheme.surfaceContainer),
           shape: .circle,
         ),
         child: Padding(padding: const .all(2), child: child),
@@ -815,9 +842,15 @@ class UserInfoCard extends StatelessWidget {
       ),
     );
     if (prInfo.url?.isNotEmpty ?? false) {
-      return GestureDetector(
-        onTap: () => PageUtils.handleWebview(prInfo.url!),
-        child: child,
+      return Semantics(
+        button: true,
+        link: true,
+        label: '打开链接',
+        child: InkWell(
+          borderRadius: BorderRadius.circular(4),
+          onTap: () => PageUtils.handleWebview(prInfo.url!),
+          child: child,
+        ),
       );
     }
     return child;
@@ -869,43 +902,48 @@ class UserInfoCard extends StatelessWidget {
     String desc,
     VoidCallback onTap,
   ) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Row(
-        mainAxisSize: .min,
-        children: [
-          avatars(
-            gap: 10,
-            colorScheme: colorScheme,
-            users: list!.take(3),
-          ),
-          const SizedBox(width: 4),
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: NumUtils.numFormat(count),
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                TextSpan(
-                  text: desc,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: colorScheme.outline,
-                  ),
-                ),
-              ],
+    return Semantics(
+      button: true,
+      label: desc,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6),
+        onTap: onTap,
+        child: Row(
+          mainAxisSize: .min,
+          children: [
+            avatars(
+              gap: 10,
+              colorScheme: colorScheme,
+              users: list!.take(3),
             ),
-          ),
-          Icon(
-            Icons.keyboard_arrow_right,
-            size: 20,
-            color: colorScheme.outline,
-          ),
-        ],
+            const SizedBox(width: 4),
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: NumUtils.numFormat(count),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  TextSpan(
+                    text: desc,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.keyboard_arrow_right,
+              size: 20,
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -985,19 +1023,25 @@ class UserInfoCard extends StatelessWidget {
           ),
           Text(
             '${flag ? '等${item.items!.length}人' : ''}也关注了TA',
-            style: TextStyle(fontSize: 14, color: colorScheme.outline),
+            style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
           ),
           Icon(
             Icons.keyboard_arrow_right,
             size: 20,
-            color: colorScheme.outline,
+            color: colorScheme.onSurfaceVariant,
           ),
         ],
       ),
     );
-    return GestureDetector(
-      onTap: () => FollowedPage.toFollowedPage(mid: card.mid, name: card.name),
-      child: child,
+    return Semantics(
+      button: true,
+      label: '关注与粉丝',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(6),
+        onTap: () =>
+            FollowedPage.toFollowedPage(mid: card.mid, name: card.name),
+        child: child,
+      ),
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async' show StreamSubscription;
 
 import 'package:PiliPlus/common/assets.dart';
@@ -381,7 +383,10 @@ class _EpisodePanelState extends State<EpisodePanel>
       ],
     );
     if (!_isSidePanel) {
-      return ColoredBox(color: colorScheme.surface, child: child);
+      return ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: child,
+      );
     }
     return child;
   }
@@ -671,7 +676,7 @@ class _EpisodePanelState extends State<EpisodePanel>
                             style: TextStyle(
                               fontSize: 13,
                               height: 1,
-                              color: colorScheme.outline,
+                              color: colorScheme.onSurfaceVariant,
                               overflow: .clip,
                             ),
                           ),
@@ -725,7 +730,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       tooltip: isFav ? '取消订阅' : '订阅',
       icon: isFav
           ? const Icon(Icons.notifications_off_outlined)
-          : const Icon(Icons.notifications_active_outlined),
+          : const Icon(AppIcons.notificationsActive),
       onPressed: () => _onFavSeason(isFav),
     );
   }
@@ -804,7 +809,7 @@ class _EpisodePanelState extends State<EpisodePanel>
           iconButton(
             iconSize: 22,
             tooltip: '关闭',
-            icon: const Icon(Icons.close),
+            icon: const Icon(AppIcons.close),
             onPressed: Get.back,
           ),
       ],

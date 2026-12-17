@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:math';
 
@@ -105,7 +108,7 @@ class PostPanel extends CommonSlidePage {
               context: context,
               size: 26,
               tooltip: '编辑',
-              icon: const Icon(Icons.edit),
+              icon: const Icon(AppIcons.edit),
               onPressed: () async {
                 String initV = value;
                 final String? res;
@@ -141,7 +144,9 @@ class PostPanel extends CommonSlidePage {
                           onPressed: Get.back,
                           child: Text(
                             '取消',
-                            style: TextStyle(color: theme.colorScheme.outline),
+                            style: TextStyle(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
                         TextButton(
@@ -175,9 +180,9 @@ class PostPanel extends CommonSlidePage {
                                   iconSize: 19,
                                   tooltip: '取消',
                                   onPressed: Get.back,
-                                  iconColor: colorScheme.outline,
+                                  iconColor: colorScheme.onSurfaceVariant,
                                   bgColor: colorScheme.onInverseSurface,
-                                  icon: const Icon(Icons.clear),
+                                  icon: const Icon(AppIcons.clear),
                                 ),
                                 iconButton(
                                   size: 34,
@@ -186,7 +191,7 @@ class PostPanel extends CommonSlidePage {
                                   onPressed: () => Get.back(result: initV),
                                   iconColor: colorScheme.onSecondaryContainer,
                                   bgColor: colorScheme.secondaryContainer,
-                                  icon: const Icon(Icons.check),
+                                  icon: const Icon(AppIcons.check),
                                 ),
                               ],
                             ),
@@ -278,7 +283,7 @@ class _PostPanelState extends State<PostPanel>
                   );
                 });
               },
-              icon: const Icon(Icons.add),
+              icon: const Icon(AppIcons.add),
             ),
             const SizedBox(width: 10),
             iconButton(
@@ -286,7 +291,7 @@ class _PostPanelState extends State<PostPanel>
               context: context,
               tooltip: '关闭',
               onPressed: Get.back,
-              icon: const Icon(Icons.close),
+              icon: const Icon(AppIcons.close),
             ),
             const SizedBox(width: 16),
           ],
@@ -311,7 +316,9 @@ class _PostPanelState extends State<PostPanel>
                         onPressed: Get.back,
                         child: Text(
                           '取消',
-                          style: TextStyle(color: theme.colorScheme.outline),
+                          style: TextStyle(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                       TextButton(
@@ -321,7 +328,7 @@ class _PostPanelState extends State<PostPanel>
                     ],
                   ),
                 ),
-                child: const Icon(Icons.check),
+                child: const Icon(AppIcons.check),
               ),
             ),
     );
@@ -385,7 +392,7 @@ class _PostPanelState extends State<PostPanel>
             horizontal: 16,
             vertical: 4,
           ),
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppMetric.cardInnerPad),
           decoration: BoxDecoration(
             color: theme.colorScheme.onInverseSurface,
             borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -498,7 +505,7 @@ class _PostPanelState extends State<PostPanel>
             context: context,
             size: 26,
             tooltip: '移除',
-            icon: const Icon(Icons.clear),
+            icon: const Icon(AppIcons.clear),
             onPressed: () {
               setState(() {
                 list.removeAt(index);

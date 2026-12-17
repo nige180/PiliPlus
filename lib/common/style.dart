@@ -70,6 +70,9 @@ abstract final class Style {
   static const dialogRadius = BorderRadius.all(
     Radius.circular(AppMetric.sheetRadius),
   );
+  static const sheetRadius = BorderRadius.all(
+    Radius.circular(AppMetric.sheetRadius),
+  );
   static const dockRadius = BorderRadius.all(
     Radius.circular(AppMetric.dockRadius),
   );

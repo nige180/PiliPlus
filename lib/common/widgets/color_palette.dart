@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,7 +48,7 @@ class ColorPalette extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(
-              Icons.check_rounded,
+              AppIcons.check,
               color: primary,
               size: 12,
             ),

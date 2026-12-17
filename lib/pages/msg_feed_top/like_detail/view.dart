@@ -32,7 +32,9 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('点赞详情')),
+      appBar: AppBar(
+        title: const Text('点赞详情', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(
@@ -111,7 +113,11 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
             PiliScheme.routePushFromUrl(_controller.uri!);
           }
         },
-        title: Text('${card.business}: ${card.title}'),
+        title: Text(
+          '${card.business}: ${card.title}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
     );
   }
@@ -151,7 +157,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
         DateFormatUtils.dateFormat(item.likeTime),
         style: theme.textTheme.bodyMedium!.copyWith(
           fontSize: 14,
-          color: theme.colorScheme.outline,
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );

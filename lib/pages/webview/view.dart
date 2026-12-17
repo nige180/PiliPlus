@@ -98,6 +98,7 @@ class _WebviewPageState extends State<WebviewPage> with RouteAware {
   List<Widget> get _actions {
     return [
       PopupMenuButton<WebviewMenuItem>(
+        tooltip: '网页菜单',
         onSelected: _handleMenuItem,
         itemBuilder: (context) => <PopupMenuEntry<WebviewMenuItem>>[
           ...WebviewMenuItem.values

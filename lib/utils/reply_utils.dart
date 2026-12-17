@@ -134,7 +134,7 @@ abstract final class ReplyUtils {
                 onPressed: Get.back,
                 child: Text(
                   '关闭',
-                  style: TextStyle(color: colorScheme.outline),
+                  style: TextStyle(color: colorScheme.onSurfaceVariant),
                 ),
               ),
           ];

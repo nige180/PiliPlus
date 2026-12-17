@@ -61,7 +61,7 @@ class MemberFavItem extends StatelessWidget {
                       '${item.count}个内容 · ${item.isPublic == 1 ? '私密' : '公开'}',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Theme.of(context).colorScheme.outline,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

@@ -41,6 +41,7 @@ class VideoPopupMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopupMenuButton(
       padding: EdgeInsets.zero,
+      tooltip: '更多操作',
       icon: Icon(
         AppIcons.more,
         color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -49,10 +50,23 @@ class VideoPopupMenu extends StatelessWidget {
       position: PopupMenuPosition.under,
       itemBuilder: (context) =>
           [
+                if (videoItem.title.isNotEmpty)
+                  _VideoCustomAction(
+                    '复制标题',
+                    const Icon(AppIcons.copy, size: 20),
+                    () => Utils.copyText(videoItem.title),
+                  ),
                 if (videoItem.bvid?.isNotEmpty == true) ...[
                   _VideoCustomAction(
-                    videoItem.bvid!,
-                    const Icon(Icons.link_rounded, size: 20),
+                    '复制视频链接',
+                    const Icon(AppIcons.link, size: 20),
+                    () => Utils.copyText(
+                      'https://www.bilibili.com/video/${videoItem.bvid}',
+                    ),
+                  ),
+                  _VideoCustomAction(
+                    '复制BV号',
+                    const Icon(AppIcons.copy, size: 20),
                     () => Utils.copyText(videoItem.bvid!),
                   ),
                   if (Accounts.main.isLogin)
@@ -64,7 +78,7 @@ class VideoPopupMenu extends StatelessWidget {
                   if (videoItem.cid != null && Pref.enableAi)
                     _VideoCustomAction(
                       'AI总结',
-                      const Icon(Icons.auto_awesome_rounded, size: 20),
+                      const Icon(AppIcons.autoAwesome, size: 20),
                       () async {
                         final res = await UgcIntroController.getAiConclusion(
                           videoItem.bvid!,
@@ -93,7 +107,7 @@ class VideoPopupMenu extends StatelessWidget {
                 if (videoItem is! SpaceArchiveItem) ...[
                   _VideoCustomAction(
                     '访问：${videoItem.owner.name}',
-                    const Icon(Icons.person_rounded, size: 20),
+                    const Icon(AppIcons.mineActive, size: 20),
                     () => Get.toNamed('/member?mid=${videoItem.owner.mid}'),
                   ),
                   _VideoCustomAction(
@@ -260,7 +274,7 @@ class VideoPopupMenu extends StatelessWidget {
                   ),
                   _VideoCustomAction(
                     '拉黑：${videoItem.owner.name}',
-                    const Icon(Icons.block_rounded, size: 20),
+                    const Icon(AppIcons.blockFilled, size: 20),
                     () => showDialog(
                       context: context,
                       builder: (context) {

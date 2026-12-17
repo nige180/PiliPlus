@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -194,7 +195,7 @@ class _FavDetailPageState extends State<FavDetailPage>
             },
           );
         },
-        icon: const Icon(Icons.search_outlined),
+        icon: const Icon(AppIcons.search),
       ),
       Obx(() {
         final attr = controller.folderInfo.value.attr;
@@ -206,14 +207,14 @@ class _FavDetailPageState extends State<FavDetailPage>
                 onPressed: () => ShareUtils.shareText(
                   'https://www.bilibili.com/medialist/detail/ml${controller.mediaId}',
                 ),
-                icon: const Icon(Icons.share),
+                icon: const Icon(AppIcons.share),
               );
       }),
       pageOrderBtn,
       Obx(
         () {
           return PopupMenuButton<FavOrderType>(
-            icon: const Icon(Icons.sort),
+            icon: const Icon(AppIcons.sort),
             initialValue: controller.order.value,
             tooltip: '排序方式',
             onSelected: (value) => controller
@@ -232,6 +233,7 @@ class _FavDetailPageState extends State<FavDetailPage>
       ),
       if (controller.account.isLogin)
         PopupMenuButton(
+          tooltip: '更多操作',
           icon: const Icon(Icons.more_vert),
           itemBuilder: (context) {
             final isOwner = controller.isOwner;
@@ -359,7 +361,7 @@ class _FavDetailPageState extends State<FavDetailPage>
     final style = TextStyle(
       height: 1,
       fontSize: 13,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     return FlexibleSpaceBar(
       background: Padding(
@@ -405,7 +407,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                             onPressed: () => controller.onFav(isFav),
                             icon: isFav
                                 ? const Icon(Icons.favorite)
-                                : const Icon(Icons.favorite_border),
+                                : const Icon(AppIcons.favoriteBorder),
                             bgColor: isFav
                                 ? theme.colorScheme.secondaryContainer
                                 : theme.colorScheme.onInverseSurface,
@@ -491,7 +493,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                       child: Text(
                         controller.isEnd ? '没有更多了' : '加载中...',
                         style: TextStyle(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           fontSize: 14,
                         ),
                       ),

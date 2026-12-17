@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async' show Timer;
 import 'dart:math' as math;
 
@@ -80,7 +82,7 @@ class _VolumeButtonState extends State<VolumeButton> {
                     ? Icons.volume_off
                     : volume < 0.5
                     ? Icons.volume_down
-                    : Icons.volume_up,
+                    : AppIcons.volumeUp,
                 color: theme.onSurfaceVariant,
                 size: 22.0,
               ),

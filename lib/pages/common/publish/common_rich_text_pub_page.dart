@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io' show File, HttpException;
 
 import 'package:PiliPlus/common/style.dart';
@@ -165,7 +167,7 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
             top: 34,
             right: 5,
             child: iconButton(
-              icon: const Icon(Icons.edit),
+              icon: const Icon(AppIcons.edit),
               onPressed: () => onCropImage(index, image),
               size: 24,
               iconSize: 14,
@@ -176,7 +178,7 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
           top: 5,
           right: 5,
           child: iconButton(
-            icon: const Icon(Icons.clear),
+            icon: const Icon(AppIcons.clear),
             onPressed: onClear,
             size: 24,
             iconSize: 14,

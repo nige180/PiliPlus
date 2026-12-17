@@ -113,15 +113,16 @@ class SearchArchiveGrpc extends StatelessWidget {
             ),
           ),
           Positioned(
-            bottom: 0,
-            right: 12,
-            width: 29,
-            height: 29,
+            bottom: -6,
+            right: 4,
+            width: 44,
+            height: 44,
             child: PopupMenuButton(
               padding: EdgeInsets.zero,
+              tooltip: '功能菜单',
               icon: Icon(
                 Icons.more_vert_outlined,
-                color: Theme.of(context).colorScheme.outline,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 17,
               ),
               position: PopupMenuPosition.under,
@@ -197,7 +198,7 @@ class SearchArchiveGrpc extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               height: 1,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
               overflow: TextOverflow.clip,
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -30,7 +31,7 @@ class _MusicRecommendPageState extends State<MusicRecommendPage>
     final theme = Theme.of(context);
     final padding = MediaQuery.viewPaddingOf(context);
     return Material(
-      color: theme.colorScheme.surface,
+      color: Style.cardColor(Theme.of(context)),
       child: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(

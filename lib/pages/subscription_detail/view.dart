@@ -58,7 +58,7 @@ class _SubDetailPageState extends State<SubDetailPage>
     final theme = Theme.of(context);
     final padding = MediaQuery.viewPaddingOf(context);
     return Material(
-      color: theme.colorScheme.surface,
+      color: theme.scaffoldBackgroundColor,
       child: refreshIndicator(
         onRefresh: controller.onRefresh,
         child: CustomScrollView(
@@ -127,7 +127,7 @@ class _SubDetailPageState extends State<SubDetailPage>
     final style = TextStyle(
       height: 1,
       fontSize: 13,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     Widget cover = NetworkImgLayer(
       width: 176,

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
@@ -78,7 +81,7 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
                           final height = heightFac * 38;
                           return GridView.builder(
                             physics: platformClampingPhysics,
-                            padding: const .all(12),
+                            padding: const .all(AppMetric.cardInnerPad),
                             gridDelegate:
                                 SliverGridDelegateWithMaxCrossAxisExtent(
                                   maxCrossAxisExtent: widthFac * 40,
@@ -164,7 +167,7 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
   Widget _errorWidget([String? errMsg]) => Center(
     child: TextButton.icon(
       onPressed: _emotePanelController.onReload,
-      icon: const Icon(Icons.refresh),
+      icon: const Icon(AppIcons.refresh),
       label: Text(errMsg ?? '没有数据'),
     ),
   );

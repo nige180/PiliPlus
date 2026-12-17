@@ -24,7 +24,9 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('登录设备')),
+      appBar: AppBar(
+        title: const Text('登录设备', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(
@@ -52,7 +54,7 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
         if (response != null && response.isNotEmpty) {
           final divider = Divider(
             height: 1,
-            color: colorScheme.outline.withValues(alpha: 0.1),
+            color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
           );
           return SliverList.separated(
             itemBuilder: (context, index) {
@@ -72,12 +74,14 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
   }
 
   Widget _buildItem(ColorScheme colorScheme, LoginDevice item) {
-    final style = TextStyle(fontSize: 14, color: colorScheme.outline);
+    final style = TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant);
     return ListTile(
       dense: true,
       title: Text(
         item.deviceName ?? '',
         style: const TextStyle(fontSize: 15),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
         '${item.latestLoginAt} ${item.source}',

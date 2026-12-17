@@ -397,8 +397,8 @@ mixin BlockMixin on GetxController {
                     ),
                     if (item.segment.$2 != 0)
                       SizedBox(
-                        width: 36,
-                        height: 36,
+                        width: 44,
+                        height: 44,
                         child: IconButton(
                           tooltip: item.skipType == SkipType.showOnly
                               ? '跳至此片段'
@@ -412,7 +412,6 @@ mixin BlockMixin on GetxController {
                           },
                           style: IconButton.styleFrom(
                             padding: EdgeInsets.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           icon: Icon(
                             item.skipType == SkipType.showOnly

@@ -2178,7 +2178,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 child: Text(
                   '取消',
                   style: TextStyle(
-                    color: theme.colorScheme.outline,
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

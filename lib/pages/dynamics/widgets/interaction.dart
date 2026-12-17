@@ -29,7 +29,7 @@ Widget dynInteraction({
         border: Border(
           left: BorderSide(
             width: 1.5,
-            color: theme.colorScheme.outline.withValues(alpha: 0.3),
+            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
           ),
         ),
       ),
@@ -61,7 +61,7 @@ Widget _item(
             padding: const .only(right: 6),
             child: Icon(
               size: 13,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
               switch (item.type) {
                 1 => FontAwesomeIcons.comment,
                 _ => FontAwesomeIcons.thumbsUp,

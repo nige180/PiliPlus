@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -23,11 +24,11 @@ Widget noneWidget(ThemeData theme, String? tips) => Row(
     Icon(
       Icons.error,
       size: 18,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     ),
     Text(
       tips ?? '已失效',
-      style: TextStyle(color: theme.colorScheme.outline),
+      style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
     ),
   ],
 );
@@ -163,7 +164,7 @@ Widget module(
                         Text(
                           common.desc!,
                           style: TextStyle(
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                             fontSize: theme.textTheme.labelMedium!.fontSize,
                           ),
                           maxLines: 1,
@@ -227,7 +228,7 @@ Widget module(
                       Text(
                         music.label!,
                         style: TextStyle(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           fontSize: theme.textTheme.labelMedium!.fontSize,
                         ),
                         maxLines: 1,
@@ -288,7 +289,7 @@ Widget module(
                       major.medialist!.subTitle!,
                       style: TextStyle(
                         fontSize: theme.textTheme.labelLarge!.fontSize,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -313,7 +314,9 @@ Widget module(
     default:
       return Padding(
         padding: floor == 1
-            ? const EdgeInsets.symmetric(horizontal: 12)
+            ? const EdgeInsets.symmetric(
+                horizontal: AppMetric.pagePaddingCompact,
+              )
             : EdgeInsets.zero,
         child: Text('暂未支持的类型: \n${item.idStr}\n${item.type}'),
       );

@@ -32,12 +32,16 @@ class DynMentionItem extends StatelessWidget {
         title: Text(
           item.name!,
           style: const TextStyle(fontSize: 15),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: item.fans == null
             ? null
             : Text(
                 '${NumUtils.numFormat(item.fans)}粉丝',
-                style: TextStyle(color: ColorScheme.of(context).outline),
+                style: TextStyle(
+                  color: ColorScheme.of(context).onSurfaceVariant,
+                ),
               ),
         trailing: onCheck == null
             ? null

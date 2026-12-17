@@ -92,7 +92,10 @@ Future<void> importFromClipBoard<T>(
             actions: [
               TextButton(
                 onPressed: Get.back,
-                child: Text('取消', style: TextStyle(color: colorScheme.outline)),
+                child: Text(
+                  '取消',
+                  style: TextStyle(color: colorScheme.onSurfaceVariant),
+                ),
               ),
               TextButton(
                 onPressed: () => Get.back(result: true),
@@ -183,7 +186,7 @@ void importFromInput<T>(
           child: Text(
             '取消',
             style: TextStyle(
-              color: ColorScheme.of(context).outline,
+              color: ColorScheme.of(context).onSurfaceVariant,
             ),
           ),
         ),
@@ -273,7 +276,7 @@ Future<void> _importAllDataFromArchive(BuildContext context) async {
       onPressed: Get.back,
       child: Text(
         '取消',
-        style: TextStyle(color: ColorScheme.of(context).outline),
+        style: TextStyle(color: ColorScheme.of(context).onSurfaceVariant),
       ),
     ),
     TextButton(
@@ -377,7 +380,8 @@ Future<void> showImportExportDialog<T>(
         ),
         Divider(
           height: 1,
-          color: ColorScheme.of(context).outline.withValues(alpha: 0.1),
+          color: ColorScheme.of(context).onSurfaceVariant
+              .withValues(alpha: 0.1),
         ),
         DialogOption(
           child: const Text('输入', style: style),

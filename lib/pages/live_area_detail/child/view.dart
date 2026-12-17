@@ -116,7 +116,7 @@ class _LiveAreaChildPageState extends State<LiveAreaChildPage>
           return SliverMainAxisGroup(
             slivers: [
               SliverPinnedHeader(
-                backgroundColor: colorScheme.surface,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                 child: SizedBox(
                   height: 48,
                   child: Obx(() {

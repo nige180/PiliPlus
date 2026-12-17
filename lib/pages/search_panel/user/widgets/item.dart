@@ -19,7 +19,7 @@ class SearchUserItem extends StatelessWidget {
     final theme = Theme.of(context);
     final style = TextStyle(
       fontSize: theme.textTheme.labelSmall!.fontSize,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     return Material(
       type: MaterialType.transparency,

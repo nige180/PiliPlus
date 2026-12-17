@@ -156,7 +156,7 @@ class _HistoryPageState extends State<HistoryPage>
   }
 
   AppBar get _buildAppBar => AppBar(
-    title: const Text('观看记录'),
+    title: const Text('观看记录', maxLines: 1, overflow: TextOverflow.ellipsis),
     actions: [
       IconButton(
         tooltip: '搜索',
@@ -164,6 +164,7 @@ class _HistoryPageState extends State<HistoryPage>
         icon: const Icon(AppIcons.search),
       ),
       PopupMenuButton(
+        tooltip: '历史记录菜单',
         itemBuilder: (_) => [
           PopupMenuItem(
             onTap: () => _historyController.baseCtr.onPauseHistory(context),
@@ -255,7 +256,7 @@ class _HistoryPageState extends State<HistoryPage>
                       WidgetSpan(
                         alignment: PlaceholderAlignment.middle,
                         child: Icon(
-                          Icons.info_outline,
+                          AppIcons.info,
                           size: 18,
                           color: theme.onSecondaryContainer,
                         ),

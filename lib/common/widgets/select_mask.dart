@@ -23,7 +23,7 @@ Widget selectMask(
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: colorScheme.surface.withValues(alpha: 0.8),
+            color: colorScheme.surfaceContainer.withValues(alpha: 0.85),
             shape: BoxShape.circle,
           ),
           child: Icon(

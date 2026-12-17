@@ -14,7 +14,7 @@ class ActionPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
-    final outline = theme.colorScheme.outline;
+    final outline = theme.colorScheme.onSurfaceVariant;
     final moduleStat = item.modules.moduleStat!;
     final forward = moduleStat.forward!;
     final comment = moduleStat.comment!;

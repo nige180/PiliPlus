@@ -171,7 +171,7 @@ class _FollowChildPageState extends State<FollowChildPage>
                               mid: _followController.mid,
                               name: widget.controller?.name.value,
                             ),
-                            color: colorScheme.outline,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ],
                       ),

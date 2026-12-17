@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -43,14 +44,14 @@ abstract class BaseVideoWebState<
     final colorScheme = ColorScheme.of(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: Text(name),
+        title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           Obx(
             () {
               final order = controller.order.value;
               return PopupMenuButton<V>(
                 tooltip: '排序',
-                icon: const Icon(Icons.sort),
+                icon: const Icon(AppIcons.sort),
                 initialValue: order,
                 onSelected: controller.queryBySort,
                 itemBuilder: (_) => values
@@ -118,7 +119,7 @@ abstract class BaseVideoWebState<
 
   Widget buildHeader(ColorScheme colorScheme) {
     return SliverPinnedHeader(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
         padding: const .fromLTRB(14, 0, 8, 4),
         child: Stack(

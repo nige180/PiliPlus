@@ -192,7 +192,7 @@ class SeasonInfoItem extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             height: 1.6,
-                            color: colorScheme.outline,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                         // pageInfo.entries.first.moreBtn(colorScheme),

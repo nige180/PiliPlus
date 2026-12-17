@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:convert' show jsonDecode;
 import 'dart:io' show Platform;
 
@@ -155,7 +157,7 @@ class _GeetestWebviewDialogState extends State<GeetestWebviewDialog> {
           left: 8,
           top: 8,
           child: IconButton(
-            icon: const Icon(Icons.close),
+            icon: const Icon(AppIcons.close),
             onPressed: Get.back,
             tooltip: '关闭',
           ),

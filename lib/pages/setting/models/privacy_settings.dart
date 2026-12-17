@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/stateful_builder.dart';
 import 'package:PiliPlus/models/common/account_type.dart';
@@ -15,7 +16,7 @@ List<SettingsModel> get privacySettings => [
     onTap: (context, setState) => Get.toNamed('/blackListPage'),
     title: '黑名单管理',
     subtitle: '已拉黑用户',
-    leading: const Icon(Icons.block),
+    leading: const Icon(AppIcons.block),
   ),
   const NormalModel(
     title: 'buvid设置',
@@ -42,7 +43,7 @@ List<SettingsModel> get privacySettings => [
         ),
       );
     },
-    leading: const Icon(Icons.flag_outlined),
+    leading: const Icon(AppIcons.flag),
     title: '了解账号模式',
     subtitle: '查看各个账号模式作用的API列表',
   ),
@@ -112,7 +113,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
                               i.$2.text = LoginUtils.generateBuvid(),
                           iconSize: 24,
                           tooltip: '随机',
-                          icon: const Icon(Icons.casino_outlined),
+                          icon: const Icon(AppIcons.casino),
                         ),
                       ),
                       inputFormatters: filter,
@@ -126,7 +127,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
               onPressed: Get.back,
               child: Text(
                 '取消',
-                style: TextStyle(color: theme.colorScheme.outline),
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
             TextButton(

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,7 +31,12 @@ class ActionRowLineItem extends StatelessWidget {
           onTap?.call(),
         },
         child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 4.5),
+          padding: const EdgeInsets.fromLTRB(
+            AppMetric.pagePaddingCompact,
+            4,
+            12,
+            4.5,
+          ),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(30)),
             border: Border.all(

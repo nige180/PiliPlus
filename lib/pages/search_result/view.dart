@@ -101,7 +101,9 @@ class _SearchResultPageState extends State<SearchResultPage>
               child: SizedBox(
                 height: 40,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppMetric.pagePaddingCompact,
+                  ),
                   child: Row(
                     children: [
                       Icon(

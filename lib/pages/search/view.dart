@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/atlas/components.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -164,9 +165,9 @@ class _SearchPageState extends State<SearchPage> {
         10,
         !isTrending && (isPortrait || _searchController.enableTrending)
             ? 4
-            : 25,
-        4,
-        25,
+            : 20,
+        10,
+        20,
       ),
       sliver: SliverMainAxisGroup(
         slivers: [
@@ -237,7 +238,7 @@ class _SearchPageState extends State<SearchPage> {
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
+            padding: const EdgeInsets.fromLTRB(AppMetric.pagePadding, 12, 8, 4),
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
@@ -268,6 +269,7 @@ class _SearchPageState extends State<SearchPage> {
               title: Text(term),
               onTap: () => _searchController.onClickKeyword(term),
               onLongPress: () => _searchController.onLongSelect(term),
+              onCopy: () => Utils.copyText(term),
             );
           },
         ),

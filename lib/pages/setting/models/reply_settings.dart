@@ -34,7 +34,7 @@ List<SettingsModel> get replySettings => [
   NormalModel(
     title: '评论折叠行数',
     subtitle: '0行为不折叠',
-    leading: const Icon(Icons.compress),
+    leading: const Icon(AppIcons.compress),
     getTrailing: (theme) => Text(
       '${ReplyItemGrpc.replyLengthLimit}行',
       style: SettingStyle.value(theme),
@@ -43,7 +43,7 @@ List<SettingsModel> get replySettings => [
   ),
   const SwitchModel(
     title: '记录评论',
-    leading: Icon(Icons.message_outlined),
+    leading: Icon(AppIcons.comment),
     setKey: SettingBoxKey.saveReply,
     defaultVal: true,
     needReboot: true,
@@ -72,18 +72,18 @@ List<SettingsModel> get replySettings => [
   const NormalModel(
     title: '屏蔽评论@数量',
     getSubtitle: _replyAtBlockSubtitle,
-    leading: Icon(Icons.pin_outlined),
+    leading: Icon(AppIcons.pin),
     onTap: _showReplyAtBlockDialog,
   ),
   const SwitchModel(
     title: '屏蔽只包含@的评论',
-    leading: Icon(Icons.alternate_email),
+    leading: Icon(AppIcons.alternateEmail),
     setKey: SettingBoxKey.blockAtOnlyReply,
     onChanged: _onBlockAtOnlyReplyChanged,
   ),
   const SwitchModel(
     title: '屏蔽复制简介评论',
-    leading: Icon(Icons.summarize),
+    leading: Icon(AppIcons.summarize),
     setKey: SettingBoxKey.filterIntro,
     defaultVal: false,
   ),
@@ -98,7 +98,7 @@ List<SettingsModel> get replySettings => [
   NormalModel(
     title: '线程式评论折叠阈值',
     getSubtitle: () => '当前：「${Pref.foldDepth}」，0为不折叠',
-    leading: const Icon(Icons.compress),
+    leading: const Icon(AppIcons.compress),
     onTap: _showReplyDepthDialog,
   ),
   SwitchModel(
@@ -112,13 +112,13 @@ List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '默认展示评论区',
     subtitle: '在视频详情页默认切换至评论区页（仅Tab型布局）',
-    leading: Icon(Icons.mode_comment_outlined),
+    leading: Icon(AppIcons.modeComment),
     setKey: SettingBoxKey.defaultShowComment,
     defaultVal: false,
   ),
   PopupModel(
     title: '评论展示',
-    leading: const Icon(Icons.whatshot_outlined),
+    leading: const Icon(AppIcons.whatshot),
     value: () => Pref.replySortType,
     items: ReplySortType.values.take(2),
     onSelected: (value, setState) => GStorage.setting
@@ -155,7 +155,7 @@ void _showReplyLengthDialog(BuildContext context, VoidCallback setState) {
           onPressed: Get.back,
           child: Text(
             '取消',
-            style: TextStyle(color: ColorScheme.of(context).outline),
+            style: TextStyle(color: ColorScheme.of(context).onSurfaceVariant),
           ),
         ),
         TextButton(
@@ -215,7 +215,7 @@ Future<void> _showReplyAtBlockDialog(
           onPressed: Get.back,
           child: Text(
             '取消',
-            style: TextStyle(color: ColorScheme.of(context).outline),
+            style: TextStyle(color: ColorScheme.of(context).onSurfaceVariant),
           ),
         ),
         TextButton(

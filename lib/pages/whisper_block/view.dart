@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -29,7 +31,13 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('消息屏蔽词')),
+      appBar: AppBar(
+        title: const Text(
+          '消息屏蔽词',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: Obx(() => _buildBody(theme, _controller.loadingState.value)),
     );
   }
@@ -46,7 +54,9 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppMetric.pagePaddingCompact,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -54,7 +64,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                           '点击屏蔽词即可删除',
                           style: TextStyle(
                             fontSize: 14,
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
                         if (_controller.listLimit != null)
@@ -63,7 +73,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                               '${_controller.count.value}/${_controller.listLimit}',
                               style: TextStyle(
                                 fontSize: 14,
-                                color: theme.colorScheme.outline,
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ),
@@ -72,7 +82,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                   ),
                   Expanded(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(AppMetric.cardInnerPad),
                       child: Wrap(
                         spacing: 12,
                         runSpacing: 12,
@@ -104,7 +114,10 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       onPressed: _onAdd,
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [Icon(Icons.add, size: 22), Text('添加消息屏蔽词')],
+                        children: [
+                          Icon(AppIcons.add, size: 22),
+                          Text('添加消息屏蔽词'),
+                        ],
                       ),
                     ),
                   ),
@@ -133,7 +146,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add, size: 22),
+                          Icon(AppIcons.add, size: 22),
                           Text('添加'),
                         ],
                       ),
@@ -180,7 +193,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       onTap: Get.back,
                       behavior: HitTestBehavior.opaque,
                       child: Icon(
-                        Icons.clear,
+                        AppIcons.clear,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -218,7 +231,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                   },
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [Icon(Icons.add, size: 22), Text('添加消息屏蔽词')],
+                    children: [Icon(AppIcons.add, size: 22), Text('添加消息屏蔽词')],
                   ),
                 ),
               ],

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/model_owner.dart';
 import 'package:collection/collection.dart';
@@ -22,7 +23,7 @@ Widget avatars({
   } else {
     final decoration = BoxDecoration(
       shape: .circle,
-      border: Border.all(color: colorScheme.surface),
+      border: Border.all(color: colorScheme.surfaceContainer),
     );
     return SizedBox(
       height: size,

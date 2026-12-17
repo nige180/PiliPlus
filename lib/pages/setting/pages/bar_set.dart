@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -70,7 +71,7 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
   Widget build(BuildContext context) {
     return SimpleScaffold(
       appBar: AppBar(
-        title: Text('$title编辑'),
+        title: Text('$title编辑', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           TextButton(onPressed: onReset, child: const Text('重置')),
           TextButton(onPressed: saveEdit, child: const Text('保存')),
@@ -97,7 +98,7 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
                   setState(() {});
                 },
                 title: Text(e.first.label),
-                secondary: const Icon(Icons.drag_indicator_rounded),
+                secondary: const Icon(AppIcons.dragIndicator),
               ),
             )
             .toList(),

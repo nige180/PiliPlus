@@ -70,7 +70,7 @@ class ArticleListItem extends StatelessWidget {
                         item.summary!,
                         style: TextStyle(
                           fontSize: 13,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -81,18 +81,18 @@ class ArticleListItem extends StatelessWidget {
                       children: [
                         StatWidget(
                           value: item.stats?.view,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           type: StatType.view,
                         ),
                         StatWidget(
                           type: StatType.like,
                           value: item.stats?.like,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                         StatWidget(
                           type: StatType.reply,
                           value: item.stats?.reply,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ],
                     ),

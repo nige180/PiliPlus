@@ -15,6 +15,8 @@
  * along with PiliPlus.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -784,7 +786,7 @@ class RichTextEditingController extends TextEditingController {
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.bar_chart_rounded,
+                    AppIcons.barChart,
                     size: 22,
                     color: richStyle!.color,
                   ),

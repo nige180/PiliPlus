@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
@@ -145,7 +147,9 @@ class _FullScreenScState extends State<FullScreenSc> {
                 child: Align(
                   alignment: .topRight,
                   child: Container(
-                    padding: const .symmetric(horizontal: 16),
+                    padding: const .symmetric(
+                      horizontal: AppMetric.pagePadding,
+                    ),
                     constraints: const BoxConstraints(maxWidth: 400),
                     child: Column(
                       mainAxisSize: .min,

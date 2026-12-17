@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
@@ -71,8 +72,8 @@ class _UpPanelState extends State<UpPanel> {
                         alignment: .middle,
                         child: Icon(
                           controller.showLiveUp
-                              ? Icons.expand_less
-                              : Icons.expand_more,
+                              ? AppIcons.expandLess
+                              : AppIcons.expandMore,
                           size: 12,
                           color: theme.colorScheme.primary,
                         ),

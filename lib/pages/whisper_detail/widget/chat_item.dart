@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -125,12 +127,14 @@ class ChatItem extends StatelessWidget {
                   Divider(
                     height: 10,
                     thickness: 1,
-                    color: theme.colorScheme.outline.withValues(alpha: 0.2),
+                    color: theme.colorScheme.onSurfaceVariant.withValues(
+                      alpha: 0.2,
+                    ),
                   ),
                   Text(
                     '此条消息为自动回复',
                     style: theme.textTheme.labelMedium!.copyWith(
-                      color: theme.colorScheme.outline,
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -148,7 +152,7 @@ class ChatItem extends StatelessWidget {
           child: Text(
             DateFormatUtils.chatFormat(item.timestamp.toInt()),
             textAlign: TextAlign.center,
-            style: TextStyle(color: theme.colorScheme.outline),
+            style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
           ),
         ),
         GestureDetector(
@@ -307,7 +311,7 @@ class ChatItem extends StatelessWidget {
           color: theme.colorScheme.onInverseSurface,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
         ),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppMetric.cardInnerPad),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 6,
@@ -482,10 +486,15 @@ class ChatItem extends StatelessWidget {
                   ),
                   if (attachMsg?.isNotEmpty ?? false)
                     Container(
-                      margin: const .fromLTRB(12, 0, 12, 8),
+                      margin: const .fromLTRB(
+                        AppMetric.pagePaddingCompact,
+                        0,
+                        12,
+                        8,
+                      ),
                       padding: const .symmetric(horizontal: 11, vertical: 3.5),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.surface,
+                        color: Style.cardColor(theme),
                         borderRadius: const .all(.circular(6)),
                       ),
                       child: msgTypeText_1(
@@ -653,7 +662,7 @@ class ChatItem extends StatelessWidget {
         style: TextStyle(
           height: 1.5,
           letterSpacing: 0.6,
-          color: theme.colorScheme.outline.withValues(alpha: 0.8),
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );
@@ -754,7 +763,7 @@ class ChatItem extends StatelessWidget {
           color: theme.colorScheme.onInverseSurface,
           borderRadius: const BorderRadius.all(Radius.circular(16)),
         ),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppMetric.cardInnerPad),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -778,7 +787,9 @@ class ChatItem extends StatelessWidget {
                       width: 80,
                       child: Text(
                         e['title'],
-                        style: TextStyle(color: theme.colorScheme.outline),
+                        style: TextStyle(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                     Expanded(child: Text(e['detail'])),

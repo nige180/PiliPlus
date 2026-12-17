@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 
 import 'package:PiliPlus/atlas/performance/display_mode_policy.dart';
@@ -78,12 +81,14 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
         preferred != DisplayMode.auto &&
         active.refreshRate < preferred.refreshRate;
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('屏幕帧率')),
+      appBar: AppBar(
+        title: const Text('屏幕帧率', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: Column(
         crossAxisAlignment: .start,
         children: [
           Container(
-            margin: const .fromLTRB(16, 12, 16, 8),
+            margin: const .fromLTRB(AppMetric.pagePadding, 12, 16, 8),
             padding: const .all(14),
             decoration: BoxDecoration(
               color: c.surfaceContainerHigh,
@@ -92,7 +97,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
             child: Row(
               crossAxisAlignment: .start,
               children: [
-                Icon(Icons.speed_rounded, size: 22, color: c.primary),
+                Icon(AppIcons.speed, size: 22, color: c.primary),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

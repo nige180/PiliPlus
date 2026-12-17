@@ -96,7 +96,7 @@ class FavNoteItem extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         height: 1,
-                        color: colorScheme.outline,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                     const Spacer(),
@@ -106,7 +106,7 @@ class FavNoteItem extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
                         height: 1,
-                        color: colorScheme.outline,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

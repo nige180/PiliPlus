@@ -71,11 +71,12 @@ class LiveCardVApp extends StatelessWidget {
         ),
         if (!item.feedback.isNullOrEmpty)
           Positioned(
-            right: -5,
-            bottom: -2,
-            width: 29,
-            height: 29,
+            right: -12,
+            bottom: -9,
+            width: 44,
+            height: 44,
             child: IconButton(
+              tooltip: '不感兴趣',
               padding: .zero,
               onPressed: () {
                 Widget actionButton(Reason r) => SearchText(
@@ -116,7 +117,7 @@ class LiveCardVApp extends StatelessWidget {
                                 TextSpan(
                                   text: '\n${i.subtitle}',
                                   style: TextStyle(
-                                    color: theme.colorScheme.outline,
+                                    color: theme.colorScheme.onSurfaceVariant,
                                   ),
                                 ),
                               ],
@@ -147,7 +148,7 @@ class LiveCardVApp extends StatelessWidget {
               icon: Icon(
                 Icons.more_vert_outlined,
                 size: 17,
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ),

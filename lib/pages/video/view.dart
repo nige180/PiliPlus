@@ -498,7 +498,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return Obx(() {
       final isFullScreen = this.isFullScreen;
       return SimpleScaffold(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: removeAppBar(isFullScreen)
             ? null
             : Obx(() {
@@ -636,7 +636,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return Opacity(
       opacity: videoDetailController.scrollRatio.value,
       child: Container(
-        color: colorScheme.surface,
+        color: Theme.of(context).scaffoldBackgroundColor,
         alignment: .topCenter,
         child: SizedBox(
           height: AppMetric.topBarHeight,
@@ -753,7 +753,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledLandscape => Obx(() {
     final isFullScreen = this.isFullScreen;
     return SimpleScaffold(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(
@@ -969,7 +969,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledAlmostSquare => Obx(() {
     final isFullScreen = this.isFullScreen;
     return SimpleScaffold(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(
@@ -1111,6 +1111,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   });
 
   Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PopupMenuButton(
+    tooltip: '更多操作',
     icon: Icon(size: 22, Icons.more_vert, color: color, shadows: shadows),
     itemBuilder: (BuildContext context) => <PopupMenuEntry>[
       PopupMenuItem(
@@ -1347,7 +1348,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       decoration: BoxDecoration(
         // 官方「简介 / 评论 / 发弹幕」这一条是白底，压在灰色视频区下方；
         // 原来没有底色，会透出页面灰，看起来发脏。
-        color: theme.colorScheme.surface,
+        color: Style.cardColor(theme),
         border: Border(
           bottom: BorderSide(
             // 细线用统一的 outlineVariant，比原来的 10% 透明更清晰
@@ -1394,6 +1395,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 final ctr = videoDetailController.plPlayerController;
                 final enableShowDanmaku = ctr.enableShowDanmaku.value;
                 return IconButton(
+                  tooltip: '显示 / 隐藏弹幕',
                   onPressed: () {
                     final newVal = !enableShowDanmaku;
                     ctr.enableShowDanmaku.value = newVal;
@@ -1625,7 +1627,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   height: 1,
                   indent: 12,
                   endIndent: 12,
-                  color: colorScheme.outline.withValues(alpha: .08),
+                  color: colorScheme.onSurfaceVariant.withValues(alpha: .08),
                 ),
               ),
             ),
@@ -1664,7 +1666,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
               borderRadius: const .all(.circular(14)),
               child: Container(
                 height: 54,
-                padding: const .symmetric(horizontal: 16),
+                padding: const .symmetric(horizontal: AppMetric.pagePadding),
                 decoration: BoxDecoration(
                   color: colorScheme.secondaryContainer.withValues(alpha: 0.95),
                   borderRadius: const .all(.circular(14)),
@@ -1742,7 +1744,9 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           if (videoDetail.hasParts)
             if (videoDetail.ugcSeason != null)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppMetric.pagePadding,
+                ),
                 child: PagePanel(
                   showList: false,
                   showEpisodes: showEpisodes,
@@ -1764,11 +1768,13 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
               const SizedBox(height: 8),
               Divider(
                 height: 1,
-                color: colorScheme.outline.withValues(alpha: 0.1),
+                color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
               ),
             ],
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppMetric.pagePaddingCompact,
+              ),
               child: ugc.SeasonPanel(
                 canTap: false,
                 showEpisodes: showEpisodes,

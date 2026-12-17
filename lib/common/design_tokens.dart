@@ -82,6 +82,14 @@ abstract final class AppTypographyIconSize {
 abstract final class AppMetric {
   static const cardGap = 4.0;
   static const cardBorderWidth = 0.6;
+
+  /// 页面/卡片统一间距刻度，避免各页面各写一套魔法数字。
+  static const pagePadding = 16.0;
+  static const pagePaddingCompact = 12.0;
+  static const cardInnerPad = 12.0;
+  static const sectionGap = 12.0;
+  static const touchTarget = 44.0;
+  static const touchTargetLarge = 48.0;
   static const gridGap = cardGap;
   static const gridPadding = cardGap;
   static const feedRowGap = cardGap;

@@ -61,6 +61,7 @@ class MainController extends GetxController
   final floatingNavBar = Pref.floatingNavBar;
   final useSideBar = Pref.useSideBar;
   final hideSideBarLabel = Pref.hideSideBarLabel;
+  final RxBool hideBottomNavLabel = Pref.hideBottomNavLabel.obs;
   final mainTabBarView = Pref.mainTabBarView;
   late final optTabletNav = Pref.optTabletNav;
 

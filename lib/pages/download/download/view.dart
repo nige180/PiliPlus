@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
@@ -175,7 +177,11 @@ class _DownloadPageState extends State<DownloadPage>
             ctr: _controller,
             actions: [updateBtn()],
             child: AppBar(
-              title: const Text('离线缓存'),
+              title: const Text(
+                '离线缓存',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               actions: [
                 IconButton(
                   tooltip: '搜索',
@@ -184,7 +190,7 @@ class _DownloadPageState extends State<DownloadPage>
                     if (!mounted) return;
                     Get.to(DownloadSearchPage(progress: _progress));
                   },
-                  icon: const Icon(Icons.search),
+                  icon: const Icon(AppIcons.search),
                 ),
                 IconButton(
                   tooltip: '多选',

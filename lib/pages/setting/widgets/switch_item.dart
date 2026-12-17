@@ -97,7 +97,12 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
       titleAlignment: ListTileTitleAlignment.center,
       enabled: enabled,
       onTap: widget.onTap == null ? switchChange : () => widget.onTap!(context),
-      title: Text(widget.title, style: titleStyle),
+      title: Text(
+        widget.title,
+        style: titleStyle,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: widget.subtitle != null
           ? Text(
               widget.subtitle!,

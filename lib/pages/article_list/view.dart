@@ -45,7 +45,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: colorScheme.surface,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(
@@ -103,7 +103,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
     late final style = TextStyle(color: colorScheme.onSurfaceVariant);
     late final divider = TextSpan(
       text: '  |  ',
-      style: TextStyle(color: colorScheme.outline.withValues(alpha: 0.7)),
+      style: TextStyle(color: colorScheme.onSurfaceVariant),
     );
     return SliverAppBar.medium(
       title: Text(item.name!),

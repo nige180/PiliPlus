@@ -21,7 +21,13 @@ class _LogPageState<T> extends State<LogPage<T>> {
   Widget build(BuildContext context) {
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: AppBar(title: Text(_controller.title)),
+      appBar: AppBar(
+        title: Text(
+          _controller.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: CustomScrollView(
         slivers: [
           SliverPadding(

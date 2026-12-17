@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models_new/match/match_info/contest.dart';
 import 'package:PiliPlus/models_new/match/match_info/team.dart';
@@ -69,7 +70,9 @@ Widget? buildMatchBtn(ColorScheme colorScheme, MatchContest contest) {
       style: const ButtonStyle(
         visualDensity: .compact,
         tapTargetSize: .shrinkWrap,
-        padding: WidgetStatePropertyAll(.symmetric(horizontal: 16)),
+        padding: WidgetStatePropertyAll(
+          .symmetric(horizontal: AppMetric.pagePadding),
+        ),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(borderRadius: .all(.circular(6))),
         ),
@@ -81,7 +84,9 @@ Widget? buildMatchBtn(ColorScheme colorScheme, MatchContest contest) {
     late final outlinedStyle = ButtonStyle(
       visualDensity: .compact,
       tapTargetSize: .shrinkWrap,
-      padding: const WidgetStatePropertyAll(.symmetric(horizontal: 16)),
+      padding: const WidgetStatePropertyAll(
+        .symmetric(horizontal: AppMetric.pagePadding),
+      ),
       shape: WidgetStatePropertyAll(
         RoundedRectangleBorder(
           borderRadius: const .all(.circular(6)),
@@ -149,7 +154,7 @@ Widget buildContestItem(ColorScheme colorScheme, MatchContest contest) {
                 ),
             ],
           ),
-          style: TextStyle(fontSize: 14, color: colorScheme.outline),
+          style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
         ),
       ),
       const SizedBox(height: 5),

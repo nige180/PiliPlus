@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -120,7 +121,7 @@ class VideoCardHLater extends StatelessWidget {
                       textAlign: TextAlign.start,
                       style: TextStyle(
                         fontSize: 14,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -147,7 +148,7 @@ class VideoCardHLater extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         height: 1,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                         overflow: TextOverflow.clip,
                       ),
                     ),
@@ -170,8 +171,8 @@ class VideoCardHLater extends StatelessWidget {
             child: iconButton(
               tooltip: '移除',
               onPressed: () => ctr.toViewDel(context, index, videoItem.aid!),
-              icon: const Icon(Icons.clear),
-              iconColor: theme.colorScheme.outline,
+              icon: const Icon(AppIcons.clear),
+              iconColor: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],

@@ -348,6 +348,8 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             title: const Text(
               '复制链接',
               style: TextStyle(fontSize: 15),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
             onTap: () {
               Get.back();
@@ -367,8 +369,23 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
           ListTile(
             dense: true,
             title: const Text(
+              '复制视频标题',
+              style: TextStyle(fontSize: 15),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            onTap: () {
+              Get.back();
+              Utils.copyText(videoDetail.title ?? '');
+            },
+          ),
+          ListTile(
+            dense: true,
+            title: const Text(
               '其它app打开',
               style: TextStyle(fontSize: 15),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
             onTap: () {
               Get.back();
@@ -381,6 +398,8 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               title: const Text(
                 '分享视频',
                 style: TextStyle(fontSize: 15),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
               onTap: () {
                 Get.back();
@@ -397,6 +416,8 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               title: const Text(
                 '分享至动态',
                 style: TextStyle(fontSize: 15),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
               onTap: () {
                 Get.back();
@@ -425,6 +446,8 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               title: const Text(
                 '分享至消息',
                 style: TextStyle(fontSize: 15),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
               onTap: () {
                 Get.back();

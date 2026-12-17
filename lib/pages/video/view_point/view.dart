@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/style.dart';
@@ -77,7 +79,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
-              color: colorScheme.outline.withValues(alpha: 0.1),
+              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
             ),
           ),
         ),
@@ -99,7 +101,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
             iconButton(
               context: context,
               size: 30,
-              icon: const Icon(Icons.clear),
+              icon: const Icon(AppIcons.clear),
               tooltip: '关闭',
               onPressed: Get.back,
             ),
@@ -179,7 +181,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
                     Text(
                       '${segment.from != null ? DurationUtils.formatDuration(segment.from) : ''} - '
                       '${segment.to != null ? DurationUtils.formatDuration(segment.to) : ''}',
-                      style: TextStyle(color: colorScheme.outline),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ),

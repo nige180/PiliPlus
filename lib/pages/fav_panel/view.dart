@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/fav/fav_folder/list.dart';
@@ -75,7 +76,7 @@ class _FavPanelState extends State<FavPanel> {
                       !isChecked;
                   TextStyle? textStyle;
                   if (isFull) {
-                    textStyle = TextStyle(color: colorScheme.outline);
+                    textStyle = TextStyle(color: colorScheme.onSurfaceVariant);
                   }
 
                   return ListTile(
@@ -85,17 +86,21 @@ class _FavPanelState extends State<FavPanel> {
                         ? isFull
                               ? Icon(
                                   Icons.folder_outlined,
-                                  color: colorScheme.outline,
+                                  color: colorScheme.onSurfaceVariant,
                                 )
                               : const Icon(Icons.folder_outlined)
                         : isFull
                         ? Icon(
-                            Icons.lock_outline,
-                            color: colorScheme.outline,
+                            AppIcons.lock,
+                            color: colorScheme.onSurfaceVariant,
                           )
-                        : const Icon(Icons.lock_outline),
+                        : const Icon(AppIcons.lock),
                     minLeadingWidth: 0,
-                    title: Text(item.title),
+                    title: Text(
+                      item.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     subtitle: Text(
                       '${NumUtils.numFormat(item.mediaCount)}个内容${isFull ? '(已满)' : ''} · ${BiliUtils.isPublicFavText(item.attr)}',
                       style: textStyle,
@@ -105,7 +110,7 @@ class _FavPanelState extends State<FavPanel> {
                             padding: const .only(right: 8),
                             child: Icon(
                               size: 21.6,
-                              color: colorScheme.outline,
+                              color: colorScheme.onSurfaceVariant,
                               Icons.indeterminate_check_box_outlined,
                             ),
                           )
@@ -144,7 +149,11 @@ class _FavPanelState extends State<FavPanel> {
             onPressed: Get.back,
             icon: const Icon(Icons.close_outlined),
           ),
-          title: const Text('添加到收藏夹'),
+          title: const Text(
+            '添加到收藏夹',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           actions: [
             TextButton.icon(
               onPressed: () => Get.toNamed('/createFav')?.then((data) {
@@ -158,7 +167,7 @@ class _FavPanelState extends State<FavPanel> {
                   setState(() {});
                 }
               }),
-              icon: Icon(Icons.add, color: colorScheme.primary),
+              icon: Icon(AppIcons.add, color: colorScheme.primary),
               label: const Text('新建收藏夹'),
               style: const ButtonStyle(
                 visualDensity: .compact,
@@ -173,7 +182,7 @@ class _FavPanelState extends State<FavPanel> {
         Expanded(child: _buildBody),
         Divider(
           height: 1,
-          color: colorScheme.outline.withValues(alpha: 0.1),
+          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
         ),
         Padding(
           padding: .only(
@@ -190,7 +199,7 @@ class _FavPanelState extends State<FavPanel> {
                 onPressed: Get.back,
                 style: FilledButton.styleFrom(
                   visualDensity: .compact,
-                  foregroundColor: colorScheme.outline,
+                  foregroundColor: colorScheme.onSurfaceVariant,
                   backgroundColor: colorScheme.onInverseSurface,
                 ),
                 child: const Text('取消'),

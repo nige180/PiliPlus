@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -76,7 +77,7 @@ class FavArticleItem extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14,
                             height: 1,
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(height: 3),
@@ -85,7 +86,7 @@ class FavArticleItem extends StatelessWidget {
                             StatWidget(
                               type: StatType.like,
                               value: item.stat!.like,
-                              color: theme.colorScheme.outline,
+                              color: theme.colorScheme.onSurfaceVariant,
                             ),
                             Text(
                               '  ·  ${item.pubTime}',
@@ -93,7 +94,7 @@ class FavArticleItem extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 14,
                                 height: 1,
-                                color: theme.colorScheme.outline,
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -111,8 +112,8 @@ class FavArticleItem extends StatelessWidget {
             child: iconButton(
               iconSize: 18,
               onPressed: onDelete,
-              icon: const Icon(Icons.clear),
-              iconColor: theme.colorScheme.outline,
+              icon: const Icon(AppIcons.clear),
+              iconColor: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],

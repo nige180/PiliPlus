@@ -24,6 +24,7 @@ import 'package:PiliPlus/pages/mine/widgets/sub_item.dart';
 import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter_svg/svg.dart';
@@ -93,11 +94,18 @@ class _MediaPageState extends CommonPageState<MinePage>
                 onRefresh: controller.onRefresh,
                 child: onBuild(
                   ListView(
-                    padding: const .only(bottom: 150),
+                    padding: .only(
+                      bottom: 150 + MediaQuery.viewPaddingOf(context).bottom,
+                    ),
                     physics: const AlwaysScrollableScrollPhysics(),
                     children: [
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+                        padding: const EdgeInsets.fromLTRB(
+                          AppMetric.pagePaddingCompact,
+                          10,
+                          12,
+                          6,
+                        ),
                         child: _buildProfileCard(secondary),
                       ),
                       _buildActions(),
@@ -146,7 +154,7 @@ class _MediaPageState extends CommonPageState<MinePage>
         child: ClipRRect(
           borderRadius: Style.sectionRadius,
           child: Padding(
-            padding: const .fromLTRB(16, 18, 16, 12),
+            padding: const .fromLTRB(AppMetric.pagePadding, 18, 16, 12),
             child: _buildUserInfo(theme, secondary),
           ),
         ),
@@ -172,7 +180,12 @@ class _MediaPageState extends CommonPageState<MinePage>
         final c = theme.colorScheme;
         final cardColor = theme.cardTheme.color ?? c.surface;
         return Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+          padding: const EdgeInsets.fromLTRB(
+            AppMetric.pagePaddingCompact,
+            0,
+            12,
+            8,
+          ),
           child: Material(
             color: cardColor,
             shape: Style.cardShape(c, radius: Style.sectionRadius),
@@ -183,39 +196,48 @@ class _MediaPageState extends CommonPageState<MinePage>
                 children: [
                   for (final entry in entries)
                     Expanded(
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(14),
-                        onTap: entry.onTap,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 8,
-                            horizontal: 4,
-                          ),
-                          child: Column(
-                            spacing: 6,
-                            children: [
-                              Container(
-                                width: 42,
-                                height: 36,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: c.surfaceContainerHigh,
-                                  borderRadius: BorderRadius.circular(12),
+                      child: Semantics(
+                        button: true,
+                        label: entry.title,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () {
+                            feedBack();
+                            entry.onTap();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 4,
+                            ),
+                            child: Column(
+                              spacing: 6,
+                              children: [
+                                Container(
+                                  width: 42,
+                                  height: 36,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: c.surfaceContainerHigh,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Icon(
+                                    entry.icon,
+                                    size: 22,
+                                    color: c.primary,
+                                  ),
                                 ),
-                                child: Icon(
-                                  entry.icon,
-                                  size: 22,
-                                  color: c.primary,
+                                Text(
+                                  entry.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: label.copyWith(
+                                    color: c.onSurfaceVariant,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                entry.title,
-                                style: label.copyWith(
-                                  color: c.onSurfaceVariant,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -515,24 +537,31 @@ class _MediaPageState extends CommonPageState<MinePage>
     required VoidCallback onTap,
   }) {
     return Flexible(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: Style.mdRadius,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 64, minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Column(
-              spacing: 4,
-              mainAxisSize: .min,
-              mainAxisAlignment: .center,
-              children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(count?.toString() ?? '-', style: countStyle),
-                ),
-                Text(name, style: labelStyle),
-              ],
+      child: Semantics(
+        button: true,
+        label: '$name $count',
+        child: InkWell(
+          onTap: () {
+            feedBack();
+            onTap();
+          },
+          borderRadius: Style.mdRadius,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 64, minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Column(
+                spacing: 4,
+                mainAxisSize: .min,
+                mainAxisAlignment: .center,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(count?.toString() ?? '-', style: countStyle),
+                  ),
+                  Text(name, style: labelStyle),
+                ],
+              ),
             ),
           ),
         ),
@@ -625,7 +654,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             itemCount: response.length,
             controller: tabCtr.scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const .fromLTRB(12, 8, 12, 4),
+            padding: const .fromLTRB(AppMetric.pagePaddingCompact, 8, 12, 4),
             itemBuilder: (context, index) {
               if (index == response.length - 1) {
                 tabCtr.onLoadMore();
@@ -648,7 +677,9 @@ class _MediaPageState extends CommonPageState<MinePage>
       children: [
         Divider(height: 20, color: theme.colorScheme.outlineVariant),
         ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: AppMetric.pagePadding,
+          ),
           onTap: onPushDetail,
           title: Text.rich(
             TextSpan(

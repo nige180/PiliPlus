@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_card_h.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -169,9 +171,14 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
 
   Widget _buildHeader() {
     return SliverPinnedHeader(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 4, 8, 4),
+        padding: const EdgeInsets.fromLTRB(
+          AppMetric.pagePaddingCompact,
+          4,
+          8,
+          4,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -201,7 +208,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
         ..lastAid = widget.videoDetailController.aid.toString()
         ..queryBySort(),
       icon: Icon(
-        Icons.sort,
+        AppIcons.sort,
         size: 16,
         color: colorScheme.secondary,
       ),
@@ -327,7 +334,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
                   width: 20,
                   child: VerticalDivider(
                     width: 1,
-                    color: colorScheme.outline,
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 );
                 yield child;
@@ -437,7 +444,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
         '$num${type.title}',
         style: TextStyle(
           fontSize: 15,
-          color: colorScheme.outline,
+          color: colorScheme.onSurfaceVariant,
         ),
       ),
     );

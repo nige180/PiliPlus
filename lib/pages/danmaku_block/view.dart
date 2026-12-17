@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -51,7 +52,9 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('弹幕屏蔽')),
+      appBar: AppBar(
+        title: const Text('弹幕屏蔽', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: Column(
         children: [
           TabBar(
@@ -93,7 +96,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
           onPressed: () => _showAddDialog(
             DmBlockType.values[_controller.tabController.index],
           ),
-          child: const Icon(Icons.add),
+          child: const Icon(AppIcons.add),
         ),
       ),
     );
@@ -111,7 +114,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
         final child = iconButton(
           iconSize: 20,
           tooltip: '删除',
-          icon: const Icon(Icons.delete_outlined),
+          icon: const Icon(AppIcons.delete),
           onPressed: () => showConfirmDialog(
             context: context,
             title: const Text('确定删除该规则？'),
@@ -126,6 +129,8 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
           title: Text(
             item.filter,
             style: Theme.of(context).textTheme.bodyMedium,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
           trailing: tabIndex == 2
               ? child
@@ -135,7 +140,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
                     iconButton(
                       iconSize: 20,
                       tooltip: '编辑',
-                      icon: const Icon(Icons.edit_outlined),
+                      icon: const Icon(AppIcons.edit),
                       onPressed: () => _showAddDialog(
                         DmBlockType.values[_controller.tabController.index],
                         initFilter: item.filter,
@@ -190,7 +195,9 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
             onPressed: Get.back,
             child: Text(
               '取消',
-              style: TextStyle(color: Theme.of(context).colorScheme.outline),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           TextButton(

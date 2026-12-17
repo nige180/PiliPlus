@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/atlas/inbox.dart';
 import 'package:PiliPlus/common/skeleton/whisper_item.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
@@ -67,6 +68,7 @@ class _WhisperPageState extends State<WhisperPage> {
             final threeDotItems = _controller.threeDotItems.value;
             if (threeDotItems != null && threeDotItems.isNotEmpty) {
               return PopupMenuButton(
+                tooltip: '更多操作',
                 itemBuilder: (context) {
                   return threeDotItems
                       .map(
@@ -166,7 +168,7 @@ class _WhisperPageState extends State<WhisperPage> {
             return GestureDetector(
               behavior: HitTestBehavior.opaque,
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(AppMetric.cardInnerPad),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,

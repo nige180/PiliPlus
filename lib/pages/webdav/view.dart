@@ -41,7 +41,15 @@ class _WebDavSettingPageState extends State<WebDavSettingPage> {
     final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: showAppBar ? AppBar(title: const Text('WebDAV 设置')) : null,
+      appBar: showAppBar
+          ? AppBar(
+              title: const Text(
+                'WebDAV 设置',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            )
+          : null,
       body: ViewInsetsSafeArea(
         child: ListView(
           padding: padding.copyWith(
@@ -74,6 +82,7 @@ class _WebDavSettingPageState extends State<WebDavSettingPage> {
                 labelText: '密码',
                 border: const OutlineInputBorder(),
                 suffixIcon: IconButton(
+                  tooltip: '显示 / 隐藏密码',
                   onPressed: () => setState(() => _obscureText = !_obscureText),
                   icon: _obscureText
                       ? const Icon(Icons.visibility)

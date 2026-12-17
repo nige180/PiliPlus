@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/design_tokens.dart';
@@ -102,7 +104,7 @@ Widget _replyItemLayout({
 }) {
   final colorScheme = ColorScheme.of(context);
   Widget child = Padding(
-    padding: const EdgeInsets.fromLTRB(12, 16, 8, 4),
+    padding: const EdgeInsets.fromLTRB(AppMetric.pagePaddingCompact, 16, 8, 4),
     child: content,
   );
 
@@ -127,7 +129,7 @@ Widget _replyItemLayout({
           indent: 55,
           endIndent: 15,
           height: 0.3,
-          color: colorScheme.outline.withValues(alpha: 0.08),
+          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.08),
         ),
       ],
     );
@@ -389,7 +391,7 @@ Widget _morePanelLayout({
             child: Center(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: colorScheme.outline,
+                  color: colorScheme.onSurfaceVariant,
                   borderRadius: const .all(.circular(3)),
                 ),
                 child: const SizedBox(width: 32, height: 3),
@@ -623,7 +625,7 @@ class ReplyItemGrpc extends StatelessWidget {
       timeLine: Text.rich(
         maxLines: 1,
         overflow: .ellipsis,
-        style: TextStyle(fontSize: 11, color: colorScheme.outline),
+        style: TextStyle(fontSize: 11, color: colorScheme.onSurfaceVariant),
         TextSpan(
           text: DateFormatUtils.replyDateFormat(replyItem.ctime.toInt()),
           children: replyItem.replyControl.hasLocation()
@@ -656,7 +658,7 @@ class ReplyItemGrpc extends StatelessWidget {
             ),
             _ => TextSpan(
               text: '投票  ',
-              style: TextStyle(color: colorScheme.outline),
+              style: TextStyle(color: colorScheme.onSurfaceVariant),
             ),
           },
           TextSpan(text: voteOption.desc),
@@ -780,7 +782,7 @@ class ReplyItemGrpc extends StatelessWidget {
     height: 1,
     fontSize: 11,
     fontWeight: .normal,
-    color: colorScheme.outline,
+    color: colorScheme.onSurfaceVariant,
   );
 
   Widget _buttonAction(
@@ -822,7 +824,7 @@ class ReplyItemGrpc extends StatelessWidget {
             icon: Icon(
               Icons.reply,
               size: 18,
-              color: colorScheme.outline.withValues(alpha: 0.8),
+              color: colorScheme.onSurfaceVariant,
             ),
             onPressed: () {
               feedBack();
@@ -1297,6 +1299,8 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text(
               'save to local',
               style: style.copyWith(color: colorScheme.primary),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           ListTile(
@@ -1308,6 +1312,8 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text(
               'remove from local',
               style: style.copyWith(color: colorScheme.primary),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           ListTile(
@@ -1327,6 +1333,8 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text(
               'save to local (x1000)',
               style: style.copyWith(color: colorScheme.primary),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -1339,7 +1347,11 @@ class ReplyItemGrpc extends StatelessWidget {
                 builder: (context) {
                   final colorScheme = ColorScheme.of(context);
                   return AlertDialog(
-                    title: const Text('删除评论'),
+                    title: const Text(
+                      '删除评论',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     content: Text.rich(
                       TextSpan(
                         children: [
@@ -1360,7 +1372,7 @@ class ReplyItemGrpc extends StatelessWidget {
                         onPressed: () => Get.back(result: false),
                         child: Text(
                           '取消',
-                          style: TextStyle(color: colorScheme.outline),
+                          style: TextStyle(color: colorScheme.onSurfaceVariant),
                         ),
                       ),
                       TextButton(
@@ -1389,8 +1401,13 @@ class ReplyItemGrpc extends StatelessWidget {
               }
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.delete_outlined, color: errorColor, size: 19),
-            title: Text('删除', style: style.copyWith(color: errorColor)),
+            leading: Icon(AppIcons.delete, color: errorColor, size: 19),
+            title: Text(
+              '删除',
+              style: style.copyWith(color: errorColor),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         if (ownerMid.isZero)
           ListTile(
@@ -1406,6 +1423,8 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text(
               '屏蔽',
               style: TextStyle(fontSize: 15, color: errorColor),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           )
         else
@@ -1442,7 +1461,12 @@ class ReplyItemGrpc extends StatelessWidget {
             },
             minLeadingWidth: 0,
             leading: Icon(Icons.error_outline, color: errorColor, size: 19),
-            title: Text('举报', style: style.copyWith(color: errorColor)),
+            title: Text(
+              '举报',
+              style: style.copyWith(color: errorColor),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         if (replyLevel == 1 && !isSubReply && ownerMid == upMid)
           ListTile(
@@ -1455,6 +1479,8 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text(
               '${replyItem.replyControl.isUpTop ? '取消' : ''}置顶',
               style: style,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ListTile(
@@ -1464,7 +1490,12 @@ class ReplyItemGrpc extends StatelessWidget {
           },
           minLeadingWidth: 0,
           leading: const Icon(Icons.copy_all_outlined, size: 19),
-          title: Text('复制全部', style: style),
+          title: Text(
+            '复制全部',
+            style: style,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
         ListTile(
           onTap: () {
@@ -1472,8 +1503,13 @@ class ReplyItemGrpc extends StatelessWidget {
             showReplyCopyDialog(context, message, item.content.emotes);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.copy_outlined, size: 19),
-          title: Text('自由复制', style: style),
+          leading: const Icon(AppIcons.copy, size: 19),
+          title: Text(
+            '自由复制',
+            style: style,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
         ListTile(
           onTap: () {
@@ -1482,7 +1518,12 @@ class ReplyItemGrpc extends StatelessWidget {
           },
           minLeadingWidth: 0,
           leading: const Icon(Icons.save_alt, size: 19),
-          title: Text('保存评论', style: style),
+          title: Text(
+            '保存评论',
+            style: style,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
         if (getReplyChain != null && item.id != item.root)
           ListTile(
@@ -1492,7 +1533,12 @@ class ReplyItemGrpc extends StatelessWidget {
             },
             minLeadingWidth: 0,
             leading: const Icon(Icons.save_alt, size: 19),
-            title: Text('保存评论链', style: style),
+            title: Text(
+              '保存评论链',
+              style: style,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         if (kDebugMode || item.mid == ownerMid)
           ListTile(
@@ -1502,7 +1548,12 @@ class ReplyItemGrpc extends StatelessWidget {
             },
             minLeadingWidth: 0,
             leading: const Icon(CustomIcons.shield_reply, size: 19),
-            title: Text('检查评论', style: style),
+            title: Text(
+              '检查评论',
+              style: style,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
       ],
     );

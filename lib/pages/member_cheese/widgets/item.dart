@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -47,7 +48,7 @@ class MemberCheeseItem extends StatelessWidget {
             '收藏于${DateFormatUtils.dateFormat(int.parse(item.ctime!))}',
             style: TextStyle(
               fontSize: 13,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -64,8 +65,8 @@ class MemberCheeseItem extends StatelessWidget {
             child: iconButton(
               tooltip: '移除',
               onPressed: onRemove,
-              icon: const Icon(Icons.clear),
-              iconColor: theme.colorScheme.outline,
+              icon: const Icon(AppIcons.clear),
+              iconColor: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],

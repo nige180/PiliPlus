@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/avatars.dart';
@@ -183,7 +185,7 @@ class _VotePanelState extends State<VotePanel> {
                                         text: ' 投给了',
                                         style: TextStyle(
                                           fontSize: 13,
-                                          color: colorScheme.outline,
+                                          color: colorScheme.onSurfaceVariant,
                                         ),
                                       ),
                                     ],
@@ -217,7 +219,9 @@ class _VotePanelState extends State<VotePanel> {
                     ),
                     Icon(
                       size: 18,
-                      color: theme.colorScheme.outline.withValues(alpha: .7),
+                      color: theme.colorScheme.onSurfaceVariant.withValues(
+                        alpha: .7,
+                      ),
                       Icons.keyboard_arrow_right,
                     ),
                   ],
@@ -368,7 +372,7 @@ class _VotePanelState extends State<VotePanel> {
                           child: selected
                               ? Icon(
                                   size: 15,
-                                  Icons.check_rounded,
+                                  AppIcons.check,
                                   color: colorScheme.onPrimaryContainer,
                                 )
                               : null,

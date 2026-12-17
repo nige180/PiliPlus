@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/atlas/library_filter.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
@@ -89,7 +90,7 @@ class _MemberPageState extends State<MemberPage> {
     final theme = Theme.of(context).colorScheme;
     final padding = MediaQuery.viewPaddingOf(context);
     return Material(
-      color: theme.surface,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Obx(
         () => switch (_userController.loadingState.value) {
           Loading() => m3eLoading,
@@ -175,7 +176,7 @@ class _MemberPageState extends State<MemberPage> {
       icon: ReserveButton(
         count: list.length,
         color: theme.onSurfaceVariant,
-        child: const Icon(Icons.notifications_none),
+        child: const Icon(AppIcons.messages),
       ),
     );
   }
@@ -205,7 +206,7 @@ class _MemberPageState extends State<MemberPage> {
                       width: 32,
                       height: 3,
                       decoration: BoxDecoration(
-                        color: scheme.outline,
+                        color: scheme.onSurfaceVariant,
                         borderRadius: const .all(.circular(1.5)),
                       ),
                     ),
@@ -259,7 +260,7 @@ class _MemberPageState extends State<MemberPage> {
                             tooltip: '预约动态',
                             size: 32,
                             iconSize: 20,
-                            iconColor: scheme.outline,
+                            iconColor: scheme.onSurfaceVariant,
                             icon: const Icon(Icons.open_in_browser),
                             onPressed: () =>
                                 PageUtils.pushDynFromId(id: e.dynamicId),
@@ -273,11 +274,16 @@ class _MemberPageState extends State<MemberPage> {
                       title: Text(
                         e.name!,
                         style: const TextStyle(fontSize: 15),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       subtitle: Padding(
                         padding: const .only(top: 2.0),
                         child: Text.rich(
-                          style: TextStyle(fontSize: 13, color: scheme.outline),
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: scheme.onSurfaceVariant,
+                          ),
                           TextSpan(
                             children: [
                               TextSpan(
@@ -337,9 +343,10 @@ class _MemberPageState extends State<MemberPage> {
       onPressed: () => Get.toNamed(
         '/memberSearch?mid=$_mid&uname=${_userController.username}',
       ),
-      icon: const Icon(Icons.search_outlined),
+      icon: const Icon(AppIcons.search),
     ),
     PopupMenuButton(
+      tooltip: '更多操作',
       icon: const Icon(Icons.more_vert),
       itemBuilder: (_) => <PopupMenuEntry>[
         if (_userController.account.mid != _mid) ...[
@@ -373,7 +380,7 @@ class _MemberPageState extends State<MemberPage> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.share_outlined, size: 19),
+              const Icon(AppIcons.share, size: 19),
               const SizedBox(width: 10),
               Text(_userController.account.mid != _mid ? '分享UP主' : '分享我的主页'),
             ],
@@ -429,7 +436,7 @@ class _MemberPageState extends State<MemberPage> {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.extension_outlined, size: 19),
+                Icon(AppIcons.extension, size: 19),
                 SizedBox(width: 10),
                 Text('网页投稿'),
               ],
@@ -517,7 +524,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.settings_outlined, size: 19),
+                  Icon(AppIcons.settings, size: 19),
                   SizedBox(width: 10),
                   Text('空间设置'),
                 ],
@@ -595,7 +602,9 @@ class _MemberPageState extends State<MemberPage> {
               onPressed: Get.back,
               child: Text(
                 '关闭',
-                style: TextStyle(color: ColorScheme.of(context).outline),
+                style: TextStyle(
+                  color: ColorScheme.of(context).onSurfaceVariant,
+                ),
               ),
             ),
           ],

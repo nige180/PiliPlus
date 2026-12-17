@@ -53,7 +53,7 @@ class _MemberVideoWebState
   Widget? buildTags(ColorScheme colorScheme) {
     if (controller.tags case final tags?) {
       return SliverPinnedHeader(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         child: SelfSizedHorizontalList(
           itemCount: tags.length,
           padding: const .fromLTRB(10, 0, 10, 8),

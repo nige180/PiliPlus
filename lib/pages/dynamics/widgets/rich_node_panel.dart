@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
@@ -143,7 +145,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.link,
+                    AppIcons.link,
                     size: 20,
                     color: theme.colorScheme.primary,
                   ),
@@ -168,7 +170,7 @@ TextSpan? richNode(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
                     size: 20,
-                    Icons.bar_chart_rounded,
+                    AppIcons.barChart,
                     color: theme.colorScheme.primary,
                   ),
                 ),

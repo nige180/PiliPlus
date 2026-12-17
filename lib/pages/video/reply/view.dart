@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
@@ -72,7 +73,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
     super.build(context);
     return fabAnimWrapper(
       child: ColoredBox(
-        color: colorScheme.surface,
+        color: Theme.of(context).scaffoldBackgroundColor,
         child: refreshIndicator(
           onRefresh: controller.onRefresh,
           isClampingScrollPhysics: widget.isNested,
@@ -88,9 +89,15 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                     key: const PageStorageKey(_VideoReplyPanelState),
                     slivers: [
                       SliverFloatingHeaderWidget(
-                        backgroundColor: colorScheme.surface,
+                        backgroundColor: Theme.of(context)
+                            .scaffoldBackgroundColor,
                         child: Padding(
-                          padding: const .fromLTRB(12, 2.5, 6, 2.5),
+                          padding: const .fromLTRB(
+                            AppMetric.pagePaddingCompact,
+                            2.5,
+                            6,
+                            2.5,
+                          ),
                           child: Obx(() {
                             final sortType = controller.sortType.value;
                             return Row(

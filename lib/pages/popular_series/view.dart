@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -157,8 +159,12 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
                     title: Text(
                       item.name!,
                       style: const TextStyle(fontSize: 15),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    trailing: isCurr ? const Icon(Icons.check, size: 20) : null,
+                    trailing: isCurr
+                        ? const Icon(AppIcons.check, size: 20)
+                        : null,
                     contentPadding: const EdgeInsetsGeometry.symmetric(
                       horizontal: 16,
                     ),
@@ -183,7 +189,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
               alignment: PlaceholderAlignment.middle,
               child: Icon(
                 size: 18,
-                Icons.keyboard_arrow_down,
+                AppIcons.keyboardArrowDown,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
@@ -198,13 +204,13 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
           child,
           Text(
             reminder,
-            style: TextStyle(color: colorScheme.outline),
+            style: TextStyle(color: colorScheme.onSurfaceVariant),
           ),
         ],
       );
     }
     return SliverFloatingHeaderWidget(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
         padding: const .only(left: 14, bottom: 7),
         child: child,

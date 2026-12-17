@@ -266,7 +266,9 @@ class LiveRoomController extends GetxController
             onPressed: Get.back,
             child: Text(
               '关闭',
-              style: TextStyle(color: ThemeUtils.theme.colorScheme.outline),
+              style: TextStyle(
+                color: ThemeUtils.theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           TextButton(

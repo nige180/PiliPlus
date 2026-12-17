@@ -77,7 +77,10 @@ class _OrderedMultiSelectDialogState<T>
       actions: [
         TextButton(
           onPressed: Get.back,
-          child: Text('取消', style: TextStyle(color: theme.colorScheme.outline)),
+          child: Text(
+            '取消',
+            style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+          ),
         ),
         TextButton(
           onPressed: () {

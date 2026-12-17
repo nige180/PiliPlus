@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -119,7 +123,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                   margin: const EdgeInsets.all(2),
                   child: Icon(
                     size: 22,
-                    Icons.edit,
+                    AppIcons.edit,
                     color: theme.colorScheme.onSecondaryContainer,
                   ),
                 ),
@@ -143,7 +147,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
           constraints: const BoxConstraints(maxWidth: 450),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            color: theme.colorScheme.surface,
+            color: Style.cardColor(theme),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -159,11 +163,11 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
 
   @override
   Widget? get customPanel => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16),
+    padding: const EdgeInsets.symmetric(horizontal: AppMetric.pagePadding),
     decoration: BoxDecoration(
       border: Border(
         top: BorderSide(
-          color: theme.colorScheme.outline.withValues(alpha: 0.1),
+          color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
         ),
       ),
     ),
@@ -368,7 +372,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                 border: InputBorder.none,
                 hintStyle: TextStyle(
                   fontSize: 16,
-                  color: theme.colorScheme.outline,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
               style: theme.textTheme.bodyLarge,
@@ -383,7 +387,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                       editController.clear();
                       enablePublish.value = false;
                     },
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(AppIcons.clear),
                   )
                 : const SizedBox.shrink(),
           ),

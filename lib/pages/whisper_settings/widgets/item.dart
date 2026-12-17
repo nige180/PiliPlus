@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart'
@@ -45,6 +47,8 @@ class ImSettingsItem extends StatelessWidget {
         title: Text(
           item.switch_1.title,
           style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: item.switch_1.hasSubtitle()
             ? Text(item.switch_1.subtitle, style: subtitleStyle)
@@ -86,6 +90,8 @@ class ImSettingsItem extends StatelessWidget {
         title: Text(
           item.redirect.title,
           style: titleStyle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
         subtitle: item.redirect.hasSubtitle()
             ? Text(item.redirect.subtitle, style: subtitleStyle)
@@ -154,9 +160,14 @@ class ImSettingsItem extends StatelessWidget {
                   }
                 }
               },
-              title: Text(e.text, style: titleStyle),
+              title: Text(
+                e.text,
+                style: titleStyle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
               trailing: e.selected
-                  ? Icon(size: 20, Icons.check, color: colorScheme.primary)
+                  ? Icon(size: 20, AppIcons.check, color: colorScheme.primary)
                   : null,
             );
           },

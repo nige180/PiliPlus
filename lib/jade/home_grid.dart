@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/design_tokens.dart';
@@ -93,7 +95,7 @@ class HomeGrid extends StatelessWidget {
                 child: TextButton.icon(
                   key: const ValueKey('home-refresh-marker'),
                   onPressed: refresh,
-                  icon: const Icon(Icons.refresh, size: 18),
+                  icon: const Icon(AppIcons.refresh, size: 18),
                   label: const Text('上次看到这里 · 刷新', textAlign: TextAlign.center),
                 ),
               ),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/animated_height.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -47,7 +49,13 @@ class _PgcIndexPageState extends State<PgcIndexPage>
     final theme = Theme.of(context);
     return widget.indexType == null
         ? SimpleScaffold(
-            appBar: AppBar(title: const Text('索引')),
+            appBar: AppBar(
+              title: const Text(
+                '索引',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
             body: Obx(() => _buildBody(theme, _ctr.conditionState.value)),
           )
         : Obx(() => _buildBody(theme, _ctr.conditionState.value));
@@ -177,8 +185,8 @@ class _PgcIndexPageState extends State<PgcIndexPage>
               final indexParams = _ctr.indexParams.value;
               return SelfSizedHorizontalList(
                 padding: isFirst
-                    ? const .symmetric(horizontal: 12)
-                    : const .fromLTRB(12, 10, 12, 0),
+                    ? const .symmetric(horizontal: AppMetric.pagePaddingCompact)
+                    : const .fromLTRB(AppMetric.pagePaddingCompact, 10, 12, 0),
                 separatorBuilder: (_, _) => const SizedBox(width: 12),
                 itemBuilder: (context, childIndex) => _buildSortWidget(
                   theme,
@@ -205,13 +213,13 @@ class _PgcIndexPageState extends State<PgcIndexPage>
               children: [
                 Text(
                   _ctr.isExpand.value ? '收起' : '展开',
-                  style: TextStyle(color: theme.colorScheme.outline),
+                  style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                 ),
                 Icon(
                   _ctr.isExpand.value
-                      ? Icons.keyboard_arrow_up
-                      : Icons.keyboard_arrow_down,
-                  color: theme.colorScheme.outline,
+                      ? AppIcons.keyboardArrowUp
+                      : AppIcons.keyboardArrowDown,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ],
             ),

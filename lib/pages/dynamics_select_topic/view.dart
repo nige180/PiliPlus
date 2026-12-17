@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:math';
 
@@ -88,7 +90,7 @@ class _SelectTopicPanelState
               width: 32,
               height: 3,
               decoration: BoxDecoration(
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
                 borderRadius: const BorderRadius.all(Radius.circular(3)),
               ),
             ),
@@ -114,7 +116,7 @@ class _SelectTopicPanelState
               hintStyle: const TextStyle(fontSize: 15),
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
-                child: Icon(Icons.search, size: 20),
+                child: Icon(AppIcons.search, size: 20),
               ),
               prefixIconConstraints: const BoxConstraints(
                 minHeight: 0,
@@ -136,7 +138,7 @@ class _SelectTopicPanelState
                               color: theme.colorScheme.secondaryContainer,
                             ),
                             child: Icon(
-                              Icons.clear,
+                              AppIcons.clear,
                               size: 16,
                               color: theme.colorScheme.onSecondaryContainer,
                             ),

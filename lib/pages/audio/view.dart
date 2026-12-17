@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math' show min;
 
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
@@ -117,7 +119,7 @@ class _AudioPageState extends State<AudioPage> {
             builder: (context) {
               return PopupMenuButton<ListOrder>(
                 tooltip: '排序',
-                icon: const Icon(Icons.sort, size: 22),
+                icon: const Icon(AppIcons.sort, size: 22),
                 initialValue: _controller.order,
                 onSelected: (value) {
                   _controller.onChangeOrder(value);
@@ -253,7 +255,7 @@ class _AudioPageState extends State<AudioPage> {
                         trailing: isCurr
                             ? null
                             : iconButton(
-                                icon: const Icon(Icons.clear),
+                                icon: const Icon(AppIcons.clear),
                                 onPressed: () {
                                   if (index < _controller.index!) {
                                     _controller.index -= 1;
@@ -261,7 +263,7 @@ class _AudioPageState extends State<AudioPage> {
                                   playlist.removeAt(index);
                                   (context as Element).markNeedsBuild();
                                 },
-                                iconColor: colorScheme.outline,
+                                iconColor: colorScheme.onSurfaceVariant,
                                 size: 28,
                                 iconSize: 18,
                               ),
@@ -366,7 +368,7 @@ class _AudioPageState extends State<AudioPage> {
                       trailing: isCurr
                           ? null
                           : iconButton(
-                              icon: const Icon(Icons.clear),
+                              icon: const Icon(AppIcons.clear),
                               onPressed: () {
                                 if (index < _controller.index!) {
                                   _controller.index -= 1;
@@ -374,7 +376,7 @@ class _AudioPageState extends State<AudioPage> {
                                 playlist.removeAt(index);
                                 (context as Element).markNeedsBuild();
                               },
-                              iconColor: colorScheme.outline,
+                              iconColor: colorScheme.onSurfaceVariant,
                               size: 28,
                               iconSize: 18,
                             ),
@@ -409,7 +411,7 @@ class _AudioPageState extends State<AudioPage> {
                         width: 32,
                         height: 3,
                         decoration: BoxDecoration(
-                          color: colorScheme.outline,
+                          color: colorScheme.onSurfaceVariant,
                           borderRadius: const .all(.circular(3)),
                         ),
                       ),
@@ -424,7 +426,7 @@ class _AudioPageState extends State<AudioPage> {
                 ),
                 Divider(
                   height: 1,
-                  color: colorScheme.outline.withValues(alpha: 0.1),
+                  color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
                 ),
                 Padding(
                   padding: EdgeInsets.only(
@@ -437,7 +439,7 @@ class _AudioPageState extends State<AudioPage> {
                       child: Center(
                         child: Text(
                           '关闭',
-                          style: TextStyle(color: colorScheme.outline),
+                          style: TextStyle(color: colorScheme.onSurfaceVariant),
                         ),
                       ),
                     ),
@@ -475,7 +477,7 @@ class _AudioPageState extends State<AudioPage> {
                     width: 32,
                     height: 3,
                     decoration: BoxDecoration(
-                      color: colorScheme.outline,
+                      color: colorScheme.onSurfaceVariant,
                       borderRadius: const BorderRadius.all(
                         Radius.circular(3),
                       ),
@@ -610,7 +612,7 @@ class _AudioPageState extends State<AudioPage> {
                       width: 32,
                       height: 3,
                       decoration: BoxDecoration(
-                        color: colorScheme.outline,
+                        color: colorScheme.onSurfaceVariant,
                         borderRadius: const BorderRadius.all(
                           Radius.circular(3),
                         ),
@@ -621,8 +623,13 @@ class _AudioPageState extends State<AudioPage> {
               ),
               ListTile(
                 dense: true,
-                leading: const Icon(Icons.warning_amber_rounded, size: 20),
-                title: const Text('举报', style: TextStyle(fontSize: 15)),
+                leading: const Icon(AppIcons.warning, size: 20),
+                title: const Text(
+                  '举报',
+                  style: TextStyle(fontSize: 15),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 onTap: () {
                   Get.back();
                   PageUtils.reportVideo(_controller.oid.toInt());
@@ -631,8 +638,13 @@ class _AudioPageState extends State<AudioPage> {
               if (_controller.player case final player?) ...[
                 ListTile(
                   dense: true,
-                  leading: const Icon(Icons.info_outline, size: 20),
-                  title: const Text('播放信息', style: TextStyle(fontSize: 15)),
+                  leading: const Icon(AppIcons.info, size: 20),
+                  title: const Text(
+                    '播放信息',
+                    style: TextStyle(fontSize: 15),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   onTap: () {
                     Get.back();
                     HeaderControlState.showPlayerInfo(context, player: player);
@@ -641,10 +653,12 @@ class _AudioPageState extends State<AudioPage> {
                 if (PlatformUtils.isMobile)
                   ListTile(
                     dense: true,
-                    leading: const Icon(Icons.volume_up, size: 20),
+                    leading: const Icon(AppIcons.volumeUp, size: 20),
                     title: Text(
                       '播放器音量: ${player.getProperty('volume').subLength(3)}%',
                       style: const TextStyle(fontSize: 15),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     onTap: () {
                       Get.back();
@@ -832,7 +846,7 @@ class _AudioPageState extends State<AudioPage> {
     return SizedBox(
       height: 30,
       child: DefaultTextStyle(
-        style: TextStyle(fontSize: 14, color: colorScheme.outline),
+        style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -866,6 +880,7 @@ class _AudioPageState extends State<AudioPage> {
       children: [
         Obx(
           () => IconButton(
+            tooltip: '播放模式',
             onPressed: _showPlaySettings,
             icon: Icon(
               size: 26,
@@ -874,6 +889,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
         ),
         IconButton(
+          tooltip: '上一首',
           onPressed: _controller.playPrev,
           icon: const Icon(
             size: 40,
@@ -881,6 +897,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
         ),
         IconButton(
+          tooltip: '播放 / 暂停',
           onPressed: _controller.playOrPause,
           icon: AnimatedIcon(
             size: 40,
@@ -889,6 +906,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
         ),
         IconButton(
+          tooltip: '下一首',
           onPressed: _controller.playNext,
           icon: const Icon(
             size: 40,
@@ -896,6 +914,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
         ),
         IconButton(
+          tooltip: '播放列表',
           onPressed: _showPlaylist,
           icon: const Icon(
             size: 26,
@@ -974,7 +993,7 @@ class _AudioPageState extends State<AudioPage> {
                         Icon(
                           size: 14,
                           Icons.headphones_outlined,
-                          color: colorScheme.outline,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                         Text.rich(
                           TextSpan(
@@ -996,7 +1015,7 @@ class _AudioPageState extends State<AudioPage> {
                           ),
                           style: TextStyle(
                             fontSize: 14,
-                            color: colorScheme.outline,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -1025,8 +1044,8 @@ extension _PlayReatExt on PlayRepeat {
   IconData get icon => switch (this) {
     PlayRepeat.pause => Icons.pause_rounded,
     PlayRepeat.listOrder => Icons.keyboard_double_arrow_right_rounded,
-    PlayRepeat.singleCycle => Icons.play_circle_outline_rounded,
-    PlayRepeat.listCycle => Icons.sync_rounded,
+    PlayRepeat.singleCycle => AppIcons.playCircle,
+    PlayRepeat.listCycle => AppIcons.sync,
     PlayRepeat.autoPlayRelated => throw UnimplementedError(),
   };
 }

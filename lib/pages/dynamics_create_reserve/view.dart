@@ -43,12 +43,18 @@ class _CreateReservePageState extends State<CreateReservePage> {
       const SizedBox(height: 10),
       Divider(
         height: 1,
-        color: theme.colorScheme.outline.withValues(alpha: 0.1),
+        color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
       ),
       const SizedBox(height: 10),
     ];
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('添加直播预约')),
+      appBar: AppBar(
+        title: const Text(
+          '添加直播预约',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: ListView(
         padding: EdgeInsets.only(
           top: 16,
@@ -66,6 +72,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
               ),
               Obx(
                 () => PopupMenuButton(
+                  tooltip: '预约设置',
                   requestFocus: false,
                   initialValue: _controller.subType.value,
                   onSelected: _controller.subType.call,
@@ -205,7 +212,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
               hintText: hintText ?? desc,
               hintStyle: TextStyle(
                 fontSize: 16,
-                color: theme.colorScheme.outline.withValues(alpha: 0.7),
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             inputFormatters: inputFormatters,

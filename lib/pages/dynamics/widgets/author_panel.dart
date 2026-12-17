@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/utils/utils.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
@@ -74,7 +77,7 @@ class AuthorPanel extends StatelessWidget {
       pubTs = Text(
         '$pubTime${moduleAuthor.pubAction != null ? ' ${moduleAuthor.pubAction}' : ''}',
         style: TextStyle(
-          color: theme.colorScheme.outline,
+          color: theme.colorScheme.onSurfaceVariant,
           fontSize: 13,
           height: 1.35,
         ),
@@ -282,7 +285,7 @@ class AuthorPanel extends StatelessWidget {
                       width: 32,
                       height: 3,
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                         borderRadius: const .all(.circular(1.5)),
                       ),
                     ),
@@ -296,8 +299,13 @@ class AuthorPanel extends StatelessWidget {
                     UserHttp.toViewLater(bvid: bvid);
                   },
                   minLeadingWidth: 0,
-                  leading: const Icon(Icons.watch_later_outlined, size: 19),
-                  title: Text('稍后再看', style: theme.textTheme.titleSmall),
+                  leading: const Icon(AppIcons.watchLater, size: 19),
+                  title: Text(
+                    '稍后再看',
+                    style: theme.textTheme.titleSmall,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ListTile(
                 onTap: () {
@@ -305,12 +313,57 @@ class AuthorPanel extends StatelessWidget {
                   SavePanel.toSavePanel(item: item);
                 },
                 minLeadingWidth: 0,
-                leading: const Icon(Icons.save_alt, size: 19),
-                title: Text('保存动态', style: theme.textTheme.titleSmall!),
+                leading: const Icon(AppIcons.saveAlt, size: 19),
+                title: Text(
+                  '保存动态',
+                  style: theme.textTheme.titleSmall!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               ListTile(
-                title: Text('分享动态', style: theme.textTheme.titleSmall),
-                leading: const Icon(Icons.share_outlined, size: 19),
+                title: Text(
+                  '复制动态链接',
+                  style: theme.textTheme.titleSmall,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                leading: const Icon(AppIcons.link, size: 19),
+                onTap: () {
+                  Get.back();
+                  Utils.copyText('${HttpString.opusBaseUrl}/${item.idStr}');
+                },
+                minLeadingWidth: 0,
+              ),
+              ListTile(
+                title: Text(
+                  '复制动态文案',
+                  style: theme.textTheme.titleSmall,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                leading: const Icon(AppIcons.copy, size: 19),
+                onTap: () {
+                  Get.back();
+                  final desc =
+                      item.modules.moduleDynamic?.desc?.text ??
+                      item.modules.moduleDynamic?.major?.opus?.summary?.text;
+                  if (desc != null && desc.trim().isNotEmpty) {
+                    Utils.copyText(desc.trim());
+                  } else {
+                    SmartDialog.showToast('这条动态没有可复制的文字');
+                  }
+                },
+                minLeadingWidth: 0,
+              ),
+              ListTile(
+                title: Text(
+                  '分享动态',
+                  style: theme.textTheme.titleSmall,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                leading: const Icon(AppIcons.share, size: 19),
                 onTap: () {
                   Get.back();
                   ShareUtils.shareText(
@@ -322,8 +375,13 @@ class AuthorPanel extends StatelessWidget {
               if (BiliUtils.isDynOrArticle(commentType) &&
                   item.modules.moduleDynamic?.major?.blocked == null)
                 ListTile(
-                  title: Text('分享至消息', style: theme.textTheme.titleSmall),
-                  leading: const Icon(Icons.forward_to_inbox, size: 19),
+                  title: Text(
+                    '分享至消息',
+                    style: theme.textTheme.titleSmall,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  leading: const Icon(AppIcons.forwardToInbox, size: 19),
                   onTap: () {
                     Get.back();
                     try {
@@ -364,6 +422,8 @@ class AuthorPanel extends StatelessWidget {
                 title: Text(
                   '临时屏蔽：${moduleAuthor.name}',
                   style: theme.textTheme.titleSmall,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 leading: const Icon(Icons.visibility_off_outlined, size: 19),
                 onTap: () {
@@ -391,7 +451,12 @@ class AuthorPanel extends StatelessWidget {
                   },
                   minLeadingWidth: 0,
                   leading: const Icon(CustomIcons.shield_published, size: 19),
-                  title: Text('检查动态', style: theme.textTheme.titleSmall!),
+                  title: Text(
+                    '检查动态',
+                    style: theme.textTheme.titleSmall!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 if (onSetTop != null)
                   ListTile(
@@ -404,6 +469,8 @@ class AuthorPanel extends StatelessWidget {
                     title: Text(
                       '${moduleAuthor.isTop == true ? '取消' : ''}置顶',
                       style: theme.textTheme.titleSmall!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 if (onSetReplySubject != null)
@@ -435,6 +502,8 @@ class AuthorPanel extends StatelessWidget {
                                     title: Text(
                                       '${enableSelection ? '停止' : '开启'}评论精选',
                                       style: const TextStyle(fontSize: 15),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                     onTap: () {
                                       Get.back();
@@ -449,6 +518,8 @@ class AuthorPanel extends StatelessWidget {
                                     title: Text(
                                       '${enableReply ? '关闭' : '恢复'}评论',
                                       style: const TextStyle(fontSize: 15),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                     onTap: () {
                                       Get.back();
@@ -469,7 +540,12 @@ class AuthorPanel extends StatelessWidget {
                       Icons.mark_unread_chat_alt_outlined,
                       size: 19,
                     ),
-                    title: Text('互动设置', style: theme.textTheme.titleSmall!),
+                    title: Text(
+                      '互动设置',
+                      style: theme.textTheme.titleSmall!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 if (onSetPubSetting != null)
                   ListTile(
@@ -501,6 +577,8 @@ class AuthorPanel extends StatelessWidget {
                               title: const Text(
                                 '所有用户可见',
                                 style: TextStyle(fontSize: 15),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
                               onTap: onTap,
                             ),
@@ -510,6 +588,8 @@ class AuthorPanel extends StatelessWidget {
                               title: const Text(
                                 '仅自己可见',
                                 style: TextStyle(fontSize: 15),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
                               onTap: onTap,
                             ),
@@ -519,7 +599,12 @@ class AuthorPanel extends StatelessWidget {
                     },
                     minLeadingWidth: 0,
                     leading: const Icon(Icons.visibility, size: 19),
-                    title: Text('可见范围', style: theme.textTheme.titleSmall!),
+                    title: Text(
+                      '可见范围',
+                      style: theme.textTheme.titleSmall!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 if (onEdit != null)
                   ListTile(
@@ -529,7 +614,12 @@ class AuthorPanel extends StatelessWidget {
                     },
                     minLeadingWidth: 0,
                     leading: const Icon(Icons.edit_note, size: 19),
-                    title: Text('编辑动态', style: theme.textTheme.titleSmall!),
+                    title: Text(
+                      '编辑动态',
+                      style: theme.textTheme.titleSmall!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 if (onRemove != null)
                   ListTile(
@@ -538,14 +628,18 @@ class AuthorPanel extends StatelessWidget {
                       showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: const Text('确定删除该动态?'),
+                          title: const Text(
+                            '确定删除该动态?',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                           actions: [
                             TextButton(
                               onPressed: Get.back,
                               child: Text(
                                 '取消',
                                 style: TextStyle(
-                                  color: theme.colorScheme.outline,
+                                  color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ),
@@ -562,7 +656,7 @@ class AuthorPanel extends StatelessWidget {
                     },
                     minLeadingWidth: 0,
                     leading: Icon(
-                      Icons.delete_outline,
+                      AppIcons.delete,
                       color: theme.colorScheme.error,
                       size: 19,
                     ),
@@ -571,6 +665,8 @@ class AuthorPanel extends StatelessWidget {
                       style: theme.textTheme.titleSmall!.copyWith(
                         color: theme.colorScheme.error,
                       ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
               ],
@@ -582,6 +678,8 @@ class AuthorPanel extends StatelessWidget {
                       fontSize: 15,
                       color: theme.colorScheme.error,
                     ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   leading: Icon(
                     Icons.error_outline_outlined,
@@ -602,6 +700,8 @@ class AuthorPanel extends StatelessWidget {
                     style: theme.textTheme.titleSmall!.copyWith(
                       color: theme.colorScheme.error,
                     ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   leading: Icon(
                     Icons.error_outline_outlined,
@@ -640,8 +740,10 @@ class AuthorPanel extends StatelessWidget {
                 dense: true,
                 title: Text(
                   '取消',
-                  style: TextStyle(color: theme.colorScheme.outline),
+                  style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                   textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

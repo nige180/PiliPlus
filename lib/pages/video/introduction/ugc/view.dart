@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/common/assets.dart';
@@ -144,7 +146,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                       ? const SizedBox.shrink()
                       : Center(
                           child: TextButton.icon(
-                            icon: const Icon(Icons.refresh),
+                            icon: const Icon(AppIcons.refresh),
                             onPressed: () {
                               introController
                                 ..status.value = true
@@ -220,14 +222,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               child: Icon(
                 size: 13,
                 Icons.error_outline,
-                color: colorScheme.outline,
+                color: colorScheme.onSurfaceVariant,
               ),
             ),
           ),
           TextSpan(text: argueMsg),
         ],
       ),
-      style: TextStyle(fontSize: 13, color: colorScheme.outline),
+      style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
     );
   }
 
@@ -439,7 +441,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           tapTargetSize: .shrinkWrap,
           minimumSize: const Size(64, 34),
           fixedSize: const Size.fromHeight(34),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppMetric.pagePadding,
+          ),
           shape: const StadiumBorder(),
           foregroundColor: attr != 0
               ? colorScheme.onSurfaceVariant
@@ -543,6 +547,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             width: 44,
             height: 48,
             child: PopupMenuButton<int>(
+              tooltip: '更多操作',
               padding: EdgeInsets.zero,
               icon: Icon(
                 AppIcons.more,
@@ -830,7 +835,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       shape: .circle,
-                      color: colorScheme.surface,
+                      color: Style.cardColor(Theme.of(context)),
                     ),
                     child: item.official?.type == 0
                         ? const Icon(
@@ -898,7 +903,10 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               ),
               Text(
                 item.title!,
-                style: TextStyle(fontSize: 13, color: colorScheme.outline),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -949,7 +957,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                 '${NumUtils.numFormat(userStat.follower)}粉丝 · ${'${NumUtils.numFormat(userStat.archiveCount)}视频'}',
                 style: TextStyle(
                   fontSize: 11,
-                  color: colorScheme.outline.withValues(alpha: 0.78),
+                  color: colorScheme.onSurfaceVariant,
                 ),
               ),
             ],

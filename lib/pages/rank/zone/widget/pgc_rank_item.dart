@@ -65,7 +65,7 @@ class PgcRankItem extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           height: 1,
-                          color: Theme.of(context).colorScheme.outline,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           overflow: TextOverflow.clip,
                         ),
                       ),

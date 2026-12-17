@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -51,7 +52,9 @@ class _LiveDmBlockPageState extends State<LiveDmBlockPage> {
     );
 
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('弹幕屏蔽')),
+      appBar: AppBar(
+        title: const Text('弹幕屏蔽', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: Padding(
         padding: .only(left: padding.left, right: padding.right),
         child: Column(
@@ -69,7 +72,7 @@ class _LiveDmBlockPageState extends State<LiveDmBlockPage> {
         child: FloatingActionButton(
           tooltip: '添加',
           onPressed: _addShieldKeyword,
-          child: const Icon(Icons.add),
+          child: const Icon(AppIcons.add),
         ),
       ),
     );

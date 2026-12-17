@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:PiliPlus/utils/feed_back.dart';
+
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -49,36 +51,42 @@ class JadeHeader extends StatelessWidget {
                 ),
                 child: Material(
                   type: MaterialType.transparency,
-                  child: InkWell(
-                    onTap: onSearch,
-                    borderRadius: Style.pillRadius,
-                    child: SizedBox(
-                      height: 40,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Row(
-                          children: [
-                            Icon(
-                              AppIcons.search,
-                              size: 20,
-                              color: c.primary,
-                              semanticLabel: '搜索',
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                hint.isEmpty ? '搜索视频、作者或番剧' : hint,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  height: 1.35,
-                                  letterSpacing: 0,
-                                  color: c.onSurfaceVariant,
+                  child: Semantics(
+                    button: true,
+                    label: '搜索：$hint',
+                    child: InkWell(
+                      onTap: onSearch,
+                      borderRadius: Style.pillRadius,
+                      child: SizedBox(
+                        height: 40,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppMetric.pagePaddingCompact,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                AppIcons.search,
+                                size: 20,
+                                color: c.primary,
+                                semanticLabel: '搜索',
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  hint.isEmpty ? '搜索视频、作者或番剧' : hint,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    height: 1.35,
+                                    letterSpacing: 0,
+                                    color: c.onSurfaceVariant,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -104,11 +112,13 @@ class JadeDock extends StatelessWidget {
     required this.labels,
     required this.icons,
     required this.select,
+    this.showLabels = true,
   });
   final int index;
   final List<String> labels;
   final List<Widget> icons;
   final ValueChanged<int> select;
+  final bool showLabels;
 
   @override
   Widget build(BuildContext context) {
@@ -159,6 +169,7 @@ class JadeDock extends StatelessWidget {
                           child: Semantics(
                             selected: i == index,
                             button: true,
+                            label: labels[i],
                             child: InkWell(
                               onTap: () => select(i),
                               borderRadius: BorderRadius.circular(18),
@@ -176,8 +187,8 @@ class JadeDock extends StatelessWidget {
                                         milliseconds: 180,
                                       ),
                                       curve: Curves.easeOutCubic,
-                                      width: 54,
-                                      height: 30,
+                                      width: showLabels ? 54 : 58,
+                                      height: showLabels ? 30 : 34,
                                       decoration: BoxDecoration(
                                         color: i == index
                                             ? c.primaryContainer
@@ -195,23 +206,25 @@ class JadeDock extends StatelessWidget {
                                         child: icons[i],
                                       ),
                                     ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      labels[i],
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: AppMetric.navLabelSize,
-                                        height: 1.15,
-                                        letterSpacing: 0,
-                                        fontWeight: i == index
-                                            ? FontWeight.w600
-                                            : FontWeight.w500,
-                                        color: i == index
-                                            ? c.primary
-                                            : c.onSurfaceVariant,
+                                    if (showLabels) ...[
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        labels[i],
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: AppMetric.navLabelSize,
+                                          height: 1.15,
+                                          letterSpacing: 0,
+                                          fontWeight: i == index
+                                              ? FontWeight.w600
+                                              : FontWeight.w500,
+                                          color: i == index
+                                              ? c.primary
+                                              : c.onSurfaceVariant,
+                                        ),
                                       ),
-                                    ),
+                                    ],
                                   ],
                                 ),
                               ),
@@ -269,147 +282,160 @@ class JadeStory extends StatelessWidget {
       decoration: Style.cardDecoration(c, color: Style.cardColor(theme)),
       child: Material(
         type: MaterialType.transparency,
-        child: InkWell(
-          borderRadius: Style.cardRadius,
-          onTap: open,
-          onLongPress: hold,
-          onSecondaryTap: hold,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Style.imgRadius,
-                ),
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      cover,
-                      const DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: [0.42, 1],
-                            colors: [Colors.transparent, AppPalette.coverScrim],
+        child: Semantics(
+          button: true,
+          label: '$title，$author',
+          child: InkWell(
+            borderRadius: Style.cardRadius,
+            onTap: () {
+              feedBack();
+              open();
+            },
+            onLongPress: () {
+              feedBack();
+              hold();
+            },
+            onSecondaryTap: hold,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Style.imgRadius,
+                  ),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        cover,
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              stops: [0.42, 1],
+                              colors: [
+                                Colors.transparent,
+                                AppPalette.coverScrim,
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Positioned(
-                        left: 8,
-                        bottom: 6,
-                        right: 8,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
+                        Positioned(
+                          left: 8,
+                          bottom: 6,
+                          right: 8,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Expanded(
+                                child: Align(
                                   alignment: Alignment.centerLeft,
-                                  child: DefaultTextStyle.merge(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: DefaultTextStyle.merge(
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: AppMetric.coverStatFontSize,
+                                        height: 1.25,
+                                        fontWeight: FontWeight.w500,
+                                        shadows: [
+                                          Shadow(
+                                            color: Color(0x66000000),
+                                            blurRadius: 2,
+                                          ),
+                                        ],
+                                      ),
+                                      child: stats,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              if (duration.isNotEmpty) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                    vertical: 1.5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black.withValues(alpha: .52),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    duration,
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: AppMetric.coverStatFontSize,
                                       height: 1.25,
-                                      fontWeight: FontWeight.w500,
-                                      shadows: [
-                                        Shadow(
-                                          color: Color(0x66000000),
-                                          blurRadius: 2,
-                                        ),
-                                      ],
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: .1,
                                     ),
-                                    child: stats,
                                   ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppMetric.homeCardSidePad,
+                    compact
+                        ? AppMetric.homeCardTopGapCompact
+                        : AppMetric.homeCardTopGap,
+                    AppMetric.homeCardSidePad,
+                    AppMetric.homeCardBottomPad,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        height: titleHeight,
+                        child: Text(
+                          title,
+                          maxLines: titleLines,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: c.onSurface,
+                            fontWeight: FontWeight.w600,
+                            fontSize: AppMetric.cardTitleFontSize,
+                            height: AppMetric.cardTitleHeight,
+                            letterSpacing: 0,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: authorHeight,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                author,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: c.onSurfaceVariant,
+                                  fontSize: AppMetric.authorSize,
+                                  height: AppMetric.authorHeight,
+                                  letterSpacing: 0,
                                 ),
                               ),
                             ),
-                            if (duration.isNotEmpty) ...[
-                              const SizedBox(width: 6),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 5,
-                                  vertical: 1.5,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: .52),
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(
-                                  duration,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: AppMetric.coverStatFontSize,
-                                    height: 1.25,
-                                    fontWeight: FontWeight.w600,
-                                    letterSpacing: .1,
-                                  ),
-                                ),
-                              ),
-                            ],
+                            menu,
                           ],
                         ),
                       ),
                     ],
                   ),
                 ),
-              ),
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  AppMetric.homeCardSidePad,
-                  compact
-                      ? AppMetric.homeCardTopGapCompact
-                      : AppMetric.homeCardTopGap,
-                  AppMetric.homeCardSidePad,
-                  AppMetric.homeCardBottomPad,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(
-                      height: titleHeight,
-                      child: Text(
-                        title,
-                        maxLines: titleLines,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: c.onSurface,
-                          fontWeight: FontWeight.w600,
-                          fontSize: AppMetric.cardTitleFontSize,
-                          height: AppMetric.cardTitleHeight,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: authorHeight,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              author,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: c.onSurfaceVariant,
-                                fontSize: AppMetric.authorSize,
-                                height: AppMetric.authorHeight,
-                                letterSpacing: 0,
-                              ),
-                            ),
-                          ),
-                          menu,
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -426,7 +452,12 @@ class JadeLibrary extends StatelessWidget {
     final theme = Theme.of(context);
     final c = theme.colorScheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      padding: const EdgeInsets.fromLTRB(
+        AppMetric.pagePaddingCompact,
+        0,
+        12,
+        8,
+      ),
       child: Material(
         color: Style.cardColor(theme),
         shape: Style.cardShape(c, radius: Style.sectionRadius),
@@ -471,6 +502,8 @@ class JadeLibrary extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                     color: c.onSurface,
                   ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 trailing: Icon(
                   AppIcons.chevron,

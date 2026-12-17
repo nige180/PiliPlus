@@ -48,6 +48,8 @@ class _MemberCoinArcPageState extends State<MemberCoinArcPage> {
       appBar: AppBar(
         title: Text(
           '${widget.mid == mid ? '我' : '${widget.name}'}的最近投币',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
       body: refreshIndicator(

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -316,7 +319,7 @@ class LoginPageController extends GetxController
           context: Get.context!,
           builder: (context) => AlertDialog(
             titlePadding: const .only(left: 16, top: 18, right: 16, bottom: 12),
-            contentPadding: const .symmetric(horizontal: 16),
+            contentPadding: const .symmetric(horizontal: AppMetric.pagePadding),
             actionsPadding: const .symmetric(horizontal: 16, vertical: 12),
             title: const Text("本次登录需要验证您的手机号", textAlign: .center),
             content: Column(
@@ -335,7 +338,7 @@ class LoginPageController extends GetxController
                     hintText: "请输入短信验证码",
                     hintStyle: const TextStyle(fontSize: 16),
                     suffixIcon: iconButton(
-                      icon: const Icon(Icons.clear),
+                      icon: const Icon(AppIcons.clear),
                       size: 32,
                       onPressed: textFieldController.clear,
                     ),
@@ -403,7 +406,9 @@ class LoginPageController extends GetxController
                 onPressed: Get.back,
                 child: Text(
                   "取消",
-                  style: TextStyle(color: ThemeUtils.theme.colorScheme.outline),
+                  style: TextStyle(
+                    color: ThemeUtils.theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
               TextButton(
@@ -722,7 +727,7 @@ class LoginPageController extends GetxController
                       text: '\nmid为0时使用匿名',
                       style: TextStyle(
                         fontSize: 15,
-                        color: colorScheme.outline,
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -817,7 +822,10 @@ class LoginPageController extends GetxController
           actions: [
             TextButton(
               onPressed: Get.back,
-              child: Text('取消', style: TextStyle(color: colorScheme.outline)),
+              child: Text(
+                '取消',
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
+              ),
             ),
             TextButton(
               onPressed: () {

@@ -79,7 +79,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                 final allSortBy = _controller.topicSortByConf.value?.allSortBy;
                 if (allSortBy != null && allSortBy.isNotEmpty) {
                   return SliverPinnedHeader(
-                    backgroundColor: colorScheme.surface,
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                     child: Padding(
                       padding: EdgeInsets.only(
                         left: 12 + padding.left,
@@ -228,7 +228,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                       ),
                       Text(
                         ' 发起',
-                        style: TextStyle(color: colorScheme.outline),
+                        style: TextStyle(color: colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -253,7 +253,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                     '${NumUtils.numFormat(response.topicItem!.view)}浏览 · ${NumUtils.numFormat(response.topicItem!.discuss)}讨论',
                     style: TextStyle(
                       fontSize: 14,
-                      color: colorScheme.outline,
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const Spacer(),
@@ -261,12 +261,16 @@ class _DynTopicPageState extends State<DynTopicPage>
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                         width: 1,
-                        color: colorScheme.outline.withValues(alpha: 0.2),
+                        color: colorScheme.onSurfaceVariant.withValues(
+                          alpha: 0.2,
+                        ),
                       ),
                       foregroundColor: _controller.isLike.value
                           ? null
                           : colorScheme.onSurfaceVariant,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppMetric.pagePaddingCompact,
+                      ),
                       visualDensity: const VisualDensity(
                         horizontal: -4,
                         vertical: -4,
@@ -288,12 +292,16 @@ class _DynTopicPageState extends State<DynTopicPage>
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                         width: 1,
-                        color: colorScheme.outline.withValues(alpha: 0.2),
+                        color: colorScheme.onSurfaceVariant.withValues(
+                          alpha: 0.2,
+                        ),
                       ),
                       foregroundColor: _controller.isFav.value
                           ? null
                           : colorScheme.onSurfaceVariant,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppMetric.pagePaddingCompact,
+                      ),
                       visualDensity: const .new(horizontal: -4, vertical: -4),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
@@ -315,6 +323,7 @@ class _DynTopicPageState extends State<DynTopicPage>
         ),
         actions: [
           IconButton(
+            tooltip: '分享话题',
             onPressed: () => ShareUtils.shareText(
               '${_controller.topicName} https://m.bilibili.com/topic-detail?topic_id=${_controller.topicId}',
             ),
@@ -322,6 +331,7 @@ class _DynTopicPageState extends State<DynTopicPage>
             icon: const Icon(MdiIcons.share),
           ),
           PopupMenuButton(
+            tooltip: '话题菜单',
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
@@ -350,7 +360,11 @@ class _DynTopicPageState extends State<DynTopicPage>
       ),
       _ => SliverAppBar(
         pinned: true,
-        title: Text(_controller.topicName),
+        title: Text(
+          _controller.topicName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
     };
   }
@@ -404,7 +418,7 @@ class _DynTopicPageState extends State<DynTopicPage>
     return Padding(
       padding: const .only(top: 12),
       child: Material(
-        color: colorScheme.outline.withValues(alpha: .05),
+        color: colorScheme.onSurfaceVariant.withValues(alpha: .05),
         child: InkWell(
           onTap: _controller.topicFold,
           child: Padding(

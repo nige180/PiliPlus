@@ -300,6 +300,8 @@ class _SettingPageState extends State<SettingPage> {
         style: SettingStyle.title(
           theme,
         ).copyWith(color: color ?? colors.onSurface),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
       ),
       trailing: SettingStyle.chevron(theme),
     );
@@ -312,7 +314,12 @@ class _SettingPageState extends State<SettingPage> {
         .map(_categoryTile)
         .toList();
     return ListView(
-      padding: EdgeInsets.fromLTRB(16, 10, 16, padding.bottom + 110),
+      padding: EdgeInsets.fromLTRB(
+        AppMetric.pagePadding,
+        10,
+        16,
+        padding.bottom + 110,
+      ),
       children: [
         _buildSearchItem(theme),
         _sectionLabel('设置'),

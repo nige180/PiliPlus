@@ -1,4 +1,5 @@
 import 'package:PiliPlus/atlas/feed.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -54,13 +55,18 @@ class _HotPageState extends State<HotPage>
             if (Pref.showHotRcmd)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppMetric.pagePaddingCompact,
+                    10,
+                    12,
+                    6,
+                  ),
                   child: Row(
                     spacing: 10,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildEntranceItem(
-                        icon: Icons.leaderboard_outlined,
+                        icon: AppIcons.leaderboard,
                         title: '排行榜',
                         onTap: () {
                           try {
@@ -73,7 +79,13 @@ class _HotPageState extends State<HotPage>
                             } else {
                               Get.to(
                                 SimpleScaffold(
-                                  appBar: AppBar(title: const Text('排行榜')),
+                                  appBar: AppBar(
+                                    title: const Text(
+                                      '排行榜',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
                                   body: const ViewSafeArea(child: RankPage()),
                                 ),
                               );
@@ -82,14 +94,19 @@ class _HotPageState extends State<HotPage>
                         },
                       ),
                       _buildEntranceItem(
-                        icon: Icons.calendar_today_outlined,
+                        icon: AppIcons.calendarToday,
                         title: '每周必看',
                         onTap: () => Get.toNamed('/popularSeries'),
                       ),
                       _buildEntranceItem(
-                        icon: Icons.workspace_premium_outlined,
+                        icon: AppIcons.premium,
                         title: '入站必刷',
                         onTap: () => Get.toNamed('/popularPrecious'),
+                      ),
+                      _buildEntranceItem(
+                        icon: AppIcons.watchLater,
+                        title: '稍后再看',
+                        onTap: () => Get.toNamed('/later'),
                       ),
                     ],
                   ),

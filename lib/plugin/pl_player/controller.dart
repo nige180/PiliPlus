@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/style.dart';
+
 import 'dart:async' show StreamSubscription, Timer;
 import 'dart:convert' show ascii, utf8;
 import 'dart:io' show Platform;
@@ -999,14 +1001,19 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
   void _scheduleRetry() {
     if (_retryTimer?.isActive == true) return;
-    if (!isLive && _retryClock.isRunning && _retryClock.elapsed.inSeconds < 10) return;
-    _retryClock..reset()..start();
+    if (!isLive && _retryClock.isRunning && _retryClock.elapsed.inSeconds < 10)
+      return;
+    _retryClock
+      ..reset()
+      ..start();
     _retryTimer = Timer(const Duration(seconds: 3), () {
       if (_playerCount == 0) return;
       if (!isLive) {
         if (!isBuffering.value || buffered.value != 0) return;
-        SmartDialog.showToast('视频链接打开失败，重试中',
-          displayTime: const Duration(milliseconds: 500));
+        SmartDialog.showToast(
+          '视频链接打开失败，重试中',
+          displayTime: const Duration(milliseconds: 500),
+        );
       }
       refreshPlayer();
     });
@@ -1835,7 +1842,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
                       decoration: BoxDecoration(
                         border: Border.all(
                           width: 5,
-                          color: ColorScheme.of(context).surface,
+                          color: Theme.of(context).scaffoldBackgroundColor,
                         ),
                       ),
                       child: Padding(

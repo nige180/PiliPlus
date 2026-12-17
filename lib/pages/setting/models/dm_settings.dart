@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math' show max;
 
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -26,7 +28,7 @@ List<SettingsModel> get dmSettings => [
     const SwitchModel(
       title: '启用点击弹幕',
       subtitle: '点击弹幕悬停，支持点赞、复制、举报操作',
-      leading: Icon(Icons.touch_app_outlined),
+      leading: Icon(AppIcons.gesture),
       setKey: SettingBoxKey.enableTapDm,
       defaultVal: true,
     ),
@@ -73,7 +75,7 @@ void _showDmHeightDialog(BuildContext context, VoidCallback setState) {
           onPressed: Get.back,
           child: Text(
             '取消',
-            style: TextStyle(color: ColorScheme.of(context).outline),
+            style: TextStyle(color: ColorScheme.of(context).onSurfaceVariant),
           ),
         ),
         TextButton(

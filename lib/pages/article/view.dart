@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/style.dart';
@@ -334,7 +336,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                     height: 20,
                     child: VerticalDivider(
                       width: 20,
-                      color: colorScheme.outline.withValues(alpha: .4),
+                      color: colorScheme.onSurfaceVariant.withValues(alpha: .4),
                     ),
                   ),
                   Text(
@@ -356,7 +358,11 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
   PreferredSizeWidget _buildAppBar() => AppBar(
     title: Obx(() {
       if (controller.isLoaded.value && controller.showTitle.value) {
-        return Text(controller.summary.title!);
+        return Text(
+          controller.summary.title!,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        );
       }
       return const SizedBox.shrink();
     }),
@@ -369,6 +375,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
         icon: const Icon(Icons.open_in_browser_outlined, size: 19),
       ),
       PopupMenuButton(
+        tooltip: '文章菜单',
         icon: const Icon(Icons.more_vert, size: 19),
         itemBuilder: (BuildContext context) => <PopupMenuEntry>[
           PopupMenuItem(
@@ -377,8 +384,26 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               spacing: 10,
               mainAxisSize: .min,
               children: [
-                Icon(Icons.share_outlined, size: 19),
+                Icon(AppIcons.share, size: 19),
                 Text('分享'),
+              ],
+            ),
+          ),
+          PopupMenuItem(
+            onTap: () {
+              final title = controller.summary.title;
+              if (title == null || title.isEmpty) {
+                SmartDialog.showToast('标题为空');
+                return;
+              }
+              Utils.copyText(title);
+            },
+            child: const Row(
+              spacing: 10,
+              mainAxisSize: .min,
+              children: [
+                Icon(Icons.title_rounded, size: 19),
+                Text('复制标题'),
               ],
             ),
           ),
@@ -502,10 +527,12 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
             fab,
             Container(
               decoration: BoxDecoration(
-                color: theme.colorScheme.surface,
+                color: Style.cardColor(theme),
                 border: Border(
                   top: BorderSide(
-                    color: theme.colorScheme.outline.withValues(alpha: 0.08),
+                    color: theme.colorScheme.onSurfaceVariant.withValues(
+                      alpha: 0.08,
+                    ),
                   ),
                 ),
               ),
@@ -728,7 +755,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                       Text(
                         DateFormatUtils.format(pubTime),
                         style: TextStyle(
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                           fontSize: theme.textTheme.labelSmall!.fontSize,
                         ),
                       ),

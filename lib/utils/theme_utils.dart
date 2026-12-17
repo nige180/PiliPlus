@@ -104,12 +104,39 @@ abstract final class ThemeUtils {
       color: scheme.onSurface,
     );
 
+    final menuStyle = MenuStyle(
+      backgroundColor: WidgetStatePropertyAll(cardBg),
+      surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+      elevation: const WidgetStatePropertyAll(4),
+      shadowColor: WidgetStatePropertyAll(shadowColor),
+      shape: WidgetStatePropertyAll(popupShape),
+      padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 6)),
+    );
+    final pickerButtonStyle = TextButton.styleFrom(
+      foregroundColor: scheme.primary,
+      textStyle: textTheme.labelLarge?.copyWith(
+        fontSize: 14,
+        fontWeight: strongLabelWeight,
+      ),
+      shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    );
+
     final theme = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       fontFamily: fontFamily,
       textTheme: textTheme,
       visualDensity: VisualDensity.standard,
+      dividerColor: scheme.outlineVariant,
+      disabledColor: disabledInk,
+      hintColor: scheme.onSurfaceVariant,
+      focusColor: scheme.primary.withValues(alpha: .12),
+      hoverColor: scheme.primary.withValues(alpha: .05),
+      highlightColor: scheme.primary.withValues(alpha: .06),
+      splashColor: scheme.primary.withValues(alpha: .08),
+      secondaryHeaderColor: scheme.primaryContainer,
+      shadowColor: shadowColor,
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: scheme.surfaceContainerHigh,
@@ -312,16 +339,130 @@ abstract final class ThemeUtils {
         color: cardBg,
         shape: popupShape,
       ),
-      menuBarTheme: MenuBarThemeData(
-        style: MenuStyle(
-          backgroundColor: WidgetStatePropertyAll(cardBg),
-          surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-          elevation: const WidgetStatePropertyAll(4),
-          shadowColor: WidgetStatePropertyAll(shadowColor),
-          shape: WidgetStatePropertyAll(popupShape),
-          padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(vertical: 6),
+      menuBarTheme: MenuBarThemeData(style: menuStyle),
+      menuTheme: MenuThemeData(
+        style: menuStyle,
+        submenuIcon: WidgetStatePropertyAll(
+          Icon(
+            Icons.chevron_right_rounded,
+            size: 20,
+            color: scheme.onSurfaceVariant,
           ),
+        ),
+      ),
+      menuButtonTheme: MenuButtonThemeData(
+        style: ButtonStyle(
+          foregroundColor: WidgetStatePropertyAll(scheme.onSurface),
+          overlayColor: WidgetStatePropertyAll(
+            scheme.primary.withValues(alpha: .06),
+          ),
+          textStyle: WidgetStatePropertyAll(
+            textTheme.bodyMedium?.copyWith(fontSize: 14.5, height: 1.2),
+          ),
+          minimumSize: const WidgetStatePropertyAll(Size(48, 40)),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          ),
+          shape: const WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: Style.mdRadius),
+          ),
+        ),
+      ),
+      dropdownMenuTheme: DropdownMenuThemeData(
+        textStyle: textTheme.bodyMedium?.copyWith(fontSize: 14.5),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: scheme.surfaceContainerHigh,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 14,
+          ),
+          border: const OutlineInputBorder(
+            borderRadius: Style.fieldRadius,
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: const OutlineInputBorder(
+            borderRadius: Style.fieldRadius,
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: Style.fieldRadius,
+            borderSide: BorderSide(color: scheme.primary, width: 1.5),
+          ),
+        ),
+        menuStyle: menuStyle,
+      ),
+      searchBarTheme: SearchBarThemeData(
+        elevation: const WidgetStatePropertyAll(0),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.focused)
+              ? scheme.surfaceContainerHigh
+              : scheme.surfaceContainerHigh.withValues(alpha: .86),
+        ),
+        shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+        surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+        overlayColor: WidgetStatePropertyAll(
+          scheme.primary.withValues(alpha: .06),
+        ),
+        side: WidgetStatePropertyAll(
+          BorderSide(
+            color: scheme.outlineVariant,
+            width: AppMetric.cardBorderWidth,
+          ),
+        ),
+        shape: const WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: Style.pillRadius),
+        ),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 16),
+        ),
+        textStyle: WidgetStatePropertyAll(
+          textTheme.bodyMedium?.copyWith(fontSize: 15, color: scheme.onSurface),
+        ),
+        hintStyle: WidgetStatePropertyAll(
+          textTheme.bodyMedium?.copyWith(
+            fontSize: 15,
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+      searchViewTheme: SearchViewThemeData(
+        backgroundColor: cardBg,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        side: BorderSide.none,
+        shape: RoundedRectangleBorder(borderRadius: Style.sheetRadius),
+        headerHeight: 56,
+        headerTextStyle: textTheme.titleMedium?.copyWith(
+          fontSize: 16,
+          fontWeight: strongLabelWeight,
+          color: scheme.onSurface,
+        ),
+        headerHintStyle: textTheme.bodyMedium?.copyWith(
+          color: scheme.onSurfaceVariant,
+        ),
+        dividerColor: Colors.transparent,
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      ),
+      bottomAppBarTheme: BottomAppBarThemeData(
+        color: cardBg,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        height: 64,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      badgeTheme: BadgeThemeData(
+        backgroundColor: scheme.error,
+        textColor: scheme.onError,
+        smallSize: 8,
+        largeSize: 18,
+        padding: const EdgeInsets.symmetric(horizontal: 5),
+        textStyle: textTheme.labelSmall?.copyWith(
+          fontSize: 10,
+          height: 1.1,
+          fontWeight: FontWeight.w700,
+          color: scheme.onError,
         ),
       ),
       cardTheme: CardThemeData(
@@ -365,9 +506,93 @@ abstract final class ThemeUtils {
           color: scheme.onSurfaceVariant,
         ),
         actionsPadding: const EdgeInsets.fromLTRB(12, 0, 16, 12),
-        insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 32),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
         clipBehavior: Clip.antiAlias,
-        constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
+        constraints: const BoxConstraints(minWidth: 240, maxWidth: 420),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: cardBg,
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shadowColor: shadowColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: Style.sheetRadius,
+          side: BorderSide(
+            color: scheme.outlineVariant.withValues(alpha: .8),
+            width: AppMetric.cardBorderWidth,
+          ),
+        ),
+        headerBackgroundColor: scheme.primaryContainer,
+        headerForegroundColor: scheme.onPrimaryContainer,
+        weekdayStyle: textTheme.labelMedium?.copyWith(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w600,
+          color: scheme.onSurfaceVariant,
+        ),
+        dayStyle: textTheme.bodyMedium?.copyWith(
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+        ),
+        dayShape: const WidgetStatePropertyAll(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+        ),
+        todayBorder: BorderSide(color: scheme.primary, width: 1.2),
+        dividerColor: scheme.outlineVariant,
+        subHeaderForegroundColor: scheme.onSurfaceVariant,
+        cancelButtonStyle: pickerButtonStyle,
+        confirmButtonStyle: pickerButtonStyle,
+      ),
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: cardBg,
+        elevation: 6,
+        shape: RoundedRectangleBorder(
+          borderRadius: Style.sheetRadius,
+          side: BorderSide(
+            color: scheme.outlineVariant.withValues(alpha: .8),
+            width: AppMetric.cardBorderWidth,
+          ),
+        ),
+        hourMinuteColor: scheme.surfaceContainerHigh,
+        hourMinuteTextColor: scheme.onSurface,
+        hourMinuteShape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(16)),
+        ),
+        dialBackgroundColor: scheme.surfaceContainerHighest,
+        dialHandColor: scheme.primary,
+        dialTextColor: scheme.onPrimary,
+        dayPeriodColor: scheme.surfaceContainerHigh,
+        dayPeriodTextColor: scheme.onSurfaceVariant,
+        dayPeriodShape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
+        ),
+        entryModeIconColor: scheme.onSurfaceVariant,
+        helpTextStyle: textTheme.labelLarge?.copyWith(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: scheme.onSurfaceVariant,
+        ),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+        cancelButtonStyle: pickerButtonStyle,
+        confirmButtonStyle: pickerButtonStyle,
+      ),
+      drawerTheme: DrawerThemeData(
+        backgroundColor: pageBg,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: shadowColor,
+        elevation: 0,
+        scrimColor: Colors.black.withValues(alpha: dark ? .55 : .32),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.horizontal(
+            right: Radius.circular(AppMetric.sheetRadius),
+          ),
+        ),
+        endShape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.horizontal(
+            left: Radius.circular(AppMetric.sheetRadius),
+          ),
+        ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: cardBg,
@@ -484,11 +709,20 @@ abstract final class ThemeUtils {
           scheme.primary.withValues(alpha: .08),
         ),
       ),
-      expansionTileTheme: const ExpansionTileThemeData(
-        shape: Border(),
-        collapsedShape: Border(),
+      expansionTileTheme: ExpansionTileThemeData(
+        shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
+        collapsedShape: const RoundedRectangleBorder(
+          borderRadius: Style.mdRadius,
+        ),
         backgroundColor: Colors.transparent,
         collapsedBackgroundColor: Colors.transparent,
+        iconColor: scheme.primary,
+        collapsedIconColor: scheme.onSurfaceVariant,
+        textColor: scheme.onSurface,
+        collapsedTextColor: scheme.onSurface,
+        tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+        childrenPadding: const EdgeInsets.only(bottom: 4),
+        expandedAlignment: Alignment.centerLeft,
       ),
       listTileTheme: ListTileThemeData(
         controlAffinity: ListTileControlAffinity.leading,
@@ -621,6 +855,9 @@ abstract final class ThemeUtils {
           overlayColor: WidgetStatePropertyAll(
             scheme.primary.withValues(alpha: .08),
           ),
+          iconSize: const WidgetStatePropertyAll(22),
+          minimumSize: const WidgetStatePropertyAll(Size(44, 44)),
+          padding: const WidgetStatePropertyAll(EdgeInsets.all(10)),
           shape: const WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: Style.mdRadius),
           ),
@@ -644,7 +881,14 @@ abstract final class ThemeUtils {
         }),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {TargetPlatform.android: ZoomPageTransitionsBuilder()},
+        builders: {
+          TargetPlatform.android: ZoomPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: ZoomPageTransitionsBuilder(),
+          TargetPlatform.iOS: ZoomPageTransitionsBuilder(),
+          TargetPlatform.macOS: ZoomPageTransitionsBuilder(),
+          TargetPlatform.windows: ZoomPageTransitionsBuilder(),
+          TargetPlatform.linux: ZoomPageTransitionsBuilder(),
+        },
       ),
     );
     final navigationBarTheme = NavigationBarThemeData(

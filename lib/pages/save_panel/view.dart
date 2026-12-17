@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -398,12 +400,12 @@ class _SavePanelState extends State<SavePanel> {
           ),
           child: Container(
             width: maxWidth,
-            padding: const .symmetric(horizontal: 12),
+            padding: const .symmetric(horizontal: AppMetric.pagePaddingCompact),
             child: RepaintBoundary(
               key: boundaryKey,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: colorScheme.surface,
+                  color: Style.cardColor(Theme.of(context)),
                   borderRadius: const .all(.circular(12)),
                 ),
                 child: AnimatedSize(
@@ -419,7 +421,9 @@ class _SavePanelState extends State<SavePanel> {
                           title?.isNotEmpty == true)
                         Container(
                           height: 81,
-                          margin: const .symmetric(horizontal: 12),
+                          margin: const .symmetric(
+                            horizontal: AppMetric.pagePaddingCompact,
+                          ),
                           padding: const .all(8),
                           decoration: BoxDecoration(
                             color: colorScheme.onInverseSurface,
@@ -456,7 +460,7 @@ class _SavePanelState extends State<SavePanel> {
                                           format: dateFormat,
                                         ),
                                         style: TextStyle(
-                                          color: colorScheme.outline,
+                                          color: colorScheme.onSurfaceVariant,
                                         ),
                                       ),
                                   ],
@@ -503,7 +507,8 @@ class _SavePanelState extends State<SavePanel> {
                                                 textAlign: .end,
                                                 style: TextStyle(
                                                   fontSize: 14,
-                                                  color: colorScheme.outline,
+                                                  color: colorScheme
+                                                      .onSurfaceVariant,
                                                 ),
                                               ),
                                             ],
@@ -514,7 +519,9 @@ class _SavePanelState extends State<SavePanel> {
                                           child: Container(
                                             width: 88,
                                             height: 88,
-                                            margin: const .all(12),
+                                            margin: const .all(
+                                              AppMetric.cardInnerPad,
+                                            ),
                                             padding: const .all(3),
                                             color: colorScheme.isDark
                                                 ? Colors.white
@@ -579,7 +586,7 @@ class _SavePanelState extends State<SavePanel> {
                   iconButton(
                     size: 42,
                     tooltip: '关闭',
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(AppIcons.clear),
                     onPressed: Get.back,
                     bgColor: colorScheme.onInverseSurface,
                     iconColor: colorScheme.onSurfaceVariant,
@@ -600,7 +607,7 @@ class _SavePanelState extends State<SavePanel> {
                       size: 42,
                       tooltip: '分享',
                       context: context,
-                      icon: const Icon(Icons.share),
+                      icon: const Icon(AppIcons.share),
                       onPressed: () => _onSaveOrSharePic(true),
                     ),
                   iconButton(

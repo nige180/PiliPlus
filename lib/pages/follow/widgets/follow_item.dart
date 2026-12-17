@@ -93,7 +93,7 @@ class FollowItem extends StatelessWidget {
                         overflow: .ellipsis,
                         style: TextStyle(
                           fontSize: 14,
-                          color: colorScheme.outline,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                   ],

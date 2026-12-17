@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:io' show File;
 
@@ -70,7 +72,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('账号资料')),
+      appBar: AppBar(
+        title: const Text('账号资料', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: _buildBody(),
     );
   }
@@ -267,7 +271,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           style: const TextStyle(fontSize: 15),
         ),
       ),
-      trailing: current == sex ? const Icon(size: 22, Icons.check) : null,
+      trailing: current == sex ? const Icon(size: 22, AppIcons.check) : null,
       onTap: () {
         Get.back();
         _update(type: ProfileType.sex, datum: sex);
@@ -306,7 +310,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               hintText: text,
               hintStyle: TextStyle(
                 fontSize: 15,
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -315,7 +319,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               onPressed: Get.back,
               child: Text(
                 '取消',
-                style: TextStyle(color: theme.colorScheme.outline),
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
             TextButton(
@@ -445,7 +449,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.normal,
-                  color: theme.colorScheme.outline,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             )
@@ -454,7 +458,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           if (needIcon)
             Icon(
               Icons.keyboard_arrow_right,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             )
           else
             const SizedBox(width: 24),

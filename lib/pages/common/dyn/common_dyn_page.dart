@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -148,9 +150,9 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
   Widget buildReplyHeader() {
     final secondary = theme.colorScheme.secondary;
     return SliverPinnedHeader(
-      backgroundColor: theme.colorScheme.surface,
+      backgroundColor: theme.scaffoldBackgroundColor,
       child: Padding(
-        padding: const .fromLTRB(12, 2.5, 6, 2.5),
+        padding: const .fromLTRB(AppMetric.pagePaddingCompact, 2.5, 6, 2.5),
         child: Row(
           mainAxisAlignment: .spaceBetween,
           children: [
@@ -165,7 +167,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
             TextButton.icon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
-              icon: Icon(Icons.sort, size: 16, color: secondary),
+              icon: Icon(AppIcons.sort, size: 16, color: secondary),
               label: Obx(
                 () => Text(
                   controller.sortType.value.descShort,
@@ -293,10 +295,16 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
       if (showBackBtn) {
         return SimpleScaffold(
           appBar: AppBar(
-            title: const Text('评论详情'),
+            title: const Text(
+              '评论详情',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             shape: Border(
               bottom: BorderSide(
-                color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                color: theme.colorScheme.onSurfaceVariant.withValues(
+                  alpha: 0.1,
+                ),
               ),
             ),
           ),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
@@ -30,7 +32,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
       id: 1,
       title: '设置为默认倍速',
       icon: const Icon(
-        Icons.speed,
+        AppIcons.speed,
         size: 21,
       ),
     ),
@@ -46,7 +48,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
       id: -1,
       title: '删除该项',
       icon: const Icon(
-        Icons.delete_outline,
+        AppIcons.delete,
         size: 21,
       ),
     ),
@@ -83,7 +85,9 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
             onPressed: Get.back,
             child: Text(
               '取消',
-              style: TextStyle(color: Theme.of(context).colorScheme.outline),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           TextButton(
@@ -141,6 +145,8 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 title: Text(
                   item.title,
                   style: const TextStyle(fontSize: 15),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
@@ -183,7 +189,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
     final theme = Theme.of(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('倍速设置'),
+        title: const Text('倍速设置', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           TextButton(
             onPressed: () async {
@@ -211,11 +217,15 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
               ),
               child: Text(
                 '点击下方按钮设置默认（长按）倍速',
-                style: TextStyle(color: theme.colorScheme.outline),
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
             ListTile(
-              title: const Text('默认倍速'),
+              title: const Text(
+                '默认倍速',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
               subtitle: Text(playSpeedDefault.toString()),
             ),
             SetSwitchItem(
@@ -228,7 +238,11 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
             ),
             if (!enableAutoLongPressSpeed)
               ListTile(
-                title: const Text('默认长按倍速'),
+                title: const Text(
+                  '默认长按倍速',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 subtitle: Text(longPressSpeedDefault.toString()),
               ),
             Padding(

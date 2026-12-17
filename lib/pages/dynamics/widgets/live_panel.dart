@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +17,7 @@ Widget livePanel(
   }
   return Padding(
     padding: floor == 1
-        ? const EdgeInsets.symmetric(horizontal: 12)
+        ? const EdgeInsets.symmetric(horizontal: AppMetric.pagePaddingCompact)
         : EdgeInsets.zero,
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +42,7 @@ Widget livePanel(
                 Text(
                   descFirst,
                   style: TextStyle(
-                    color: theme.colorScheme.outline,
+                    color: theme.colorScheme.onSurfaceVariant,
                     fontSize: theme.textTheme.labelMedium!.fontSize,
                   ),
                 ),

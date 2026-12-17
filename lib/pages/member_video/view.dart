@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -245,9 +247,9 @@ class _MemberVideoState extends State<MemberVideo>
 
   Widget _buildHeader(ThemeData theme) {
     return SliverFloatingHeaderWidget(
-      backgroundColor: theme.colorScheme.surface,
+      backgroundColor: theme.scaffoldBackgroundColor,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 2, 8, 2),
+        padding: const EdgeInsets.fromLTRB(AppMetric.pagePadding, 2, 8, 2),
         child: Row(
           children: [
             ?_buildCount(),
@@ -282,7 +284,7 @@ class _MemberVideoState extends State<MemberVideo>
           style: Style.buttonStyle,
           onPressed: _controller.toViewPlayAll,
           icon: Icon(
-            Icons.play_circle_outline_rounded,
+            AppIcons.playCircle,
             size: 16,
             color: theme.colorScheme.secondary,
           ),
@@ -304,7 +306,7 @@ class _MemberVideoState extends State<MemberVideo>
       style: Style.buttonStyle,
       onPressed: _controller.queryBySort,
       icon: Icon(
-        Icons.sort,
+        AppIcons.sort,
         size: 16,
         color: theme.colorScheme.secondary,
       ),

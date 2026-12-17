@@ -239,7 +239,7 @@ class VideoCardHMemberVideo extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               height: 1,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
               overflow: TextOverflow.clip,
             ),
           ),

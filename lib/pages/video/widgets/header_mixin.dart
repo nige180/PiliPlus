@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/menu_row.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
@@ -41,9 +44,9 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
   Widget resetBtn(ThemeData theme, Object def, VoidCallback onPressed) {
     return iconButton(
       tooltip: '默认值: $def',
-      icon: const Icon(Icons.refresh),
+      icon: const Icon(AppIcons.refresh),
       onPressed: onPressed,
-      iconColor: theme.colorScheme.outline,
+      iconColor: theme.colorScheme.onSurfaceVariant,
       size: 24,
       iconSize: 24,
     );
@@ -161,13 +164,15 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
         }
 
         return Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppMetric.cardInnerPad),
           child: Material(
             clipBehavior: Clip.hardEdge,
-            color: theme.colorScheme.surface,
+            color: Style.cardColor(theme),
             borderRadius: const BorderRadius.all(Radius.circular(12)),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppMetric.pagePadding,
+              ),
               child: SliderTheme(
                 data: sliderTheme,
                 child: ListView(

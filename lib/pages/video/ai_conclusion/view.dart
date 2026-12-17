@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models_new/video/video_ai_conclusion/model_result.dart';
 import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
@@ -35,7 +36,9 @@ class AiConclusionPanel extends CommonSlidePage {
           if (res.summary?.isNotEmpty == true) ...[
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppMetric.pagePadding,
+                ),
                 child: Text(
                   res.summary!,
                   style: const TextStyle(fontSize: 16, height: 1.5),
@@ -136,7 +139,7 @@ class _AiDetailState extends State<AiConclusionPanel>
   @override
   Widget buildPage() {
     return Material(
-      color: theme.colorScheme.surface,
+      color: theme.scaffoldBackgroundColor,
       child: Column(
         children: [
           GestureDetector(

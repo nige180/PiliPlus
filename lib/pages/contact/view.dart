@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/pages/fan/view.dart';
@@ -42,9 +43,10 @@ class _ContactPageState extends State<ContactPage>
   Widget build(BuildContext context) {
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('通讯录'),
+        title: const Text('通讯录', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
+            tooltip: '搜索关注',
             onPressed: () async {
               final UserModel? userModel = await Navigator.of(context).push(
                 GetPageRoute(
@@ -58,7 +60,7 @@ class _ContactPageState extends State<ContactPage>
                 Get.back(result: userModel);
               }
             },
-            icon: const Icon(Icons.search),
+            icon: const Icon(AppIcons.search),
           ),
           const SizedBox(width: 16),
         ],

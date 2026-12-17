@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Keep a fixed art box; only the counter may scale down in a narrow cell.
@@ -69,7 +70,7 @@ class AtlasTimeline extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        padding: const EdgeInsets.fromLTRB(AppMetric.pagePadding, 8, 16, 8),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

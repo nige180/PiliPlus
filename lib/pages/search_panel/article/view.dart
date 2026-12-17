@@ -55,7 +55,7 @@ class _SearchArticlePanelState
               () => Text(
                 '排序: ${controller.articleOrderType.value.label}',
                 maxLines: 1,
-                style: TextStyle(color: colorScheme.outline),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
             ),
             const Spacer(),
@@ -63,13 +63,13 @@ class _SearchArticlePanelState
               () => Text(
                 '分区: ${controller.articleZoneType!.value.label}',
                 maxLines: 1,
-                style: TextStyle(color: colorScheme.outline),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
             ),
             const Spacer(),
             SizedBox(
-              width: 32,
-              height: 32,
+              width: 44,
+              height: 44,
               child: IconButton(
                 tooltip: '筛选',
                 style: const ButtonStyle(

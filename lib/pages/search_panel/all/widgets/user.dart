@@ -34,7 +34,10 @@ class SearchAllUserItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    final descStyle = TextStyle(color: colorScheme.outline, fontSize: 13);
+    final descStyle = TextStyle(
+      color: colorScheme.onSurfaceVariant,
+      fontSize: 13,
+    );
     return Material(
       type: .transparency,
       child: Column(
@@ -130,7 +133,7 @@ class SearchAllUserItem extends StatelessWidget {
             ),
           Divider(
             height: 14,
-            color: colorScheme.outline.withValues(alpha: 0.1),
+            color: colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
           ),
         ],
       ),
@@ -225,7 +228,10 @@ Widget _buildVideoItem(
             ),
             Text(
               DateFormatUtils.dateFormat(video.pubdate),
-              style: TextStyle(color: colorScheme.outline, fontSize: 13),
+              style: TextStyle(
+                color: colorScheme.onSurfaceVariant,
+                fontSize: 13,
+              ),
             ),
           ],
         ),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -33,7 +35,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('全部标签'),
+        title: const Text('全部标签', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: _controller.isLogin
             ? [
                 TextButton(
@@ -167,7 +169,9 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
   ) {
     if (loadingState case Success(:final response)) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppMetric.pagePaddingCompact,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -179,7 +183,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                     text: '点击进入标签',
                     style: TextStyle(
                       fontSize: 14,
-                      color: theme.colorScheme.outline,
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -313,9 +317,10 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
         DecoratedBox(
           decoration: BoxDecoration(
             border: Border.all(
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.outlineVariant,
+              width: AppMetric.cardBorderWidth,
             ),
-            color: theme.colorScheme.surface,
+            color: Style.cardColor(theme),
             borderRadius: const BorderRadius.all(Radius.circular(4)),
           ),
           child: SearchText(

@@ -625,6 +625,21 @@ class AudioController extends GetxController
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
           DialogOption(
+            child: const Text('复制标题', style: TextStyle(fontSize: 15)),
+            onPressed: () {
+              Get.back();
+              final title = switch (audioItem.value) {
+                DetailItem(:final arc) => arc.title,
+                _ => null,
+              };
+              if (title == null || title.isEmpty) {
+                SmartDialog.showToast('标题为空');
+                return;
+              }
+              Utils.copyText(title);
+            },
+          ),
+          DialogOption(
             child: const Text('复制链接', style: TextStyle(fontSize: 15)),
             onPressed: () {
               Get.back();

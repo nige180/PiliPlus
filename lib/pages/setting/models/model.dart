@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/pages/setting/widgets/normal_item.dart';
@@ -214,7 +215,7 @@ SettingsModel getBanWordModel({
 }) {
   String banWord = GStorage.setting.get(key, defaultValue: '');
   return NormalModel(
-    leading: const Icon(Icons.filter_alt_outlined),
+    leading: const Icon(AppIcons.filterAlt),
     title: title,
     getSubtitle: () {
       final subtitle = banWord.isEmpty ? "点击添加" : banWord;
@@ -250,7 +251,9 @@ SettingsModel getBanWordModel({
               onPressed: Get.back,
               child: Text(
                 '取消',
-                style: TextStyle(color: ColorScheme.of(context).outline),
+                style: TextStyle(
+                  color: ColorScheme.of(context).onSurfaceVariant,
+                ),
               ),
             ),
             TextButton(
@@ -286,7 +289,7 @@ SettingsModel getVideoFilterSelectModel({
   int value = GStorage.setting.get(key, defaultValue: defaultValue);
   return NormalModel(
     title: '$title${isFilter ? '过滤' : ''}',
-    leading: const Icon(Icons.timelapse_outlined),
+    leading: const Icon(AppIcons.timelapse),
     subtitle: subtitle,
     getSubtitle: subtitle == null
         ? () {
@@ -334,7 +337,9 @@ SettingsModel getVideoFilterSelectModel({
                   onPressed: Get.back,
                   child: Text(
                     '取消',
-                    style: TextStyle(color: ColorScheme.of(context).outline),
+                    style: TextStyle(
+                      color: ColorScheme.of(context).onSurfaceVariant,
+                    ),
                   ),
                 ),
                 TextButton(

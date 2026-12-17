@@ -40,15 +40,17 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
     final divider = Divider(
       height: 12,
       thickness: 12,
-      color: theme.colorScheme.outline.withValues(alpha: 0.1),
+      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
     );
     final divider2 = Divider(
       height: 1,
       indent: 16,
-      color: theme.colorScheme.outline.withValues(alpha: 0.1),
+      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
     );
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('聊天设置')),
+      appBar: AppBar(
+        title: const Text('聊天设置', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: ListView(
         padding: EdgeInsets.only(
           bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
@@ -78,10 +80,15 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
           ListTile(
             dense: true,
             onTap: _controller.report,
-            title: const Text('举报', style: TextStyle(fontSize: 15)),
+            title: const Text(
+              '举报',
+              style: TextStyle(fontSize: 15),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             trailing: Icon(
               Icons.keyboard_arrow_right,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
           divider,
@@ -94,7 +101,12 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
     return ListTile(
       dense: true,
       onTap: () => _controller.setBlock(isBlocked),
-      title: const Text('加入黑名单', style: TextStyle(fontSize: 15)),
+      title: const Text(
+        '加入黑名单',
+        style: TextStyle(fontSize: 15),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
       trailing: Transform.scale(
         alignment: Alignment.centerRight,
         scale: 0.8,
@@ -143,6 +155,8 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                                 ? theme.colorScheme.vipColor
                                 : null,
                           ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         subtitle: Text(
                           'UID: ${item.mid}${item.sign?.isNotEmpty == true ? '\n${item.sign}' : ''}',
@@ -150,13 +164,13 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 14,
-                            color: theme.colorScheme.outline,
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
                         trailing: Icon(
                           size: 22,
                           Icons.keyboard_arrow_right,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       );
                     },
@@ -181,7 +195,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
         builder: (context) {
           late final subTitleS = TextStyle(
             fontSize: 14,
-            color: theme.colorScheme.outline,
+            color: theme.colorScheme.onSurfaceVariant,
           );
           return Column(
             mainAxisSize: MainAxisSize.min,
@@ -191,7 +205,12 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                 ListTile(
                   dense: true,
                   onTap: () => _controller.setPush(response.pushSetting == 0),
-                  title: const Text('接收消息推送', style: TextStyle(fontSize: 15)),
+                  title: const Text(
+                    '接收消息推送',
+                    style: TextStyle(fontSize: 15),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   subtitle: Text(
                     '若关闭此开关，你将不再收到该账号的图文消息与稿件推送，但通知类消息不受影响',
                     style: subTitleS,
@@ -211,7 +230,12 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                 () => ListTile(
                   dense: true,
                   onTap: _controller.setPin,
-                  title: const Text('置顶聊天', style: TextStyle(fontSize: 15)),
+                  title: const Text(
+                    '置顶聊天',
+                    style: TextStyle(fontSize: 15),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   trailing: Transform.scale(
                     alignment: Alignment.centerRight,
                     scale: 0.8,
@@ -241,7 +265,12 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
             ? ListTile(
                 dense: true,
                 onTap: () => _controller.setMute(response.first.setting == 1),
-                title: const Text('消息免打扰', style: TextStyle(fontSize: 15)),
+                title: const Text(
+                  '消息免打扰',
+                  style: TextStyle(fontSize: 15),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 trailing: Transform.scale(
                   alignment: Alignment.centerRight,
                   scale: 0.8,

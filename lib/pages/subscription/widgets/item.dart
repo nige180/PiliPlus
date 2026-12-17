@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -76,7 +77,7 @@ class SubItem extends StatelessWidget {
     final theme = Theme.of(context);
     final style = TextStyle(
       fontSize: 14,
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     return Expanded(
       child: Stack(
@@ -117,12 +118,13 @@ class SubItem extends StatelessWidget {
             height: 35,
             width: 35,
             child: IconButton(
+              tooltip: '取消订阅',
               onPressed: cancelSub,
               style: TextButton.styleFrom(
-                foregroundColor: theme.colorScheme.outline,
+                foregroundColor: theme.colorScheme.onSurfaceVariant,
                 padding: EdgeInsets.zero,
               ),
-              icon: const Icon(Icons.delete_outline, size: 18),
+              icon: const Icon(AppIcons.delete, size: 18),
             ),
           ),
         ],

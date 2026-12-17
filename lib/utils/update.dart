@@ -86,14 +86,14 @@ abstract final class Update {
                     },
                     child: Text(
                       '不再提醒',
-                      style: TextStyle(color: colorScheme.outline),
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
                     ),
                   ),
                 TextButton(
                   onPressed: SmartDialog.dismiss,
                   child: Text(
                     '取消',
-                    style: TextStyle(color: colorScheme.outline),
+                    style: TextStyle(color: colorScheme.onSurfaceVariant),
                   ),
                 ),
                 if (Platform.isWindows) ...[

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:math';
 
@@ -296,7 +299,9 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
         indicatorSize: .tab,
         tabAlignment: .start,
         controller: tabController,
-        labelPadding: const .symmetric(horizontal: 12),
+        labelPadding: const .symmetric(
+          horizontal: AppMetric.pagePaddingCompact,
+        ),
         dividerColor: theme.colorScheme.outline.withValues(alpha: 0.1),
         onTap: (value) {
           if (!tabController.indexIsChanging) {
@@ -495,7 +500,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
     final outline = theme.colorScheme.outline;
     final btnStyle = TextButton.styleFrom(
       tapTargetSize: .padded,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppMetric.pagePadding),
       foregroundColor: outline,
     );
 
@@ -542,10 +547,12 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
           ),
           Container(
             decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
+              color: Style.cardColor(theme),
               border: Border(
                 top: BorderSide(
-                  color: theme.colorScheme.outline.withValues(alpha: 0.08),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
+                    alpha: 0.08,
+                  ),
                 ),
               ),
             ),
@@ -638,7 +645,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
   Widget buildReplyHeader([bool isPortrait = true]) {
     final secondary = theme.colorScheme.secondary;
     final child = Padding(
-      padding: const .fromLTRB(12, 2.5, 6, 2.5),
+      padding: const .fromLTRB(AppMetric.pagePaddingCompact, 2.5, 6, 2.5),
       child: Obx(
         () {
           final sortType = controller.sortType.value;
@@ -649,7 +656,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
               TextButton.icon(
                 style: Style.buttonStyle,
                 onPressed: controller.queryBySort,
-                icon: Icon(Icons.sort, size: 16, color: secondary),
+                icon: Icon(AppIcons.sort, size: 16, color: secondary),
                 label: Text(
                   sortType.descShort,
                   style: TextStyle(fontSize: 14, color: secondary),
@@ -661,7 +668,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
       ),
     );
     return SliverFloatingHeaderWidget(
-      backgroundColor: theme.colorScheme.surface,
+      backgroundColor: theme.scaffoldBackgroundColor,
       child: child,
     );
   }

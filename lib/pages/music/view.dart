@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io';
 import 'dart:math';
 
@@ -216,7 +220,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
     final outline = theme.colorScheme.outline;
     final style = TextButton.styleFrom(
       tapTargetSize: .padded,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppMetric.pagePadding),
       foregroundColor: outline,
     );
 
@@ -259,10 +263,10 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
           ),
           Container(
             decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
+              color: Style.cardColor(theme),
               border: Border(
                 top: BorderSide(
-                  color: theme.colorScheme.outline.withValues(
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
                     alpha: 0.08,
                   ),
                 ),
@@ -420,7 +424,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
       child: Card(
         margin: const EdgeInsets.all(8),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppMetric.pagePadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -468,7 +472,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                               Text(
                                 '发行日期：${item.musicPublish}',
                                 style: textTheme.bodySmall!.copyWith(
-                                  color: theme.colorScheme.outline,
+                                  color: theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),
                           ],
@@ -508,7 +512,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                       mainAxisSize: .min,
                                       children: [
                                         Icon(
-                                          Icons.play_circle_outline,
+                                          AppIcons.playCircle,
                                           size: 11,
                                           color: theme
                                               .colorScheme

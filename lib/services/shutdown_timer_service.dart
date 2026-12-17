@@ -1,5 +1,7 @@
 // 定时关闭服务
 
+import 'package:PiliPlus/common/style.dart';
+
 import 'dart:async' show Timer;
 
 import 'package:PiliPlus/models/common/enum_with_label.dart';
@@ -214,7 +216,7 @@ class ShutdownTimerService {
             onPressed: () => Navigator.pop(context),
             child: Text(
               '取消',
-              style: TextStyle(color: ColorScheme.of(context).outline),
+              style: TextStyle(color: ColorScheme.of(context).onSurfaceVariant),
             ),
           ),
           TextButton(
@@ -252,7 +254,7 @@ class ShutdownTimerService {
           padding: const .all(12),
           child: Material(
             clipBehavior: .hardEdge,
-            color: theme.colorScheme.surface,
+            color: Style.cardColor(theme),
             borderRadius: const .all(.circular(12)),
             child: ListView(
               padding: const .symmetric(vertical: 14),
@@ -281,6 +283,8 @@ class ShutdownTimerService {
                             _ => _format(minutes),
                           },
                           style: titleStyle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         trailing: _durationInMinutes == minutes
                             ? Icon(
@@ -295,7 +299,12 @@ class ShutdownTimerService {
                   dense: true,
                   onTap: () =>
                       _showTimePickerDialog(context, onCountdown, setState),
-                  title: const Text('自定义', style: titleStyle),
+                  title: const Text(
+                    '自定义',
+                    style: titleStyle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 if (!isLive) ...[
                   Builder(
@@ -308,7 +317,12 @@ class ShutdownTimerService {
                       return ListTile(
                         dense: true,
                         onTap: onChanged,
-                        title: const Text('额外等待视频播放完毕', style: titleStyle),
+                        title: const Text(
+                          '额外等待视频播放完毕',
+                          style: titleStyle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         trailing: Transform.scale(
                           alignment: .centerRight,
                           scale: 0.8,

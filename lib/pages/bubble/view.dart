@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -111,16 +112,18 @@ class _BubblePageState extends State<BubblePage>
                             title: Text(
                               e.text!,
                               style: const TextStyle(fontSize: 15),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
                             trailing: isSelected
-                                ? const Icon(size: 22, Icons.check)
+                                ? const Icon(size: 22, AppIcons.check)
                                 : null,
                           );
                         },
                       ).toList(),
                     ),
                   ),
-                  icon: const Icon(Icons.sort, size: 20),
+                  icon: const Icon(AppIcons.sort, size: 20),
                   label: Text(item.text!),
                 );
               }

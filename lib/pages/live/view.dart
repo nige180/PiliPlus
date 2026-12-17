@@ -66,7 +66,11 @@ class _LivePageState extends State<LivePage>
           slivers: [
             Obx(() => _buildTop(controller.topState.value)),
             Obx(() => _buildBody(controller.loadingState.value)),
-            const SliverPadding(padding: .only(bottom: 100)),
+            SliverPadding(
+              padding: .only(
+                bottom: 100 + MediaQuery.viewPaddingOf(context).bottom,
+              ),
+            ),
           ],
         ),
       ),
@@ -84,7 +88,7 @@ class _LivePageState extends State<LivePage>
     if (follow != null) {
       return LiveSliverPinnedHeader(
         areaHeight: areaHeight + 16 /* padding */,
-        backgroundColor: colorScheme.surface,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         callback: controller.onTopHeightChanged,
         child: Column(children: [..._buildFollowList(follow), area]),
       );
@@ -92,7 +96,7 @@ class _LivePageState extends State<LivePage>
 
     controller.onTopHeightChanged(0.0);
     return SliverPinnedHeader(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: area,
     );
   }
@@ -204,7 +208,7 @@ class _LivePageState extends State<LivePage>
         slivers: [
           if (controller.newTags case final newTags? when newTags.isNotEmpty)
             SliverPinnedHeader(
-              backgroundColor: colorScheme.surface,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               child: SizedBox(
                 // 8+10+13*textScaler
                 height: 18.0 + textScaler.scale(13),
@@ -290,14 +294,17 @@ class _LivePageState extends State<LivePage>
                 ),
                 TextSpan(
                   text: '人正在直播',
-                  style: TextStyle(fontSize: 14, color: colorScheme.outline),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
           ),
           moreTextButton(
             onTap: () => Get.to(const LiveFollowPage()),
-            color: colorScheme.outline,
+            color: colorScheme.onSurfaceVariant,
           ),
         ],
       ),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io' show File;
 
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -52,11 +54,15 @@ class _CreateVotePageState extends State<CreateVotePage> {
     final divider = Divider(
       height: 20,
       thickness: 1,
-      color: theme.colorScheme.outline.withValues(alpha: 0.1),
+      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
     );
     return SimpleScaffold(
       appBar: AppBar(
-        title: Text('${_controller.voteId != null ? '' : '发起'}投票'),
+        title: Text(
+          '${_controller.voteId != null ? '' : '发起'}投票',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
       body: ListView(
         padding: EdgeInsets.only(
@@ -159,7 +165,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add, size: 16),
+                          Icon(AppIcons.add, size: 16),
                           Text(
                             ' 添加选项',
                             style: TextStyle(fontSize: 14),
@@ -189,6 +195,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                   onPointerDown: (_) =>
                       FocusManager.instance.primaryFocus?.unfocus(),
                   child: PopupMenuButton<int>(
+                    tooltip: '投票设置',
                     initialValue: choiceCnt,
                     requestFocus: false,
                     onSelected: _controller.choiceCnt.call,
@@ -316,7 +323,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
               hintText: hintText ?? desc,
               hintStyle: TextStyle(
                 fontSize: 16,
-                color: theme.colorScheme.outline.withValues(alpha: 0.7),
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             inputFormatters: inputFormatters,
@@ -339,7 +346,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
             size: 26,
             iconSize: 18,
             tooltip: '移除',
-            icon: const Icon(Icons.clear),
+            icon: const Icon(AppIcons.clear),
             onPressed: onDel,
             iconColor: theme.colorScheme.onSurfaceVariant,
           ),
@@ -408,7 +415,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                       ),
                       child: Icon(
                         size: 10,
-                        Icons.check,
+                        AppIcons.check,
                         color: theme.colorScheme.onPrimary,
                       ),
                     ),

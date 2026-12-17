@@ -92,7 +92,7 @@ class LiveItem extends StatelessWidget {
             maxLines: 1,
             style: TextStyle(
               fontSize: theme.textTheme.labelMedium!.fontSize,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],

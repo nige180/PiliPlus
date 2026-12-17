@@ -51,7 +51,7 @@ Widget emoteTooltipBuilder({
                             child: Icon(
                               Icons.keyboard_arrow_right,
                               size: 14,
-                              color: colorScheme.outline,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ]

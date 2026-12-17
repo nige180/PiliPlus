@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show platformClampingPhysics;
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models/common/super_chat_type.dart';
 import 'package:PiliPlus/pages/live_room/controller.dart';
 import 'package:PiliPlus/pages/live_room/superchat/superchat_card.dart';
@@ -33,7 +34,9 @@ class _SuperChatPanelState extends DebounceStreamState<SuperChatPanel, bool>
     return Obx(
       () => ListView.separated(
         key: const PageStorageKey(_SuperChatPanelState),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppMetric.pagePaddingCompact,
+        ),
         physics: platformClampingPhysics,
         itemCount: widget.controller.superChatMsg.length,
         findItemIndexCallback: (key) {

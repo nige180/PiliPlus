@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/pgc_review_type.dart';
@@ -151,7 +152,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
               ],
             ),
           ),
-          child: const Icon(Icons.edit),
+          child: const Icon(AppIcons.edit),
         ),
       ),
     );

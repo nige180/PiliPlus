@@ -1,4 +1,6 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:io';
 import 'dart:math';
 import 'dart:ui';
@@ -389,7 +391,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                         iconSize: 14,
                         bgColor: const Color(0xEEFFFFFF),
                         iconColor: Colors.black54,
-                        icon: const Icon(Icons.clear),
+                        icon: const Icon(AppIcons.clear),
                         onPressed: () => liveController.fsSC.value = null,
                       ),
                     ),
@@ -488,7 +490,8 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     final videoHeight = isFullScreen
         ? maxHeight - (isWindowMode && !isPortrait ? 0 : padding.top)
         : height;
-    final bottomHeight = maxHeight - padding.top - height - AppMetric.topBarHeight;
+    final bottomHeight =
+        maxHeight - padding.top - height - AppMetric.topBarHeight;
     return Column(
       children: [
         SizedBox(
@@ -660,9 +663,10 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         // IconButton(
         //   tooltip: '刷新',
         //   onPressed: liveController.queryLiveUrl,
-        //   icon: const Icon(Icons.refresh, size: 20),
+        //   icon: const Icon(AppIcons.refresh, size: 20),
         // ),
         PopupMenuButton(
+          tooltip: '更多操作',
           icon: const Icon(Icons.more_vert, size: 20),
           itemBuilder: (BuildContext context) {
             final liveUrl =
@@ -693,18 +697,37 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.favorite_border, size: 19),
+                      Icon(AppIcons.favoriteBorder, size: 19),
                       Text('粉丝团'),
                     ],
                   ),
                 ),
+              PopupMenuItem(
+                onTap: () {
+                  final title =
+                      liveController.roomInfoH5.value?.roomInfo?.title;
+                  if (title == null || title.isEmpty) {
+                    SmartDialog.showToast('直播间标题为空');
+                    return;
+                  }
+                  Utils.copyText(title);
+                },
+                child: const Row(
+                  spacing: 10,
+                  mainAxisSize: .min,
+                  children: [
+                    Icon(AppIcons.copy, size: 19),
+                    Text('复制标题'),
+                  ],
+                ),
+              ),
               PopupMenuItem(
                 onTap: () => Utils.copyText(liveUrl),
                 child: const Row(
                   spacing: 10,
                   mainAxisSize: .min,
                   children: [
-                    Icon(Icons.copy, size: 19),
+                    Icon(AppIcons.copy, size: 19),
                     Text('复制链接'),
                   ],
                 ),
@@ -716,7 +739,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.share, size: 19),
+                      Icon(AppIcons.share, size: 19),
                       Text('分享直播间'),
                     ],
                   ),
@@ -875,9 +898,10 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     final enableShowLiveDanmaku =
                         plPlayerController.enableShowLiveDanmaku.value;
                     return SizedBox(
-                      width: 34,
-                      height: 34,
+                      width: 44,
+                      height: 44,
                       child: IconButton(
+                        tooltip: '显示 / 隐藏弹幕',
                         style: IconButton.styleFrom(padding: .zero),
                         onPressed: liveController.toggleDanmaku,
                         icon: enableShowLiveDanmaku
@@ -968,9 +992,10 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                   },
                 ),
                 SizedBox(
-                  width: 34,
-                  height: 34,
+                  width: 44,
+                  height: 44,
                   child: IconButton(
+                    tooltip: '发送弹幕',
                     style: IconButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () => liveController.onSendDanmaku(true),
                     icon: const Icon(

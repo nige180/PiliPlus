@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/animated_height.dart';
@@ -153,7 +155,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
 
   List<Widget> _buildEditPanel() => [
     Padding(
-      padding: const .symmetric(horizontal: 16),
+      padding: const .symmetric(horizontal: AppMetric.pagePadding),
       child: _expanded
           ? _buildEditWidget()
           : DecoratedBox(
@@ -170,10 +172,10 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
   ];
 
   Widget _buildRefWidget() => Card(
-    margin: const EdgeInsets.symmetric(horizontal: 16),
+    margin: const EdgeInsets.symmetric(horizontal: AppMetric.pagePadding),
     shape: Style.cardShape(Theme.of(context).colorScheme),
     child: Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AppMetric.cardInnerPad),
       child: Row(
         children: [
           if (_pic != null) ...[
@@ -224,7 +226,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
         style: TextStyle(
           height: 1.75,
           fontSize: 16,
-          color: theme.colorScheme.outline,
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
     ),
@@ -240,7 +242,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
     onSubmitted: onSubmitted,
     decoration: InputDecoration(
       hintText: '说点什么吧',
-      hintStyle: TextStyle(color: theme.colorScheme.outline),
+      hintStyle: TextStyle(color: theme.colorScheme.onSurfaceVariant),
       border: const OutlineInputBorder(
         borderSide: BorderSide.none,
         gapPadding: 0,
@@ -275,15 +277,15 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
         )
       : Container(
           height: 66,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
           child: Stack(
             clipBehavior: Clip.none,
             children: [
               Align(
                 alignment: Alignment.centerLeft,
                 child: SizedBox(
-                  width: 34,
-                  height: 34,
+                  width: 44,
+                  height: 44,
                   child: IconButton(
                     tooltip: '返回',
                     style: ButtonStyle(
@@ -378,12 +380,15 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
 
   List<Widget> _buildDismiss() => [
     const SizedBox(height: 10),
-    Divider(height: 1, color: theme.colorScheme.outline.withValues(alpha: 0.1)),
+    Divider(height: 1, color: Theme.of(context).dividerColor),
     ListTile(
       dense: true,
       onTap: Get.back,
       title: Center(
-        child: Text('取消', style: TextStyle(color: theme.colorScheme.outline)),
+        child: Text(
+          '取消',
+          style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+        ),
       ),
     ),
     SizedBox(height: 10 + MediaQuery.viewPaddingOf(context).bottom),

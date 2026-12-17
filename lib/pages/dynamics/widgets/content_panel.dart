@@ -1,4 +1,5 @@
 // 内容
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart';
@@ -37,7 +38,7 @@ Widget content(
       moduleDynamic?.desc?.text ?? moduleDynamic?.major?.opus?.summary?.text;
   return Padding(
     padding: floor == 1
-        ? const EdgeInsets.fromLTRB(12, 0, 12, 8)
+        ? const EdgeInsets.fromLTRB(AppMetric.pagePaddingCompact, 0, 12, 8)
         : const EdgeInsets.only(bottom: 8),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

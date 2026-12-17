@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/self_sized_horizontal_list.dart';
@@ -79,7 +81,9 @@ class _SharePanelState extends State<SharePanel> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.all(12) + MediaQuery.paddingOf(context),
+      padding:
+          const EdgeInsets.all(AppMetric.cardInnerPad) +
+          MediaQuery.paddingOf(context),
       child: ViewInsetsSafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,7 +97,7 @@ class _SharePanelState extends State<SharePanel> {
                   size: 32,
                   iconSize: 18,
                   tooltip: '关闭',
-                  icon: const Icon(Icons.clear),
+                  icon: const Icon(AppIcons.clear),
                   onPressed: Get.back,
                 ),
               ],
@@ -159,7 +163,7 @@ class _SharePanelState extends State<SharePanel> {
                                         ),
                                       ),
                                       child: const Icon(
-                                        Icons.check,
+                                        AppIcons.check,
                                         size: 20,
                                         color: Colors.white,
                                       ),

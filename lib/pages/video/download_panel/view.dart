@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -124,6 +125,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                 Text('画质', style: textStyle),
                 Builder(
                   builder: (context) => PopupMenuButton<VideoQuality>(
+                    tooltip: '选择清晰度',
                     initialValue: _quality,
                     onSelected: (value) {
                       _quality = value;
@@ -143,6 +145,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                 Text('音质', style: textStyle),
                 Builder(
                   builder: (context) => PopupMenuButton<AudioQuality>(
+                    tooltip: '选择音质',
                     initialValue: _audioQuality,
                     onSelected: (value) {
                       _audioQuality = value;
@@ -173,7 +176,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
               },
               icon: Icon(
                 _downloadService.cachePlayInfo
-                    ? Icons.subtitles_outlined
+                    ? AppIcons.subtitles
                     : Icons.subtitles_off_outlined,
                 color: _downloadService.cachePlayInfo
                     ? colorScheme.onSurfaceVariant
@@ -227,7 +230,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
           ),
           Icon(
             size: 18,
-            Icons.keyboard_arrow_down,
+            AppIcons.keyboardArrowDown,
             color: colorScheme.onSurfaceVariant,
           ),
         ],
@@ -244,7 +247,9 @@ class _DownloadPanelState extends State<DownloadPanel> {
           controller: widget.scrollController,
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.only(bottom: 100),
+              padding: EdgeInsets.only(
+                bottom: 100 + MediaQuery.viewPaddingOf(context).bottom,
+              ),
               sliver: SuperSliverList.builder(
                 itemCount: episodes.length,
                 listController: _listController,
@@ -535,7 +540,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                                     style: TextStyle(
                                       fontSize: 13,
                                       height: 1,
-                                      color: colorScheme.outline,
+                                      color: colorScheme.onSurfaceVariant,
                                       overflow: TextOverflow.clip,
                                     ),
                                   ),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/text_field.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -55,7 +57,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
           constraints: const BoxConstraints(maxWidth: 640),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            color: theme.colorScheme.surface,
+            color: Style.cardColor(theme),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -74,7 +76,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
     decoration: BoxDecoration(
       border: Border(
         top: BorderSide(
-          color: theme.colorScheme.outline.withValues(alpha: 0.1),
+          color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
         ),
       ),
     ),
@@ -139,7 +141,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
                       editController.clear();
                       enablePublish.value = false;
                     },
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(AppIcons.clear),
                   )
                 : const SizedBox.shrink(),
           ),

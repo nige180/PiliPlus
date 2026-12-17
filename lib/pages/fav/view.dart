@@ -57,7 +57,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
     final labels = [for (final item in FavTabType.values) item.title];
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('我的收藏'),
+        title: const Text('我的收藏', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           Obx(
             () => _showVideoFavMenu.value

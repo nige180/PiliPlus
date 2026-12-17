@@ -173,7 +173,7 @@ class OpusCollectionItem extends StatelessWidget {
                 style: TextStyle(
                   letterSpacing: 0.3,
                   fontSize: 13,
-                  color: ColorScheme.of(context).outline,
+                  color: ColorScheme.of(context).onSurfaceVariant,
                 ),
               ),
             ),

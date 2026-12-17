@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -92,7 +93,7 @@ class NotifyWarning extends StatelessWidget {
         mainAxisSize: .min,
         children: [
           Icon(
-            Icons.warning_amber_rounded,
+            AppIcons.warning,
             size: 22,
             color: onSurfaceVariant,
           ),

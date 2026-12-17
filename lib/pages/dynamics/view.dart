@@ -90,6 +90,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
       ),
       Error() => Center(
         child: IconButton(
+          tooltip: '刷新动态',
           icon: const Icon(AppIcons.refresh),
           onPressed: _dynamicsController.onReload,
         ),

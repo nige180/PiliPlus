@@ -239,7 +239,12 @@ class FloatingNavigationDestination extends StatelessWidget {
               padding: labelPadding,
               child: MediaQuery.withClampedTextScaling(
                 maxScaleFactor: _kMaxLabelTextScaleFactor,
-                child: Text(label, style: textStyle),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textStyle,
+                ),
               ),
             );
           },
@@ -281,13 +286,19 @@ class _NavigationDestinationBuilderState
   Widget build(BuildContext context) {
     final info = _NavigationDestinationInfo.of(context);
 
-    final child = GestureDetector(
-      behavior: .opaque,
-      onTap: widget.enabled ? info.onTap : null,
-      child: _NavigationBarDestinationLayout(
-        icon: widget.buildIcon(context),
-        iconKey: iconKey,
-        label: widget.buildLabel(context),
+    final child = Semantics(
+      button: true,
+      selected: widget.enabled && info.index == info.selectedIndex,
+      enabled: widget.enabled,
+      label: widget.label,
+      child: GestureDetector(
+        behavior: .opaque,
+        onTap: widget.enabled ? info.onTap : null,
+        child: _NavigationBarDestinationLayout(
+          icon: widget.buildIcon(context),
+          iconKey: iconKey,
+          label: widget.buildLabel(context),
+        ),
       ),
     );
     if (info.labelBehavior == .alwaysShow) {

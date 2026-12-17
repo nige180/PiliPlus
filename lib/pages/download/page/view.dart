@@ -155,7 +155,11 @@ class _DownloadPagePageState extends State<DownloadPagePage>
             ctr: this,
             actions: [updateBtn()],
             child: AppBar(
-              title: Text(widget.seasonInfo.title),
+              title: Text(
+                widget.seasonInfo.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               actions: [
                 IconButton(
                   tooltip: '多选',

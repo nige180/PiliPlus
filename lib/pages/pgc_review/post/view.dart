@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
 import 'package:PiliPlus/http/pgc.dart';
@@ -66,17 +68,24 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
             automaticallyImplyLeading: false,
             titleSpacing: 16,
             toolbarHeight: 45,
-            title: Text(widget.name),
+            title: Text(
+              widget.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.clear, size: 20),
+                tooltip: '取消',
+                icon: const Icon(AppIcons.clear, size: 20),
                 onPressed: Get.back,
               ),
               const SizedBox(width: 2),
             ],
             shape: Border(
               bottom: BorderSide(
-                color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                color: theme.colorScheme.onSurfaceVariant.withValues(
+                  alpha: 0.1,
+                ),
               ),
             ),
           ),
@@ -138,7 +147,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
         ),
         Flexible(
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppMetric.cardInnerPad),
             child: TextField(
               maxLength: 100,
               minLines: 5,
@@ -194,7 +203,9 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
               border: Border(
                 top: BorderSide(
                   width: 0.5,
-                  color: theme.colorScheme.outline.withValues(alpha: 0.1),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
+                    alpha: 0.1,
+                  ),
                 ),
               ),
             ),

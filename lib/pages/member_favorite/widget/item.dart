@@ -108,7 +108,7 @@ class MemberFavItem extends StatelessWidget {
                           : '${item.mediaCount}个内容',
                       style: TextStyle(
                         fontSize: 13,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

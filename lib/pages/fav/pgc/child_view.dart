@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/skeleton/fav_pgc_item.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -73,8 +75,8 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
               color: theme.colorScheme.onInverseSurface,
               border: Border(
                 top: BorderSide(
-                  width: 0.5,
-                  color: theme.colorScheme.outline.withValues(alpha: 0.5),
+                  width: AppMetric.cardBorderWidth,
+                  color: theme.colorScheme.outlineVariant,
                 ),
               ),
             ),
@@ -85,7 +87,7 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                   size: 32,
                   tooltip: '取消',
                   context: context,
-                  icon: const Icon(Icons.clear),
+                  icon: const Icon(AppIcons.clear),
                   onPressed: _favPgcController.onDisable,
                 ),
                 const SizedBox(width: 12),

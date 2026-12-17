@@ -1,5 +1,6 @@
 import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart'
     show Offset, Session, SessionMainReply, SessionPageType, ThreeDotItem;
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/grpc/im.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/msg/msgfeed_unread.dart';
@@ -36,7 +37,7 @@ class WhisperController extends CommonWhisperController<SessionMainReply> {
     msgFeedTopItems = [
       const (
         name: "回复我的",
-        icon: Icons.message_outlined,
+        icon: AppIcons.comment,
         route: "/replyMe",
         enabled: true,
       ),
@@ -48,7 +49,7 @@ class WhisperController extends CommonWhisperController<SessionMainReply> {
       ),
       (
         name: "收到的赞",
-        icon: Icons.favorite_border_outlined,
+        icon: AppIcons.favoriteBorder,
         route: "/likeMe",
         enabled: !disableLikeMsg,
       ),

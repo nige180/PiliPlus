@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
+
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/skeleton/video_card_h.dart';
@@ -76,13 +80,19 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
   Widget build(BuildContext context) {
     final titleStyle = theme.textTheme.titleMedium!;
     final subTitleStyle = theme.textTheme.labelMedium!.copyWith(
-      color: theme.colorScheme.outline,
+      color: theme.colorScheme.onSurfaceVariant,
     );
     final padding = MediaQuery.viewPaddingOf(
       context,
     ).copyWith(top: 0, bottom: 0);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('选择应用主题')),
+      appBar: AppBar(
+        title: const Text(
+          '选择应用主题',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: ListView(
         padding: .only(
           bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
@@ -107,8 +117,13 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                 Get.changeThemeMode(ThemeUtils.themeMode = result.toThemeMode);
               }
             },
-            leading: const Icon(Icons.flashlight_on_outlined),
-            title: Text('主题模式', style: titleStyle),
+            leading: const Icon(AppIcons.flashlightOn),
+            title: Text(
+              '主题模式',
+              style: titleStyle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Obx(
               () => Text(
                 '当前模式：${ctr.themeType.value.label}',
@@ -119,7 +134,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
           Obx(
             () => PopupListTile<FlexSchemeVariant>(
               enabled: !ctr.dynamicColor.value,
-              leading: const Icon(Icons.palette_outlined),
+              leading: const Icon(AppIcons.style),
               title: const Text('调色板风格'),
               value: () =>
                   (_dynamicSchemeVariant, _dynamicSchemeVariant.variantName),
@@ -139,7 +154,11 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
           if (!Platform.isIOS)
             Obx(
               () => ListTile(
-                title: const Text('动态取色'),
+                title: const Text(
+                  '动态取色',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 leading: ExcludeFocus(
                   child: Checkbox(
                     value: ctr.dynamicColor.value,
@@ -152,7 +171,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
               ),
             ),
           Padding(
-            padding: padding + const .all(12),
+            padding: padding + const .all(AppMetric.cardInnerPad),
             child: Obx(_buildColorPanel),
           ),
           Padding(
@@ -164,103 +183,162 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
     );
   }
 
+  void _selectColor(int value) {
+    feedBack();
+    ctr.currentColor.value = value;
+    GStorage.setting
+        .put(SettingBoxKey.customColor, value)
+        .whenComplete(Get.updateMyAppTheme);
+  }
+
+  static const _atlasPresets = <(int, String)>[
+    (0, 'Atlas 粉'),
+    (10, '冷青'),
+    (14, '雾紫'),
+    (8, '青绿'),
+    (4, '暖琥珀'),
+  ];
+
   Widget _buildColorPanel() {
     final currentColor = ctr.currentColor.value;
     return AnimatedHeightWidgetExt(
       expand: !ctr.dynamicColor.value,
       duration: const Duration(milliseconds: 200),
-      child: Wrap(
-        spacing: 22,
-        runSpacing: 18,
-        alignment: .center,
+      child: Column(
         children: [
-          Builder(
-            builder: (context) {
-              final isCurr = currentColor > colorThemeTypes.length;
-              final color = isCurr
-                  ? Color(currentColor)
-                  : colorThemeTypes[currentColor].color;
-              return GestureDetector(
-                behavior: .opaque,
-                onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) => AlertDialog(
-                      clipBehavior: .hardEdge,
-                      contentPadding: const .symmetric(vertical: 16),
-                      title: const Text('Color Picker'),
-                      content: SlideColorPicker(
-                        color: color,
-                        onChanged: (Color? color) {
-                          if (color != null) {
-                            final res = color.toARGB32();
-                            ctr.currentColor.value = res;
-                            GStorage.setting
-                                .put(SettingBoxKey.customColor, res)
-                                .whenComplete(Get.updateMyAppTheme);
-                          }
-                        },
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text('推荐配色', style: theme.textTheme.titleSmall),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (index, name) in _atlasPresets)
+                ChoiceChip(
+                  label: Text(name),
+                  avatar: CircleAvatar(
+                    radius: 7,
+                    backgroundColor: colorThemeTypes[index].color,
+                  ),
+                  selected: currentColor == index,
+                  onSelected: (_) => _selectColor(index),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 22,
+            runSpacing: 18,
+            alignment: .center,
+            children: [
+              Builder(
+                builder: (context) {
+                  final isCurr = currentColor > colorThemeTypes.length;
+                  final color = isCurr
+                      ? Color(currentColor)
+                      : colorThemeTypes[currentColor].color;
+                  return Semantics(
+                    button: true,
+                    selected: isCurr,
+                    label: '自定义主题色',
+                    child: InkWell(
+                      borderRadius: Style.pillRadius,
+                      onTap: () {
+                        feedBack();
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            clipBehavior: .hardEdge,
+                            contentPadding: const .symmetric(vertical: 16),
+                            title: const Text('Color Picker'),
+                            content: SlideColorPicker(
+                              color: color,
+                              onChanged: (Color? color) {
+                                if (color != null) {
+                                  final res = color.toARGB32();
+                                  ctr.currentColor.value = res;
+                                  GStorage.setting
+                                      .put(SettingBoxKey.customColor, res)
+                                      .whenComplete(Get.updateMyAppTheme);
+                                }
+                              },
+                            ),
+                          ),
+                        );
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Column(
+                          spacing: 3,
+                          children: [
+                            ColorPalette(
+                              colorScheme: color.asColorSchemeSeed(
+                                _dynamicSchemeVariant,
+                                theme.brightness,
+                              ),
+                              selected: isCurr,
+                            ),
+                            Text(
+                              '自定义',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: isCurr
+                                    ? theme.colorScheme.primary
+                                    : theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   );
                 },
-                child: Column(
-                  spacing: 3,
-                  children: [
-                    ColorPalette(
-                      colorScheme: color.asColorSchemeSeed(
-                        _dynamicSchemeVariant,
-                        theme.brightness,
+              ),
+              ...colorThemeTypes.mapIndexed(
+                (i, e) {
+                  final color = e.color;
+                  final isCurr = currentColor == i;
+                  return Semantics(
+                    button: true,
+                    selected: isCurr,
+                    label: '${e.label}主题色',
+                    child: InkWell(
+                      borderRadius: Style.pillRadius,
+                      onTap: () => _selectColor(i),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Column(
+                          spacing: 3,
+                          children: [
+                            ColorPalette(
+                              colorScheme: color.asColorSchemeSeed(
+                                _dynamicSchemeVariant,
+                                theme.brightness,
+                              ),
+                              selected: isCurr,
+                            ),
+                            Text(
+                              e.label,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: isCurr
+                                    ? theme.colorScheme.primary
+                                    : theme.colorScheme.onSurfaceVariant,
+                                fontWeight: isCurr
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      selected: isCurr,
                     ),
-                    Text(
-                      '自定义',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: isCurr
-                            ? null
-                            : theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-          ...colorThemeTypes.mapIndexed(
-            (i, e) {
-              final color = e.color;
-              final isCurr = currentColor == i;
-              return GestureDetector(
-                behavior: .opaque,
-                onTap: () {
-                  ctr.currentColor.value = i;
-                  GStorage.setting
-                      .put(SettingBoxKey.customColor, i)
-                      .whenComplete(Get.updateMyAppTheme);
+                  );
                 },
-                child: Column(
-                  spacing: 3,
-                  children: [
-                    ColorPalette(
-                      colorScheme: color.asColorSchemeSeed(
-                        _dynamicSchemeVariant,
-                        theme.brightness,
-                      ),
-                      selected: isCurr,
-                    ),
-                    Text(
-                      e.label,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: isCurr ? null : theme.colorScheme.outline,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
+              ),
+            ],
           ),
         ],
       ),
@@ -311,7 +389,7 @@ class _Preview extends StatelessWidget {
                       children: [
                         const SizedBox(width: 14),
                         Icon(
-                          Icons.search_outlined,
+                          AppIcons.search,
                           color: colorScheme.onSecondaryContainer,
                         ),
                         const SizedBox(width: 10),
@@ -321,21 +399,33 @@ class _Preview extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.notifications_none),
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: colorScheme.surfaceContainerHigh,
+                ),
+                child: Icon(
+                  AppIcons.notifications,
+                  size: 22,
+                  color: colorScheme.onSurfaceVariant,
+                ),
               ),
               const SizedBox(width: 8),
-              IconButton(
-                style: IconButton.styleFrom(
-                  padding: .zero,
-                  backgroundColor: colorScheme.onInverseSurface,
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: colorScheme.primaryContainer,
                 ),
-                onPressed: () {},
-                icon: Icon(
-                  Icons.person_rounded,
+                child: Icon(
+                  AppIcons.person,
                   size: 22,
-                  color: colorScheme.primary,
+                  color: colorScheme.onPrimaryContainer,
                 ),
               ),
             ],

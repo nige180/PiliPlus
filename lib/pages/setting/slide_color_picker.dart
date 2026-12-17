@@ -161,7 +161,7 @@ class _SlideColorPickerState extends State<SlideColorPicker> {
                 child: Text(
                   '取消',
                   style: TextStyle(
-                    color: Theme.of(context).colorScheme.outline,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

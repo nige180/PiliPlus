@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasLibraryFilter extends StatelessWidget {
@@ -26,10 +27,15 @@ class AtlasLibraryFilter extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: TabBar(
           controller: controller,
-          onTap: onTap,
+          onTap: (index) {
+            feedBack();
+            onTap(index);
+          },
           isScrollable: true,
           tabAlignment: TabAlignment.start,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppMetric.pagePaddingCompact,
+          ),
           labelPadding: const EdgeInsets.symmetric(horizontal: 14),
           dividerHeight: 0,
           indicatorSize: TabBarIndicatorSize.tab,
@@ -57,10 +63,20 @@ class AtlasLibraryFilter extends StatelessWidget {
           ),
           tabs: [
             for (var index = 0; index < labels.length; index++)
-              GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onLongPress: onLongTap == null ? null : () => onLongTap!(index),
-                child: Tab(height: height, text: labels[index]),
+              Semantics(
+                button: true,
+                selected: controller?.index == index,
+                hint: onLongTap == null ? null : '长按管理标签',
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onLongPress: onLongTap == null
+                      ? null
+                      : () {
+                          feedBack();
+                          onLongTap!(index);
+                        },
+                  child: Tab(height: height, text: labels[index]),
+                ),
               ),
           ],
         ),

@@ -1,4 +1,5 @@
 // 视频or合集
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -35,7 +36,9 @@ Widget videoSeasonWidget(
 
   EdgeInsets padding;
   if (floor == 1) {
-    padding = const EdgeInsets.symmetric(horizontal: 12);
+    padding = const EdgeInsets.symmetric(
+      horizontal: AppMetric.pagePaddingCompact,
+    );
   } else {
     padding = EdgeInsets.zero;
   }
@@ -76,7 +79,12 @@ Widget videoSeasonWidget(
                 child: Container(
                   height: 70,
                   alignment: Alignment.bottomLeft,
-                  padding: const EdgeInsets.fromLTRB(12, 0, 8, 8),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppMetric.pagePaddingCompact,
+                    0,
+                    8,
+                    8,
+                  ),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,

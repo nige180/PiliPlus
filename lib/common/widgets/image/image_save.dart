@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -56,7 +58,7 @@ void imageSaveDialog({
             margin: const .symmetric(horizontal: Style.safeSpace),
             decoration: _ImageDecoration(
               imageHeight: height,
-              color: colorScheme.surface,
+              color: Style.cardColor(Theme.of(context)),
               borderRadius: const .all(Style.imgRadius),
             ),
             child: Column(
@@ -72,7 +74,12 @@ void imageSaveDialog({
                   ),
                 ),
                 Padding(
-                  padding: const .fromLTRB(12, 10, 8, 10),
+                  padding: const .fromLTRB(
+                    AppMetric.pagePaddingCompact,
+                    10,
+                    8,
+                    10,
+                  ),
                   child: Row(
                     children: [
                       if (title != null)
@@ -95,7 +102,7 @@ void imageSaveDialog({
                             Get.back(),
                             UserHttp.toViewLater(aid: aid, bvid: bvid),
                           },
-                          icon: const Icon(Icons.watch_later_outlined),
+                          icon: const Icon(AppIcons.watchLater),
                         ),
                       if (cover != null && cover.isNotEmpty) ...[
                         if (PlatformUtils.isMobile)
@@ -106,7 +113,7 @@ void imageSaveDialog({
                               Get.back();
                               ImageUtils.onShareImg(cover);
                             },
-                            icon: const Icon(Icons.share),
+                            icon: const Icon(AppIcons.share),
                           )
                         else
                           iconButton(
@@ -116,7 +123,7 @@ void imageSaveDialog({
                               Get.back();
                               Utils.copyText(cover);
                             },
-                            icon: const Icon(Icons.copy),
+                            icon: const Icon(AppIcons.copy),
                           ),
                         iconButton(
                           iconSize: _iconSize,
@@ -129,7 +136,7 @@ void imageSaveDialog({
                               Get.back();
                             }
                           },
-                          icon: const Icon(Icons.download),
+                          icon: const Icon(AppIcons.download),
                         ),
                       ],
                     ],

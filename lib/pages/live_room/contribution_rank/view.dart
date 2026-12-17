@@ -246,7 +246,7 @@ class _Item extends StatelessWidget {
             if (showScore)
               Text(
                 item.score.toString(),
-                style: TextStyle(color: colorScheme.outline),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
           ],
         ),

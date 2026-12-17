@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -127,6 +129,8 @@ class _FontSettingPageState extends State<FontSettingPage> {
             title: Text(
               font.split('/').last,
               style: TextStyle(fontFamily: font),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
             trailing: iconButton(
               size: 38,
@@ -139,7 +143,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                 _customFonts.remove(font);
                 setState(() {});
               },
-              icon: const Icon(Icons.clear),
+              icon: const Icon(AppIcons.clear),
             ),
           );
         },
@@ -149,7 +153,11 @@ class _FontSettingPageState extends State<FontSettingPage> {
     }
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('App字体设置'),
+        title: const Text(
+          'App字体设置',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           TextButton(
             onPressed: () => setState(() {
@@ -247,7 +255,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                                   setState(() {});
                                 }
                               },
-                              icon: const Icon(Icons.add),
+                              icon: const Icon(AppIcons.add),
                             ),
                           ),
                         ],
@@ -265,7 +273,11 @@ class _FontSettingPageState extends State<FontSettingPage> {
                               minTileHeight: _tileHeight,
                               tileColor: _tileColor(null),
                               onTap: () => _onFontChanged(null),
-                              title: const Text('默认'),
+                              title: const Text(
+                                '默认',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                           if (FontUtils.isCustom)
@@ -279,6 +291,8 @@ class _FontSettingPageState extends State<FontSettingPage> {
                                 ),
                                 title: Text(
                                   FontUtils.fontFamily!.split('/').last,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ),
@@ -295,6 +309,8 @@ class _FontSettingPageState extends State<FontSettingPage> {
                                   title: Text(
                                     font,
                                     style: TextStyle(fontFamily: font),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 );
                               },

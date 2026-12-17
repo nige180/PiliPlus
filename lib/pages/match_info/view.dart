@@ -35,7 +35,13 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
   Widget build(BuildContext context) {
     return fabAnimWrapper(
       child: SimpleScaffold(
-        appBar: AppBar(title: const Text('比赛详情')),
+        appBar: AppBar(
+          title: const Text(
+            '比赛详情',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         body: ViewSafeArea(
           child: refreshIndicator(
             onRefresh: controller.onRefresh,
@@ -81,7 +87,7 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
           title: const Text('评论详情'),
           shape: Border(
             bottom: BorderSide(
-              color: theme.colorScheme.outline.withValues(alpha: 0.1),
+              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
             ),
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
 import 'package:PiliPlus/models/dynamics/result.dart'
@@ -17,7 +18,7 @@ List<SettingsModel> get dynSettings => [
     normalModel: const NormalModel.split(
       title: '检查未读动态',
       subtitle: '点击设置检查周期(min)',
-      leading: Icon(Icons.notifications_none),
+      leading: Icon(AppIcons.notifications),
     ),
     switchModel: SwitchModel.split(
       defaultVal: true,
@@ -28,7 +29,7 @@ List<SettingsModel> get dynSettings => [
   ),
   SwitchModel(
     title: '显示动态警告/争议信息',
-    leading: const Icon(Icons.warning_amber_rounded),
+    leading: const Icon(AppIcons.warning),
     setKey: SettingBoxKey.showDynDispute,
     defaultVal: false,
     onChanged: (val) => ItemModulesModel.showDynDispute = val,
@@ -57,13 +58,13 @@ List<SettingsModel> get dynSettings => [
   ),
   const SwitchModel(
     title: '动态/专栏详情页展示底部操作栏',
-    leading: Icon(Icons.more_horiz),
+    leading: Icon(AppIcons.more),
     setKey: SettingBoxKey.showDynActionBar,
     defaultVal: true,
   ),
   PopupModel(
     title: '动态展示',
-    leading: const Icon(Icons.dynamic_feed_rounded),
+    leading: const Icon(AppIcons.dynamicsActive),
     value: () => Pref.defaultDynamicType,
     items: DynamicsTabType.values.take(4),
     onSelected: (value, setState) => GStorage.setting
@@ -99,7 +100,7 @@ void _showDynDialog(BuildContext context) {
           onPressed: Get.back,
           child: Text(
             '取消',
-            style: TextStyle(color: ColorScheme.of(context).outline),
+            style: TextStyle(color: ColorScheme.of(context).onSurfaceVariant),
           ),
         ),
         TextButton(

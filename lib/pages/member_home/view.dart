@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/more_btn.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -160,7 +161,7 @@ class _MemberHomeState extends State<MemberHome>
                         alignment: .middle,
                         child: Icon(
                           size: 18,
-                          Icons.bar_chart_rounded,
+                          AppIcons.barChart,
                           color: colorScheme.onSurfaceVariant,
                         ),
                       ),

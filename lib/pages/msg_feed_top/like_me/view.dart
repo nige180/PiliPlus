@@ -36,9 +36,10 @@ class _LikeMePageState extends State<LikeMePage> {
     final theme = Theme.of(context);
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('收到的赞'),
+        title: const Text('收到的赞', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
+            tooltip: '消息设置',
             onPressed: () => Get.to(
               const WhisperSettingsPage(
                 imSettingType: IMSettingType.SETTING_TYPE_OLD_RECEIVE_LIKE,
@@ -308,7 +309,7 @@ class _LikeMePageState extends State<LikeMePage> {
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodyMedium!.copyWith(
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
                 height: 1.5,
               ),
             ),
@@ -318,7 +319,7 @@ class _LikeMePageState extends State<LikeMePage> {
             DateFormatUtils.dateFormat(item.likeTime),
             style: theme.textTheme.bodyMedium!.copyWith(
               fontSize: 14,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -338,7 +339,7 @@ class _LikeMePageState extends State<LikeMePage> {
             Icon(
               size: 18,
               Icons.notifications_off,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ],
         ],

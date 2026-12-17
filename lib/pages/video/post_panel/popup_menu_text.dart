@@ -28,6 +28,7 @@ class PopupMenuText<T> extends StatelessWidget {
       children: [
         Text('$title: '),
         PopupMenuButton<T>(
+          tooltip: '选择选项',
           initialValue: select,
           onSelected: (value) {
             if (value == select) return;

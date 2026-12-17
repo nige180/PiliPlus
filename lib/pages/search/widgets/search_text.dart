@@ -1,4 +1,5 @@
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchText extends StatelessWidget {
@@ -37,28 +38,42 @@ class SearchText extends StatelessWidget {
   Widget build(BuildContext context) {
     late final colorScheme = ColorScheme.of(context);
     final hasLongPress = onLongPress != null;
-    return Material(
-      color: bgColor ?? colorScheme.surfaceContainerHigh,
-      borderRadius: borderRadius,
-      child: InkWell(
-        onTap: () => onTap?.call(text),
-        onLongPress: hasLongPress ? () => onLongPress!(text) : null,
-        onSecondaryTap: hasLongPress && !PlatformUtils.isMobile
-            ? () => onLongPress!(text)
-            : null,
+    return Semantics(
+      button: onTap != null || hasLongPress,
+      label: text,
+      child: Material(
+        color: bgColor ?? colorScheme.surfaceContainerHigh,
         borderRadius: borderRadius,
-        child: Padding(
-          padding: padding,
-          child: Text(
-            text,
-            maxLines: maxLines,
-            overflow: overflow,
-            textAlign: textAlign,
-            style: TextStyle(
-              fontSize: fontSize,
-              height: height,
-              fontWeight: fontWeight,
-              color: textColor ?? colorScheme.onSurfaceVariant,
+        child: InkWell(
+          onTap: onTap == null
+              ? null
+              : () {
+                  feedBack();
+                  onTap!(text);
+                },
+          onLongPress: hasLongPress
+              ? () {
+                  feedBack();
+                  onLongPress!(text);
+                }
+              : null,
+          onSecondaryTap: hasLongPress && !PlatformUtils.isMobile
+              ? () => onLongPress!(text)
+              : null,
+          borderRadius: borderRadius,
+          child: Padding(
+            padding: padding,
+            child: Text(
+              text,
+              maxLines: maxLines,
+              overflow: overflow,
+              textAlign: textAlign,
+              style: TextStyle(
+                fontSize: fontSize,
+                height: height,
+                fontWeight: fontWeight,
+                color: textColor ?? colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),

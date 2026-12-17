@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -109,11 +110,15 @@ class WrapRadioOptionsGroup<T> extends StatelessWidget {
             padding: const EdgeInsets.only(left: 24),
             child: Text(
               groupTitle,
-              style: TextStyle(color: Theme.of(context).colorScheme.outline),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppMetric.pagePaddingCompact,
+          ),
           child: Wrap(
             children: options.entries.map((entry) {
               return RadioWidget<T>(

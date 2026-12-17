@@ -35,7 +35,9 @@ class _SysMsgPageState extends State<SysMsgPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('系统通知')),
+      appBar: AppBar(
+        title: const Text('系统通知', maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
       body: refreshIndicator(
         onRefresh: _sysMsgController.onRefresh,
         child: CustomScrollView(
@@ -99,6 +101,8 @@ class _SysMsgPageState extends State<SysMsgPage> {
                 title: Text(
                   "${item.title}",
                   style: theme.textTheme.titleMedium,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,7 +126,7 @@ class _SysMsgPageState extends State<SysMsgPage> {
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ),

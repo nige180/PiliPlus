@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async' show Timer;
 import 'dart:convert' show jsonDecode;
 
@@ -108,9 +112,10 @@ class _LogsPageState extends State<LogsPage> {
     final padding = MediaQuery.viewPaddingOf(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('日志'),
+        title: const Text('日志', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           PopupMenuButton(
+            tooltip: '日志菜单',
             itemBuilder: (_) => [
               if (kDebugMode)
                 PopupMenuItem(
@@ -244,7 +249,7 @@ class _InfoCard extends StatelessWidget {
       Row(
         children: [
           Icon(
-            Icons.info_outline,
+            AppIcons.info,
             size: 22,
             color: colorScheme.primary,
           ),
@@ -279,14 +284,14 @@ class _InfoCard extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.copy_outlined, size: 16),
+            icon: const Icon(AppIcons.copy, size: 16),
           ),
           iconButton(
             size: 34,
             iconSize: 22,
             tooltip: info.isExpanded ? '收起' : '展开',
             icon: Icon(
-              info.isExpanded ? Icons.expand_less : Icons.expand_more,
+              info.isExpanded ? AppIcons.expandLess : AppIcons.expandMore,
             ),
             onPressed: () {
               info.isExpanded = !info.isExpanded;
@@ -336,7 +341,7 @@ class _ReportCard extends StatelessWidget {
                   dateTime,
                   style: TextStyle(
                     height: 1.2,
-                    color: colorScheme.outline,
+                    color: colorScheme.onSurfaceVariant,
                     fontSize: 14,
                   ),
                 ),
@@ -356,14 +361,14 @@ class _ReportCard extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.copy_outlined, size: 16),
+            icon: const Icon(AppIcons.copy, size: 16),
           ),
           iconButton(
             size: 34,
             iconSize: 22,
             tooltip: report.isExpanded ? '收起' : '展开',
             icon: Icon(
-              report.isExpanded ? Icons.expand_less : Icons.expand_more,
+              report.isExpanded ? AppIcons.expandLess : AppIcons.expandMore,
             ),
             onPressed: () {
               report.isExpanded = !report.isExpanded;
@@ -384,11 +389,14 @@ class _ReportCard extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Container(
-          padding: const .all(12),
+          padding: const .all(AppMetric.cardInnerPad),
           decoration: BoxDecoration(
-            color: colorScheme.surface,
-            borderRadius: const .all(.circular(8)),
-            border: .all(color: colorScheme.outline.withValues(alpha: 0.5)),
+            color: Style.cardColor(Theme.of(context)),
+            borderRadius: Style.mdRadius,
+            border: .all(
+              color: colorScheme.outlineVariant,
+              width: AppMetric.cardBorderWidth,
+            ),
           ),
           child: SelectionText(
             report.item.error.toString(),
@@ -411,11 +419,14 @@ class _ReportCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Container(
-            padding: const .all(12),
+            padding: const .all(AppMetric.cardInnerPad),
             decoration: BoxDecoration(
-              color: colorScheme.surface,
-              borderRadius: const .all(.circular(8)),
-              border: .all(color: colorScheme.outline.withValues(alpha: 0.5)),
+              color: Style.cardColor(Theme.of(context)),
+              borderRadius: Style.mdRadius,
+              border: .all(
+                color: colorScheme.outlineVariant,
+                width: AppMetric.cardBorderWidth,
+              ),
             ),
             child: SelectionText.rich(
               TextSpan(
@@ -445,7 +456,7 @@ class _ReportCard extends StatelessWidget {
 Widget _card(List<Widget> contents) {
   return Card(
     child: Padding(
-      padding: const .all(12),
+      padding: const .all(AppMetric.cardInnerPad),
       child: Column(
         crossAxisAlignment: .stretch,
         children: contents,

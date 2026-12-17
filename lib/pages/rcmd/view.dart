@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/design_tokens.dart';
@@ -106,7 +108,7 @@ class _RcmdPageState extends State<RcmdPage>
             onPressed: controller.toTopAndRefresh,
             backgroundColor: colorScheme.secondaryContainer,
             foregroundColor: colorScheme.onSecondaryContainer,
-            child: const Icon(Icons.refresh),
+            child: const Icon(AppIcons.refresh),
           ),
         ),
       );
@@ -156,7 +158,7 @@ class _RcmdPageState extends State<RcmdPage>
           return Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: colors.surface,
+              color: Style.cardColor(Theme.of(context)),
               borderRadius: Style.cardRadius,
               border: Border.all(
                 color: colors.outlineVariant,

@@ -115,7 +115,11 @@ class WhisperSessionItem extends StatelessWidget {
                   Get.back();
                   showConfirmDialog(
                     context: context,
-                    title: const Text('确定删除该对话？'),
+                    title: const Text(
+                      '确定删除该对话？',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     onConfirm: () =>
                         onRemove(item.id.privateId.talkerUid.toInt()),
                   );
@@ -166,7 +170,11 @@ class WhisperSessionItem extends StatelessWidget {
                     height: 42,
                     onTap: () => showConfirmDialog(
                       context: context,
-                      title: const Text('确定删除该对话？'),
+                      title: const Text(
+                        '确定删除该对话？',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       onConfirm: () =>
                           onRemove(item.id.privateId.talkerUid.toInt()),
                     ),
@@ -331,7 +339,7 @@ class WhisperSessionItem extends StatelessWidget {
               DateFormatUtils.dateFormat((item.timestamp ~/ 1000000).toInt()),
               style: TextStyle(
                 fontSize: 13,
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
         ],
@@ -344,7 +352,7 @@ class WhisperSessionItem extends StatelessWidget {
               maxLines: 1,
               overflow: .ellipsis,
               style: theme.textTheme.labelMedium!.copyWith(
-                color: theme.colorScheme.outline,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -352,7 +360,7 @@ class WhisperSessionItem extends StatelessWidget {
             Icon(
               size: 16,
               Icons.notifications_off,
-              color: theme.colorScheme.outline,
+              color: theme.colorScheme.onSurfaceVariant,
             )
           else if (item.hasUnread() && item.unread.style != .UNREAD_STYLE_NONE)
             Badge(

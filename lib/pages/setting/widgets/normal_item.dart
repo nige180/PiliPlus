@@ -54,6 +54,8 @@ class _NormalItemState extends State<NormalItem> {
       title: Text(
         widget.title ?? widget.getTitle!(),
         style: widget.titleStyle ?? SettingStyle.title(theme),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
       ),
       subtitle: subtitle,
       leading: widget.leading == null

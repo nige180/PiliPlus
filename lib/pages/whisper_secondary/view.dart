@@ -41,12 +41,13 @@ class _WhisperSecPageState extends State<WhisperSecPage> {
   Widget build(BuildContext context) {
     return SimpleScaffold(
       appBar: AppBar(
-        title: Text(widget.name),
+        title: Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           Obx(() {
             final threeDotItems = _controller.threeDotItems.value;
             if (threeDotItems != null && threeDotItems.isNotEmpty) {
               return PopupMenuButton(
+                tooltip: '更多操作',
                 itemBuilder: (context) {
                   return threeDotItems
                       .map(

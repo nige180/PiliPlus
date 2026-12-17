@@ -30,7 +30,10 @@ class _RelatedVideoPanelState extends State<RelatedVideoPanel> with GridMixin {
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
-      padding: const EdgeInsets.only(top: 8, bottom: 100),
+      padding: EdgeInsets.only(
+        top: 8,
+        bottom: 100 + MediaQuery.viewPaddingOf(context).bottom,
+      ),
       sliver: Obx(() => _buildBody(_relatedController.loadingState.value)),
     );
   }

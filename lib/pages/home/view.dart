@@ -70,7 +70,9 @@ class _HomePageState extends CommonPageState<HomePage>
             ),
             indicatorPadding: const EdgeInsets.symmetric(vertical: 5),
             indicatorSize: TabBarIndicatorSize.tab,
-            labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+            labelPadding: const EdgeInsets.symmetric(
+              horizontal: AppMetric.pagePaddingCompact,
+            ),
             labelStyle: TextStyle(
               fontSize: 14,
               height: 1.3,
@@ -233,7 +235,7 @@ Widget userAvatar({
               ),
               alignment: Alignment.center,
               child: Icon(
-                Icons.person_rounded,
+                AppIcons.mineActive,
                 size: 20,
                 color: colorScheme.primary,
               ),
@@ -253,7 +255,8 @@ Widget msgBadge(MainController mainController) {
       final colors = Theme.of(Get.context!).colorScheme;
       return IconButton(
         style: IconButton.styleFrom(
-          backgroundColor: colors.surface,
+          backgroundColor:
+              Theme.of(Get.context!).cardTheme.color ?? colors.surface,
           foregroundColor: colors.onSurface,
           side: BorderSide(
             color: colors.outlineVariant,

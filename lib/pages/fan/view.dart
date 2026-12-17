@@ -68,7 +68,11 @@ class _FansPageState extends FollowTypePageState<FansPage> {
   Widget buildItem(int index, FollowItemModel item) {
     void onRemove() => showConfirmDialog(
       context: context,
-      title: Text('确定移除 ${item.uname} ？'),
+      title: Text(
+        '确定移除 ${item.uname} ？',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       onConfirm: () => controller.onRemoveFan(index, item.mid),
     );
 

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/dial_prefix.dart';
@@ -72,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             TextButton.icon(
               onPressed: _loginPageCtr.refreshQRCode,
-              icon: const Icon(Icons.refresh_rounded, size: 18),
+              icon: const Icon(AppIcons.refresh, size: 18),
               label: const Text('刷新二维码'),
             ),
             TextButton.icon(
@@ -158,7 +160,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: Text(
                   url,
                   style: theme.textTheme.labelSmall!.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -170,7 +172,7 @@ class _LoginPageState extends State<LoginPage> {
           child: Text(
             '请务必在 ${Constants.appName} 开源仓库等可信渠道下载安装。',
             style: theme.textTheme.labelSmall!.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
@@ -206,8 +208,9 @@ class _LoginPageState extends State<LoginPage> {
               prefixIcon: const Icon(Icons.cookie_outlined),
               labelText: 'Cookie',
               suffixIcon: IconButton(
+                tooltip: '清空 Cookie',
                 onPressed: _loginPageCtr.cookieTextController.clear,
-                icon: const Icon(Icons.clear),
+                icon: const Icon(AppIcons.clear),
               ),
             ),
           ),
@@ -247,8 +250,9 @@ class _LoginPageState extends State<LoginPage> {
                     labelText: '账号',
                     hintText: '邮箱/手机号',
                     suffixIcon: IconButton(
+                      tooltip: '清空账号',
                       onPressed: _loginPageCtr.usernameTextController.clear,
-                      icon: const Icon(Icons.clear),
+                      icon: const Icon(AppIcons.clear),
                     ),
                   ),
                 ),
@@ -264,8 +268,9 @@ class _LoginPageState extends State<LoginPage> {
                     prefixIcon: const Icon(Icons.password_rounded),
                     labelText: '密码',
                     suffixIcon: IconButton(
+                      tooltip: '清空密码',
                       onPressed: _loginPageCtr.passwordTextController.clear,
-                      icon: const Icon(Icons.clear),
+                      icon: const Icon(AppIcons.clear),
                     ),
                   ),
                 ),
@@ -300,6 +305,8 @@ class _LoginPageState extends State<LoginPage> {
                       ListTile(
                         title: const Text(
                           '找回密码（手机版）',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         leading: const Icon(Icons.smartphone_outlined),
                         subtitle: const Text(
@@ -318,7 +325,11 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                       ),
                       ListTile(
-                        title: const Text('找回密码（电脑版）'),
+                        title: const Text(
+                          '找回密码（电脑版）',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         leading: const Icon(Icons.desktop_windows_outlined),
                         subtitle: const Text(
                           'https://passport.bilibili.com/pc/passport/findPassword',
@@ -360,7 +371,7 @@ class _LoginPageState extends State<LoginPage> {
             '请务必在 ${Constants.appName} 开源仓库等可信渠道下载安装。',
             textAlign: TextAlign.center,
             style: theme.textTheme.labelSmall!.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
@@ -428,7 +439,7 @@ class _LoginPageState extends State<LoginPage> {
                 SizedBox(
                   height: 24,
                   child: VerticalDivider(
-                    color: theme.colorScheme.outline.withValues(alpha: 0.5),
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -448,8 +459,9 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       labelText: '手机号',
                       suffixIcon: IconButton(
+                        tooltip: '清空手机号',
                         onPressed: _loginPageCtr.telTextController.clear,
-                        icon: const Icon(Icons.clear),
+                        icon: const Icon(AppIcons.clear),
                       ),
                     ),
                   ),
@@ -518,7 +530,7 @@ class _LoginPageState extends State<LoginPage> {
             '请务必在 ${Constants.appName} 开源仓库等可信渠道下载安装。',
             textAlign: TextAlign.center,
             style: theme.textTheme.labelSmall!.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ),
@@ -606,7 +618,12 @@ class _LoginPageState extends State<LoginPage> {
         children: [
           if (isPortrait)
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              padding: const EdgeInsets.fromLTRB(
+                AppMetric.pagePaddingCompact,
+                8,
+                12,
+                0,
+              ),
               child: _buildTabBar(compact: false),
             ),
           Expanded(

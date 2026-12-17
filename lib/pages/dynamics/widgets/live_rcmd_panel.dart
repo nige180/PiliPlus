@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -21,7 +22,9 @@ Widget liveRcmdPanel(
   }
   EdgeInsets padding;
   if (floor == 1) {
-    padding = const EdgeInsets.symmetric(horizontal: 12);
+    padding = const EdgeInsets.symmetric(
+      horizontal: AppMetric.pagePaddingCompact,
+    );
   } else {
     padding = EdgeInsets.zero;
   }
@@ -74,7 +77,12 @@ Widget liveRcmdPanel(
                 child: Container(
                   height: 80,
                   alignment: Alignment.bottomLeft,
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppMetric.pagePaddingCompact,
+                    0,
+                    12,
+                    12,
+                  ),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,

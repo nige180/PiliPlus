@@ -48,7 +48,7 @@ class _SearchUserPanelState
   @override
   Widget buildHeader() {
     return SliverFloatingHeaderWidget(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
         padding: const .fromLTRB(25, 0, 12, 4),
         child: Row(
@@ -57,7 +57,7 @@ class _SearchUserPanelState
               () => Text(
                 '排序: ${controller.userOrderType!.value.label}',
                 maxLines: 1,
-                style: TextStyle(color: colorScheme.outline),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
             ),
             const Spacer(),
@@ -65,13 +65,13 @@ class _SearchUserPanelState
               () => Text(
                 '用户类型: ${controller.userType!.value.label}',
                 maxLines: 1,
-                style: TextStyle(color: colorScheme.outline),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
             ),
             const Spacer(),
             SizedBox(
-              width: 32,
-              height: 32,
+              width: 44,
+              height: 44,
               child: IconButton(
                 tooltip: '筛选',
                 style: const ButtonStyle(

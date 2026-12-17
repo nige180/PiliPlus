@@ -82,7 +82,11 @@ class _CreateFavPageState extends State<CreateFavPage> {
   Widget build(BuildContext context) {
     return SimpleScaffold(
       appBar: AppBar(
-        title: Text(_mediaId != null ? '编辑' : '创建'),
+        title: Text(
+          _mediaId != null ? '编辑' : '创建',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           TextButton(
             onPressed: () {
@@ -260,7 +264,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                         ),
                       Icon(
                         Icons.keyboard_arrow_right,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ],
                   ),
@@ -310,7 +314,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                       hintText: '名称',
                       hintStyle: TextStyle(
                         fontSize: 15,
-                        color: theme.colorScheme.outline,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                       border: const OutlineInputBorder(
                         borderSide: BorderSide.none,
@@ -353,7 +357,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                         hintText: '可填写简介',
                         hintStyle: TextStyle(
                           fontSize: 15,
-                          color: theme.colorScheme.outline,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                         border: const OutlineInputBorder(
                           borderSide: BorderSide.none,

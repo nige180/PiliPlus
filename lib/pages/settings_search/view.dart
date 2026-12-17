@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
@@ -70,6 +71,7 @@ class _SettingsSearchPageState
       appBar: AppBar(
         actions: [
           IconButton(
+            tooltip: '清空搜索',
             onPressed: () {
               if (_textEditingController.text.isNotEmpty) {
                 _textEditingController.clear();
@@ -78,7 +80,7 @@ class _SettingsSearchPageState
                 Get.back();
               }
             },
-            icon: const Icon(Icons.clear),
+            icon: const Icon(AppIcons.clear),
           ),
           const SizedBox(width: 10),
         ],

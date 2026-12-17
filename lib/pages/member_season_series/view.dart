@@ -82,7 +82,13 @@ class _SeasonSeriesPageState extends State<SeasonSeriesPage>
                           : item.meta!.seriesId;
                       Get.to(
                         SimpleScaffold(
-                          appBar: AppBar(title: Text(item.meta!.name!)),
+                          appBar: AppBar(
+                            title: Text(
+                              item.meta!.name!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                           body: ViewSafeArea(
                             child: MemberVideo(
                               type: isSeason

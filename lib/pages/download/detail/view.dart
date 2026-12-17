@@ -111,7 +111,11 @@ class _DownloadDetailPageState extends State<DownloadDetailPage>
             ctr: this,
             actions: [updateBtn()],
             child: AppBar(
-              title: Text(widget.title),
+              title: Text(
+                widget.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               actions: [
                 IconButton(
                   tooltip: '多选',

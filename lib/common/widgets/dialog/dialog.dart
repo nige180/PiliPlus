@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +52,7 @@ Widget _statusItem({
         style: const TextStyle(fontSize: 15),
       ),
     ),
-    trailing: !enabled ? const Icon(size: 22, Icons.check) : null,
+    trailing: !enabled ? const Icon(size: 22, AppIcons.check) : null,
     onTap: onTap,
   );
 }

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The touch surface stays 48dp high; only the visible search field is inset.
@@ -18,7 +20,7 @@ class FeedToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = ColorScheme.of(context);
     return Material(
-      color: colors.surface,
+      color: Style.cardColor(Theme.of(context)),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 6),
         child: Row(
@@ -42,13 +44,15 @@ class FeedToolbar extends StatelessWidget {
                           width: .6,
                         ),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppMetric.pagePaddingCompact,
+                      ),
                       child: Row(
                         children: [
                           Icon(
                             Icons.search_rounded,
                             size: 20,
-                            color: colors.outline,
+                            color: colors.onSurfaceVariant,
                           ),
                           const SizedBox(width: 6),
                           Expanded(
@@ -57,7 +61,7 @@ class FeedToolbar extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: colors.outline,
+                                color: colors.onSurfaceVariant,
                                 fontSize: 14,
                                 height: 1.3,
                               ),

@@ -15,6 +15,8 @@
  * along with PiliPlus.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:async';
 import 'dart:io' show File, Platform;
 
@@ -363,7 +365,9 @@ class _GalleryViewerState extends State<GalleryViewer>
     right: 0,
     child: IgnorePointer(
       child: Container(
-        padding: _padding! + const EdgeInsets.fromLTRB(12, 8, 20, 8),
+        padding:
+            _padding! +
+            const EdgeInsets.fromLTRB(AppMetric.pagePaddingCompact, 8, 20, 8),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,

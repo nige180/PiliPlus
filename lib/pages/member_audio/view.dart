@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -75,9 +77,14 @@ class _MemberAudioState extends State<MemberAudio>
             ? SliverMainAxisGroup(
                 slivers: [
                   SliverFloatingHeaderWidget(
-                    backgroundColor: colorScheme.surface,
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 2, 8, 2),
+                      padding: const EdgeInsets.fromLTRB(
+                        AppMetric.pagePadding,
+                        2,
+                        8,
+                        2,
+                      ),
                       child: Row(
                         children: [
                           Text(
@@ -90,7 +97,7 @@ class _MemberAudioState extends State<MemberAudio>
                               style: Style.buttonStyle,
                               onPressed: _controller.toViewPlayAll,
                               icon: Icon(
-                                Icons.play_circle_outline_rounded,
+                                AppIcons.playCircle,
                                 size: 16,
                                 color: colorScheme.secondary,
                               ),

@@ -101,11 +101,12 @@ class BiliDownloadEntryInfo with MultiSelectData {
     width: 29,
     height: 29,
     child: PopupMenuButton(
+      tooltip: '更多下载操作',
       padding: EdgeInsets.zero,
       position: PopupMenuPosition.under,
       icon: Icon(
         Icons.more_vert_outlined,
-        color: colorScheme.outline,
+        color: colorScheme.onSurfaceVariant,
         size: 18,
       ),
       itemBuilder: (_) => [

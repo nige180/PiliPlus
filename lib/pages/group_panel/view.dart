@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/member.dart';
@@ -97,7 +98,11 @@ class _GroupPanelState extends State<GroupPanel> {
                   dense: true,
                   leading: const Icon(Icons.group_outlined),
                   minLeadingWidth: 0,
-                  title: Text('${item.name} (${item.count})'),
+                  title: Text(
+                    '${item.name} (${item.count})',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   subtitle: item.tip?.isNotEmpty == true
                       ? Text(item.tip!)
                       : null,
@@ -136,12 +141,16 @@ class _GroupPanelState extends State<GroupPanel> {
             onPressed: Get.back,
             icon: const Icon(Icons.close_outlined),
           ),
-          title: const Text('设置关注分组'),
+          title: const Text(
+            '设置关注分组',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           actions: [
             TextButton.icon(
               onPressed: () =>
                   RequestUtils.createFavTag(context, _onCreateFavTag),
-              icon: Icon(Icons.add, color: theme.colorScheme.primary),
+              icon: Icon(AppIcons.add, color: theme.colorScheme.primary),
               label: const Text('新建分组'),
               style: const ButtonStyle(
                 visualDensity: .compact,

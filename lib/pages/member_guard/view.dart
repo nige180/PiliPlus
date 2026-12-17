@@ -57,7 +57,11 @@ class _MemberGuardState extends State<MemberGuard> {
   Widget build(BuildContext context) {
     return SimpleScaffold(
       appBar: AppBar(
-        title: Text('$_userName的舰队${_count == null ? '' : '($_count)'}'),
+        title: Text(
+          '$_userName的舰队${_count == null ? '' : '($_count)'}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
@@ -99,6 +103,8 @@ class _MemberGuardState extends State<MemberGuard> {
                       title: Text(
                         item.username,
                         style: const TextStyle(fontSize: 15),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     );
                   },

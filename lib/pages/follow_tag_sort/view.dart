@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/follow.dart';
@@ -39,7 +40,11 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
   Widget build(BuildContext context) {
     return SimpleScaffold(
       appBar: AppBar(
-        title: const Text('关注分组排序'),
+        title: const Text(
+          '关注分组排序',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: _customTags.isNotEmpty
             ? [
                 TextButton(
@@ -105,11 +110,15 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
           ? const Icon(Icons.group_outlined)
           : Icon(
               size: 23,
-              Icons.lock_outline,
-              color: scheme.outline,
+              AppIcons.lock,
+              color: scheme.onSurfaceVariant,
             ),
       minLeadingWidth: 0,
-      title: Text('${item.name} (${item.count})'),
+      title: Text(
+        '${item.name} (${item.count})',
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: item.tip?.isNotEmpty == true ? Text(item.tip!) : null,
     );
   }
