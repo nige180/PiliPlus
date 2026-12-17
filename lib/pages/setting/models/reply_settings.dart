@@ -10,6 +10,7 @@ import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -18,13 +19,13 @@ import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
 List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '显示视频评论',
-    leading: Icon(AppIcons.comment),
+    leading: BiliOfficialIcon(AppIcons.comment),
     setKey: SettingBoxKey.showVideoReply,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示番剧评论',
-    leading: Icon(AppIcons.comment),
+    leading: BiliOfficialIcon(AppIcons.comment),
     setKey: SettingBoxKey.showBangumiReply,
     defaultVal: true,
   ),
@@ -40,7 +41,7 @@ List<SettingsModel> get replySettings => [
   ),
   const SwitchModel(
     title: '记录评论',
-    leading: Icon(AppIcons.comment),
+    leading: BiliOfficialIcon(AppIcons.comment),
     setKey: SettingBoxKey.saveReply,
     defaultVal: true,
     needReboot: true,
@@ -55,7 +56,7 @@ List<SettingsModel> get replySettings => [
   if (Platform.isAndroid)
     const SwitchModel(
       title: '使用「哔哩发评反诈」检查评论',
-      leading: Icon(AppIcons.coin, size: 22),
+      leading: BiliOfficialIcon(AppIcons.coin, size: 22),
       setKey: SettingBoxKey.biliSendCommAntifraud,
       defaultVal: false,
     ),

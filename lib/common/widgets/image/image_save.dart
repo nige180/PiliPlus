@@ -9,6 +9,7 @@ import 'package:PiliPlus/pages/common/publish/publish_route.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -113,7 +114,7 @@ void imageSaveDialog({
                               Get.back();
                               ImageUtils.onShareImg(cover);
                             },
-                            icon: const Icon(AppIcons.share),
+                            icon: const BiliOfficialIcon(AppIcons.share),
                           )
                         else
                           iconButton(

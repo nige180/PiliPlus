@@ -3,6 +3,7 @@ import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
 import 'package:PiliPlus/http/pgc.dart';
 import 'package:PiliPlus/utils/accounts.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -104,12 +105,12 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                   (index) {
                     return Obx(
                       () => index <= _score.value - 1
-                          ? const Icon(
+                          ? const BiliOfficialIcon(
                               AppIcons.favoriteActive,
                               size: 50,
                               color: Color(0xFFFFAD35),
                             )
-                          : Icon(
+                          : BiliOfficialIcon(
                               AppIcons.favorite,
                               size: 50,
                               color: theme.colorScheme.outlineVariant,

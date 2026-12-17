@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/path_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:get/route_manager.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -105,7 +106,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
       tooltip: '更多下载操作',
       padding: EdgeInsets.zero,
       position: PopupMenuPosition.under,
-      icon: Icon(
+      icon: BiliOfficialIcon(
         AppIcons.moreVert,
         color: colorScheme.onSurfaceVariant,
         size: 18,

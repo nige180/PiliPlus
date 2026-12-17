@@ -39,6 +39,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
@@ -145,7 +146,7 @@ class _AudioPageState extends State<AudioPage> {
             IconButton(
               tooltip: '更多',
               onPressed: _showMore,
-              icon: const Icon(AppIcons.moreVert, size: 22),
+              icon: const BiliOfficialIcon(AppIcons.moreVert, size: 22),
             ),
           const SizedBox(width: 5),
         ],
@@ -685,8 +686,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(AppIcons.like),
-              selectIcon: const Icon(
+              icon: const BiliOfficialIcon(AppIcons.like),
+              selectIcon: const BiliOfficialIcon(
                 AppIcons.likeActive,
               ),
               selectStatus: _controller.hasLike.value,
@@ -699,8 +700,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(AppIcons.coin),
-              selectIcon: const Icon(AppIcons.coin),
+              icon: const BiliOfficialIcon(AppIcons.coin),
+              selectIcon: const BiliOfficialIcon(AppIcons.coin),
               toolbarIcon: ToolbarIconType.coin,
               onTap: _controller.actionCoinVideo,
               selectStatus: _controller.hasCoin,
@@ -713,8 +714,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(AppIcons.favorite),
-              selectIcon: const Icon(
+              icon: const BiliOfficialIcon(AppIcons.favorite),
+              selectIcon: const BiliOfficialIcon(
                 AppIcons.favoriteActive,
               ),
               onTap: () => _controller.showFavBottomSheet(context),
@@ -730,7 +731,7 @@ class _AudioPageState extends State<AudioPage> {
             ),
           ),
           ActionItem(
-            icon: const Icon(AppIcons.comment),
+            icon: const BiliOfficialIcon(AppIcons.comment),
             onTap: _controller.showReply,
             semanticsLabel: '评论',
             text: NumUtils.numFormat(
@@ -738,7 +739,7 @@ class _AudioPageState extends State<AudioPage> {
             ),
           ),
           ActionItem(
-            icon: const Icon(
+            icon: const BiliOfficialIcon(
               AppIcons.share,
             ),
             onTap: () => _controller.actionShareVideo(context),

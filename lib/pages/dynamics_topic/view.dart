@@ -28,6 +28,7 @@ import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:PiliPlus/utils/waterfall.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
@@ -282,8 +283,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onLike,
                     icon: _controller.isLike.value
-                        ? const Icon(AppIcons.likeActive, size: 13)
-                        : const Icon(AppIcons.like, size: 13),
+                        ? const BiliOfficialIcon(AppIcons.likeActive, size: 13)
+                        : const BiliOfficialIcon(AppIcons.like, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.like),
                       style: const TextStyle(fontSize: 14),
@@ -310,8 +311,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onFav,
                     icon: _controller.isFav.value
-                        ? const Icon(AppIcons.favoriteActive, size: 13)
-                        : const Icon(AppIcons.favorite, size: 13),
+                        ? const BiliOfficialIcon(AppIcons.favoriteActive, size: 13)
+                        : const BiliOfficialIcon(AppIcons.favorite, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.fav),
                       style: const TextStyle(fontSize: 14),
@@ -331,7 +332,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               '${_controller.topicName} https://m.bilibili.com/topic-detail?topic_id=${_controller.topicId}',
             ),
             // https://www.bilibili.com/v/topic/detail?topic_id=${_controller.topicId}
-            icon: const Icon(AppIcons.share),
+            icon: const BiliOfficialIcon(AppIcons.share),
           ),
           PopupMenuButton(
             tooltip: '话题菜单',

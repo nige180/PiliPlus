@@ -15,6 +15,7 @@ import 'package:PiliPlus/pages/webdav/view.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/accounts/account.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
@@ -22,7 +23,7 @@ import 'package:material_ui/material_ui.dart' hide ListTile;
 class _SettingsModel {
   final SettingType type;
   final String? subtitle;
-  final Icon icon;
+  final Widget icon;
   final int accent;
 
   const _SettingsModel({
@@ -80,7 +81,7 @@ class _SettingPageState extends State<SettingPage> {
     _SettingsModel(
       type: .replySetting,
       subtitle: '过滤、屏蔽、记录、默认展示等',
-      icon: Icon(AppIcons.comment),
+      icon: BiliOfficialIcon(AppIcons.comment),
       accent: 1,
     ),
     _SettingsModel(

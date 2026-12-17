@@ -12,6 +12,7 @@ import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/id_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -103,7 +104,7 @@ class HistoryItem extends StatelessWidget {
               child: PopupMenuButton(
                 padding: EdgeInsets.zero,
                 tooltip: '功能菜单',
-                icon: Icon(
+                icon: BiliOfficialIcon(
                   AppIcons.moreVert,
                   color: theme.colorScheme.onSurfaceVariant,
                   size: 18,

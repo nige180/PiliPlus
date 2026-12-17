@@ -44,6 +44,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -477,8 +478,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(AppIcons.like),
-              selectIcon: const Icon(AppIcons.likeActive),
+              icon: const BiliOfficialIcon(AppIcons.like),
+              selectIcon: const BiliOfficialIcon(AppIcons.likeActive),
               toolbarIcon: ToolbarIconType.like,
               selectStatus: introController.hasLike.value,
               semanticsLabel: '点赞',
@@ -490,8 +491,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(AppIcons.coin),
-              selectIcon: const Icon(AppIcons.coin),
+              icon: const BiliOfficialIcon(AppIcons.coin),
+              selectIcon: const BiliOfficialIcon(AppIcons.coin),
               toolbarIcon: ToolbarIconType.coin,
               onTap: introController.actionCoinVideo,
               selectStatus: introController.hasCoin,
@@ -502,8 +503,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(AppIcons.favorite),
-              selectIcon: const Icon(AppIcons.favoriteActive),
+              icon: const BiliOfficialIcon(AppIcons.favorite),
+              selectIcon: const BiliOfficialIcon(AppIcons.favoriteActive),
               toolbarIcon: ToolbarIconType.fav,
               onTap: () => introController.showFavBottomSheet(context),
               onLongPress: () => introController.showFavBottomSheet(
@@ -520,8 +521,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           // 走后端 x/v2/view/dislike，不需要新写任何网络代码）。
           Obx(
             () => ActionItem(
-              icon: const Icon(AppIcons.like),
-              selectIcon: const Icon(AppIcons.likeActive),
+              icon: const BiliOfficialIcon(AppIcons.like),
+              selectIcon: const BiliOfficialIcon(AppIcons.likeActive),
               toolbarIcon: ToolbarIconType.like,
               iconQuarterTurns: 2,
               selectStatus: introController.hasDislike.value,
@@ -533,7 +534,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             ),
           ),
           ActionItem(
-            icon: const Icon(AppIcons.share),
+            icon: const BiliOfficialIcon(AppIcons.share),
             toolbarIcon: ToolbarIconType.share,
             onTap: () => introController.actionShareVideo(context),
             selectStatus: false,
@@ -547,7 +548,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             child: PopupMenuButton<int>(
               tooltip: '更多操作',
               padding: EdgeInsets.zero,
-              icon: Icon(
+              icon: BiliOfficialIcon(
                 AppIcons.more,
                 size: 22,
                 color: colorScheme.onSurfaceVariant,

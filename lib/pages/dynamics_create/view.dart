@@ -32,6 +32,7 @@ import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -456,9 +457,9 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    size: 19,
+                  BiliOfficialIcon(
                     item.iconData,
+                    size: 19,
                   ),
                   const SizedBox(width: 4),
                   Text(item.title),
@@ -472,9 +473,9 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              size: 19,
+            BiliOfficialIcon(
               _replyOption.value.iconData,
+              size: 19,
               color: color,
             ),
             const SizedBox(width: 4),

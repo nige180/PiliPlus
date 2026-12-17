@@ -72,6 +72,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, clampDouble;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -694,7 +695,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                               (videoDetailController.headerCtrKey.currentState
                                       as HeaderControlState?)
                                   ?.showSettingSheet(),
-                          icon: Icon(
+                          icon: BiliOfficialIcon(
                             AppIcons.moreVert,
                             size: 19,
                             color: colorScheme.onSurface,
@@ -1111,7 +1112,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
   Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PopupMenuButton(
     tooltip: '更多操作',
-    icon: Icon(size: 22, AppIcons.moreVert, color: color, shadows: shadows),
+    icon: BiliOfficialIcon(size: 22, AppIcons.moreVert, color: color, shadows: shadows),
     itemBuilder: (BuildContext context) => <PopupMenuEntry>[
       PopupMenuItem(
         onTap: introController.viewLater,

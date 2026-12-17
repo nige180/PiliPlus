@@ -10,6 +10,7 @@ import 'package:PiliPlus/pages/search/widgets/search_text.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -146,7 +147,7 @@ class LiveCardVApp extends StatelessWidget {
                   },
                 );
               },
-              icon: Icon(
+              icon: BiliOfficialIcon(
                 AppIcons.moreVert,
                 size: 17,
                 color: theme.colorScheme.onSurfaceVariant,

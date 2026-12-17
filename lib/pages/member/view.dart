@@ -46,6 +46,7 @@ import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -345,7 +346,7 @@ class _MemberPageState extends State<MemberPage> {
     ),
     PopupMenuButton(
       tooltip: '更多操作',
-      icon: const Icon(AppIcons.moreVert),
+      icon: const BiliOfficialIcon(AppIcons.moreVert),
       itemBuilder: (_) => <PopupMenuEntry>[
         if (_userController.account.mid != _mid) ...[
           PopupMenuItem(
@@ -378,7 +379,7 @@ class _MemberPageState extends State<MemberPage> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(AppIcons.share, size: 19),
+              const BiliOfficialIcon(AppIcons.share, size: 19),
               const SizedBox(width: 10),
               Text(_userController.account.mid != _mid ? '分享UP主' : '分享我的主页'),
             ],
@@ -491,7 +492,7 @@ class _MemberPageState extends State<MemberPage> {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(AppIcons.coin, size: 16),
+                  BiliOfficialIcon(AppIcons.coin, size: 16),
                   SizedBox(width: 10),
                   Text('硬币记录'),
                 ],

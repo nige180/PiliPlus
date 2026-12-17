@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/id_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:fixnum/fixnum.dart' show Int64;
 import 'package:material_ui/material_ui.dart';
 
@@ -119,7 +120,7 @@ class SearchArchiveGrpc extends StatelessWidget {
             child: PopupMenuButton(
               padding: EdgeInsets.zero,
               tooltip: '功能菜单',
-              icon: Icon(
+              icon: BiliOfficialIcon(
                 AppIcons.moreVert,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 17,

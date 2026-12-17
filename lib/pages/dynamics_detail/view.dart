@@ -41,6 +41,7 @@ import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/reply_scheme_helper.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/share_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -520,11 +521,15 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
         count = text;
       }
       final color = status ? primary : outline;
-      final child = Icon(status ? activatedIcon : icon, size: 16, color: color);
+      final child = BiliOfficialIcon(
+        status ? (activatedIcon ?? icon) : icon,
+        size: 16,
+        color: color,
+      );
       return TextButton.icon(
         icon: child,
         style: btnStyle,
-        onPressed: () => onPressed(child.color!),
+        onPressed: () => onPressed(color),
         label: Text(count, style: TextStyle(color: color)),
       );
     }

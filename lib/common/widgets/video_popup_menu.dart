@@ -12,6 +12,7 @@ import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,7 +43,7 @@ class VideoPopupMenu extends StatelessWidget {
     return PopupMenuButton(
       padding: EdgeInsets.zero,
       tooltip: '更多操作',
-      icon: Icon(
+      icon: BiliOfficialIcon(
         AppIcons.more,
         color: Theme.of(context).colorScheme.onSurfaceVariant,
         size: iconSize,

@@ -9,6 +9,7 @@ import 'package:PiliPlus/models_new/fav/fav_pgc/list.dart';
 import 'package:PiliPlus/pages/common/multi_select/base.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FavPgcItem extends StatelessWidget {
@@ -140,7 +141,7 @@ class FavPgcItem extends StatelessWidget {
             child: iconButton(
               iconSize: 18,
               onPressed: onUpdateStatus,
-              icon: const Icon(AppIcons.moreVert),
+              icon: const BiliOfficialIcon(AppIcons.moreVert),
               iconColor: colorScheme.onSurfaceVariant,
             ),
           ),

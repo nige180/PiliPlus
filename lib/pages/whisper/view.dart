@@ -13,6 +13,7 @@ import 'package:PiliPlus/pages/whisper/widgets/item.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/extension/three_dot_ext.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -189,7 +190,7 @@ class _WhisperPageState extends State<WhisperPage> {
                               shape: .circle,
                               color: theme.colorScheme.onInverseSurface,
                             ),
-                            child: Icon(
+                            child: BiliOfficialIcon(
                               item.icon,
                               size: 20,
                               color: theme.colorScheme.primary,

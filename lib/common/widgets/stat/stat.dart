@@ -1,5 +1,6 @@
 import 'package:PiliPlus/models/common/stat_type.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
 class StatWidget extends StatelessWidget {
@@ -28,7 +29,7 @@ class StatWidget extends StatelessWidget {
       spacing: 3,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
+        BiliOfficialIcon(
           type.iconData,
           semanticLabel: type.label,
           size: iconSize,

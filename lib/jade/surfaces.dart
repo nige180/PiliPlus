@@ -5,6 +5,7 @@ import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
 class JadeHeader extends StatelessWidget {
@@ -439,7 +440,7 @@ class JadeLibrary extends StatelessWidget {
                     color: c.surfaceContainerHigh,
                     borderRadius: Style.mdRadius,
                   ),
-                  child: Icon(
+                  child: BiliOfficialIcon(
                     entries[i].icon,
                     color: c.onSurfaceVariant,
                     size: 20,

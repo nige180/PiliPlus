@@ -22,6 +22,7 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -249,13 +250,13 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                             ],
                             ...List.generate(5, (index) {
                               if (index <= item.score - 1) {
-                                return const Icon(
+                                return const BiliOfficialIcon(
                                   AppIcons.favoriteActive,
                                   size: 13,
                                   color: Color(0xFFFFAD35),
                                 );
                               }
-                              return Icon(
+                              return BiliOfficialIcon(
                                 AppIcons.favorite,
                                 size: 14,
                                 color: theme.colorScheme.outlineVariant,
@@ -316,7 +317,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                             ),
                             child: RotatedBox(
                               quarterTurns: 2,
-                              child: Icon(
+                              child: BiliOfficialIcon(
                                 isDislike ? AppIcons.likeActive : AppIcons.like,
                                 size: 16,
                                 color: isDislike ? primary : color,
@@ -338,7 +339,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                           child: Row(
                             spacing: 4,
                             children: [
-                              Icon(
+                              BiliOfficialIcon(
                                 isLike ? AppIcons.likeActive : AppIcons.like,
                                 size: 16,
                                 color: isLike ? primary : color,

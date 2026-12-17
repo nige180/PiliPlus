@@ -7,6 +7,7 @@ import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -57,7 +58,7 @@ List<SettingsModel> get dynSettings => [
   ),
   const SwitchModel(
     title: '动态/专栏详情页展示底部操作栏',
-    leading: Icon(AppIcons.more),
+    leading: BiliOfficialIcon(AppIcons.more),
     setKey: SettingBoxKey.showDynActionBar,
     defaultVal: true,
   ),

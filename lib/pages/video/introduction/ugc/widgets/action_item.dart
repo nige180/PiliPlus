@@ -1,6 +1,7 @@
 import 'package:PiliPlus/atlas/player/controls.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:PiliPlus/common/widgets/toolbar_icon.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
@@ -25,8 +26,8 @@ class ActionItem extends StatelessWidget {
   }) : assert(!selectStatus || selectIcon != null || toolbarIcon != null),
        _isThumbsUp = onStartTriple != null;
 
-  final Icon icon;
-  final Icon? selectIcon;
+  final Widget icon;
+  final Widget? selectIcon;
 
   /// 官方矢量图标；提供时优先于 [icon] / [selectIcon]
   final ToolbarIconType? toolbarIcon;
@@ -53,9 +54,14 @@ class ActionItem extends StatelessWidget {
     final iconSize = expand
         ? AppTypographyIconSize.detailAction
         : AppMetric.fsActionIconSize;
+    final explicitColor = switch (icon) {
+      Icon(:final color) => color,
+      BiliOfficialIcon(:final color) => color,
+      _ => null,
+    };
     final iconColor = selectStatus
         ? primary
-        : icon.color ?? (expand ? colorScheme.outline : Colors.white);
+        : explicitColor ?? (expand ? colorScheme.outline : Colors.white);
     // 官方矢量图标（点赞/投币/收藏/分享）优先；
     // 官方三连图标本身即为实心 + 负形，激活态同样使用同一图形，仅换色。
     Widget child = toolbarIcon != null
@@ -65,11 +71,9 @@ class ActionItem extends StatelessWidget {
             color: iconColor,
             semanticLabel: semanticsLabel,
           )
-        : Icon(
-            selectStatus ? selectIcon!.icon! : icon.icon,
-            size: iconSize,
-            color: iconColor,
-            semanticLabel: semanticsLabel,
+        : IconTheme.merge(
+            data: IconThemeData(color: iconColor, size: iconSize),
+            child: selectStatus ? (selectIcon ?? icon) : icon,
           );
     if (iconQuarterTurns != 0) {
       child = RotatedBox(quarterTurns: iconQuarterTurns, child: child);

@@ -68,6 +68,7 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:PiliPlus/plugin/pl_player/widgets/danmaku_input_bar.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:canvas_danmaku/canvas_danmaku.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_throttle.dart';
@@ -2332,12 +2333,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 children: [
                   _dmActionItem(
                     extra.isLike
-                        ? const Icon(
+                        ? const BiliOfficialIcon(
                             size: 20,
                             AppIcons.likeActive,
                             color: Colors.white,
                           )
-                        : const Icon(
+                        : const BiliOfficialIcon(
                             size: 20,
                             AppIcons.like,
                             color: Colors.white,

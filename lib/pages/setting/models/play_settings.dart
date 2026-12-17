@@ -22,6 +22,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -366,7 +367,7 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '全屏展示点赞/投币/收藏等操作按钮',
-    leading: Icon(AppIcons.more),
+    leading: BiliOfficialIcon(AppIcons.more),
     setKey: SettingBoxKey.showFSActionItem,
     defaultVal: true,
   ),

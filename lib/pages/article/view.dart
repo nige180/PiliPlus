@@ -37,6 +37,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/reply_scheme_helper.dart';
 import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -376,7 +377,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
       ),
       PopupMenuButton(
         tooltip: '文章菜单',
-        icon: const Icon(AppIcons.moreVert, size: 19),
+        icon: const BiliOfficialIcon(AppIcons.moreVert, size: 19),
         itemBuilder: (BuildContext context) => <PopupMenuEntry>[
           PopupMenuItem(
             onTap: () => ShareUtils.shareText(controller.url),
@@ -384,7 +385,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               spacing: 10,
               mainAxisSize: .min,
               children: [
-                Icon(AppIcons.share, size: 19),
+                BiliOfficialIcon(AppIcons.share, size: 19),
                 Text('分享'),
               ],
             ),
@@ -516,7 +517,11 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
             style: btnStyle,
             onPressed: onPressed,
             label: Text(count, style: TextStyle(color: color)),
-            icon: Icon(status ? activatedIcon : icon, size: 16, color: color),
+            icon: BiliOfficialIcon(
+              status ? (activatedIcon ?? icon) : icon,
+              size: 16,
+              color: color,
+            ),
           );
         }
 

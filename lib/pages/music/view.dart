@@ -35,6 +35,7 @@ import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -240,8 +241,8 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
       final color = status ? primary : outline;
       return TextButton.icon(
         onPressed: onPressed,
-        icon: Icon(
-          status ? activatedIcon : icon,
+        icon: BiliOfficialIcon(
+          status ? (activatedIcon ?? icon) : icon,
           size: 16,
           color: color,
         ),

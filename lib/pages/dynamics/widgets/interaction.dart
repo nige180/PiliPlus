@@ -2,6 +2,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -56,7 +57,7 @@ Widget _item(
           alignment: .middle,
           child: Padding(
             padding: const .only(right: 6),
-            child: Icon(
+            child: BiliOfficialIcon(
               size: 13,
               color: theme.colorScheme.onSurfaceVariant,
               switch (item.type) {

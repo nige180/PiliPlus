@@ -25,6 +25,7 @@ import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -199,8 +200,8 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
                 tooltip: '${isFav ? '取消' : ''}收藏',
                 onPressed: () => introController.onFavPugv(isFav),
                 icon: isFav
-                    ? const Icon(AppIcons.favoriteActive)
-                    : const Icon(AppIcons.favorite),
+                    ? const BiliOfficialIcon(AppIcons.favoriteActive)
+                    : const BiliOfficialIcon(AppIcons.favorite),
                 bgColor: isFav
                     ? colorScheme.secondaryContainer
                     : colorScheme.onInverseSurface,
@@ -416,8 +417,8 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(AppIcons.like),
-              selectIcon: const Icon(AppIcons.likeActive),
+              icon: const BiliOfficialIcon(AppIcons.like),
+              selectIcon: const BiliOfficialIcon(AppIcons.likeActive),
               selectStatus: introController.hasLike.value,
               semanticsLabel: '点赞',
               text: NumUtils.numFormat(stat.like),
@@ -428,8 +429,8 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(AppIcons.coin),
-              selectIcon: const Icon(AppIcons.coin),
+              icon: const BiliOfficialIcon(AppIcons.coin),
+              selectIcon: const BiliOfficialIcon(AppIcons.coin),
               toolbarIcon: ToolbarIconType.coin,
               onTap: introController.actionCoinVideo,
               selectStatus: introController.hasCoin,
@@ -440,8 +441,8 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(AppIcons.favorite),
-              selectIcon: const Icon(AppIcons.favoriteActive),
+              icon: const BiliOfficialIcon(AppIcons.favorite),
+              selectIcon: const BiliOfficialIcon(AppIcons.favoriteActive),
               onTap: () => introController.showFavBottomSheet(context),
               onLongPress: () => introController.showFavBottomSheet(
                 context,
@@ -470,7 +471,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
             ),
           ),
           ActionItem(
-            icon: const Icon(AppIcons.share),
+            icon: const BiliOfficialIcon(AppIcons.share),
             onTap: () => introController.actionShareVideo(context),
             selectStatus: false,
             semanticsLabel: '转发',

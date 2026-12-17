@@ -17,6 +17,7 @@ import 'package:PiliPlus/utils/linux_cookie_manager.dart';
 import 'package:PiliPlus/utils/login_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -638,7 +639,7 @@ class _LinuxContextMenuButtonState extends State<_LinuxContextMenuButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    icon: const Icon(AppIcons.moreVert),
+    icon: const BiliOfficialIcon(AppIcons.moreVert),
     tooltip: MaterialLocalizations.of(context).showMenuTooltip,
     onPressed: _show,
   );

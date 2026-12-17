@@ -22,6 +22,7 @@ import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -207,7 +208,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                 onPressed: () => ShareUtils.shareText(
                   'https://www.bilibili.com/medialist/detail/ml${controller.mediaId}',
                 ),
-                icon: const Icon(AppIcons.share),
+                icon: const BiliOfficialIcon(AppIcons.share),
               );
       }),
       pageOrderBtn,
@@ -234,7 +235,7 @@ class _FavDetailPageState extends State<FavDetailPage>
       if (controller.account.isLogin)
         PopupMenuButton(
           tooltip: '更多操作',
-          icon: const Icon(AppIcons.moreVert),
+          icon: const BiliOfficialIcon(AppIcons.moreVert),
           itemBuilder: (context) {
             final isOwner = controller.isOwner;
             final folderInfo = controller.folderInfo.value;
@@ -406,8 +407,8 @@ class _FavDetailPageState extends State<FavDetailPage>
                             tooltip: '${isFav ? '取消' : ''}收藏',
                             onPressed: () => controller.onFav(isFav),
                             icon: isFav
-                                ? const Icon(AppIcons.favorite)
-                                : const Icon(AppIcons.favoriteBorder),
+                                ? const BiliOfficialIcon(AppIcons.favorite)
+                                : const BiliOfficialIcon(AppIcons.favoriteBorder),
                             bgColor: isFav
                                 ? theme.colorScheme.secondaryContainer
                                 : theme.colorScheme.onInverseSurface,

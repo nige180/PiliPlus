@@ -20,6 +20,7 @@ import 'package:PiliPlus/utils/ios/pip_helper.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -154,7 +155,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             ComBtn(
               height: btnHeight,
               tooltip: '发弹幕',
-              icon: const Icon(
+              icon: const BiliOfficialIcon(
                 size: 18,
                 AppIcons.comment,
                 color: Colors.white,

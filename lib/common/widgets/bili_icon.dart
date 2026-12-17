@@ -121,6 +121,7 @@ class BiliIcon extends StatelessWidget {
     this.color,
     this.flipY = false,
     this.semanticLabel,
+    this.shadows,
   });
 
   final String path;
@@ -129,6 +130,7 @@ class BiliIcon extends StatelessWidget {
   final Color? color;
   final bool flipY;
   final String? semanticLabel;
+  final List<Shadow>? shadows;
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +146,7 @@ class BiliIcon extends StatelessWidget {
           viewBox: viewBox,
           color: resolved,
           flipY: flipY,
+          shadows: shadows,
         ),
       ),
     );
@@ -156,12 +159,14 @@ class _BiliIconPainter extends CustomPainter {
     required this.viewBox,
     required this.color,
     required this.flipY,
+    this.shadows,
   });
 
   final String path;
   final double viewBox;
   final Color color;
   final bool flipY;
+  final List<Shadow>? shadows;
 
   static final Map<String, ui.Path> _cache = <String, ui.Path>{};
 
@@ -176,6 +181,21 @@ class _BiliIconPainter extends CustomPainter {
     canvas.translate(size.width / 2, size.height / 2);
     canvas.scale(scale, flipY ? -scale : scale);
     canvas.translate(-bounds.center.dx, -bounds.center.dy);
+    for (final shadow in shadows ?? const <Shadow>[]) {
+      canvas.save();
+      canvas.translate(shadow.offset.dx / scale, shadow.offset.dy / scale);
+      canvas.drawPath(
+        p,
+        Paint()
+          ..color = shadow.color
+          ..isAntiAlias = true
+          ..style = PaintingStyle.fill
+          ..maskFilter = shadow.blurRadius > 0
+              ? MaskFilter.blur(BlurStyle.normal, shadow.blurRadius / scale)
+              : null,
+      );
+      canvas.restore();
+    }
     canvas.drawPath(
       p,
       Paint()
@@ -191,7 +211,8 @@ class _BiliIconPainter extends CustomPainter {
       old.path != path ||
       old.viewBox != viewBox ||
       old.color != color ||
-      old.flipY != flipY;
+      old.flipY != flipY ||
+      old.shadows != shadows;
 }
 
 /// 极简 SVG path 解析器。

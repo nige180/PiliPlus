@@ -17,6 +17,7 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/parse_int.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -129,7 +130,7 @@ class _FollowPageState extends State<FollowPage>
             ),
             PopupMenuButton(
               tooltip: '更多操作',
-              icon: const Icon(AppIcons.moreVert),
+              icon: const BiliOfficialIcon(AppIcons.moreVert),
               itemBuilder: (context) => [
                 PopupMenuItem(
                   onTap: () => Get.toNamed('/blackListPage'),

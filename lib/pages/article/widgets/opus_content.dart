@@ -27,6 +27,7 @@ import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/parse_string.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -138,7 +139,7 @@ class OpusContent extends StatelessWidget {
               case 'RICH_TEXT_NODE_TYPE_COMMENT':
                 icon = WidgetSpan(
                   alignment: .middle,
-                  child: Icon(
+                  child: BiliOfficialIcon(
                     AppIcons.comment,
                     color: color,
                     size: 16,

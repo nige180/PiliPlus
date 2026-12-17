@@ -59,6 +59,7 @@ import 'package:PiliPlus/utils/storage_utils.dart';
 import 'package:PiliPlus/utils/subtitle_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:PiliPlus/utils/video_utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:canvas_danmaku/canvas_danmaku.dart';
 import 'package:collection/collection.dart';
@@ -1738,8 +1739,8 @@ class HeaderControlState extends State<HeaderControl>
                         }
                       },
                       icon: extra.isLike
-                          ? const Icon(AppIcons.likeActive)
-                          : const Icon(AppIcons.like),
+                          ? const BiliOfficialIcon(AppIcons.likeActive)
+                          : const BiliOfficialIcon(AppIcons.like),
                     ),
                     if (extra.like > 0)
                       Positioned(
@@ -1989,7 +1990,7 @@ class HeaderControlState extends State<HeaderControl>
                       tooltip: '发弹幕',
                       style: btnStyle,
                       onPressed: videoDetailCtr.showShootDanmakuSheet,
-                      icon: const Icon(
+                      icon: const BiliOfficialIcon(
                         AppIcons.comment,
                         size: 19,
                         color: Colors.white,
@@ -2091,7 +2092,7 @@ class HeaderControlState extends State<HeaderControl>
                     tooltip: "更多设置",
                     style: btnStyle,
                     onPressed: showSettingSheet,
-                    icon: const Icon(
+                    icon: const BiliOfficialIcon(
                       AppIcons.moreVert,
                       size: 19,
                       color: Colors.white,
@@ -2207,8 +2208,8 @@ class HeaderControlState extends State<HeaderControl>
       height: AppMetric.fsBtnHeight,
       child: ActionItem(
         expand: false,
-        icon: const Icon(AppIcons.like, color: Colors.white),
-        selectIcon: const Icon(AppIcons.likeActive),
+        icon: const BiliOfficialIcon(AppIcons.like, color: Colors.white),
+        selectIcon: const BiliOfficialIcon(AppIcons.likeActive),
         // 官方：未选中线条、选中实心
         toolbarIcon: toolbarIcon.resolve(selectStatus),
         selectStatus: selectStatus,

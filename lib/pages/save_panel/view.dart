@@ -22,6 +22,7 @@ import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/rendering.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -612,7 +613,7 @@ class _SavePanelState extends State<SavePanel> {
                       size: 42,
                       tooltip: '分享',
                       context: context,
-                      icon: const Icon(AppIcons.share),
+                      icon: const BiliOfficialIcon(AppIcons.share),
                       onPressed: () => _onSaveOrSharePic(true),
                     ),
                   iconButton(

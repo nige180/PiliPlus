@@ -55,6 +55,7 @@ import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/common/widgets/bili_official_icon.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:canvas_danmaku/danmaku_screen.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -666,7 +667,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         // ),
         PopupMenuButton(
           tooltip: '更多操作',
-          icon: const Icon(AppIcons.moreVert, size: 20),
+          icon: const BiliOfficialIcon(AppIcons.moreVert, size: 20),
           itemBuilder: (BuildContext context) {
             final liveUrl =
                 'https://live.bilibili.com/${liveController.roomId}';
@@ -696,7 +697,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(AppIcons.favoriteBorder, size: 19),
+                      BiliOfficialIcon(AppIcons.favoriteBorder, size: 19),
                       Text('粉丝团'),
                     ],
                   ),
@@ -738,7 +739,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(AppIcons.share, size: 19),
+                      BiliOfficialIcon(AppIcons.share, size: 19),
                       Text('分享直播间'),
                     ],
                   ),
@@ -948,7 +949,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                                 : null,
                             child: const SizedBox.square(
                               dimension: 34,
-                              child: Icon(
+                              child: BiliOfficialIcon(
                                 size: 22,
                                 color: baseWhite,
                                 AppIcons.like,
