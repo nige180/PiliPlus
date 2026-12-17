@@ -20,6 +20,14 @@ abstract final class AppIcons {
   static const settings = Icons.settings_outlined;
   static const refresh = Icons.refresh_rounded;
   static const add = Icons.add_rounded;
+  static const sort = Icons.sort_rounded;
+  static const filter = Icons.filter_list_rounded;
+  static const delete = Icons.delete_outline_rounded;
+  static const expandMore = Icons.expand_more_rounded;
+  static const expandLess = Icons.expand_less_rounded;
+  static const importExport = Icons.import_export_rounded;
+  static const logout = Icons.logout_rounded;
+  static const edit = Icons.edit_outlined;
 
   static const download = Icons.download_rounded;
   static const history = Icons.history_rounded;

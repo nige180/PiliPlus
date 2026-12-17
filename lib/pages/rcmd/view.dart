@@ -72,9 +72,9 @@ class _RcmdPageState extends State<RcmdPage>
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
                     SliverPadding(
-                      padding: const .only(
+                      padding: .only(
                         top: Style.homeGridSpace,
-                        bottom: 100,
+                        bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
                       ),
                       sliver: StreamBuilder(
                         stream: _layoutChanges,

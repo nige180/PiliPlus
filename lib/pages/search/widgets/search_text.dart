@@ -14,6 +14,7 @@ class SearchText extends StatelessWidget {
   final BorderRadius borderRadius;
   final int? maxLines;
   final TextOverflow? overflow;
+  final FontWeight? fontWeight;
 
   const SearchText({
     super.key,
@@ -29,6 +30,7 @@ class SearchText extends StatelessWidget {
     this.borderRadius = const .all(.circular(10)),
     this.maxLines,
     this.overflow,
+    this.fontWeight,
   });
 
   @override
@@ -55,6 +57,7 @@ class SearchText extends StatelessWidget {
             style: TextStyle(
               fontSize: fontSize,
               height: height,
+              fontWeight: fontWeight,
               color: textColor ?? colorScheme.onSurfaceVariant,
             ),
           ),

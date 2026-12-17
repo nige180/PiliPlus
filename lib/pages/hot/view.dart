@@ -96,11 +96,11 @@ class _HotPageState extends State<HotPage>
                 ),
               ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 AppMetric.cardGap,
                 2,
                 AppMetric.cardGap,
-                100,
+                MediaQuery.viewPaddingOf(context).bottom + 100,
               ),
               sliver: Obx(() => _buildBody(controller.loadingState.value)),
             ),

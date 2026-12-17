@@ -1,4 +1,5 @@
 import 'package:PiliPlus/atlas/library_filter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -126,7 +127,7 @@ class _HistoryPageState extends State<HistoryPage>
                           }
                         }
                       },
-                      labels: ['全部', for(final item in tabs) item.name ?? ''],
+                      labels: ['全部', for (final item in tabs) item.name ?? ''],
                     ),
                     Expanded(
                       child: TabBarView(
@@ -160,7 +161,7 @@ class _HistoryPageState extends State<HistoryPage>
       IconButton(
         tooltip: '搜索',
         onPressed: () => Get.toNamed('/historySearch'),
-        icon: const Icon(Icons.search_outlined),
+        icon: const Icon(AppIcons.search),
       ),
       PopupMenuButton(
         itemBuilder: (_) => [
@@ -264,18 +265,26 @@ class _HistoryPageState extends State<HistoryPage>
                   ),
                 ),
               ),
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _historyController.baseCtr.onPauseHistory(context),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 8,
-                    horizontal: 12,
-                  ),
-                  child: Text(
-                    '点击开启',
-                    strutStyle: const StrutStyle(height: 1, leading: 0),
-                    style: TextStyle(height: 1, color: theme.primary),
+              Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  customBorder: const StadiumBorder(),
+                  onTap: () =>
+                      _historyController.baseCtr.onPauseHistory(context),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 12,
+                    ),
+                    child: Text(
+                      '点击开启',
+                      strutStyle: const StrutStyle(height: 1, leading: 0),
+                      style: TextStyle(
+                        height: 1,
+                        color: theme.onSecondaryContainer,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ),

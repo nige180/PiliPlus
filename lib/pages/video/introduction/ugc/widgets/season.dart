@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
 import 'package:PiliPlus/models_new/video/video_detail/ugc_season.dart';
@@ -100,8 +101,8 @@ class _SeasonPanelState extends State<SeasonPanel> {
                 ),
                 const SizedBox(width: 6),
                 const Icon(
-                  Icons.arrow_forward_ios_outlined,
-                  size: 13,
+                  AppIcons.chevron,
+                  size: 16,
                   semanticLabel: '查看',
                 ),
               ],

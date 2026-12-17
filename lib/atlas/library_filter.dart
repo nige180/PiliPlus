@@ -15,14 +15,15 @@ class AtlasLibraryFilter extends StatelessWidget {
   final void Function(int index)? onLongTap;
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
     final height = (MediaQuery.textScalerOf(context).scale(14) * 1.4 + 12)
-        .clamp(36.0, double.infinity)
+        .clamp(48.0, double.infinity)
         .toDouble();
     return Material(
-      color: c.surface,
+      color: theme.canvasColor,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: TabBar(
           controller: controller,
           onTap: onTap,
@@ -38,7 +39,7 @@ class AtlasLibraryFilter extends StatelessWidget {
           ),
           indicator: BoxDecoration(
             color: c.primaryContainer,
-            borderRadius: BorderRadius.circular(AppMetric.controlRadius),
+            borderRadius: BorderRadius.circular(AppMetric.pillRadius),
           ),
           labelColor: c.onPrimaryContainer,
           unselectedLabelColor: c.onSurfaceVariant,
@@ -59,7 +60,7 @@ class AtlasLibraryFilter extends StatelessWidget {
               GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onLongPress: onLongTap == null ? null : () => onLongTap!(index),
-                child: Tab(height: height + 12, text: labels[index]),
+                child: Tab(height: height, text: labels[index]),
               ),
           ],
         ),

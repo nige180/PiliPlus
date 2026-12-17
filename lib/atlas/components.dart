@@ -96,11 +96,12 @@ class AtlasResultRow extends StatelessWidget {
   final bool history;
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
       child: Material(
-        color: c.surface,
+        color: Style.cardColor(theme),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(

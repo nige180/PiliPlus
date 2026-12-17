@@ -544,7 +544,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             child: PopupMenuButton<int>(
               padding: EdgeInsets.zero,
               icon: Icon(
-                Icons.more_horiz,
+                AppIcons.more,
                 size: 22,
                 color: colorScheme.onSurfaceVariant,
               ),

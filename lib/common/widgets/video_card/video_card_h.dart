@@ -39,7 +39,7 @@ class VideoCardH extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Material(
-      color: theme.colorScheme.surface,
+      color: Style.cardColor(theme),
       shape: Style.cardShape(theme.colorScheme),
       clipBehavior: Clip.antiAlias,
       child: Stack(

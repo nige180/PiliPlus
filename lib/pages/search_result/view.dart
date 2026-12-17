@@ -1,4 +1,7 @@
 import 'package:PiliPlus/atlas/library_filter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -70,30 +73,64 @@ class _SearchResultPageState extends State<SearchResultPage>
     final theme = Theme.of(context);
     return SimpleScaffold(
       appBar: AppBar(
-        shape: Border(
-          bottom: BorderSide(
-            color: theme.dividerColor.withValues(alpha: 0.08),
-            width: 1,
-          ),
-        ),
-        title: GestureDetector(
-          onTap: () {
-            if (_isFromSearch) {
-              Get.back(result: true);
-            } else {
-              Get.offNamed(
-                '/search',
-                parameters: {'text': _searchResultController.keyword},
-              );
-            }
-          },
-          behavior: HitTestBehavior.opaque,
-          child: SizedBox(
-            width: double.infinity,
-            child: Text(
-              _searchResultController.keyword,
-              style: theme.textTheme.titleMedium,
-              maxLines: 1,
+        titleSpacing: 4,
+        title: Semantics(
+          button: true,
+          label: '编辑搜索关键词',
+          child: Material(
+            color: Style.cardColor(theme),
+            shape: RoundedRectangleBorder(
+              borderRadius: Style.pillRadius,
+              side: BorderSide(
+                color: theme.colorScheme.outlineVariant,
+                width: AppMetric.cardBorderWidth,
+              ),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () {
+                if (_isFromSearch) {
+                  Get.back(result: true);
+                } else {
+                  Get.offNamed(
+                    '/search',
+                    parameters: {'text': _searchResultController.keyword},
+                  );
+                }
+              },
+              child: SizedBox(
+                height: 40,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    children: [
+                      Icon(
+                        AppIcons.search,
+                        size: 20,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _searchResultController.keyword,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontSize: 15,
+                            color: theme.colorScheme.onSurface,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Icon(
+                        AppIcons.edit,
+                        size: 18,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -102,27 +139,25 @@ class _SearchResultPageState extends State<SearchResultPage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Obx(() => AtlasLibraryFilter(
-              controller: _tabController,
-              labels: [
-                for (final item in SearchType.actives)
-                  '${item.label}'
-                      '${_searchResultController.count[item.index] != -1
-                          ? ' ${_searchResultController.count[item.index] > 99
-                                  ? '99+'
-                                  : _searchResultController.count[item.index]}'
-                          : ''}',
-              ],
-              onTap: (index) {
-                if (!_tabController.indexIsChanging) {
-                  if (_searchResultController.toTopIndex.value == index) {
-                    _searchResultController.toTopIndex.refresh();
-                  } else {
-                    _searchResultController.toTopIndex.value = index;
+            Obx(
+              () => AtlasLibraryFilter(
+                controller: _tabController,
+                labels: [
+                  for (final item in SearchType.actives)
+                    '${item.label}'
+                        '${_searchResultController.count[item.index] != -1 ? ' ${_searchResultController.count[item.index] > 99 ? '99+' : _searchResultController.count[item.index]}' : ''}',
+                ],
+                onTap: (index) {
+                  if (!_tabController.indexIsChanging) {
+                    if (_searchResultController.toTopIndex.value == index) {
+                      _searchResultController.toTopIndex.refresh();
+                    } else {
+                      _searchResultController.toTopIndex.value = index;
+                    }
                   }
-                }
-              },
-            )),
+                },
+              ),
+            ),
             Expanded(
               child: tabBarView(
                 controller: _tabController,

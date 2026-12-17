@@ -47,11 +47,11 @@ class _ZonePageState extends State<ZonePage>
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(
+            padding: EdgeInsets.fromLTRB(
               AppMetric.cardGap,
               AppMetric.cardGap,
               AppMetric.cardGap,
-              100,
+              MediaQuery.viewPaddingOf(context).bottom + 100,
             ),
             sliver: Obx(() => _buildBody(controller.loadingState.value)),
           ),

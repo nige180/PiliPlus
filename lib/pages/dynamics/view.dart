@@ -61,7 +61,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
     final needBg = upPanelPosition.index > 2;
     return Material(
       type: needBg ? .canvas : .transparency,
-      color: needBg ? colorScheme.surface : null,
+      color: needBg ? Theme.of(context).scaffoldBackgroundColor : null,
       child: SizedBox(
         width: isTop ? null : 64,
         height: isTop ? 76 : null,
@@ -173,9 +173,9 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
     return Scaffold(
       primary: false,
       resizeToAvoidBottomInset: false,
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: PreferredSize(
-        preferredSize: const .fromHeight(50),
+        preferredSize: const .fromHeight(56),
         child: Row(
           children: [
             ?leading,

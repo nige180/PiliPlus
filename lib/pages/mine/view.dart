@@ -667,11 +667,8 @@ class _MediaPageState extends CommonPageState<MinePage>
                     style: TextStyle(color: secondary),
                   ),
                 WidgetSpan(
-                  child: Icon(
-                    Icons.arrow_forward_ios,
-                    size: 14,
-                    color: secondary,
-                  ),
+                  alignment: PlaceholderAlignment.middle,
+                  child: Icon(AppIcons.chevron, size: 18, color: secondary),
                 ),
               ],
             ),
@@ -680,7 +677,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             constraints: const BoxConstraints.tightFor(width: 48, height: 48),
             tooltip: '刷新${tab.label}',
             onPressed: tabCtr.onRefresh,
-            icon: const Icon(Icons.refresh, size: 24),
+            icon: const Icon(AppIcons.refresh, size: 24),
           ),
         ),
         child,

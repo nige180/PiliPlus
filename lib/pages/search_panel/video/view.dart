@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/sliver/sliver_floating_header.dart';
 import 'package:PiliPlus/common/widgets/video_card/video_card_h.dart';
 import 'package:PiliPlus/models/common/search/video_search_type.dart';
@@ -56,48 +58,65 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
   @override
   Widget buildHeader() {
     return SliverFloatingHeaderWidget(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
-        padding: const .fromLTRB(12, 0, 12, 4),
+        padding: const .fromLTRB(12, 4, 8, 4),
         child: Row(
           children: [
             Expanded(
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Wrap(
+                  spacing: 6,
                   children: [
                     for (final e in ArchiveFilterType.values)
-                      Obx(
-                        () => SearchText(
+                      Obx(() {
+                        final selected = controller.selectedType.value == e;
+                        return SearchText(
                           fontSize: 14,
                           text: e.desc,
-                          bgColor: Colors.transparent,
-                          textColor: controller.selectedType.value == e
-                              ? colorScheme.primary
-                              : colorScheme.outline,
+                          bgColor: selected
+                              ? colorScheme.primaryContainer
+                              : colorScheme.surfaceContainerHigh,
+                          textColor: selected
+                              ? colorScheme.onPrimaryContainer
+                              : colorScheme.onSurfaceVariant,
+                          fontWeight: selected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          padding: const .symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          borderRadius: BorderRadius.circular(
+                            AppMetric.pillRadius,
+                          ),
                           onTap: (_) => controller
                             ..order = e == .totalrank ? '' : e.name
                             ..selectedType.value = e
                             ..onSortSearch(getBack: false),
-                        ),
-                      ),
+                        );
+                      }),
                   ],
                 ),
               ),
             ),
-            const VerticalDivider(indent: 7, endIndent: 8),
+            const VerticalDivider(indent: 5, endIndent: 6),
             const SizedBox(width: 3),
             SizedBox(
-              width: 32,
-              height: 32,
+              width: 36,
+              height: 36,
               child: IconButton(
                 tooltip: '筛选',
-                style: const ButtonStyle(
-                  padding: WidgetStatePropertyAll(EdgeInsets.zero),
+                style: IconButton.styleFrom(
+                  backgroundColor: colorScheme.surfaceContainerHigh,
+                  minimumSize: const Size.square(36),
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 onPressed: () => controller.onShowFilterDialog(context),
                 icon: Icon(
-                  Icons.filter_list_outlined,
+                  AppIcons.filter,
                   size: 18,
                   color: colorScheme.primary,
                 ),

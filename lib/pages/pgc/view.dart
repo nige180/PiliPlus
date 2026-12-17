@@ -192,11 +192,11 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
   List<Widget> _buildRcmd(ThemeData theme) => [
     _buildRcmdTitle(theme),
     SliverPadding(
-      padding: const EdgeInsets.only(
+      padding: EdgeInsets.only(
         left: Style.cardSpace,
         right: Style.cardSpace,
         top: Style.cardSpace,
-        bottom: 100,
+        bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
       ),
       sliver: Obx(() => _buildRcmdBody(controller.loadingState.value)),
     ),

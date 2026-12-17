@@ -328,7 +328,7 @@ class _SettingPageState extends State<SettingPage> {
             ),
             if (!_noAccount.value)
               _actionTile(
-                icon: Icons.logout_outlined,
+                icon: AppIcons.logout,
                 title: '退出登录',
                 color: theme.colorScheme.error,
                 onTap: () => _logoutDialog(context),

@@ -127,7 +127,7 @@ class DynamicPanel extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.only(bottom: AppMetric.cardGap),
         child: Material(
-          color: theme.colorScheme.surface,
+          color: Style.cardColor(theme),
           shape: Style.cardShape(theme.colorScheme),
           clipBehavior: Clip.antiAlias,
           child: child,
@@ -253,47 +253,48 @@ class DynamicPanel extends StatelessWidget {
   }
 
   Widget _buildDispute(ThemeData theme, ModuleDispute moduleDispute) {
-    final child = Container(
-      width: .infinity,
-      margin: const .fromLTRB(12, 2, 12, 6),
-      padding: const .symmetric(horizontal: 8, vertical: 6),
-      decoration: BoxDecoration(
+    final jumpUrl = moduleDispute.jumpUrl;
+    return Padding(
+      padding: const .fromLTRB(12, 2, 12, 6),
+      child: Material(
         color: theme.colorScheme.secondaryContainer.withValues(
           alpha: theme.isLight ? 0.5 : 0.7,
         ),
-        borderRadius: const BorderRadius.all(Radius.circular(6)),
-      ),
-      child: Text.rich(
-        style: TextStyle(
-          height: 1,
-          fontSize: 14,
-          color: theme.colorScheme.onSecondaryContainer,
-        ),
-        strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: 14),
-        TextSpan(
-          children: [
-            WidgetSpan(
-              alignment: .middle,
-              child: Padding(
-                padding: const .only(right: 4),
-                child: Icon(
-                  size: 15,
-                  Icons.warning_rounded,
-                  color: theme.colorScheme.onSecondaryContainer,
-                ),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        child: InkWell(
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          onTap: jumpUrl?.isNotEmpty == true
+              ? () => PageUtils.handleWebview(jumpUrl!)
+              : null,
+          child: Padding(
+            padding: const .symmetric(horizontal: 10, vertical: 8),
+            child: Text.rich(
+              style: TextStyle(
+                height: 1.2,
+                fontSize: 14,
+                color: theme.colorScheme.onSecondaryContainer,
+              ),
+              strutStyle: const StrutStyle(leading: 0, height: 1, fontSize: 14),
+              TextSpan(
+                children: [
+                  WidgetSpan(
+                    alignment: .middle,
+                    child: Padding(
+                      padding: const .only(right: 4),
+                      child: Icon(
+                        size: 15,
+                        Icons.warning_rounded,
+                        color: theme.colorScheme.onSecondaryContainer,
+                      ),
+                    ),
+                  ),
+                  TextSpan(text: moduleDispute.title),
+                ],
               ),
             ),
-            TextSpan(text: moduleDispute.title),
-          ],
+          ),
         ),
       ),
     );
-    if (moduleDispute.jumpUrl?.isNotEmpty == true) {
-      return GestureDetector(
-        onTap: () => PageUtils.handleWebview(moduleDispute.jumpUrl!),
-        child: child,
-      );
-    }
-    return child;
   }
 }

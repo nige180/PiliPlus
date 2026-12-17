@@ -173,8 +173,11 @@ class _SearchPageState extends State<SearchPage> {
           SliverPadding(
             padding: const .fromLTRB(6, 0, 6, 6),
             sliver: SliverToBoxAdapter(
-              child: Row(
-                mainAxisAlignment: .spaceBetween,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 4,
+                runSpacing: 2,
                 children: [
                   isTrending
                       ? Row(
@@ -248,7 +251,7 @@ class _SearchPageState extends State<SearchPage> {
                     IconButton(
                       tooltip: '清空历史',
                       onPressed: _searchController.onClearHistory,
-                      icon: const Icon(Icons.delete_outline_rounded),
+                      icon: const Icon(AppIcons.delete),
                     ),
                   ],
                 ),
@@ -274,9 +277,7 @@ class _SearchPageState extends State<SearchPage> {
               onPressed: () =>
                   setState(() => _showAllHistory = !_showAllHistory),
               icon: Icon(
-                _showAllHistory
-                    ? Icons.expand_less_rounded
-                    : Icons.expand_more_rounded,
+                _showAllHistory ? AppIcons.expandLess : AppIcons.expandMore,
               ),
               label: Text(_showAllHistory ? '收起历史' : '查看全部历史（${items.length}）'),
             ),
@@ -300,7 +301,7 @@ class _SearchPageState extends State<SearchPage> {
 
   Widget get _exportBtn => IconButton(
     tooltip: '导入/导出历史记录',
-    icon: Icon(Icons.import_export_rounded),
+    icon: const Icon(AppIcons.importExport),
     onPressed: () => showImportExportDialog<List>(
       context,
       title: '历史记录',

@@ -1,4 +1,5 @@
 import 'package:PiliPlus/atlas/library_filter.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -73,7 +74,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
                         }
                       }
                     }),
-                    icon: const Icon(Icons.add),
+                    icon: const Icon(AppIcons.add),
                     tooltip: '新建收藏夹',
                   )
                 : const SizedBox.shrink(),
@@ -92,7 +93,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
                         );
                       }
                     },
-                    icon: const Icon(Icons.sort),
+                    icon: const Icon(AppIcons.sort),
                     tooltip: '收藏夹排序',
                   )
                 : const SizedBox.shrink(),
@@ -119,7 +120,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
                         } catch (_) {}
                       }
                     },
-                    icon: const Icon(Icons.search_outlined),
+                    icon: const Icon(AppIcons.search),
                     tooltip: '搜索',
                   )
                 : const SizedBox.shrink(),

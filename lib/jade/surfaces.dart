@@ -19,7 +19,8 @@ class JadeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
     final dark = c.brightness == Brightness.dark;
     return Material(
       color: Colors.transparent,
@@ -32,7 +33,7 @@ class JadeHeader extends StatelessWidget {
             Expanded(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: c.surface,
+                  color: Style.cardColor(theme),
                   borderRadius: Style.pillRadius,
                   border: Border.all(
                     color: c.outlineVariant,
@@ -111,7 +112,8 @@ class JadeDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
     final dark = c.brightness == Brightness.dark;
     final safe = MediaQuery.viewPaddingOf(context);
     return Padding(
@@ -129,7 +131,7 @@ class JadeDock extends StatelessWidget {
             width: double.infinity,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: c.surface,
+                color: Style.cardColor(theme),
                 borderRadius: Style.dockRadius,
                 border: Border.all(
                   color: c.outlineVariant,
@@ -250,7 +252,8 @@ class JadeStory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
     final scaler = MediaQuery.textScalerOf(context);
     final titleHeight =
         (scaler.scale(AppMetric.cardTitleFontSize) * AppMetric.cardTitleHeight)
@@ -263,7 +266,7 @@ class JadeStory extends StatelessWidget {
     );
     return DecoratedBox(
       // 仍用细描边 + 纯色卡片，不给每张滚动卡片加阴影或裁剪层，避免掉帧。
-      decoration: Style.cardDecoration(c),
+      decoration: Style.cardDecoration(c, color: Style.cardColor(theme)),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
@@ -420,11 +423,12 @@ class JadeLibrary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
       child: Material(
-        color: c.surface,
+        color: Style.cardColor(theme),
         shape: Style.cardShape(c, radius: Style.sectionRadius),
         clipBehavior: Clip.antiAlias,
         child: Column(

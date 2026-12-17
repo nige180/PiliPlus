@@ -19,16 +19,15 @@ class FavFolderItem extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: Material(
-        color: theme.colorScheme.surface,
+        color: Style.cardColor(theme),
         shape: Style.cardShape(theme.colorScheme),
         clipBehavior: Clip.antiAlias,
-        child: GestureDetector(
+        child: InkWell(
           onTap: () => Get.toNamed(
             '/favDetail',
             arguments: item,
             parameters: {'mediaId': item.id.toString(), 'heroTag': heroTag},
           )?.whenComplete(onPop),
-          behavior: HitTestBehavior.opaque,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

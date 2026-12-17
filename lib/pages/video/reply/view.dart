@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -103,15 +104,15 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                                   style: Style.buttonStyle,
                                   onPressed: controller.queryBySort,
                                   icon: Icon(
-                                    Icons.sort,
+                                    AppIcons.sort,
                                     size: 16,
-                                    color: colorScheme.secondary,
+                                    color: colorScheme.primary,
                                   ),
                                   label: Text(
                                     sortType.descShort,
                                     style: TextStyle(
                                       fontSize: 14,
-                                      color: colorScheme.secondary,
+                                      color: colorScheme.primary,
                                     ),
                                   ),
                                 ),

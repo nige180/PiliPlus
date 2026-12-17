@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart'
         Radius,
         RoundedRectangleBorder,
         TextStyle,
+        ThemeData,
         VisualDensity;
 
 abstract final class Style {
@@ -106,6 +107,11 @@ abstract final class Style {
     height: AppMetric.authorHeight,
     letterSpacing: 0,
   );
+
+  /// Card surface color shared by explicit Material cards. In pure-black mode
+  /// the surface is true black while cards stay one elevated step above it.
+  static Color cardColor(ThemeData theme) =>
+      theme.cardTheme.color ?? theme.colorScheme.surface;
 
   /// Every card uses the same thin outline in light and dark themes.
   static RoundedRectangleBorder cardShape(

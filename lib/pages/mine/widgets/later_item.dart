@@ -17,12 +17,11 @@ class MineLaterItem extends StatelessWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: Material(
-        color: theme.colorScheme.surface,
+        color: Style.cardColor(theme),
         shape: Style.cardShape(theme.colorScheme),
         clipBehavior: Clip.antiAlias,
-        child: GestureDetector(
+        child: InkWell(
           onTap: () => onPushLater(item).whenComplete(onPop),
-          behavior: .opaque,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,7 +42,7 @@ class MineLaterItem extends StatelessWidget {
               Padding(
                 padding: Style.cardContentPadding,
                 child: Text(
-                '${item.title}',
+                  '${item.title}',
                   maxLines: 2,
                   overflow: .ellipsis,
                   style: Style.cardTitleStyle.copyWith(
