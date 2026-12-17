@@ -35,7 +35,7 @@ class HttpError extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.cloud_off_rounded,
+            AppIcons.cloudOff,
             size: 36,
             color: theme.colorScheme.onSurfaceVariant,
           ),

@@ -417,7 +417,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     final isFullScreen = this.isFullScreen;
     // 官方全屏横屏按钮区更舒展：48 / 竖屏 40
     // 底栏按钮宽度统一取令牌，保证每个按钮等宽等距
-    final double widgetWidth = AppMetric.fsBtnWidth;
+    const double widgetWidth = AppMetric.fsBtnWidth;
 
     Widget progressWidget(
       BottomControlType bottomControl,
@@ -701,10 +701,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   ),
                 ),
               ],
-              child: SizedBox(
+              child: const SizedBox(
                 width: widgetWidth,
                 height: 30,
-                child: const Icon(
+                child: Icon(
                   Icons.translate,
                   size: 18,
                   color: Colors.white,
@@ -757,7 +757,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               },
               // 官方底栏的「字幕」是纯文字按钮，不是图标。
               // 原来这里放了 closed_caption 图标，和官方样式不一致。
-              child: DanmakuTextAction(
+              child: const DanmakuTextAction(
                 label: '字幕',
               ),
             );
@@ -791,7 +791,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 .toList();
           },
           // 官方是「倍速」两个字，不是「1.0X」。
-          child: DanmakuTextAction(
+          child: const DanmakuTextAction(
             label: '倍速',
           ),
         ),
@@ -2326,7 +2326,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: switch (extra) {
-            null => throw UnimplementedError(),
+            null => const <Widget>[],
             VideoDanmaku() => [
               Stack(
                 clipBehavior: Clip.none,

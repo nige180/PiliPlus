@@ -13,6 +13,7 @@ import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/hero.dart';
 import 'package:PiliPlus/http/constants.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:PiliPlus/models/common/image_preview_type.dart';
 import 'package:PiliPlus/models/dynamics/article_content_model.dart'
     show ArticleContentModel, Rich, Style, Word, Node;
@@ -360,7 +361,7 @@ class OpusContent extends StatelessWidget {
                 );
               }
               return widget;
-            case 2 when (element.pic != null):
+            case 2 when (element.pic?.pics?.isNotEmpty == true):
               final pics = element.pic!.pics!;
               if (pics.length == 1) {
                 final pic = pics.first;
@@ -1111,9 +1112,8 @@ class OpusContent extends StatelessWidget {
                     '${comment.linkShowText}:\n${comment.source!.desc}',
                   );
                 default:
-                  throw UnimplementedError(
-                    '\nparaType: ${element.paraType},\ncard type: $type',
-                  );
+                  height = null;
+                  child = const SizedBox.shrink();
               }
               child = Padding(
                 padding: const .all(8),
@@ -1126,10 +1126,13 @@ class OpusContent extends StatelessWidget {
                     try {
                       switch (type) {
                         case 'LINK_CARD_TYPE_VOTE':
-                          showVoteDialog(
-                            context,
-                            card.vote?.voteId ?? int.parse(card.oid!),
-                          );
+                          final voteId =
+                              card.vote?.voteId ?? int.tryParse(card.oid ?? '');
+                          if (voteId == null) {
+                            SmartDialog.showToast('投票信息异常');
+                            return;
+                          }
+                          showVoteDialog(context, voteId);
                           return;
                         case 'LINK_CARD_TYPE_EVA3_USER':
                           Get.toNamed(

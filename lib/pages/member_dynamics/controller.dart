@@ -65,20 +65,29 @@ class MemberDynamicsController
         ? DynamicsHttp.rmTop(dynamicId: dynamicId)
         : DynamicsHttp.setTop(dynamicId: dynamicId));
     if (res.isSuccess) {
-      List<DynamicItemModel> list = loadingState.value.data!;
-      list[0].modules
-        ..moduleTag = null
-        ..moduleAuthor?.isTop = false;
+      final list = loadingState.value.data;
+      if (list == null || list.isEmpty) {
+        loadingState.refresh();
+        return;
+      }
       if (isTop) {
+        list[0].modules
+          ..moduleTag = null
+          ..moduleAuthor?.isTop = false;
         loadingState.refresh();
         SmartDialog.showToast('取消置顶成功');
       } else {
-        final item = list.firstWhere((item) => item.idStr == dynamicId);
+        final index = list.indexWhere((item) => item.idStr == dynamicId);
+        if (index == -1) {
+          SmartDialog.showToast('未找到该动态');
+          return;
+        }
+        final item = list[index];
         item.modules
           ..moduleTag = ModuleTag(text: '置顶')
           ..moduleAuthor?.isTop = true;
         list
-          ..remove(item)
+          ..removeAt(index)
           ..insert(0, item);
         loadingState.refresh();
         SmartDialog.showToast('置顶成功');

@@ -257,10 +257,10 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                                   color: Color(0xFFFFAD35),
                                 );
                               }
-                              return const Icon(
+                              return Icon(
                                 CustomIcons.star_favorite_line,
                                 size: 14,
-                                color: Colors.grey,
+                                color: theme.colorScheme.outlineVariant,
                               );
                             }),
                           ],

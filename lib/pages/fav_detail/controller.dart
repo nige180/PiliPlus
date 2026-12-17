@@ -112,8 +112,8 @@ class FavDetailController
   void onInit() {
     super.onInit();
 
-    mediaId = int.parse(Get.parameters['mediaId']!);
-    heroTag = Get.parameters['heroTag']!;
+    mediaId = int.tryParse(Get.parameters['mediaId'] ?? '') ?? 0;
+    heroTag = Get.parameters['heroTag'] ?? 'fav_detail_$mediaId';
 
     queryData();
   }

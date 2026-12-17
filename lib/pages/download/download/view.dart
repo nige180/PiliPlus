@@ -285,8 +285,11 @@ class _DownloadPageState extends State<DownloadPage>
                               );
                             }
 
+                            if (pages.isEmpty) {
+                              return const SizedBox.shrink();
+                            }
                             final page = pages.first;
-                            if (pages.length == 1 && page.entries.length == 1) {
+                            if (pages.length == 1 && page.entries.isNotEmpty) {
                               final entry = page.entries.first;
                               return DetailItem(
                                 entry: entry,
@@ -330,7 +333,7 @@ class _DownloadPageState extends State<DownloadPage>
                   if (downloadService.waitDownloadQueue.isNotEmpty) {
                     return const SliverToBoxAdapter();
                   }
-                  return const HttpError();
+                  return const HttpError(errMsg: '暂无缓存视频');
                 }),
                 SliverToBoxAdapter(
                   child: SizedBox(height: padding.bottom + 100),

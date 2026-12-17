@@ -1,5 +1,3 @@
-import 'package:PiliPlus/common/style.dart';
-
 import 'dart:async' show StreamSubscription, Timer;
 import 'dart:convert' show ascii, utf8;
 import 'dart:io' show Platform;
@@ -1001,8 +999,11 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
   void _scheduleRetry() {
     if (_retryTimer?.isActive == true) return;
-    if (!isLive && _retryClock.isRunning && _retryClock.elapsed.inSeconds < 10)
+    if (!isLive &&
+        _retryClock.isRunning &&
+        _retryClock.elapsed.inSeconds < 10) {
       return;
+    }
     _retryClock
       ..reset()
       ..start();

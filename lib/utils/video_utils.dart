@@ -28,10 +28,12 @@ abstract final class VideoUtils {
     CDNService? defaultCDNService,
     bool isAudio = false,
   }) {
+    final urlList = urls.toList();
+    if (urlList.isEmpty) return '';
     defaultCDNService ??= cdnService;
 
     if (defaultCDNService == CDNService.baseUrl) {
-      return urls.first;
+      return urlList.first;
     }
 
     if (defaultCDNService == CDNService.akamai &&
@@ -39,9 +41,9 @@ abstract final class VideoUtils {
       // Akamai URLs have their own signature (e.g. hdnts). Replacing another
       // CDN's host preserves the wrong signature and results in HTTP 403.
       // Keep the API-provided URL intact, including its encoded query string.
-      return urls.firstWhere(
+      return urlList.firstWhere(
         (url) => Uri.tryParse(url)?.host == CDNService.akamai.host,
-        orElse: () => urls.first,
+        orElse: () => urlList.first,
       );
     }
 
@@ -49,7 +51,7 @@ abstract final class VideoUtils {
     String? mcdnUpgcxcode;
 
     String last = '';
-    for (final url in urls) {
+    for (final url in urlList) {
       last = url;
       if (_mirrorRegex.hasMatch(url)) {
         final uri = Uri.parse(url);

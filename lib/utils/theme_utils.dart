@@ -431,7 +431,7 @@ abstract final class ThemeUtils {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
         side: BorderSide.none,
-        shape: RoundedRectangleBorder(borderRadius: Style.sheetRadius),
+        shape: const RoundedRectangleBorder(borderRadius: Style.sheetRadius),
         headerHeight: 56,
         headerTextStyle: textTheme.titleMedium?.copyWith(
           fontSize: 16,
@@ -635,9 +635,9 @@ abstract final class ThemeUtils {
           fontFamily: fontFamily,
           fontWeight: FontWeight.w500,
         ),
-        decoration: BoxDecoration(
-          color: const Color(0xF21D212B),
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
+        decoration: const BoxDecoration(
+          color: Color(0xF21D212B),
+          borderRadius: BorderRadius.all(Radius.circular(8)),
         ),
       ),
       cupertinoOverrideTheme: CupertinoThemeData(

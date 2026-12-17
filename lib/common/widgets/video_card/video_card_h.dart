@@ -193,7 +193,7 @@ class VideoCardH extends StatelessWidget {
               child: Text(
                 videoItem.title,
                 textAlign: .start,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: AppMetric.cardTitleFontSize,
                   height: AppMetric.cardTitleHeight,
                   letterSpacing: 0,

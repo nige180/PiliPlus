@@ -77,8 +77,15 @@ Widget? addWidget(
       case 'ADDITIONAL_TYPE_RESERVE' when (additional.reserve != null):
         final reserve = additional.reserve!;
         if (reserve.state != -1 && reserve.title != null) {
+          final reserveJumpUrl = reserve.button?.jumpUrl?.isNotEmpty == true
+              ? reserve.button!.jumpUrl
+              : reserve.desc3?.jumpUrl?.isNotEmpty == true
+              ? reserve.desc3!.jumpUrl
+              : null;
           child = InkWell(
-            onTap: () {},
+            onTap: reserveJumpUrl == null
+                ? null
+                : () => PiliScheme.routePushFromUrl(reserveJumpUrl),
             borderRadius: borderRadius,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
@@ -115,7 +122,7 @@ Widget? addWidget(
                                   alignment: PlaceholderAlignment.middle,
                                   child: Icon(
                                     size: 17,
-                                    Icons.card_giftcard,
+                                    AppIcons.giftCard,
                                     color: theme.colorScheme.primary,
                                   ),
                                 ),
@@ -410,7 +417,7 @@ Widget? addWidget(
             dynamicId: idStr is int
                 ? idStr
                 : idStr is String
-                ? int.parse(idStr)
+                ? int.tryParse(idStr)
                 : null,
           ),
           child: Padding(
@@ -467,7 +474,7 @@ Widget? addWidget(
                     dynamicId: idStr is int
                         ? idStr
                         : idStr is String
-                        ? int.parse(idStr)
+                        ? int.tryParse(idStr)
                         : null,
                   ),
                   style: FilledButton.styleFrom(

@@ -84,6 +84,6 @@ class _DownloadSearchPageState
         itemCount: list.length,
       );
     }
-    return const HttpError();
+    return const HttpError(errMsg: '没有找到相关缓存');
   }
 }

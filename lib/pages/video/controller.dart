@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
+
 import 'dart:async';
 import 'dart:convert' show utf8, jsonDecode;
 import 'dart:io' show Platform, File;
@@ -734,10 +735,11 @@ class VideoDetailController extends GetxController
     videoUrl = VideoUtils.getCdnUrl(firstVideo.playUrls);
 
     /// 根据currentAudioQa 重新设置audioUrl
-    if (currentAudioQa != null) {
-      final firstAudio = data.dash!.audio!.firstWhere(
+    final audioList = data.dash?.audio;
+    if (currentAudioQa != null && audioList != null && audioList.isNotEmpty) {
+      final firstAudio = audioList.firstWhere(
         (i) => i.id == currentAudioQa!.code,
-        orElse: () => data.dash!.audio!.first,
+        orElse: () => audioList.first,
       );
       audioUrl = VideoUtils.getCdnUrl(firstAudio.playUrls, isAudio: true);
     }

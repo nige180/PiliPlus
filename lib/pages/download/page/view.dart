@@ -185,6 +185,9 @@ class _DownloadPagePageState extends State<DownloadPagePage>
                       gridDelegate: gridDelegate,
                       itemBuilder: (context, index) {
                         final page = list[index];
+                        if (page.entries.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
                         if (page.entries.length == 1) {
                           final entry = page.entries.first;
                           return DetailItem(
@@ -223,7 +226,7 @@ class _DownloadPagePageState extends State<DownloadPagePage>
                       itemCount: _pages.length,
                     );
                   }
-                  return const HttpError();
+                  return const HttpError(errMsg: '暂无缓存内容');
                 }),
               ),
             ],

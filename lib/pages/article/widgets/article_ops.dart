@@ -64,7 +64,8 @@ class ArticleOpus extends StatelessWidget {
                           }
                         case 'vote-card card':
                           if (card.id != null) {
-                            showVoteDialog(context, int.parse(card.id!));
+                            final voteId = int.tryParse(card.id ?? '');
+                            if (voteId != null) showVoteDialog(context, voteId);
                           }
                       }
                     },

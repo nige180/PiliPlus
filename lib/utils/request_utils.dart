@@ -484,29 +484,36 @@ abstract final class RequestUtils {
                       final removeList = isFav
                           ? ctr.allChecked.toList().reversed.toSet()
                           : ctr.allChecked.toSet();
+                      final resources = removeList
+                          .map(
+                            (e) => switch (e) {
+                              LaterItemModel _ => e.aid?.toString() ?? '',
+                              FavDetailItemModel _ => '${e.id}:${e.type}',
+                              _ => '',
+                            },
+                          )
+                          .where((e) => e.isNotEmpty)
+                          .join(',');
+                      if (resources.isEmpty) {
+                        SmartDialog.showToast('请选择要操作的内容');
+                        return;
+                      }
                       SmartDialog.showLoading();
                       FavHttp.copyOrMoveFav(
                         isCopy: isCopy,
                         isFav: isFav,
                         srcMediaId: mediaId,
                         tarMediaId: checkedId,
-                        resources: removeList
-                            .map(
-                              (e) => switch (e) {
-                                LaterItemModel _ => e.aid,
-                                FavDetailItemModel _ => '${e.id}:${e.type}',
-                                _ => throw UnsupportedError(e.toString()),
-                              },
-                            )
-                            .join(','),
+                        resources: resources,
                         mid: isCopy ? mid : null,
                       ).then((res) {
                         if (res.isSuccess) {
                           ctr.handleSelect(checked: false);
                           if (!isCopy) {
-                            ctr.loadingState
-                              ..value.data!.removeWhere(removeList.contains)
-                              ..refresh();
+                            ctr.loadingState.value.data?.removeWhere(
+                              removeList.contains,
+                            );
+                            ctr.loadingState.refresh();
                             if (isFav) {
                               (ctr as BaseFavController).updateCount?.call(
                                 removeList.length,

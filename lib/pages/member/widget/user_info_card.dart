@@ -495,7 +495,11 @@ class UserInfoCard extends StatelessWidget {
             IconButton.outlined(
               onPressed: () {
                 if (Accounts.main.isLogin) {
-                  int mid = int.parse(card.mid!);
+                  final mid = int.tryParse(card.mid ?? '');
+                  if (mid == null) {
+                    SmartDialog.showToast('用户信息异常');
+                    return;
+                  }
                   Get.toNamed(
                     '/whisperDetail',
                     arguments: {
@@ -509,6 +513,7 @@ class UserInfoCard extends StatelessWidget {
                 }
               },
               icon: const Icon(Icons.mail_outline, size: 21),
+              tooltip: '发消息',
               style: ButtonStyle(
                 side: WidgetStatePropertyAll(
                   BorderSide(
@@ -517,7 +522,8 @@ class UserInfoCard extends StatelessWidget {
                   ),
                 ),
                 padding: const WidgetStatePropertyAll(.zero),
-                tapTargetSize: .shrinkWrap,
+                minimumSize: const WidgetStatePropertyAll(Size(44, 44)),
+                tapTargetSize: .padded,
                 visualDensity: .compact,
               ),
             ),
@@ -542,7 +548,7 @@ class UserInfoCard extends StatelessWidget {
                       WidgetSpan(
                         alignment: .middle,
                         child: Icon(
-                          Icons.block,
+                          AppIcons.block,
                           size: 16,
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -552,7 +558,7 @@ class UserInfoCard extends StatelessWidget {
                       WidgetSpan(
                         alignment: .middle,
                         child: Icon(
-                          AppIcons.sort,
+                          AppIcons.check,
                           size: 16,
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -566,11 +572,11 @@ class UserInfoCard extends StatelessWidget {
                               0 || -1 => '关注',
                               1 => '悄悄关注',
                               2 => '已关注',
-                              // 3 => '回关',
+                              3 => '回关',
                               4 || 6 => '已互关',
                               128 => '移除黑名单',
                               -10 => '特别关注', // 该状态码并不是官方状态码
-                              _ => relation.toString(),
+                              _ => '关注',
                             },
                     ),
                   ],

@@ -127,7 +127,7 @@ class _WhisperPageState extends State<WhisperPage> {
             indent: 72,
             endIndent: 20,
             height: 0,
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
           );
           return SliverList.separated(
             itemCount: response.length,

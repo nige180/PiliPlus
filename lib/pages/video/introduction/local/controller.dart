@@ -18,7 +18,7 @@ class LocalIntroController extends CommonIntroController {
   void queryVideoIntro() {}
 
   @override
-  int get copyright => throw UnimplementedError();
+  int get copyright => 1;
 
   @override
   void actionLikeVideo() {}
@@ -33,7 +33,7 @@ class LocalIntroController extends CommonIntroController {
   Future<void> actionFavVideo({bool isQuick = false}) async {}
 
   @override
-  (Object, int) get getFavRidType => throw UnimplementedError();
+  (Object, int) get getFavRidType => (videoDetailCtr.aid, 2);
 
   @override
   StatDetail? getStat() => null;
@@ -42,7 +42,16 @@ class LocalIntroController extends CommonIntroController {
   bool get isShowOnlineTotal => false;
 
   @override
-  void onChangeEpisode(BaseEpisodeItem episode) => throw UnimplementedError();
+  void onChangeEpisode(BaseEpisodeItem episode) {
+    final targetIndex = list.indexWhere(
+      (entry) =>
+          entry.cid == episode.cid ||
+          (episode.aid != null && entry.avid == episode.aid),
+    );
+    if (targetIndex != -1) {
+      playIndex(targetIndex);
+    }
+  }
 
   late final Set<String> aidSet = {};
 

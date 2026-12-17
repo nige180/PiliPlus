@@ -117,7 +117,7 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
           UgcIntroController _ => Get.find<UgcIntroController>(tag: tag),
           PgcIntroController _ => Get.find<PgcIntroController>(tag: tag),
           LocalIntroController _ => Get.find<LocalIntroController>(tag: tag),
-          _ => throw UnimplementedError(playOwner.type.toString()),
+          _ => null,
         };
       } catch (_) {
         if (kDebugMode) rethrow;

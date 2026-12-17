@@ -175,7 +175,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
       final buffer = StringBuffer();
       for (final e in editController.items) {
         if (e.type == .at) {
-          replyMid = int.parse(e.rawText);
+          replyMid = int.tryParse(e.rawText) ?? 0;
           replyDmid = e.id!;
         } else {
           buffer.write(e.rawText);

@@ -106,7 +106,7 @@ class ArticleController extends CommonDynController
       }
       opusData = response;
       commentType = response.basic!.commentType!;
-      commentId = int.parse(response.basic!.commentIdStr!);
+      commentId = int.tryParse(response.basic?.commentIdStr ?? '') ?? 0;
       if (showDynActionBar) {
         if (response.modules.moduleStat != null) {
           stats.value = response.modules.moduleStat;
@@ -176,7 +176,12 @@ class ArticleController extends CommonDynController
     if (type != .read) {
       isLoaded.value = await queryOpus(id);
     } else {
-      commentId = int.parse(id);
+      final parsed = int.tryParse(id);
+      if (parsed == null) {
+        isLoaded.value = false;
+        return;
+      }
+      commentId = parsed;
       isLoaded.value = await queryRead(commentId);
     }
     if (isLoaded.value) {

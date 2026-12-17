@@ -391,8 +391,12 @@ class AuthorPanel extends StatelessWidget {
                         11 => 2,
                         12 => 6,
                         17 => 11,
-                        _ => throw UnsupportedError(commentType.toString()),
+                        _ => null,
                       };
+                      if (source == null) {
+                        SmartDialog.showToast('暂不支持分享该内容');
+                        return;
+                      }
                       final moduleDynamic = item.modules.moduleDynamic!;
                       final title =
                           moduleDynamic.desc?.text ??

@@ -43,9 +43,13 @@ abstract class CommonListController<R, T> extends CommonController<R, T> {
           checkIsEnd(dataList.length);
           loadingState.value = Success(dataList);
         } else if (loadingState.value case Success(:final response)) {
-          response!.addAll(dataList);
-          checkIsEnd(response.length);
-          loadingState.refresh();
+          if (response == null) {
+            loadingState.value = Success(dataList);
+          } else {
+            response.addAll(dataList);
+            loadingState.refresh();
+          }
+          checkIsEnd(dataList.length);
         }
       }
       page++;

@@ -110,10 +110,10 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                               size: 50,
                               color: Color(0xFFFFAD35),
                             )
-                          : const Icon(
+                          : Icon(
                               CustomIcons.star_favorite_line,
                               size: 50,
-                              color: Colors.grey,
+                              color: theme.colorScheme.outlineVariant,
                             ),
                     );
                   },

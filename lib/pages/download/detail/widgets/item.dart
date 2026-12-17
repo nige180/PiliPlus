@@ -18,6 +18,7 @@ import 'package:PiliPlus/services/download/download_service.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
+import 'package:collection/collection.dart' show IterableExtension;
 import 'package:PiliPlus/utils/path_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -62,13 +63,18 @@ class DetailItem extends StatelessWidget {
             (item) => ListTile(
               dense: true,
               title: Text(
-                SegmentType.values.byName(item.category).title,
+                SegmentType.values
+                        .firstWhereOrNull((e) => e.name == item.category)
+                        ?.title ??
+                    item.category,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
               contentPadding: const .only(left: 16, right: 8),
               subtitle: Text(
-                '${DurationUtils.formatDuration(item.segment.first / 1000)} 至 ${DurationUtils.formatDuration(item.segment[1] / 1000)}',
+                item.segment.length >= 2
+                    ? '${DurationUtils.formatDuration(item.segment.first / 1000)} 至 ${DurationUtils.formatDuration(item.segment[1] / 1000)}'
+                    : '分段信息异常',
                 style: const TextStyle(fontSize: 14),
               ),
             ),

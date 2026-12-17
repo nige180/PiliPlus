@@ -3,7 +3,7 @@ import 'dart:convert' show utf8, jsonEncode;
 import 'package:PiliPlus/models_new/live/live_trace/data.dart';
 import 'package:crypto/crypto.dart'
     show Hmac, md5, sha1, sha256, sha224, sha512, sha384, Hash;
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 
 abstract final class LiveTraceUtils {
   static String? _hmacByRule(
@@ -28,7 +28,7 @@ abstract final class LiveTraceUtils {
         hash = sha384;
       case _:
         if (kDebugMode) {
-          throw UnsupportedError('secret_rule: $rule');
+          debugPrint('live trace: unknown secret_rule $rule');
         }
         return null;
     }

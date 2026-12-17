@@ -63,6 +63,7 @@ class MemberFavoriteCtr
   ) {
     try {
       List<SpaceFavData> res = response.response!;
+      if (res.length < 2) return false;
       favState.value = res.first;
       subState.value = res[1];
 

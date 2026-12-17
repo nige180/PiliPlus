@@ -438,7 +438,8 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
     final Map<String, int> atNameToMid = {};
     for (final e in editController.items) {
       if (e.type == .at) {
-        atNameToMid[e.rawText] ??= int.parse(e.id!);
+        final mid = int.tryParse(e.id ?? '');
+        if (mid != null) atNameToMid[e.rawText] ??= mid;
       }
     }
     final message = editController.rawText;

@@ -56,9 +56,12 @@ class DynamicsTabController
   Future<void> onRemove(int index, dynamic dynamicId) async {
     final res = await MsgHttp.removeDynamic(dynIdStr: dynamicId);
     if (res.isSuccess) {
-      loadingState
-        ..value.data!.removeAt(index)
-        ..refresh();
+      final list = loadingState.value.data;
+      if (list != null && index >= 0 && index < list.length) {
+        loadingState
+          ..value.data!.removeAt(index)
+          ..refresh();
+      }
       SmartDialog.showToast('删除成功');
     } else {
       res.toast();
@@ -73,9 +76,12 @@ class DynamicsTabController
 
   void onBlock(int index) {
     if (dynamicsType != .up) {
-      loadingState
-        ..value.data!.removeAt(index)
-        ..refresh();
+      final list = loadingState.value.data;
+      if (list != null && index >= 0 && index < list.length) {
+        loadingState
+          ..value.data!.removeAt(index)
+          ..refresh();
+      }
     }
   }
 

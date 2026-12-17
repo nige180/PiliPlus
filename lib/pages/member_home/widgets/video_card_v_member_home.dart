@@ -40,7 +40,9 @@ class VideoCardVMemberHome extends StatelessWidget {
           return;
         }
 
-        bvid ??= IdUtils.av2bv(int.parse(aid!));
+        final parsedAid = aid == null ? null : int.tryParse(aid);
+        if (bvid == null && parsedAid == null) return;
+        bvid ??= IdUtils.av2bv(parsedAid!);
         int? cid = videoItem.cid;
         Dimension? dimension;
         if (cid == null) {

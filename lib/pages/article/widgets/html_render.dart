@@ -26,9 +26,12 @@ Widget htmlRender({
         try {
           final Map<String, dynamic> attributes = extensionContext.attributes;
           final List<dynamic> key = attributes.keys.toList();
-          String imgUrl = key.contains('src')
-              ? attributes['src'] as String
-              : attributes['data-src'] as String;
+          final rawImgUrl = key.contains('src')
+              ? attributes['src']
+              : attributes['data-src'];
+          if (rawImgUrl == null) return const SizedBox.shrink();
+          String imgUrl = rawImgUrl.toString();
+          if (imgUrl.isEmpty) return const SizedBox.shrink();
           imgUrl = imgUrl.contains('@') ? imgUrl.split('@').first : imgUrl;
           final bool isEmote = imgUrl.contains('/emote/');
           final bool isMall = imgUrl.contains('/mall/');
@@ -45,7 +48,7 @@ Widget htmlRender({
               width: maxWidth,
               gaplessPlayback: true,
               memCacheWidth: maxWidth.cacheSize(context),
-              height: height != null ? double.parse(height) : null,
+              height: height != null ? double.tryParse(height) : null,
               imageUrl: ImageUtils.thumbnailUrl(imgUrl),
               fit: BoxFit.contain,
               placeholder: (_, _) => const SizedBox.shrink(),

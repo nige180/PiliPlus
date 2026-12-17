@@ -22,6 +22,7 @@ import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/models_new/music/bgm_detail.dart';
 import 'package:PiliPlus/pages/common/dyn/common_dyn_page.dart';
 import 'package:PiliPlus/pages/music/controller.dart';
+import 'package:PiliPlus/pages/dynamics_repost/view.dart';
 import 'package:PiliPlus/pages/music/video/view.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/android/android_helper.dart';
@@ -97,7 +98,13 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                       height: 36,
                       type: ImageType.avatar,
                     ),
-                    Text(response.musicTitle!),
+                    Expanded(
+                      child: Text(
+                        response.musicTitle!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -276,30 +283,30 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                // TODO
-                // Expanded(
-                //   child: textIconButton(
-                //     icon: FontAwesomeIcons.shareFromSquare,
-                //     text: '转发',
-                //     count: item.musicShares,
-                //     onPressed: () {
-                //       final data = controller.infoState.value.dataOrNull;
-                //       if (data != null) {
-                //         showModalBottomSheet(
-                //           context: context,
-                //           isScrollControlled: true,
-                //           useSafeArea: true,
-                //           builder: (context) => RepostPanel(
-                //             rid: controller.oid,
-                //             dynType: null,
-                //             pic: data.mvCover,
-                //             title: data.musicTitle,
-                //           ),
-                //         );
-                //       }
-                //     },
-                //   ),
-                // ),
+                Expanded(
+                  child: textIconButton(
+                    icon: FontAwesomeIcons.shareFromSquare,
+                    text: '转发',
+                    onPressed: () {
+                      final data = controller.infoState.value.dataOrNull;
+                      if (data == null) {
+                        SmartDialog.showToast('数据加载中，请稍候');
+                        return;
+                      }
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        useSafeArea: true,
+                        builder: (context) => RepostPanel(
+                          rid: controller.oid,
+                          dynType: controller.replyType,
+                          pic: data.mvCover,
+                          title: data.musicTitle,
+                        ),
+                      );
+                    },
+                  ),
+                ),
                 Expanded(
                   child: textIconButton(
                     icon: CustomIcons.share_node,

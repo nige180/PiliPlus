@@ -17,7 +17,7 @@ class MemberSearchChildController extends CommonListController {
 
   // archive
   late final _ps = Int64(20);
-  late final _midInt64 = Int64(int.parse(controller.mid));
+  late final _midInt64 = Int64(int.tryParse(controller.mid) ?? -1);
 
   // dynamic
   String? offset;

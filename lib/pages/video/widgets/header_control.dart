@@ -255,7 +255,7 @@ class HeaderControl extends StatefulWidget {
     if (Accounts.main.isLogin) {
       return autoWrapReportDialog(
         context,
-        mid: () => int.parse(extra.mid),
+        mid: () => int.tryParse(extra.mid) ?? 0,
         ReportOptions.danmakuReport,
         withContent: ReportOptions.danmakuReportCheck,
         contentRequired: ReportOptions.danmakuReportCheck,
@@ -1212,10 +1212,15 @@ class HeaderControlState extends State<HeaderControl>
   void showSetDecodeFormats() {
     final firstCode = videoDetailCtr.firstVideo.quality.code;
     // 当前视频可用的解码格式
-    final videoFormat = videoInfo.supportFormats!;
+    final videoFormat = videoInfo.supportFormats;
+    if (videoFormat == null || videoFormat.isEmpty) {
+      SmartDialog.showToast('当前视频不支持选择解码格式');
+      return;
+    }
 
-    final list = videoFormat.firstWhere((e) => e.quality == firstCode).codecs;
-    if (list == null) {
+    final format = videoFormat.firstWhereOrNull((e) => e.quality == firstCode);
+    final list = format?.codecs;
+    if (list == null || list.isEmpty) {
       SmartDialog.showToast('当前视频不支持选择解码格式');
       return;
     }

@@ -321,13 +321,16 @@ abstract class ReplyController<R> extends CommonListController<R, ReplyInfo> {
 
   void onRemove(int index, ReplyInfo item, int? subIndex) {
     if (subIndex == null) {
-      loadingState.value.data!.removeAt(index);
-    } else {
+      final data = loadingState.value.data;
+      if (data != null && index >= 0 && index < data.length) {
+        data.removeAt(index);
+      }
+    } else if (subIndex >= 0 && subIndex < item.replies.length) {
       item
         ..count -= 1
         ..replies.removeAt(subIndex);
     }
-    count.value -= 1;
+    if (count.value > 0) count.value -= 1;
     loadingState.refresh();
   }
 

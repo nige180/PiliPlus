@@ -665,7 +665,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
       final voteInfo = await Navigator.of(context).push<VoteInfo>(
         GetPageRoute(
           page: () => CreateVotePage(
-            voteId: voteItem?.id == null ? null : int.parse(voteItem!.id!),
+            voteId: int.tryParse(voteItem?.id ?? ''),
           ),
         ),
       );

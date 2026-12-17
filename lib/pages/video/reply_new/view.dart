@@ -377,7 +377,8 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
     Map<String, int> atNameToMid = {};
     for (final e in editController.items) {
       if (e.type == RichTextType.at) {
-        atNameToMid[e.rawText] ??= int.parse(e.id!);
+        final mid = int.tryParse(e.id ?? '');
+        if (mid != null) atNameToMid[e.rawText] ??= mid;
       }
     }
     final message = editController.rawText;

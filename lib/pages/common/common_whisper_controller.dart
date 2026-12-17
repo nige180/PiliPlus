@@ -15,9 +15,12 @@ abstract class CommonWhisperController<R>
   Future<void> onRemove(int index, int talkerId) async {
     final res = await MsgHttp.removeMsg(talkerId);
     if (res.isSuccess) {
-      loadingState
-        ..value.data!.removeAt(index)
-        ..refresh();
+      final data = loadingState.value.data;
+      if (data != null && index >= 0 && index < data.length) {
+        loadingState
+          ..value.data!.removeAt(index)
+          ..refresh();
+      }
       SmartDialog.showToast('删除成功');
     } else {
       res.toast();

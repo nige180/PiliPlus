@@ -36,6 +36,6 @@ enum SettingType {
     .replySetting => replySettings,
     .styleSetting => styleSettings,
     .extraSetting => extraSettings,
-    .webdavSetting || .about => throw UnimplementedError(),
+    .webdavSetting || .about => const [],
   };
 }

@@ -40,7 +40,8 @@ class DynTopicController
   Future<void> queryTop() async {
     topState.value = await DynamicsHttp.topicTop(topicId: topicId);
     if (topState.value case Success(:final response)) {
-      final topicItem = response!.topicItem!;
+      final topicItem = response?.topicItem;
+      if (topicItem == null) return;
       topicName = topicItem.name;
       isFav.value = topicItem.isFav ?? false;
       isLike.value = topicItem.isLike ?? false;
@@ -104,10 +105,9 @@ class DynTopicController
         ? await FavHttp.delFavTopic(topicId)
         : await FavHttp.addFavTopic(topicId);
     if (res.isSuccess) {
-      if (isFav) {
-        topState.value.data!.topicItem!.fav -= 1;
-      } else {
-        topState.value.data!.topicItem!.fav += 1;
+      final topicItem = topState.value.data?.topicItem;
+      if (topicItem != null) {
+        topicItem.fav = (topicItem.fav + (isFav ? -1 : 1)).clamp(0, 1 << 30);
       }
       this.isFav.toggle();
     } else {

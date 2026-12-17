@@ -70,11 +70,12 @@ mixin CommonMultiSelectMixin<T extends MultiSelectData>
   int get checkedCount => rxCount.value;
 
   Iterable<T> get allChecked =>
-      loadingState.value.data!.where((v) => v.checked);
+      (loadingState.value.data ?? const []).where((v) => v.checked);
 
   @override
   void onSelect(T item) {
-    List<T> list = loadingState.value.data!;
+    final list = loadingState.value.data;
+    if (list == null) return;
     item.checked = !item.checked;
     if (item.checked) {
       rxCount.value++;

@@ -796,7 +796,6 @@ class Reserve {
     reserveTotal = safeToInt(json['reserve_total']);
     rid = safeToInt(json['rid']);
     state = safeToInt(json['state']);
-    state = safeToInt(json['state']);
     title = json['title'];
   }
 }

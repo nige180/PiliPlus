@@ -180,11 +180,15 @@ TextSpan? richNode(
                   text: '投票：${i.text}',
                   style: style,
                   recognizer: NoDeadlineTapGestureRecognizer()
-                    ..onTap = () => showVoteDialog(
-                      context,
-                      int.parse(i.rid!),
-                      dynamicId: parseIntOrNull(item.basic?.commentIdStr),
-                    ),
+                    ..onTap = () {
+                      final rid = parseIntOrNull(i.rid);
+                      if (rid == null) return;
+                      showVoteDialog(
+                        context,
+                        rid,
+                        dynamicId: parseIntOrNull(item.basic?.commentIdStr),
+                      );
+                    },
                 ),
               );
             break;

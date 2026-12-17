@@ -40,9 +40,12 @@ class DownloadSearchController
   }
 
   void onRemoveSingle(int index, BiliDownloadEntryInfo entry) {
-    loadingState
-      ..value.data!.removeAt(index)
-      ..refresh();
+    final data = loadingState.value.data;
+    if (data != null && index >= 0 && index < data.length) {
+      loadingState
+        ..value.data!.removeAt(index)
+        ..refresh();
+    }
     _downloadService.deleteDownload(
       entry: entry,
       removeList: true,
@@ -66,9 +69,8 @@ class DownloadSearchController
             refresh: false,
           );
         }
-        loadingState
-          ..value.data!.removeWhere(allChecked.contains)
-          ..refresh();
+        loadingState.value.data?.removeWhere(allChecked.contains);
+        loadingState.refresh();
         _downloadService.flagNotifier.refresh();
         if (enableMultiSelect.value) {
           rxCount.value = 0;

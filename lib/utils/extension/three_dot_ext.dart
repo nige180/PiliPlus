@@ -4,6 +4,7 @@ import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart'
 import 'package:PiliPlus/pages/common/common_whisper_controller.dart';
 import 'package:PiliPlus/pages/contact/view.dart';
 import 'package:PiliPlus/pages/whisper_settings/view.dart';
+import 'package:PiliPlus/utils/app_scheme.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -83,8 +84,18 @@ extension ThreeDotItemTypeExt on ThreeDotItemType {
         }
       case ThreeDotItemType.THREE_DOT_ITEM_TYPE_CONTACTS:
         Get.to(const ContactPage(isFromSelect: false));
+      case ThreeDotItemType.THREE_DOT_ITEM_TYPE_FANS_GROUP_HELPER:
+        if (item.url.isNotEmpty) {
+          PiliScheme.routePushFromUrl(item.url);
+        } else {
+          SmartDialog.showToast('暂无可打开的粉丝群助手链接');
+        }
       default:
-        SmartDialog.showToast('TODO: $name');
+        if (item.url.isNotEmpty) {
+          PiliScheme.routePushFromUrl(item.url);
+        } else {
+          SmartDialog.showToast('该功能暂不支持，请更新应用后重试');
+        }
     }
   }
 }

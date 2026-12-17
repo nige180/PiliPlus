@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 
 class MatchInfoController extends CommonDynController {
   @override
-  final int oid = int.parse(Get.parameters['cid']!);
+  final int oid = int.tryParse(Get.parameters['cid'] ?? '') ?? 0;
   @override
   final int replyType = 27;
 

@@ -39,12 +39,13 @@ class MemberCoinLikeItem extends StatelessWidget {
             return;
           }
 
-          if (item.param != null) {
+          final aid = int.tryParse(item.param ?? '');
+          if (aid != null) {
             final res = await SearchHttp.ab2cWithDimension(aid: item.param);
             final cid = res?.cid;
             if (cid != null) {
               PageUtils.toVideoPage(
-                aid: int.parse(item.param!),
+                aid: aid,
                 cid: cid,
                 cover: item.cover,
                 title: item.title,

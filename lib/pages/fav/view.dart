@@ -106,7 +106,11 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
                         :final response,
                       )) {
                         try {
-                          final item = response!.first;
+                          final item = response?.firstOrNull;
+                          if (item == null) {
+                            SmartDialog.showToast('暂无收藏夹');
+                            return;
+                          }
                           Get.toNamed(
                             '/favSearch',
                             arguments: {

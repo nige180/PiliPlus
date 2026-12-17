@@ -504,7 +504,8 @@ class PgcIntroController extends CommonIntroController {
   }
 
   EpisodeItem findEpisode(int cid) {
-    return episodes.firstWhere((e) => e.cid == cid);
+    final list = episodes;
+    return list.firstWhere((e) => e.cid == cid, orElse: () => list.first);
   }
 
   @override

@@ -339,7 +339,7 @@ class MyApp extends StatelessWidget {
         height: AppTypography.heightBodyTight,
         letterSpacing: AppTypography.tracking,
       ),
-      child: child!,
+      child: child,
     );
     if (PlatformUtils.isDesktop) {
       return BackDetector(onBack: _onBack, child: child);

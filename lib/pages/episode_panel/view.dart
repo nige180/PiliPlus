@@ -738,10 +738,11 @@ class _EpisodePanelState extends State<EpisodePanel>
   Widget get _buildDataReverseBtn => Obx(() {
     final tabIndex = _rxTabIndex.value;
     if (tabIndex != _tabIndex()) return const SizedBox.shrink();
+    if (widget.onReverse == null) return const SizedBox.shrink();
     final isReversed = switch (_type) {
       .part => _videoDetail.isPageReversed,
       .season => _sections[tabIndex].isReversed,
-      .pgc => throw UnimplementedError(),
+      .pgc => false,
     };
     return iconButton(
       iconSize: 22,
@@ -749,7 +750,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       icon: isReversed
           ? const Icon(MdiIcons.sortDescending)
           : const Icon(MdiIcons.sortAscending),
-      onPressed: () => {_popIfNeeded(), widget.onReverse!()},
+      onPressed: () => {_popIfNeeded(), widget.onReverse?.call()},
     );
   });
 

@@ -933,7 +933,7 @@ abstract final class VideoHttp {
     if (res.data?['body'] case List list) {
       switch (format) {
         case .json:
-          throw UnimplementedError();
+          return compute<List, String>(SubtitleUtils.json2Json, list);
         case .vtt:
           return compute<List, String>(SubtitleUtils.json2Vtt, list);
         case .srt:

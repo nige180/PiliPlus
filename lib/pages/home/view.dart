@@ -262,11 +262,11 @@ Widget msgBadge(MainController mainController) {
             color: colors.outlineVariant,
             width: AppMetric.cardBorderWidth,
           ),
-          minimumSize: const Size.square(40),
+          minimumSize: const Size.square(44),
           padding: EdgeInsets.zero,
           shape: const CircleBorder(),
         ),
-        constraints: const BoxConstraints.tightFor(width: 40, height: 40),
+        constraints: const BoxConstraints.tightFor(width: 44, height: 44),
         iconSize: 22,
         tooltip: '消息',
         onPressed: () {

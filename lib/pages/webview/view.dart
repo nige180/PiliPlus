@@ -302,8 +302,9 @@ document.addEventListener('click', function(e) {
             final uri = Uri.tryParse(_currentUrl);
             final targetOid =
                 uri?.queryParameters['oid'] ?? widget.oid?.toString();
-            if (targetOid != null) {
-              PiliScheme.videoPush(int.parse(targetOid), null);
+            final aid = int.tryParse(targetOid ?? '');
+            if (aid != null) {
+              PiliScheme.videoPush(aid, null);
             }
           }
         },
@@ -394,8 +395,9 @@ document.addEventListener('click', function(e) {
                         WebUri? uri = await controller.getUrl();
                         if (uri != null) {
                           String? oid = uri.queryParameters['oid'];
-                          if (oid != null) {
-                            PiliScheme.videoPush(int.parse(oid), null);
+                          final aid = int.tryParse(oid ?? '');
+                          if (aid != null) {
+                            PiliScheme.videoPush(aid, null);
                           }
                         }
                       },

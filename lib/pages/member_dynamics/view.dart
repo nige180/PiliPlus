@@ -32,7 +32,7 @@ class _MemberDynamicsPageState extends State<MemberDynamicsPage>
   @override
   void initState() {
     super.initState();
-    mid = widget.mid ?? int.parse(Get.parameters['mid']!);
+    mid = widget.mid ?? int.tryParse(Get.parameters['mid'] ?? '') ?? -1;
     final String heroTag = Utils.makeHeroTag(mid);
     _memberDynamicController = Get.put(
       MemberDynamicsController(mid),

@@ -151,10 +151,15 @@ class _DynTopicPageState extends State<DynTopicPage>
           child: FloatingActionButton.extended(
             onPressed: () {
               if (_controller.isLogin) {
+                final topicId = int.tryParse(_controller.topicId);
+                if (topicId == null) {
+                  SmartDialog.showToast('话题信息异常，请刷新后重试');
+                  return;
+                }
                 CreateDynPanel.onCreateDyn(
                   context,
                   topic: Pair(
-                    first: int.parse(_controller.topicId),
+                    first: topicId,
                     second: _controller.topicName,
                   ),
                 );

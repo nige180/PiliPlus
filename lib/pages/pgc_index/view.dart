@@ -140,7 +140,7 @@ class _PgcIndexPageState extends State<PgcIndexPage>
       value = item.keyword;
       isCurr = indexParams[key] == item.keyword;
     } else {
-      throw UnsupportedError(item.toString());
+      return const SizedBox.shrink();
     }
 
     return SearchText(

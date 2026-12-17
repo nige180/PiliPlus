@@ -118,7 +118,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
                     ),
                   ),
                 )
-              : const HttpError(),
+              : const HttpError(errMsg: '还没有回复，去参与讨论吧'),
         ],
       ),
     );

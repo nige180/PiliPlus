@@ -396,8 +396,21 @@ class _WhisperDetailPageState
   Widget? get customPanel => EmotePanel(onChoose: onChooseEmote);
 
   @override
-  Future<void> onCustomPublish({List? pictures}) {
-    throw UnimplementedError();
+  Future<void> onCustomPublish({List? pictures}) async {
+    final text = editController.rawText.trim();
+    if (text.isEmpty) {
+      if (pictures?.isNotEmpty == true) {
+        SmartDialog.showToast('点击输入框右侧图片按钮即可发送图片');
+      }
+      return;
+    }
+    await _whisperDetailController.sendMsg(
+      message: text,
+      onClearText: () {
+        editController.clear();
+        enablePublish.value = false;
+      },
+    );
   }
 
   @override

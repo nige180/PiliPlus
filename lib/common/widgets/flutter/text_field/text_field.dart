@@ -11,8 +11,6 @@
 /// @docImport 'text_theme.dart';
 library;
 
-import 'package:PiliPlus/common/app_icons.dart';
-
 import 'dart:ui' as ui show BoxHeightStyle, BoxWidthStyle;
 
 import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart';

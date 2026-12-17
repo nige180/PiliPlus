@@ -88,7 +88,7 @@ class _LikeMePageState extends State<LikeMePage> {
           indent: 72,
           endIndent: 20,
           height: 6,
-          color: Colors.grey.withValues(alpha: 0.1),
+          color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
         );
         return Builder(
           builder: (context) {
@@ -165,9 +165,11 @@ class _LikeMePageState extends State<LikeMePage> {
     MsgLikeItem item,
     ValueChanged<int?> onRemove,
   ) {
-    final firstUser = item.users!.first;
+    final users = item.users;
+    if (users == null || users.isEmpty) return const SizedBox.shrink();
+    final firstUser = users.first;
     Widget avatar;
-    if (item.users!.length == 1) {
+    if (users.length == 1) {
       avatar = GestureDetector(
         onTap: () => Get.toNamed('/member?mid=${firstUser.mid}'),
         child: NetworkImgLayer(
@@ -184,7 +186,7 @@ class _LikeMePageState extends State<LikeMePage> {
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            for (var j = 0; j < item.users!.length && j < 4; j++) ...[
+            for (var j = 0; j < users.length && j < 4; j++) ...[
               Positioned(
                 left: 15.0 * (j % 2),
                 top: 15.0 * (j ~/ 2),
@@ -192,7 +194,7 @@ class _LikeMePageState extends State<LikeMePage> {
                   width: 30,
                   height: 30,
                   type: ImageType.avatar,
-                  src: item.users![j].avatar,
+                  src: users[j].avatar,
                 ),
               ),
             ],

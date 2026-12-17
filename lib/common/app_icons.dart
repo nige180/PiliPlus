@@ -49,6 +49,7 @@ abstract final class AppIcons {
   static const style = Icons.palette_outlined;
   static const extension = Icons.extension_outlined;
   static const cloud = Icons.cloud_sync_outlined;
+  static const cloudOff = Icons.cloud_off_rounded;
   static const info = Icons.info_outline;
   static const messageRecord = Icons.message_outlined;
   static const anonymous = Icons.visibility_off_rounded;
@@ -100,6 +101,8 @@ abstract final class AppIcons {
   static const mouse = Icons.mouse_outlined;
   static const brightness6 = Icons.brightness_6_outlined;
   static const playCircle = Icons.play_circle_outline_rounded;
+  static const recommend = Icons.auto_awesome_outlined;
+  static const giftCard = Icons.card_giftcard_outlined;
   static const preview = Icons.preview_outlined;
   static const showChart = Icons.show_chart_rounded;
   static const accountCircle = Icons.account_circle_outlined;

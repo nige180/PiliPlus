@@ -135,7 +135,7 @@ class _MediaPageState extends CommonPageState<MinePage>
       c.primaryContainer.withValues(alpha: dark ? .42 : .58),
       cardColor,
     );
-    return Container(
+    return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: Style.sectionRadius,
         border: Border.all(

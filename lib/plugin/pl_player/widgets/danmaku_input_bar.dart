@@ -24,13 +24,55 @@ class DanmakuInputBar extends StatelessWidget {
               onTap();
             }
           : null,
-      child: LayoutBuilder(builder:(context,box){
-        final compact=box.maxWidth<96;
-        return Container(height:36,alignment:Alignment.center,padding:EdgeInsets.symmetric(horizontal:compact?0:10),decoration:BoxDecoration(color:const Color(0xA6000000),borderRadius:BorderRadius.circular(6),border:Border.all(color:Colors.white38,width:.7)),child:Row(mainAxisAlignment:MainAxisAlignment.center,children:[
-          Flexible(flex:compact?1:0,child:FittedBox(fit:BoxFit.scaleDown,child:Icon(enabled?Icons.edit_outlined:Icons.lock_outline,size:18,color:enabled?Colors.white:Colors.white54,semanticLabel:compact?(enabled?hint:'当前无法发送弹幕'):null))),
-          if(!compact)...[const SizedBox(width:8),Expanded(child:Text(enabled?hint:'当前无法发送弹幕',maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(color:enabled?Colors.white:Colors.white54,fontSize:13,height:1.3)))]
-        ]));
-      }),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final compact = box.maxWidth < 96;
+          return Container(
+            height: 36,
+            alignment: Alignment.center,
+            padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 10),
+            decoration: BoxDecoration(
+              color: const Color(0xA6000000),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: Colors.white38, width: .7),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  flex: compact ? 1 : 0,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Icon(
+                      enabled ? Icons.edit_outlined : Icons.lock_outline,
+                      size: 18,
+                      color: enabled ? Colors.white : Colors.white54,
+                      semanticLabel: compact
+                          ? (enabled ? hint : '当前无法发送弹幕')
+                          : null,
+                    ),
+                  ),
+                ),
+                if (!compact) ...[
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      enabled ? hint : '当前无法发送弹幕',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: enabled ? Colors.white : Colors.white54,
+                        fontSize: 13,
+                        height: 1.3,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -48,14 +90,14 @@ class DanmakuTextAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = Padding(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: AppMetric.fsTextActionPadH,
         vertical: AppMetric.fsTextActionPadV,
       ),
       child: Text(
         label,
         maxLines: 1,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: AppMetric.fsTextActionFontSize,
           height: 1.1,
           color: Colors.white,

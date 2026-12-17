@@ -49,7 +49,9 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
             minimumSize: const Size.square(44),
             foregroundColor: colorScheme.onPrimaryContainer,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            shape: RoundedRectangleBorder(borderRadius: Style.controlRadius),
+            shape: const RoundedRectangleBorder(
+              borderRadius: Style.controlRadius,
+            ),
           ),
           onPressed: () => CreateDynPanel.onCreateDyn(context),
           icon: const Icon(AppIcons.add, size: 22),

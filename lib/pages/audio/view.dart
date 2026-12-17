@@ -1046,6 +1046,6 @@ extension _PlayReatExt on PlayRepeat {
     PlayRepeat.listOrder => Icons.keyboard_double_arrow_right_rounded,
     PlayRepeat.singleCycle => AppIcons.playCircle,
     PlayRepeat.listCycle => AppIcons.sync,
-    PlayRepeat.autoPlayRelated => throw UnimplementedError(),
+    PlayRepeat.autoPlayRelated => AppIcons.recommend,
   };
 }

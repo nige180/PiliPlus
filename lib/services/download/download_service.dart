@@ -638,6 +638,11 @@ class DownloadService extends GetxService {
         await videoDir.create(recursive: true);
       }
 
+      if (mediaFileInfo case None(:final message)) {
+        SmartDialog.showToast(message.isEmpty ? '获取下载地址失败' : message);
+        _updateCurStatus(DownloadStatus.failPlayUrl);
+        return;
+      }
       final mediaJsonFile = File(path.join(videoDir.path, _indexFile));
       await Future.wait([
         mediaJsonFile.writeAsString(jsonEncode(mediaFileInfo.toJson())),
@@ -651,6 +656,10 @@ class DownloadService extends GetxService {
 
       switch (mediaFileInfo) {
         case Type1 mediaFileInfo:
+          if (mediaFileInfo.segmentList.isEmpty) {
+            _updateCurStatus(DownloadStatus.failPlayUrl);
+            return;
+          }
           final first = mediaFileInfo.segmentList.first;
           _downloadManager = DownloadManager(
             url: first.url,
@@ -660,6 +669,10 @@ class DownloadService extends GetxService {
           );
           break;
         case Type2 mediaFileInfo:
+          if (mediaFileInfo.video.isEmpty) {
+            _updateCurStatus(DownloadStatus.failPlayUrl);
+            return;
+          }
           _downloadManager = DownloadManager(
             url: mediaFileInfo.video.first.baseUrl,
             path: path.join(videoDir.path, PathUtils.videoNameType2),

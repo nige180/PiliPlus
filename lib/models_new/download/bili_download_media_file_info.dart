@@ -289,7 +289,7 @@ class None extends BiliDownloadMediaInfo {
   });
 
   @override
-  Map<String, dynamic> toJson() {
-    throw UnimplementedError();
-  }
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'error': message,
+  };
 }

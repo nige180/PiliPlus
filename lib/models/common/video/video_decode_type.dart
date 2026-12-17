@@ -12,6 +12,8 @@ enum VideoDecodeFormatType {
 
   const VideoDecodeFormatType(this.codes);
 
-  static VideoDecodeFormatType fromString(String val) =>
-      values.firstWhere((i) => i.codes.any(val.startsWith));
+  static VideoDecodeFormatType fromString(String val) => values.firstWhere(
+    (i) => i.codes.any(val.startsWith),
+    orElse: () => AVC,
+  );
 }

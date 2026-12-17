@@ -186,7 +186,7 @@ List<SettingsModel> get extraSettings => [
   const SwitchModel(
     title: '搜索发现',
     subtitle: '是否展示「搜索发现」',
-    leading: const Icon(AppIcons.search),
+    leading: Icon(AppIcons.search),
     setKey: SettingBoxKey.enableSearchRcmd,
     defaultVal: true,
   ),

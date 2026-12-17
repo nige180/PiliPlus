@@ -188,7 +188,7 @@ class _FavDetailPageState extends State<FavDetailPage>
             '/favSearch',
             arguments: {
               'type': 0,
-              'mediaId': int.parse(mediaId),
+              'mediaId': int.tryParse(mediaId) ?? 0,
               'title': folderInfo.title,
               'count': folderInfo.mediaCount,
               'isOwner': controller.isOwner,

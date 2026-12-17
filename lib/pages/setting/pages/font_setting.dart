@@ -246,7 +246,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                                 final font = await FontUtils.pickFonts();
                                 SmartDialog.dismiss();
                                 if (!mounted) return;
-                                if (font != null) {
+                                if (font != null && font.isNotEmpty) {
                                   _customFonts.addAll(font);
                                   _appFont = (
                                     fontFamily: font.keys.first,

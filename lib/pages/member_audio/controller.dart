@@ -6,6 +6,7 @@ import 'package:PiliPlus/models_new/space/space_audio/data.dart';
 import 'package:PiliPlus/models_new/space/space_audio/item.dart';
 import 'package:PiliPlus/pages/audio/view.dart';
 import 'package:PiliPlus/pages/common/common_list_controller.dart';
+import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 
 class MemberAudioController
     extends CommonListController<SpaceAudioData, SpaceAudioItem> {
@@ -40,7 +41,11 @@ class MemberAudioController
   );
 
   void toViewPlayAll() {
-    final item = loadingState.value.data!.first;
+    final item = loadingState.value.data?.firstOrNull;
+    if (item == null || item.uid == null || item.id == null) {
+      SmartDialog.showToast('暂无可播放的音频');
+      return;
+    }
     AudioPage.toAudioPage(
       itemType: 3,
       id: item.uid!,

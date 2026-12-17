@@ -633,6 +633,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
 
   Widget? _buildImageGallery(List<Pic> pics) {
     final length = pics.length;
+    if (length == 0) return null;
     final first = pics.first;
     double height;
     if (first.height != null && first.width != null) {

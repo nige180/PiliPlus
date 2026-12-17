@@ -55,7 +55,12 @@ class DynamicDetailController extends CommonDynController
   }
 
   void _init(String commentIdStr, int commentType) {
-    oid = int.parse(commentIdStr);
+    final parsed = int.tryParse(commentIdStr);
+    if (parsed == null) {
+      SmartDialog.showToast('内容标识异常，无法加载');
+      return;
+    }
+    oid = parsed;
     replyType = commentType;
     queryData();
   }

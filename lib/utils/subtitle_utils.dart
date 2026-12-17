@@ -1,3 +1,4 @@
+import 'dart:convert' show jsonEncode;
 import 'dart:typed_data' show Uint8List;
 
 import 'package:PiliPlus/common/constants.dart';
@@ -37,6 +38,8 @@ abstract final class SubtitleUtils {
     final sms = seconds.toStringAsFixed(3).padLeft(6, '0');
     return "$h:$m:$sms";
   }
+
+  static String json2Json(List list) => jsonEncode(list);
 
   static String json2Vtt(List list) {
     final sb = StringBuffer('WEBVTT\n\n')

@@ -67,7 +67,7 @@ class _CustomTooltipState extends State<CustomTooltip> {
       case .tap:
         tapGestureRecognizer.addPointer(event);
       case .mouse:
-        throw UnimplementedError();
+        break;
     }
   }
 

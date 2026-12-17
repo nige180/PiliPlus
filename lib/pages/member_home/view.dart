@@ -6,7 +6,6 @@ import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show platformAlwaysClampingPhysics;
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/space/space/data.dart';
-import 'package:PiliPlus/models_new/space/space/tab2.dart';
 import 'package:PiliPlus/models_new/space/space_archive/item.dart';
 import 'package:PiliPlus/models_new/space/space_article/item.dart';
 import 'package:PiliPlus/models_new/space/space_audio/item.dart';
@@ -219,7 +218,9 @@ class _MemberHomeState extends State<MemberHome>
             ),
             moreTextButton(
               onTap: () {
-                int index = _ctr.tab2!.indexWhere(
+                final tab2 = _ctr.tab2;
+                if (tab2 == null) return;
+                int index = tab2.indexWhere(
                   (item) => item.param == param,
                 );
                 if (index != -1) {
@@ -229,9 +230,12 @@ class _MemberHomeState extends State<MemberHome>
                     'audio',
                     'comic',
                   ].contains(param1)) {
-                    List<SpaceTab2Item> items = _ctr.tab2!
-                        .firstWhere((item) => item.param == param)
-                        .items!;
+                    final matched = tab2[index];
+                    final items = matched.items;
+                    if (items == null || items.isEmpty) {
+                      _ctr.tabController?.animateTo(index);
+                      return;
+                    }
                     int index1 = items.indexWhere(
                       (item) => item.param == param1,
                     );
@@ -273,8 +277,7 @@ class _MemberHomeState extends State<MemberHome>
                     return;
                   }
 
-                  // else TODO
-                  SmartDialog.showToast('view $param');
+                  SmartDialog.showToast('该栏目暂不支持直接打开');
                 }
               },
               color: outline,

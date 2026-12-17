@@ -95,7 +95,7 @@ class _DownloadingPageState extends State<DownloadingPage>
                       },
                     );
                   }
-                  return const HttpError();
+                  return const HttpError(errMsg: '当前没有下载任务');
                 }),
               ),
             ],

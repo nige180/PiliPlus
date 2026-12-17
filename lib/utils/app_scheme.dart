@@ -159,12 +159,12 @@ abstract final class PiliScheme {
             final aid = uriDigitRegExp.firstMatch(path)?.group(1);
             final bvid = IdUtils.bvRegex.firstMatch(path)?.group(0);
             if (aid != null || bvid != null) {
-              final cid = queryParameters['cid'];
+              final cid = int.tryParse(queryParameters['cid'] ?? '');
               if (cid != null) {
                 PageUtils.toVideoPage(
                   aid: aid != null ? int.parse(aid) : null,
                   bvid: bvid,
-                  cid: int.parse(cid),
+                  cid: cid,
                   progress: _videoProgress(queryParameters),
                   off: off,
                   rootRpId: rootRpId,
@@ -235,15 +235,20 @@ abstract final class PiliScheme {
               // bilibili://comment/msg_fold/11/22222/33333/11111/?enterUri=bilibili://following/detail/44444 (dynId)
               final pathSegs = uri.pathSegments;
               final queryParams = uri.queryParameters;
-              final type = int.parse(pathSegs[1]); // business_id
-              final oid = pathSegs[2]; // subject_id
-              final rootRpId = int.parse(pathSegs[3]); // root_id // target_id
+              if (pathSegs.length < 4) return false;
+              final type = int.tryParse(pathSegs[1]); // business_id
+              final oidStr = pathSegs[2]; // subject_id
+              final rootRpId = int.tryParse(
+                pathSegs[3],
+              ); // root_id // target_id
+              final oid = int.tryParse(oidStr);
+              if (type == null || oid == null || rootRpId == null) return false;
               final anchor = queryParams['anchor']; // comment_secondary_id
               final secondRpId = anchor != null ? int.tryParse(anchor) : null;
               if (BiliUtils.isDynOrArticle(type)) {
                 String? dynId;
                 if (type == 17) {
-                  dynId = oid;
+                  dynId = oidStr;
                 } else {
                   final enterUri = queryParams['enterUri'];
                   if (enterUri != null) {
@@ -259,28 +264,30 @@ abstract final class PiliScheme {
               } else {
                 if (type == 1) {
                   videoPush(
-                    int.parse(oid),
+                    oid,
                     null,
                     rootRpId: rootRpId,
                     secondRpId: secondRpId,
                   );
                 } else {
-                  // TODO:
                   final enterUri = queryParams['enterUri'];
+                  final uri = enterUri != null
+                      ? Uri.tryParse(enterUri)
+                      : type == 14
+                      ? Uri.parse('https://www.bilibili.com/audio/au$oid')
+                      : const [11, 16, 17].contains(type)
+                      ? Uri(
+                          scheme: 'bilibili',
+                          host: 'following',
+                          path: 'detail/$oid',
+                        )
+                      : null;
                   VideoReplyReplyPanel.toReply(
-                    oid: int.parse(oid),
+                    oid: oid,
                     rootId: rootRpId,
                     rpId: secondRpId,
                     type: type,
-                    uri: enterUri != null
-                        ? Uri.parse(enterUri)
-                        : const [11, 16, 17].contains(type)
-                        ? Uri(
-                            scheme: 'bilibili',
-                            host: 'following',
-                            path: 'detail/$oid',
-                          )
-                        : null,
+                    uri: uri,
                   );
                 }
               }
@@ -577,8 +584,9 @@ abstract final class PiliScheme {
       final sid =
           queryParameters['sid'] ??
           RegExp(r'lists/(\d+)').firstMatch(path)?.group(1);
-      if (sid != null) {
-        SubDetailPage.toSubDetailPage(int.parse(sid));
+      final sidInt = int.tryParse(sid ?? '');
+      if (sidInt != null) {
+        SubDetailPage.toSubDetailPage(sidInt);
         return true;
       }
 
@@ -807,12 +815,15 @@ abstract final class PiliScheme {
               secondRpId: secondRpId,
             );
           } else {
-            videoPush(
-              int.parse(oid),
-              null,
-              rootRpId: rootRpId,
-              secondRpId: secondRpId,
-            );
+            final oidInt = int.tryParse(oid);
+            if (oidInt != null) {
+              videoPush(
+                oidInt,
+                null,
+                rootRpId: rootRpId,
+                secondRpId: secondRpId,
+              );
+            }
           }
           return true;
         }

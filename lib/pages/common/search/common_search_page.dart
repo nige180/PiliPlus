@@ -100,7 +100,12 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
 
   Widget _buildBody(LoadingState<List<T>?> loadingState) {
     return switch (loadingState) {
-      Loading() => const HttpError(),
+      Loading() => const SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 48),
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      ),
       Success(:final response) =>
         response != null && response.isNotEmpty
             ? buildList(response)

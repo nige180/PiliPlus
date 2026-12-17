@@ -216,7 +216,7 @@ List<SettingsModel> get playSettings => [
   const SwitchModel(
     title: '分P/合集：倒序播放从首集开始播放',
     subtitle: '开启则自动切换为倒序首集，否则保持当前集',
-    leading: const Icon(AppIcons.sort),
+    leading: Icon(AppIcons.sort),
     setKey: SettingBoxKey.reverseFromFirst,
     defaultVal: true,
   ),

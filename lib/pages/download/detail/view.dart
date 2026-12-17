@@ -169,7 +169,7 @@ class _DownloadDetailPageState extends State<DownloadDetailPage>
                       itemCount: _downloadItems.length,
                     );
                   }
-                  return const HttpError();
+                  return const HttpError(errMsg: '暂无缓存内容');
                 }),
               ),
             ],

@@ -22,13 +22,17 @@ class MemberContributeCtr extends GetxController
   @override
   void onInit() {
     super.onInit();
-    SpaceTab2 contribute = _ctr.tab2!.firstWhere(
-      (item) => item.param == 'contribute',
-    );
-    final items = contribute.items;
+    SpaceTab2? contribute;
+    for (final item in _ctr.tab2 ?? const <SpaceTab2>[]) {
+      if (item.param == 'contribute') {
+        contribute = item;
+        break;
+      }
+    }
+    final items = contribute?.items;
     if (items != null && items.isNotEmpty) {
       this.items = items;
-      if (contribute.items!.length > 1) {
+      if (items.length > 1) {
         // show if exist
         if (_ctr.hasSeasonOrSeries == true) {
           items.add(const SpaceTab2Item(param: 'ugcSeason', title: '全部合集/列表'));

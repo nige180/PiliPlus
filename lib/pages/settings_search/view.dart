@@ -103,7 +103,7 @@ class _SettingsSearchPageState
             ViewSliverSafeArea(
               sliver: Obx(
                 () => _list.isEmpty
-                    ? const HttpError()
+                    ? const HttpError(errMsg: '没有找到相关设置')
                     : SliverMasonryGrid(
                         gridDelegate: gridDelegate,
                         delegate: SliverChildBuilderDelegate(

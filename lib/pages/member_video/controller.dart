@@ -176,13 +176,14 @@ class MemberVideoCtr
         episodicButton.uri?.isNotEmpty == true) {
       final params = Uri.parse(episodicButton.uri!).queryParameters;
       String? oid = params['oid'];
-      if (oid != null) {
-        final bvid = IdUtils.av2bv(int.parse(oid));
+      final oidInt = int.tryParse(oid ?? '');
+      if (oid != null && oidInt != null) {
+        final bvid = IdUtils.av2bv(oidInt);
         final res = await SearchHttp.ab2cWithDimension(aid: oid, bvid: bvid);
         final cid = res?.cid;
         if (cid != null) {
           PageUtils.toVideoPage(
-            aid: int.parse(oid),
+            aid: oidInt,
             bvid: bvid,
             cid: cid,
             dimension: res!.dimension,

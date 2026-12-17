@@ -93,7 +93,8 @@ class _SavePanelState extends State<SavePanel> {
       uri = _parseDyn(i);
       if (kDebugMode) debugPrint(uri);
     } else if (_item case final Iterable<ReplyInfo> i) {
-      _parseReply(i.first);
+      final firstReply = i.firstOrNull;
+      if (firstReply != null) _parseReply(firstReply);
     }
   }
 
@@ -368,7 +369,11 @@ class _SavePanelState extends State<SavePanel> {
           isSave: true,
         );
       case Iterable<ReplyInfo> chain:
-        final first = chain.first;
+        final first = chain.firstOrNull;
+        if (first == null) {
+          child = const SizedBox.shrink();
+          break;
+        }
         final List<Widget> children;
         if (first.parent == .ZERO) {
           children = [
@@ -385,7 +390,7 @@ class _SavePanelState extends State<SavePanel> {
         }
         child = Column(children: children);
       default:
-        throw UnsupportedError(_item.toString());
+        child = const SizedBox.shrink();
     }
 
     return Stack(

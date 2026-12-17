@@ -207,9 +207,13 @@ class ChatItem extends StatelessWidget {
       return GestureDetector(
         behavior: .opaque,
         onTap: () {
-          dynamic roomId = content['sourceID'];
-          if (roomId is String) {
-            roomId = int.parse(roomId);
+          final rawRoomId = content['sourceID'];
+          final roomId = rawRoomId is int
+              ? rawRoomId
+              : int.tryParse(rawRoomId?.toString() ?? '');
+          if (roomId == null) {
+            SmartDialog.showToast('直播间信息异常');
+            return;
           }
           PageUtils.toLiveRoom(roomId);
         },

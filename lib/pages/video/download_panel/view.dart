@@ -355,8 +355,13 @@ class _DownloadPanelState extends State<DownloadPanel> {
           );
           break;
         case ugc.EpisodeItem episode:
+          final firstPage = episode.pages?.firstOrNull;
+          if (firstPage == null) {
+            SmartDialog.showToast('该剧集暂无可下载的分P');
+            return false;
+          }
           _downloadService.downloadVideo(
-            page: episode.pages!.first,
+            page: firstPage,
             videoDetail: null,
             videoArc: episode,
             videoQuality: _quality,
