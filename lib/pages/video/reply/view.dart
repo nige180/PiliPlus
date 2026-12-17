@@ -73,7 +73,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
     super.build(context);
     return fabAnimWrapper(
       child: ColoredBox(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: Style.contentColor(Theme.of(context)),
         child: refreshIndicator(
           onRefresh: controller.onRefresh,
           isClampingScrollPhysics: widget.isNested,
@@ -89,8 +89,9 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                     key: const PageStorageKey(_VideoReplyPanelState),
                     slivers: [
                       SliverFloatingHeaderWidget(
-                        backgroundColor: Theme.of(context)
-                            .scaffoldBackgroundColor,
+                        backgroundColor: Style.contentColor(
+                          Theme.of(context),
+                        ),
                         child: Padding(
                           padding: const .fromLTRB(
                             AppMetric.pagePaddingCompact,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
@@ -49,16 +50,16 @@ abstract final class ThemeUtils {
       neutral: neutral,
       strongText: Pref.strongText,
     );
-    // 正文页保持纯白/中性近黑；动态取色时也只跟随 surface，
-    // 不再用 surfaceContainerLow 把整页评论/详情/动态染成灰色。
+    // 默认列表页采用官方 Ga1 浅灰底衬托纯白卡片；视频详情/评论/文章/
+    // 动态详情等阅读页会显式使用 Style.contentColor（白/中性墨）。
     final pageBg = black
         ? Colors.black
         : isDark
-        ? AppPalette.pageDark
+        ? (neutral ? AppPalette.pageDark : scheme.surfaceContainerLow)
         : neutral
         ? AppPalette.pageLight
-        : scheme.surface;
-    final cardBg = black ? scheme.surfaceContainer : scheme.surface;
+        : scheme.surfaceContainerLow;
+    final cardBg = scheme.surface;
     final dark = isDark || scheme.brightness == Brightness.dark;
 
     final fontWeight = Pref.appFontWeight;
@@ -85,7 +86,10 @@ abstract final class ThemeUtils {
     );
     final cardOutlineShape = RoundedRectangleBorder(
       borderRadius: Style.cardRadius,
-      side: outlineSide,
+      side: BorderSide(
+        color: Style.cardBorderColor(scheme),
+        width: AppMetric.cardBorderWidth,
+      ),
     );
     final popupShape = RoundedRectangleBorder(
       borderRadius: Style.cardRadius,
@@ -129,6 +133,8 @@ abstract final class ThemeUtils {
       colorScheme: scheme,
       fontFamily: fontFamily,
       textTheme: textTheme,
+      // 全局默认图标统一 22dp、中性描边色；AppBar/导航等仍可显式覆盖。
+      iconTheme: IconThemeData(size: 22, color: scheme.onSurfaceVariant),
       visualDensity: VisualDensity.standard,
       dividerColor: scheme.outlineVariant,
       disabledColor: disabledInk,
@@ -189,7 +195,8 @@ abstract final class ThemeUtils {
         ),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: scheme.primary,
+        // B 站风格：选中文字为正文黑加粗，只有底部短指示条用品牌粉。
+        labelColor: scheme.onSurface,
         unselectedLabelColor: scheme.onSurfaceVariant,
         labelStyle: textTheme.titleSmall?.copyWith(
           fontSize: 14,
@@ -203,8 +210,10 @@ abstract final class ThemeUtils {
         dividerColor: scheme.outlineVariant,
         dividerHeight: AppMetric.cardBorderWidth,
         indicator: UnderlineTabIndicator(
-          borderSide: BorderSide(width: 3, color: scheme.primary),
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
+          borderSide: BorderSide(
+            width: 3,
+            color: scheme.primary,
+          ),
         ),
         splashBorderRadius: Style.pillRadius,
         overlayColor: WidgetStatePropertyAll(
@@ -292,7 +301,8 @@ abstract final class ThemeUtils {
         titleSpacing: 12,
         toolbarHeight: 56,
         surfaceTintColor: Colors.transparent,
-        backgroundColor: pageBg,
+        // 顶栏统一使用卡片白（夜间卡片墨色），与 Ga1 列表底色形成层级。
+        backgroundColor: cardBg,
         foregroundColor: scheme.onSurface,
         iconTheme: IconThemeData(size: 24, color: scheme.onSurface),
         actionsIconTheme: IconThemeData(size: 24, color: scheme.onSurface),
@@ -346,7 +356,7 @@ abstract final class ThemeUtils {
         style: menuStyle,
         submenuIcon: WidgetStatePropertyAll(
           Icon(
-            Icons.chevron_right_rounded,
+            AppIcons.chevron,
             size: 20,
             color: scheme.onSurfaceVariant,
           ),
@@ -406,12 +416,7 @@ abstract final class ThemeUtils {
         overlayColor: WidgetStatePropertyAll(
           scheme.primary.withValues(alpha: .06),
         ),
-        side: WidgetStatePropertyAll(
-          BorderSide(
-            color: scheme.outlineVariant,
-            width: AppMetric.cardBorderWidth,
-          ),
-        ),
+        side: const WidgetStatePropertyAll(BorderSide.none),
         shape: const WidgetStatePropertyAll(
           RoundedRectangleBorder(borderRadius: Style.pillRadius),
         ),
@@ -471,7 +476,7 @@ abstract final class ThemeUtils {
         elevation: 0,
         margin: EdgeInsets.zero,
         shadowColor: Colors.transparent,
-        // 显式给卡片底色与描边，避免卡片回落到 surface 后与页面同色。
+        // 卡片纯白/夜间抬升墨色，配合 Ga1 页面底色形成清晰层级。
         color: cardBg,
         shape: cardOutlineShape,
         clipBehavior: Clip.none,
@@ -481,11 +486,9 @@ abstract final class ThemeUtils {
         // ignore: deprecated_member_use
         year2023: false,
         color: scheme.primary,
-        linearTrackColor: scheme.surfaceContainerHighest,
+        linearTrackColor: scheme.surfaceContainerHigh,
         circularTrackColor: scheme.outlineVariant.withValues(alpha: .7),
-        refreshBackgroundColor: dark
-            ? scheme.onInverseSurface
-            : scheme.surfaceContainerLow,
+        refreshBackgroundColor: cardBg,
       ),
       dialogTheme: DialogThemeData(
         titleTextStyle: dialogTitleStyle,
@@ -896,7 +899,7 @@ abstract final class ThemeUtils {
     final navigationBarTheme = NavigationBarThemeData(
       height: AppMetric.navBarHeight,
       backgroundColor: cardBg,
-      indicatorColor: scheme.primaryContainer,
+      indicatorColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.transparent,
       elevation: 0,
@@ -905,15 +908,15 @@ abstract final class ThemeUtils {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
           size: AppMetric.navIconSize,
-          color: selected ? scheme.onPrimaryContainer : scheme.onSurfaceVariant,
+          color: selected ? scheme.primary : scheme.onSurfaceVariant,
         );
       }),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return TextStyle(
-          fontSize: AppMetric.navLabelSize,
-          height: 1.15,
-          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+          fontSize: 10.5,
+          height: 1.1,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
           color: selected ? scheme.primary : scheme.onSurfaceVariant,
         );
       }),

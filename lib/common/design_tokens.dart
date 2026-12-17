@@ -8,30 +8,34 @@ import 'package:material_ui/material_ui.dart' show Color;
 /// 数值来源：bilibili 9.23.0 官方安装包 resources.arsc 的 Ga* 中性色阶，
 /// 以及官方首页 / 全屏播放截图的实际测量值。
 abstract final class AppPalette {
-  // ---------- 品牌色（官方 Brand_pink）与点缀色 ----------
-  static const brandLight = Color(0xFFFF6699);
-  static const brandDark = Color(0xFFD44E7D);
+  // ---------- 品牌色（B 站官方 #FB7299）与点缀色 ----------
+  static const brandLight = Color(0xFFFB7299);
+  static const brandDark = Color(0xFFFF85AD);
 
-  /// 与品牌粉呼应的冷色点缀：用于进度、信息强调与图标底色。
-  static const accentLight = Color(0xFF00A6D6);
-  static const accentDark = Color(0xFF46B9E6);
+  /// 与品牌粉呼应的官方蓝：用于话题、链接与信息强调。
+  static const accentLight = Color(0xFF00AEEC);
+  static const accentDark = Color(0xFF4FC3F7);
 
-  // ---------- 页面 / 卡片 / 导航 三层 ----------
-  /// 页面底色：纯白（大厂浅色模式惯例：正文页/评论/动态保持纯白，
-  /// 由细分割线与输入框浅底区分层级，不再整页铺灰）。
-  static const pageLight = Color(0xFFFFFFFF);
-  /// 夜间页面底色：中性近黑，去掉冷蓝灰倾向。
-  static const pageDark = Color(0xFF101012);
+  static const linkLight = Color(0xFF00AEEC);
+  static const linkDark = Color(0xFF4FC3F7);
 
-  /// 卡片、导航栏、搜索框底色：纯白（夜间为中性抬升墨色）。
+  // ---------- 页面 / 卡片 / 导航 三层（B 站官方 Ga 色阶）----------
+  /// 列表/频道页底色：官方 Ga1 #F1F2F3，让白色卡片有明确边界，
+  /// 不再出现「白卡片铺在白页面上的平铺感」。
+  static const pageLight = Color(0xFFF1F2F3);
+
+  /// 夜间页面底色：中性近黑，比卡片更深一阶。
+  static const pageDark = Color(0xFF0E0F11);
+
+  /// 卡片、导航栏、浮层底色：官方 Ga0 纯白（夜间抬升一阶）。
   static const cardLight = Color(0xFFFFFFFF);
-  static const cardDark = Color(0xFF19191B);
+  static const cardDark = Color(0xFF1A1B1E);
 
   // ---------- 中间容器层级（输入条、标签底板、浮层）----------
-  static const containerLight = Color(0xFFF7F7F8);
-  static const containerDark = Color(0xFF1F2022);
-  static const highestLight = Color(0xFFF1F2F4);
-  static const highestDark = Color(0xFF26282C);
+  static const containerLight = Color(0xFFF6F7F8);
+  static const containerDark = Color(0xFF222326);
+  static const highestLight = Color(0xFFF4F5F7);
+  static const highestDark = Color(0xFF2A2C30);
 
   // ---------- 文字（官方 Ga 中性阶）----------
   /// 一级：标题、正文
@@ -46,17 +50,25 @@ abstract final class AppPalette {
   static const text3Light = Color(0xFF696F79);
   static const text3Dark = Color(0xFFA6ADB8);
 
-  /// 分割线 / 描边：官方中性细线，不使用冷蓝色。
+  /// 弱化提示/占位（官方 Ga4，仅用于非正文信息）
+  static const text4Light = Color(0xFF9499A0);
+  static const text4Dark = Color(0xFF777C85);
+
+  /// 分割线 / 描边：官方 Ga2 细线，不使用冷蓝色。
   static const lineLight = Color(0xFFE3E5E7);
   static const lineDark = Color(0xFF303134);
 
-  /// 嵌套区块（评论回复、引用块）的背景：中性浅灰，不能带任何色相
-  static const nestedLight = Color(0xFFF4F5F7);
-  static const nestedDark = Color(0xFF24262A);
+  /// 嵌套区块（评论回复、引用动态、转发卡片）的中性浅底
+  static const nestedLight = Color(0xFFF6F7F8);
+  static const nestedDark = Color(0xFF232428);
 
-  /// 输入条 / 搜索框底
-  static const fieldLight = Color(0xFFF1F2F4);
-  static const fieldDark = Color(0xFF26282C);
+  /// 输入条 / 搜索框 / 标签底板
+  static const fieldLight = Color(0xFFF1F2F3);
+  static const fieldDark = Color(0xFF242529);
+
+  /// 骨架屏 / 占位块
+  static const skeletonLight = Color(0xFFE9EBED);
+  static const skeletonDark = Color(0xFF2B2D31);
 
   /// 封面上的半透明黑底（时长、播放量的压暗衬底）
   static const coverScrim = Color(0x99000000);
@@ -105,20 +117,29 @@ abstract final class AppMetric {
   static const homeCardBottomPad = 4.0;
   static const homeAuthorMinHeight = 32.0;
 
-  /// 卡片、封面：统一 16dp 圆角。
-  static const cardRadius = 16.0;
+  /// 卡片、封面：统一 12dp 圆角（B 站官方卡片半径）。
+  static const cardRadius = 12.0;
 
-  /// 输入框、按钮、图标底板：统一 12dp 圆角。
-  static const controlRadius = 12.0;
+  /// 输入框、按钮、图标底板：统一 10dp 圆角。
+  static const controlRadius = 10.0;
 
-  /// 分组面板、设置页大卡片：20dp 圆角。
-  static const sectionRadius = 20.0;
+  /// 分组面板、设置页大卡片：12dp 圆角。
+  static const sectionRadius = 12.0;
 
-  /// 弹窗与底部面板：统一 24dp 圆角。
-  static const sheetRadius = 24.0;
+  /// 弹窗与底部面板：统一 16dp 圆角。
+  static const sheetRadius = 16.0;
 
   /// 胶囊形控件（搜索栏、标签页、提示条）的统一圆角。
   static const pillRadius = 999.0;
+
+  // ---------- 动态列表卡片（B 站动态样式）----------
+  static const dynamicMarginH = 8.0;
+  static const dynamicGap = 8.0;
+  static const dynamicRadius = 12.0;
+  static const dynamicPadH = 14.0;
+  static const dynamicAvatarSize = 42.0;
+  static const dynamicActionHeight = 44.0;
+
   static const coverAspect = 1.29;
   static const cardTextPadH = 8.0;
   static const cardTextPadV = 8.0;
@@ -160,13 +181,17 @@ abstract final class AppMetric {
   static const coverStatInset = 5.0;
 
   // ---------- 底部导航 ----------
-  static const navBarHeight = 64.0;
+  static const navBarHeight = 54.0;
 
-  /// 悬浮式底部导航坞：圆角、水平外边距、底部留白。
-  static const dockRadius = 26.0;
-  static const dockMarginH = 12.0;
-  static const dockMarginBottom = 8.0;
-  static const dockMaxWidth = 520.0;
+  /// 底部导航：对齐 B 站官方通栏白底 + 顶部细分割线，
+  /// 不再使用悬浮圆角胶囊。
+  static const dockRadius = 0.0;
+  static const dockMarginH = 0.0;
+  static const dockMarginBottom = 0.0;
+  static const dockMaxWidth = 720.0;
+  static const dockDividerHeight = 0.5;
+  static const dockTopPad = 5.0;
+  static const navItemHeight = 46.0;
   static const navIconSize = 24.0;
   static const navLabelSize = 12.0;
   static const quickActionSize = 44.0;

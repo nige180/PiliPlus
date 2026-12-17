@@ -5,7 +5,7 @@ import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/common/widgets/translucent_row.dart';
@@ -78,7 +78,7 @@ class AuthorPanel extends StatelessWidget {
         '$pubTime${moduleAuthor.pubAction != null ? ' ${moduleAuthor.pubAction}' : ''}',
         style: TextStyle(
           color: theme.colorScheme.onSurfaceVariant,
-          fontSize: 13,
+          fontSize: 12,
           height: 1.35,
         ),
       );
@@ -100,7 +100,7 @@ class AuthorPanel extends StatelessWidget {
     }
     final children = [
       PendantAvatar(
-        size: 48,
+        size: AppMetric.dynamicAvatarSize,
         moduleAuthor.face,
         pendantImage: moduleAuthor.pendant?.image,
       ),
@@ -120,8 +120,8 @@ class AuthorPanel extends StatelessWidget {
                     ? theme.colorScheme.vipColor
                     : theme.colorScheme.onSurface,
                 fontSize: 15,
-                height: 1.4,
-                fontWeight: FontWeight.w500,
+                height: 1.35,
+                fontWeight: FontWeight.w600,
               ),
             ),
             ?pubTs,
@@ -144,15 +144,20 @@ class AuthorPanel extends StatelessWidget {
     Widget? moreBtn = isSave
         ? null
         : SizedBox(
-            width: 48,
-            height: 48,
+            width: 40,
+            height: 40,
             child: IconButton(
               tooltip: '更多',
               style: const ButtonStyle(
                 padding: WidgetStatePropertyAll(EdgeInsets.zero),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               onPressed: () => morePanel(context),
-              icon: const Icon(Icons.more_vert_outlined, size: 24),
+              icon: Icon(
+                AppIcons.moreVert,
+                size: 22,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           );
     final moduleTagText = !isDetail ? item.modules.moduleTag?.text : null;
@@ -161,16 +166,16 @@ class AuthorPanel extends StatelessWidget {
         children: [
           Expanded(child: header),
           Container(
-            padding: const .symmetric(horizontal: 4, vertical: 2),
+            padding: const .symmetric(horizontal: 5, vertical: 2),
             decoration: BoxDecoration(
               borderRadius: const .all(.circular(4)),
-              border: .all(width: 1.25, color: theme.colorScheme.primary),
+              border: .all(width: 1, color: theme.colorScheme.primary),
             ),
             child: Text(
               moduleTagText,
               style: TextStyle(
                 height: 1,
-                fontSize: 13,
+                fontSize: 12,
                 color: theme.colorScheme.primary,
               ),
               strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 13),
@@ -429,7 +434,7 @@ class AuthorPanel extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                leading: const Icon(Icons.visibility_off_outlined, size: 19),
+                leading: const Icon(AppIcons.visibilityOff, size: 19),
                 onTap: () {
                   Get.back();
                   onBlock?.call();
@@ -454,7 +459,7 @@ class AuthorPanel extends StatelessWidget {
                     );
                   },
                   minLeadingWidth: 0,
-                  leading: const Icon(CustomIcons.shield_published, size: 19),
+                  leading: const Icon(AppIcons.verifiedUser, size: 19),
                   title: Text(
                     '检查动态',
                     style: theme.textTheme.titleSmall!,
@@ -469,7 +474,7 @@ class AuthorPanel extends StatelessWidget {
                       onSetTop!(moduleAuthor.isTop ?? false, item.idStr);
                     },
                     minLeadingWidth: 0,
-                    leading: const Icon(Icons.vertical_align_top, size: 19),
+                    leading: const Icon(AppIcons.verticalAlignTop, size: 19),
                     title: Text(
                       '${moduleAuthor.isTop == true ? '取消' : ''}置顶',
                       style: theme.textTheme.titleSmall!,
@@ -541,7 +546,7 @@ class AuthorPanel extends StatelessWidget {
                     },
                     minLeadingWidth: 0,
                     leading: const Icon(
-                      Icons.mark_unread_chat_alt_outlined,
+                      AppIcons.markUnreadChatAltOutlined,
                       size: 19,
                     ),
                     title: Text(
@@ -602,7 +607,7 @@ class AuthorPanel extends StatelessWidget {
                       );
                     },
                     minLeadingWidth: 0,
-                    leading: const Icon(Icons.visibility, size: 19),
+                    leading: const Icon(AppIcons.visibility, size: 19),
                     title: Text(
                       '可见范围',
                       style: theme.textTheme.titleSmall!,
@@ -617,7 +622,7 @@ class AuthorPanel extends StatelessWidget {
                       onEdit!();
                     },
                     minLeadingWidth: 0,
-                    leading: const Icon(Icons.edit_note, size: 19),
+                    leading: const Icon(AppIcons.editNote, size: 19),
                     title: Text(
                       '编辑动态',
                       style: theme.textTheme.titleSmall!,
@@ -686,7 +691,7 @@ class AuthorPanel extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   leading: Icon(
-                    Icons.error_outline_outlined,
+                    AppIcons.errorOutline,
                     size: 19,
                     color: theme.colorScheme.error,
                   ),
@@ -708,7 +713,7 @@ class AuthorPanel extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   leading: Icon(
-                    Icons.error_outline_outlined,
+                    AppIcons.errorOutline,
                     size: 19,
                     color: theme.colorScheme.error,
                   ),

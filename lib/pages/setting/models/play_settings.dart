@@ -1,7 +1,6 @@
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart';
 import 'package:PiliPlus/models/common/audio_normalization.dart';
 import 'package:PiliPlus/models/common/super_chat_type.dart';
@@ -46,7 +45,7 @@ List<SettingsModel> get playSettings => [
   if (kDebugMode || Platform.isAndroid)
     NormalModel(
       title: '音量均衡',
-      leading: const Icon(Icons.multitrack_audio),
+      leading: const Icon(AppIcons.multitrackAudio),
       getSubtitle: () {
         final audioNormalization = AudioNormalization.getTitleFromConfig(
           Pref.audioNormalization,
@@ -90,7 +89,7 @@ List<SettingsModel> get playSettings => [
   ),
   SwitchModel(
     title: '全屏显示电池电量',
-    leading: const Icon(Icons.battery_3_bar),
+    leading: const Icon(AppIcons.battery3Bar),
     setKey: SettingBoxKey.showBatteryLevel,
     defaultVal: PlatformUtils.isMobile,
   ),
@@ -148,7 +147,7 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '启用双指缩小视频',
-    leading: Icon(Icons.pinch),
+    leading: Icon(AppIcons.pinch),
     setKey: SettingBoxKey.enableShrinkVideoSize,
     defaultVal: true,
   ),
@@ -178,7 +177,7 @@ List<SettingsModel> get playSettings => [
   ),
   SwitchModel(
     title: '横屏分P/合集列表显示在Tab栏',
-    leading: const Icon(Icons.format_list_numbered_rtl_sharp),
+    leading: const Icon(AppIcons.formatListNumberedRtlSharp),
     setKey: SettingBoxKey.horizontalSeasonPanel,
     defaultVal: Pref.horizontalScreen,
   ),
@@ -203,13 +202,13 @@ List<SettingsModel> get playSettings => [
   ),
   const SwitchModel(
     title: '显示视频分段信息',
-    leading: Icon(CustomIcons.view_headline_rotate_90),
+    leading: Icon(AppIcons.formatLineSpacing),
     setKey: SettingBoxKey.showViewPoints,
     defaultVal: true,
   ),
   const SwitchModel(
     title: '显示继续播放分P提示',
-    leading: Icon(Icons.local_parking),
+    leading: Icon(AppIcons.localParking),
     setKey: SettingBoxKey.continuePlayingPart,
     defaultVal: true,
   ),
@@ -295,13 +294,13 @@ List<SettingsModel> get playSettings => [
   NormalModel(
     title: '全屏 SuperChat 设置',
     subtitle: '全屏 SuperChat (醒目留言) 大小、不透明度、缩放设置',
-    leading: const Icon(Icons.open_in_full),
+    leading: const Icon(AppIcons.openInFull),
     onTap: (_, _) => Get.to(const FullScreenSc()),
   ),
   const SwitchModel(
     title: '竖屏扩大展示',
     subtitle: '小屏竖屏视频宽高比由16:9扩大至1:1（不支持收起）；横屏适配时，扩大至9:16',
-    leading: Icon(Icons.expand_outlined),
+    leading: Icon(AppIcons.expandOutlined),
     setKey: SettingBoxKey.enableVerticalExpand,
     defaultVal: false,
   ),
@@ -330,7 +329,7 @@ List<SettingsModel> get playSettings => [
     const SwitchModel(
       title: '后台播放',
       subtitle: '进入后台时继续播放',
-      leading: Icon(Icons.motion_photos_pause_outlined),
+      leading: Icon(AppIcons.motionPhotosPauseOutlined),
       setKey: SettingBoxKey.continuePlayInBackground,
       defaultVal: false,
     ),
@@ -355,14 +354,14 @@ List<SettingsModel> get playSettings => [
     const SwitchModel(
       title: '画中画不加载弹幕',
       subtitle: '当弹幕开关开启时，小窗屏蔽弹幕以获得较好的体验',
-      leading: Icon(CustomIcons.dm_off),
+      leading: Icon(AppIcons.subtitlesOffOutlined),
       setKey: SettingBoxKey.pipNoDanmaku,
       defaultVal: false,
     ),
   const SwitchModel(
     title: '全屏手势反向',
     subtitle: '默认播放器中部向上滑动进入全屏，向下退出\n开启后向下全屏，向上退出',
-    leading: Icon(Icons.swap_vert),
+    leading: Icon(AppIcons.swapVert),
     setKey: SettingBoxKey.fullScreenGestureReverse,
     defaultVal: false,
   ),
@@ -387,7 +386,7 @@ List<SettingsModel> get playSettings => [
   ),
   PopupModel(
     title: '底部进度条展示',
-    leading: const Icon(Icons.border_bottom_outlined),
+    leading: const Icon(AppIcons.borderBottomOutlined),
     value: () => Pref.btmProgressBehavior,
     items: BtmProgressBehavior.values,
     onSelected: (value, setState) => GStorage.setting

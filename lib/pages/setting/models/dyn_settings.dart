@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
 import 'package:PiliPlus/models/dynamics/result.dart'
     show DynamicsDataModel, ItemModulesModel;
@@ -45,13 +44,13 @@ List<SettingsModel> get dynSettings => [
   const SwitchModel(
     title: '发布/转发动态反诈',
     subtitle: '发布/转发动态后检查动态是否可见',
-    leading: Icon(CustomIcons.shield_published),
+    leading: Icon(AppIcons.verifiedUser),
     setKey: SettingBoxKey.enableCreateDynAntifraud,
     defaultVal: false,
   ),
   SwitchModel(
     title: '屏蔽带货动态',
-    leading: const Icon(CustomIcons.shopping_bag_not_interested),
+    leading: const Icon(AppIcons.shoppingBag),
     setKey: SettingBoxKey.antiGoodsDyn,
     defaultVal: false,
     onChanged: (value) => DynamicsDataModel.antiGoodsDyn = value,
@@ -74,7 +73,7 @@ List<SettingsModel> get dynSettings => [
   SwitchModel(
     title: '显示动态互动内容',
     subtitle: '开启后则在动态卡片底部显示互动内容（如关注的人点赞、热评等）',
-    leading: const Icon(Icons.quickreply_outlined),
+    leading: const Icon(AppIcons.quickreplyOutlined),
     setKey: SettingBoxKey.showDynInteraction,
     defaultVal: true,
     onChanged: (val) => ItemModulesModel.showDynInteraction = val,

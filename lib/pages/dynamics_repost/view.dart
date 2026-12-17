@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
 import 'dart:async';
@@ -296,7 +297,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                     ),
                     onPressed: Get.back,
                     icon: Icon(
-                      Icons.arrow_back_outlined,
+                      AppIcons.back,
                       size: 18,
                       color: theme.colorScheme.onSecondaryContainer,
                     ),
@@ -360,9 +361,9 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
             mainAxisSize: .min,
             children: [
               reply
-                  ? Icon(Icons.check_box_outlined, color: color, size: 20)
+                  ? Icon(AppIcons.checkBox, color: color, size: 20)
                   : Icon(
-                      Icons.check_box_outline_blank_outlined,
+                      AppIcons.checkBoxBlank,
                       color: color,
                       size: 20,
                     ),

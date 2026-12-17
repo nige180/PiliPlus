@@ -33,6 +33,10 @@ class HttpError extends StatelessWidget {
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainerHigh,
             shape: BoxShape.circle,
+            border: Border.all(
+              color: theme.colorScheme.outlineVariant,
+              width: 0.6,
+            ),
           ),
           child: Icon(
             AppIcons.cloudOff,

@@ -17,18 +17,17 @@ ColorScheme readingPalette(
       ? base.copyWith(
           surface: black ? Colors.black : card,
           surfaceContainerLowest: black ? Colors.black : card,
-          // 卡片/导航/面板保持与页面同色系：浅色纯白，夜间中性墨色。
-          surfaceContainerLow: black ? const Color(0xFF101012) : card,
+          // 卡片始终比页面亮：列表页由 scaffoldBackgroundColor(Ga1) 承载，
+          // 卡片/导航/浮动面板保持纯白（夜间抬升墨色）。
+          surfaceContainerLow: black ? const Color(0xFF111214) : card,
           surfaceContainer: black ? const Color(0xFF161618) : card,
           surfaceContainerHigh: black
-              ? const Color(0xFF1E1F22)
+              ? const Color(0xFF1E2023)
               : dark
               ? AppPalette.fieldDark
               : AppPalette.fieldLight,
-          // 仅输入框/骨架/嵌套回复等小面积控件使用中性浅底。
-          surfaceContainerHighest: black
-              ? const Color(0xFF25262A)
-              : nested,
+          // 输入框/嵌套引用/骨架等小面积控件使用中性浅底。
+          surfaceContainerHighest: black ? const Color(0xFF25272B) : nested,
           onInverseSurface: nested,
           inverseSurface: tone(
             const Color(0xFF2B2E33),

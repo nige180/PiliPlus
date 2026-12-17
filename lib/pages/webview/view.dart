@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -636,7 +638,7 @@ class _LinuxContextMenuButtonState extends State<_LinuxContextMenuButton> {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    icon: const Icon(Icons.more_vert),
+    icon: const Icon(AppIcons.moreVert),
     tooltip: MaterialLocalizations.of(context).showMenuTooltip,
     onPressed: _show,
   );

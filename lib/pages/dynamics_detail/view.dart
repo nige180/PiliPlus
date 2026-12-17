@@ -5,7 +5,6 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/dyn_tab_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart';
@@ -43,7 +42,6 @@ import 'package:PiliPlus/utils/reply_scheme_helper.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -114,6 +112,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
       /// apply `lib/scripts/scrollable.patch`
       isScrolling: () => _scrollable?.shouldIgnorePointer ?? false,
       child: SimpleScaffold(
+        backgroundColor: Style.contentColor(Theme.of(context)),
         appBar: _buildAppBar(),
         body: Padding(
           padding: EdgeInsets.only(left: padding.left, right: padding.right),
@@ -564,7 +563,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                     builder: (btnContext) {
                       final forward = moduleStat?.forward;
                       return textIconButton(
-                        icon: FontAwesomeIcons.shareFromSquare,
+                        icon: AppIcons.share,
                         text: '转发',
                         stat: forward,
                         onPressed: (_) => showModalBottomSheet(
@@ -596,7 +595,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                 ),
                 Expanded(
                   child: textIconButton(
-                    icon: CustomIcons.share_node,
+                    icon: AppIcons.share,
                     text: '分享',
                     stat: null,
                     onPressed: (_) => ShareUtils.shareText(
@@ -606,7 +605,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                 ),
                 Expanded(
                   child: textIconButton(
-                    icon: FontAwesomeIcons.comment,
+                    icon: AppIcons.comment,
                     text: '评论',
                     stat: moduleStat?.comment,
                     onPressed: _jumpToComment,
@@ -616,8 +615,8 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                   child: Builder(
                     builder: (context) {
                       return textIconButton(
-                        icon: FontAwesomeIcons.thumbsUp,
-                        activatedIcon: FontAwesomeIcons.solidThumbsUp,
+                        icon: AppIcons.like,
+                        activatedIcon: AppIcons.likeActive,
                         text: '点赞',
                         stat: moduleStat?.like,
                         onPressed: (iconColor) => RequestUtils.onLikeDynamic(
@@ -668,7 +667,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
       ),
     );
     return SliverFloatingHeaderWidget(
-      backgroundColor: theme.scaffoldBackgroundColor,
+      backgroundColor: Style.contentColor(theme),
       child: child,
     );
   }

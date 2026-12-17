@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -146,7 +147,7 @@ class LiveCardVApp extends StatelessWidget {
                 );
               },
               icon: Icon(
-                Icons.more_vert_outlined,
+                AppIcons.moreVert,
                 size: 17,
                 color: theme.colorScheme.onSurfaceVariant,
               ),

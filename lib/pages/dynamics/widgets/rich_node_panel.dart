@@ -199,7 +199,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.redeem_rounded,
+                    AppIcons.redeem,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),
@@ -226,7 +226,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.shopping_bag_outlined,
+                    AppIcons.shoppingBag,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),
@@ -250,7 +250,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.play_circle_outline_outlined,
+                    AppIcons.playCircle,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),
@@ -351,7 +351,7 @@ TextSpan? richNode(
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Icon(
-                    Icons.play_circle_outline_outlined,
+                    AppIcons.playCircle,
                     size: 16,
                     color: theme.colorScheme.primary,
                   ),

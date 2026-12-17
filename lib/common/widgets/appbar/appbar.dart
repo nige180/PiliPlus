@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/pages/common/multi_select/base.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,7 +28,7 @@ class MultiSelectAppBarWidget extends StatelessWidget
         leading: IconButton(
           tooltip: '取消',
           onPressed: ctr.handleSelect,
-          icon: const Icon(Icons.close_outlined),
+          icon: const Icon(AppIcons.close),
         ),
         title: Obx(() => Text('已选: ${ctr.checkedCount}')),
         actions: [

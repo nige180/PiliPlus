@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AtlasDestination extends StatelessWidget {
@@ -23,9 +24,9 @@ class AtlasDestination extends StatelessWidget {
       child: Material(
         color: Theme.of(context).cardTheme.color ?? c.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppMetric.cardRadius),
           side: BorderSide(
-            color: c.outlineVariant,
+            color: Style.cardBorderColor(c),
             width: AppMetric.cardBorderWidth,
           ),
         ),
@@ -98,12 +99,18 @@ class AtlasFeedNotice extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: error == null
-                    ? c.surfaceContainerHigh
+                    ? Theme.of(context).cardTheme.color ?? c.surface
                     : c.errorContainer,
                 borderRadius: BorderRadius.circular(22),
+                border: error == null
+                    ? Border.all(
+                        color: c.outlineVariant,
+                        width: 0.6,
+                      )
+                    : null,
               ),
               child: Icon(
-                error == null ? Icons.inbox_outlined : Icons.cloud_off_outlined,
+                error == null ? AppIcons.inbox : AppIcons.cloudOff,
                 color: error == null ? c.onSurfaceVariant : c.onErrorContainer,
                 size: 30,
               ),

@@ -1,4 +1,4 @@
-import 'package:PiliPlus/common/design_tokens.dart';
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,9 +22,9 @@ class AtlasLibraryFilter extends StatelessWidget {
         .clamp(48.0, double.infinity)
         .toDouble();
     return Material(
-      color: theme.canvasColor,
+      color: Style.cardColor(theme),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: 2),
         child: TabBar(
           controller: controller,
           onTap: (index) {
@@ -33,30 +33,31 @@ class AtlasLibraryFilter extends StatelessWidget {
           },
           isScrollable: true,
           tabAlignment: TabAlignment.start,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppMetric.pagePaddingCompact,
-          ),
-          labelPadding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 2),
+          labelPadding: const EdgeInsets.symmetric(horizontal: 12),
           dividerHeight: 0,
-          indicatorSize: TabBarIndicatorSize.tab,
-          indicatorPadding: const EdgeInsets.symmetric(
-            horizontal: 3,
-            vertical: 4,
+          indicatorSize: TabBarIndicatorSize.label,
+          indicator: UnderlineTabIndicator(
+            borderSide: BorderSide(
+              color: c.primary,
+              width: 3,
+            ),
+            insets: const EdgeInsets.symmetric(horizontal: 12),
           ),
-          indicator: BoxDecoration(
-            color: c.primaryContainer,
-            borderRadius: BorderRadius.circular(AppMetric.pillRadius),
-          ),
-          labelColor: c.onPrimaryContainer,
+          labelColor: c.onSurface,
           unselectedLabelColor: c.onSurfaceVariant,
+          overlayColor: WidgetStatePropertyAll(
+            c.primary.withValues(alpha: .06),
+          ),
+          splashBorderRadius: BorderRadius.zero,
           labelStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 15,
             height: 1.4,
             fontWeight: FontWeight.w600,
             letterSpacing: 0,
           ),
           unselectedLabelStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 14.5,
             height: 1.4,
             fontWeight: FontWeight.w400,
             letterSpacing: 0,

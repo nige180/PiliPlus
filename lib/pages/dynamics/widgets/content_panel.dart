@@ -1,6 +1,7 @@
 // 内容
+import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -38,8 +39,13 @@ Widget content(
       moduleDynamic?.desc?.text ?? moduleDynamic?.major?.opus?.summary?.text;
   return Padding(
     padding: floor == 1
-        ? const EdgeInsets.fromLTRB(AppMetric.pagePaddingCompact, 0, 12, 8)
-        : const EdgeInsets.only(bottom: 8),
+        ? const EdgeInsets.fromLTRB(
+            AppMetric.dynamicPadH,
+            0,
+            AppMetric.dynamicPadH,
+            10,
+          )
+        : const EdgeInsets.fromLTRB(0, 2, 0, 6),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -60,9 +66,9 @@ Widget content(
                     child: Padding(
                       padding: const EdgeInsets.only(right: 4),
                       child: Icon(
-                        size: 18,
-                        CustomIcons.topic_tag,
-                        color: theme.colorScheme.primary,
+                        size: 16,
+                        AppIcons.topic,
+                        color: theme.colorScheme.blue,
                       ),
                     ),
                   ),
@@ -71,11 +77,13 @@ Widget content(
               ),
               style: TextStyle(
                 fontSize: floor != 1
-                    ? 14
+                    ? 13.5
                     : isDetail && !isSave
-                    ? 16
-                    : 15,
-                color: theme.colorScheme.primary,
+                    ? 15.5
+                    : 14.5,
+                height: 1.4,
+                fontWeight: FontWeight.w500,
+                color: theme.colorScheme.blue,
               ),
             ),
           ),
@@ -96,8 +104,16 @@ Widget content(
                 )
               : TextMore.rich(
                   style: floor == 1
-                      ? const TextStyle(fontSize: 16)
-                      : const TextStyle(fontSize: 15),
+                      ? TextStyle(
+                          fontSize: 15,
+                          height: 1.5,
+                          color: theme.colorScheme.onSurface,
+                        )
+                      : TextStyle(
+                          fontSize: 14,
+                          height: 1.5,
+                          color: theme.colorScheme.onSurface,
+                        ),
                   richNodes,
                   maxLines: isSave ? null : 6,
                   onShowMore: () => PageUtils.pushDynDetail(item, isPush: true),

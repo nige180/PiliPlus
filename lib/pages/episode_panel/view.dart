@@ -384,7 +384,7 @@ class _EpisodePanelState extends State<EpisodePanel>
     );
     if (!_isSidePanel) {
       return ColoredBox(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: Style.contentColor(Theme.of(context)),
         child: child,
       );
     }
@@ -729,7 +729,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       iconSize: 22,
       tooltip: isFav ? '取消订阅' : '订阅',
       icon: isFav
-          ? const Icon(Icons.notifications_off_outlined)
+          ? const Icon(AppIcons.notificationsOff)
           : const Icon(AppIcons.notificationsActive),
       onPressed: () => _onFavSeason(isFav),
     );
@@ -788,19 +788,19 @@ class _EpisodePanelState extends State<EpisodePanel>
         iconButton(
           iconSize: 22,
           tooltip: '跳至顶部',
-          icon: const Icon(Icons.vertical_align_top),
+          icon: const Icon(AppIcons.verticalAlignTop),
           onPressed: _jumpToTop,
         ),
         iconButton(
           iconSize: 22,
           tooltip: '跳至底部',
-          icon: const Icon(Icons.vertical_align_bottom),
+          icon: const Icon(AppIcons.verticalAlignBottom),
           onPressed: _jumpToBottom,
         ),
         iconButton(
           iconSize: 22,
           tooltip: '跳至当前',
-          icon: const Icon(Icons.my_location),
+          icon: const Icon(AppIcons.myLocation),
           onPressed: _jumpToCurrent,
         ),
         if (_isUgc) _buildDataReverseBtn,

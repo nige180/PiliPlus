@@ -201,7 +201,7 @@ class _DownloadPageState extends State<DownloadPage>
                       _controller.enableMultiSelect.value = true;
                     }
                   },
-                  icon: const Icon(Icons.edit_note),
+                  icon: const Icon(AppIcons.editNote),
                 ),
                 const SizedBox(width: 6),
               ],

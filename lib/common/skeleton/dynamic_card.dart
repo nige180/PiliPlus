@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/skeleton.dart';
 import 'package:PiliPlus/utils/global_data.dart';
 import 'package:material_ui/material_ui.dart';
@@ -94,7 +95,7 @@ class DynamicCardSkeleton extends StatelessWidget {
                     (e) => TextButton.icon(
                       onPressed: () {},
                       icon: const Icon(
-                        Icons.radio_button_unchecked_outlined,
+                        AppIcons.radioButtonUncheckedOutlined,
                         size: 20,
                       ),
                       style: buttonStyle,

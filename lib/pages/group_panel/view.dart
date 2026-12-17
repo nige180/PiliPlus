@@ -96,7 +96,7 @@ class _GroupPanelState extends State<GroupPanel> {
                 return ListTile(
                   onTap: onTap,
                   dense: true,
-                  leading: const Icon(Icons.group_outlined),
+                  leading: const Icon(AppIcons.group),
                   minLeadingWidth: 0,
                   title: Text(
                     '${item.name} (${item.count})',
@@ -139,7 +139,7 @@ class _GroupPanelState extends State<GroupPanel> {
           leading: IconButton(
             tooltip: '关闭',
             onPressed: Get.back,
-            icon: const Icon(Icons.close_outlined),
+            icon: const Icon(AppIcons.close),
           ),
           title: const Text(
             '设置关注分组',

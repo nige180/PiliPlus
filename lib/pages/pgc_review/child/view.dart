@@ -3,7 +3,6 @@ import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -23,7 +22,6 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -252,13 +250,13 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                             ...List.generate(5, (index) {
                               if (index <= item.score - 1) {
                                 return const Icon(
-                                  CustomIcons.star_favorite_solid,
+                                  AppIcons.favoriteActive,
                                   size: 13,
                                   color: Color(0xFFFFAD35),
                                 );
                               }
                               return Icon(
-                                CustomIcons.star_favorite_line,
+                                AppIcons.favorite,
                                 size: 14,
                                 color: theme.colorScheme.outlineVariant,
                               );
@@ -319,9 +317,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                             child: RotatedBox(
                               quarterTurns: 2,
                               child: Icon(
-                                isDislike
-                                    ? FontAwesomeIcons.solidThumbsUp
-                                    : FontAwesomeIcons.thumbsUp,
+                                isDislike ? AppIcons.likeActive : AppIcons.like,
                                 size: 16,
                                 color: isDislike ? primary : color,
                               ),
@@ -343,9 +339,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                             spacing: 4,
                             children: [
                               Icon(
-                                isLike
-                                    ? FontAwesomeIcons.solidThumbsUp
-                                    : FontAwesomeIcons.thumbsUp,
+                                isLike ? AppIcons.likeActive : AppIcons.like,
                                 size: 16,
                                 color: isLike ? primary : color,
                               ),

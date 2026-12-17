@@ -1,7 +1,6 @@
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/grpc/reply.dart';
 import 'package:PiliPlus/models/common/reply/reply_sort_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -13,7 +12,6 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
@@ -51,20 +49,20 @@ List<SettingsModel> get replySettings => [
   const SwitchModel(
     title: '发评反诈',
     subtitle: '发送评论后检查评论是否可见',
-    leading: Icon(CustomIcons.shield_reply),
+    leading: Icon(AppIcons.reply),
     setKey: SettingBoxKey.enableCommAntifraud,
     defaultVal: false,
   ),
   if (Platform.isAndroid)
     const SwitchModel(
       title: '使用「哔哩发评反诈」检查评论',
-      leading: Icon(FontAwesomeIcons.coins, size: 22),
+      leading: Icon(AppIcons.coin, size: 22),
       setKey: SettingBoxKey.biliSendCommAntifraud,
       defaultVal: false,
     ),
   SwitchModel(
     title: '屏蔽带货评论',
-    leading: const Icon(CustomIcons.shopping_bag_not_interested),
+    leading: const Icon(AppIcons.shoppingBag),
     setKey: SettingBoxKey.antiGoodsReply,
     defaultVal: false,
     onChanged: (value) => ReplyGrpc.antiGoodsReply = value,
@@ -127,7 +125,7 @@ List<SettingsModel> get replySettings => [
   ),
   PopupModel(
     title: '楼中楼评论展示',
-    leading: const Icon(Icons.subdirectory_arrow_right_outlined),
+    leading: const Icon(AppIcons.subdirectoryArrowRightOutlined),
     value: () => Pref.reply2SortType,
     items: ReplySortType.values.take(2),
     onSelected: (value, setState) => GStorage.setting

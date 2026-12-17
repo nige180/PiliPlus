@@ -222,7 +222,7 @@ class _VotePanelState extends State<VotePanel> {
                       color: theme.colorScheme.onSurfaceVariant.withValues(
                         alpha: .7,
                       ),
-                      Icons.keyboard_arrow_right,
+                      AppIcons.chevron,
                     ),
                   ],
                 ),
@@ -515,7 +515,7 @@ class PercentageChip extends StatelessWidget {
                       ),
                       if (selected)
                         Icon(
-                          Icons.check_circle,
+                          AppIcons.checkCircle,
                           size: 12,
                           color: colorScheme.onPrimaryContainer,
                         ),

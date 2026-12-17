@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
@@ -85,8 +86,8 @@ class _WebDavSettingPageState extends State<WebDavSettingPage> {
                   tooltip: '显示 / 隐藏密码',
                   onPressed: () => setState(() => _obscureText = !_obscureText),
                   icon: _obscureText
-                      ? const Icon(Icons.visibility)
-                      : const Icon(Icons.visibility_off),
+                      ? const Icon(AppIcons.visibility)
+                      : const Icon(AppIcons.visibilityOff),
                 ),
               ),
               obscureText: _obscureText,
@@ -137,7 +138,7 @@ class _WebDavSettingPageState extends State<WebDavSettingPage> {
         ),
         child: ViewInsetsSafeArea(
           child: FloatingActionButton(
-            child: const Icon(Icons.save),
+            child: const Icon(AppIcons.save),
             onPressed: () async {
               await GStorage.setting.putAll({
                 SettingBoxKey.webdavUri: _uriCtr.text,

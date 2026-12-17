@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
@@ -160,7 +161,7 @@ class _LivePageState extends State<LivePage>
             iconSize: 16,
             context: context,
             tooltip: '游戏赛事',
-            icon: const Icon(Icons.gamepad),
+            icon: const Icon(AppIcons.gamepad),
             onPressed: () => Get.toNamed(
               '/webview',
               parameters: {
@@ -176,7 +177,7 @@ class _LivePageState extends State<LivePage>
             iconSize: 16,
             context: context,
             tooltip: '全部标签',
-            icon: const Icon(Icons.widgets),
+            icon: const Icon(AppIcons.widgets),
             onPressed: () => Get.to(const LiveAreaPage()),
           ),
         ],
@@ -341,7 +342,7 @@ class _LivePageState extends State<LivePage>
                         color: colorScheme.onInverseSurface,
                       ),
                       child: Icon(
-                        Icons.keyboard_arrow_right,
+                        AppIcons.chevron,
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ),

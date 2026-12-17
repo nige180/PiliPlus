@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -139,7 +140,7 @@ class FavPgcItem extends StatelessWidget {
             child: iconButton(
               iconSize: 18,
               onPressed: onUpdateStatus,
-              icon: const Icon(Icons.more_vert),
+              icon: const Icon(AppIcons.moreVert),
               iconColor: colorScheme.onSurfaceVariant,
             ),
           ),

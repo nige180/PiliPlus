@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,7 +28,7 @@ Widget selectMask(
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.done_all_outlined,
+            AppIcons.doneAll,
             color: colorScheme.primary,
             semanticLabel: '取消选择',
           ),

@@ -171,7 +171,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
 
   Widget _buildHeader() {
     return SliverPinnedHeader(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Style.contentColor(Theme.of(context)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
           AppMetric.pagePaddingCompact,

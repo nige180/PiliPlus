@@ -156,7 +156,7 @@ class _EmotePanelState extends State<EmotePanel>
                                   'https://www.bilibili.com/h5/mall/emoji-package/home?navhide=1&${ThemeUtils.themeUrl(theme.isDark)}',
                             },
                           ),
-                          icon: const Icon(Icons.settings),
+                          icon: const Icon(AppIcons.settings),
                         ),
                       ),
                       Expanded(

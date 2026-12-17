@@ -96,7 +96,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                               }
                             },
                             label: const Text('播放全部'),
-                            icon: const Icon(Icons.playlist_play),
+                            icon: const Icon(AppIcons.playlistPlay),
                           ),
                         ),
                       )
@@ -143,7 +143,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                 IconButton(
                   tooltip: '取消',
                   onPressed: controller.handleSelect,
-                  icon: const Icon(Icons.close_outlined),
+                  icon: const Icon(AppIcons.close),
                 ),
                 Obx(
                   () {
@@ -234,7 +234,7 @@ class _FavDetailPageState extends State<FavDetailPage>
       if (controller.account.isLogin)
         PopupMenuButton(
           tooltip: '更多操作',
-          icon: const Icon(Icons.more_vert),
+          icon: const Icon(AppIcons.moreVert),
           itemBuilder: (context) {
             final isOwner = controller.isOwner;
             final folderInfo = controller.folderInfo.value;
@@ -406,7 +406,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                             tooltip: '${isFav ? '取消' : ''}收藏',
                             onPressed: () => controller.onFav(isFav),
                             icon: isFav
-                                ? const Icon(Icons.favorite)
+                                ? const Icon(AppIcons.favorite)
                                 : const Icon(AppIcons.favoriteBorder),
                             bgColor: isFav
                                 ? theme.colorScheme.secondaryContainer

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
 import 'package:PiliPlus/models/common/video/video_type.dart';
@@ -105,7 +106,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
       padding: EdgeInsets.zero,
       position: PopupMenuPosition.under,
       icon: Icon(
-        Icons.more_vert_outlined,
+        AppIcons.moreVert,
         color: colorScheme.onSurfaceVariant,
         size: 18,
       ),

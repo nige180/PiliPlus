@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -148,12 +150,12 @@ abstract final class ReplyUtils {
                         ? Icon(
                             size: 22,
                             color: color,
-                            Icons.highlight_off_outlined,
+                            AppIcons.highlightOff,
                           )
                         : Icon(
                             size: 22,
                             color: color,
-                            Icons.check_circle_outline_rounded,
+                            AppIcons.checkCircle,
                           ),
                   ),
                   TextSpan(

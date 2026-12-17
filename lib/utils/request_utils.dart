@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:convert' show jsonEncode;
 import 'dart:math';
 
@@ -369,12 +371,12 @@ abstract final class RequestUtils {
                             ? Icon(
                                 size: 22,
                                 color: color,
-                                Icons.check_circle_outline_rounded,
+                                AppIcons.checkCircle,
                               )
                             : Icon(
                                 size: 22,
                                 color: color,
-                                Icons.highlight_off_outlined,
+                                AppIcons.highlightOff,
                               ),
                       ),
                       TextSpan(

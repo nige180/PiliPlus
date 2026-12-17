@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
@@ -67,6 +69,7 @@ class VideoReplyReplyPanel extends CommonSlidePage {
         'enterUri': ?uri?.toString(), // save panel
       },
       () => SimpleScaffold(
+        backgroundColor: Style.contentColor(Theme.of(Get.context!)),
         appBar: AppBar(
           title: const Text(
             '评论详情',
@@ -79,7 +82,7 @@ class VideoReplyReplyPanel extends CommonSlidePage {
               onPressed: uri == null
                   ? null
                   : () => PiliScheme.routePush(uri, businessId: type),
-              icon: const Icon(Icons.open_in_browser),
+              icon: const Icon(AppIcons.openInBrowser),
             ),
           ],
         ),
@@ -234,9 +237,9 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
         ),
         SliverToBoxAdapter(
           child: Divider(
-            height: 20,
-            color: theme.dividerColor.withValues(alpha: 0.1),
-            thickness: 6,
+            height: 12,
+            color: theme.dividerColor,
+            thickness: AppMetric.cardBorderWidth,
           ),
         ),
       ],
@@ -245,7 +248,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
 
   Widget _sortWidget(ColorScheme colorScheme) {
     return SliverPinnedHeader(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Style.contentColor(Theme.of(context)),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
@@ -300,7 +303,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                   );
                 }
               },
-              icon: const Icon(Icons.view_comfortable_outlined, size: 22),
+              icon: const Icon(AppIcons.viewComfortableOutlined, size: 22),
               color: colorScheme.onSurfaceVariant,
               tooltip: '线程化展示',
             ),

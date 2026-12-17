@@ -114,7 +114,7 @@ class ImSettingsItem extends StatelessWidget {
                 item.redirect.selectedSummary,
                 style: TextStyle(fontSize: 14, color: outline),
               ),
-            Icon(color: outline, Icons.keyboard_arrow_right),
+            Icon(color: outline, AppIcons.chevron),
           ],
         ),
       );

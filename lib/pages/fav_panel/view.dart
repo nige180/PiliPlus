@@ -85,10 +85,10 @@ class _FavPanelState extends State<FavPanel> {
                     leading: BiliUtils.isPublicFav(item.attr)
                         ? isFull
                               ? Icon(
-                                  Icons.folder_outlined,
+                                  AppIcons.folder,
                                   color: colorScheme.onSurfaceVariant,
                                 )
-                              : const Icon(Icons.folder_outlined)
+                              : const Icon(AppIcons.folder)
                         : isFull
                         ? Icon(
                             AppIcons.lock,
@@ -111,7 +111,7 @@ class _FavPanelState extends State<FavPanel> {
                             child: Icon(
                               size: 21.6,
                               color: colorScheme.onSurfaceVariant,
-                              Icons.indeterminate_check_box_outlined,
+                              AppIcons.checkBoxIndeterminate,
                             ),
                           )
                         : Transform.scale(
@@ -147,7 +147,7 @@ class _FavPanelState extends State<FavPanel> {
           leading: IconButton(
             tooltip: '关闭',
             onPressed: Get.back,
-            icon: const Icon(Icons.close_outlined),
+            icon: const Icon(AppIcons.close),
           ),
           title: const Text(
             '添加到收藏夹',

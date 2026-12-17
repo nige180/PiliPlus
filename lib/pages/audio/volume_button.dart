@@ -79,9 +79,9 @@ class _VolumeButtonState extends State<VolumeButton> {
               padding: const .all(10.0),
               child: Icon(
                 volume == 0.0
-                    ? Icons.volume_off
+                    ? AppIcons.volumeOff
                     : volume < 0.5
-                    ? Icons.volume_down
+                    ? AppIcons.volumeDown
                     : AppIcons.volumeUp,
                 color: theme.onSurfaceVariant,
                 size: 22.0,

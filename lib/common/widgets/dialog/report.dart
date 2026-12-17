@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/radio_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -233,9 +234,7 @@ class _CheckBoxTextState extends State<CheckBoxText> {
           children: [
             Icon(
               size: 22,
-              _selected
-                  ? Icons.check_box_outlined
-                  : Icons.check_box_outline_blank,
+              _selected ? AppIcons.checkBox : AppIcons.checkBoxBlank,
               color: _selected
                   ? colorScheme.primary
                   : colorScheme.onSurfaceVariant,

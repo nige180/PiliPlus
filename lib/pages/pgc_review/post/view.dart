@@ -1,6 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
 import 'package:PiliPlus/http/pgc.dart';
 import 'package:PiliPlus/utils/accounts.dart';
@@ -106,12 +105,12 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                     return Obx(
                       () => index <= _score.value - 1
                           ? const Icon(
-                              CustomIcons.star_favorite_solid,
+                              AppIcons.favoriteActive,
                               size: 50,
                               color: Color(0xFFFFAD35),
                             )
                           : Icon(
-                              CustomIcons.star_favorite_line,
+                              AppIcons.favorite,
                               size: 50,
                               color: theme.colorScheme.outlineVariant,
                             ),
@@ -177,9 +176,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
                     children: [
                       Icon(
                         size: 22,
-                        shareFeed
-                            ? Icons.check_box_outlined
-                            : Icons.check_box_outline_blank_outlined,
+                        shareFeed ? AppIcons.checkBox : AppIcons.checkBoxBlank,
                         color: color,
                       ),
                       Text(' 分享到动态', style: TextStyle(color: color)),

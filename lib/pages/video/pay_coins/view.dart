@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:math' show max;
@@ -437,8 +439,8 @@ class _PayCoinsPageState extends State<PayCoinsPage>
                         Obx(
                           () => Icon(
                             _coinWithLike.value
-                                ? Icons.check_box_outlined
-                                : Icons.check_box_outline_blank,
+                                ? AppIcons.checkBox
+                                : AppIcons.checkBoxBlank,
                             size: 20,
                             color: Colors.white,
                           ),

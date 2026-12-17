@@ -1,4 +1,3 @@
-import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
@@ -29,7 +28,7 @@ Widget livePanelSub(
   EdgeInsets padding;
   if (floor == 1) {
     padding = const EdgeInsets.symmetric(
-      horizontal: AppMetric.pagePaddingCompact,
+      horizontal: 14,
     );
   } else {
     padding = EdgeInsets.zero;
@@ -83,7 +82,7 @@ Widget livePanelSub(
                   height: 80,
                   alignment: Alignment.bottomLeft,
                   padding: const EdgeInsets.fromLTRB(
-                    AppMetric.pagePaddingCompact,
+                    14,
                     0,
                     12,
                     12,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:async';
@@ -72,6 +73,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: AppBar(
         title: const Text('账号资料', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
@@ -459,7 +461,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
             ?widget,
           if (needIcon)
             Icon(
-              Icons.keyboard_arrow_right,
+              AppIcons.chevron,
               color: theme.colorScheme.onSurfaceVariant,
             )
           else

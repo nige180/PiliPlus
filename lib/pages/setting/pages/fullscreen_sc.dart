@@ -1,9 +1,9 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/extra_hittest_stack.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models_new/live/live_superchat/item.dart';
@@ -241,7 +241,7 @@ class _FullScreenScState extends State<FullScreenSc> {
                   ),
                   child: Icon(
                     size: 18,
-                    CustomIcons.open_in_full_rotate_45,
+                    AppIcons.openInFull,
                     color: _colorScheme.onSecondaryContainer,
                   ),
                 ),

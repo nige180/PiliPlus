@@ -1,11 +1,12 @@
 // dart format width=120
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:ui' as ui;
 // 下面的 LevelCanvas 仍在用无前缀的 ui 类型（ParagraphBuilder/PictureRecorder 等），
 // 所以需要同时保留不带前缀的导入，否则这些类解析不到。
 import 'dart:ui';
 
-import 'package:PiliPlus/common/widgets/bili_icon.dart'
-    show BiliLevelPath, parseSvgPath;
+import 'package:PiliPlus/common/widgets/bili_icon.dart' show BiliLevelPath, parseSvgPath;
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -150,12 +151,12 @@ extension type LevelCanvas(Canvas _) implements Canvas {
       (ParagraphBuilder(
           ParagraphStyle(
             fontSize: 460,
-            fontFamily: Icons.bolt_rounded.fontFamily,
+            fontFamily: AppIcons.boltRounded.fontFamily,
             height: 1,
             fontWeight: FontWeight.w900,
             textDirection: TextDirection.ltr,
           ),
-        )..addText(.fromCharCode(Icons.bolt_rounded.codePoint))).build()
+        )..addText(.fromCharCode(AppIcons.boltRounded.codePoint))).build()
         ..layout(const ParagraphConstraints(width: double.infinity));
   void drawBolt() => drawParagraph(_boltIcon, const Offset(840, 5));
 

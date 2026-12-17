@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/download/bili_download_entry_info.dart';
@@ -58,7 +59,7 @@ class _DownloadSearchPageState
           controller.enableMultiSelect.value = true;
         }
       },
-      icon: const Icon(Icons.edit_note),
+      icon: const Icon(AppIcons.editNote),
     ),
   ];
 

@@ -40,7 +40,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
       id: 2,
       title: '设置为默认长按倍速',
       icon: const Icon(
-        Icons.speed_sharp,
+        AppIcons.speedSharp,
         size: 21,
       ),
     ),

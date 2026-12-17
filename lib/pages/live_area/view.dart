@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -353,7 +354,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
               return iconButton(
                 size: 16,
                 iconSize: 12,
-                icon: const Icon(Icons.horizontal_rule),
+                icon: const Icon(AppIcons.horizontalRule),
                 bgColor: isDark
                     ? theme.colorScheme.error
                     : theme.colorScheme.errorContainer,

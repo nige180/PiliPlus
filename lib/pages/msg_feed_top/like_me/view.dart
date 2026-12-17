@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -35,6 +37,7 @@ class _LikeMePageState extends State<LikeMePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: AppBar(
         title: const Text('收到的赞', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
@@ -47,7 +50,7 @@ class _LikeMePageState extends State<LikeMePage> {
             ),
             icon: Icon(
               size: 20,
-              Icons.settings,
+              AppIcons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),
           ),
@@ -340,7 +343,7 @@ class _LikeMePageState extends State<LikeMePage> {
             if (item.item?.image?.isNotEmpty == true) const SizedBox(width: 4),
             Icon(
               size: 18,
-              Icons.notifications_off,
+              AppIcons.notificationsOff,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ],

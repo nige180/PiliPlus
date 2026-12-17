@@ -140,7 +140,7 @@ class _AboutPageState extends State<AboutPage> {
                   semanticsLabel: '与你一起，发现不一样的世界',
                 ),
                 const Icon(
-                  Icons.accessibility_new,
+                  AppIcons.accessibilityNew,
                   semanticLabel: "无障碍适配",
                   size: 18,
                 ),
@@ -158,7 +158,7 @@ class _AboutPageState extends State<AboutPage> {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            leading: const Icon(Icons.commit_outlined),
+            leading: const Icon(AppIcons.commitOutlined),
             trailing: Text(
               currentVersion,
               style: subTitleStyle,
@@ -189,7 +189,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
           ),
           ListTile(
             onTap: () => PageUtils.launchURL(Constants.sourceCodeUrl),
-            leading: const Icon(Icons.code),
+            leading: const Icon(AppIcons.code),
             title: const Text(
               'Source Code',
               maxLines: 2,
@@ -206,18 +206,22 @@ Commit Hash: ${BuildConfig.commitHash}''',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
+              trailing: Icon(
+                AppIcons.arrowForwardLine,
+                size: 16,
+                color: outline,
+              ),
             ),
           ListTile(
             onTap: () =>
                 PageUtils.launchURL('${Constants.sourceCodeUrl}/issues'),
-            leading: const Icon(Icons.feedback_outlined),
+            leading: const Icon(AppIcons.feedbackOutlined),
             title: const Text(
               '问题反馈',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
+            trailing: Icon(AppIcons.arrowForwardLine, size: 16, color: outline),
           ),
           ListTile(
             onTap: () => Get.toNamed('/logs'),
@@ -225,14 +229,14 @@ Commit Hash: ${BuildConfig.commitHash}''',
             onSecondaryTap: PlatformUtils.isMobile
                 ? null
                 : LoggerUtils.clearLogs,
-            leading: const Icon(Icons.bug_report_outlined),
+            leading: const Icon(AppIcons.bugReportOutlined),
             title: const Text(
               '错误日志',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
             subtitle: Text('长按清除日志', style: subTitleStyle),
-            trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
+            trailing: Icon(AppIcons.arrowForwardLine, size: 16, color: outline),
           ),
           ListTile(
             onTap: () {
@@ -279,7 +283,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            leading: const Icon(Icons.import_export_outlined),
+            leading: const Icon(AppIcons.importExport),
             onTap: () => showImportExportDialog<Map<String, dynamic>>(
               context,
               title: '登录信息',
@@ -296,7 +300,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
               overflow: TextOverflow.ellipsis,
             ),
             dense: false,
-            leading: const Icon(Icons.import_export_outlined),
+            leading: const Icon(AppIcons.importExport),
             onTap: () => showImportExportDialog<Map<String, dynamic>>(
               context,
               title: '设置',
@@ -312,7 +316,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
               overflow: TextOverflow.ellipsis,
             ),
             dense: false,
-            leading: const Icon(Icons.archive_outlined),
+            leading: const Icon(AppIcons.archiveOutlined),
             onTap: () => showDataImportExportDialog(context),
           ),
           ListTile(
@@ -321,7 +325,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            leading: const Icon(Icons.settings_backup_restore_outlined),
+            leading: const Icon(AppIcons.settingsBackupRestoreOutlined),
             onTap: () => showDialog(
               context: context,
               builder: (context) {

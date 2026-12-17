@@ -157,7 +157,7 @@ abstract class BaseVideoWebState<
       size: size,
       iconSize: iconSize,
       tooltip: canBackward ? '上一页' : null,
-      icon: const Icon(Icons.keyboard_arrow_left),
+      icon: const Icon(AppIcons.keyboardArrowLeft),
       onPressed: canBackward ? () => controller.jumpToPage(page - 1) : null,
     );
 
@@ -165,7 +165,7 @@ abstract class BaseVideoWebState<
       size: size,
       iconSize: iconSize,
       tooltip: canForward ? '下一页' : null,
-      icon: const Icon(Icons.keyboard_arrow_right),
+      icon: const Icon(AppIcons.chevron),
       onPressed: canForward ? () => controller.jumpToPage(page + 1) : null,
     );
 

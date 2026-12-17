@@ -7,7 +7,6 @@ import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
@@ -308,7 +307,7 @@ Widget _replyTranslateButton({
         spacing: 3,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.translate, size: 16, color: color),
+          Icon(AppIcons.translate, size: 16, color: color),
           Text(label, style: textStyle.copyWith(color: color)),
         ],
       ),
@@ -822,7 +821,7 @@ class ReplyItemGrpc extends StatelessWidget {
             label: '回复',
             textStyle: textStyle,
             icon: Icon(
-              Icons.reply,
+              AppIcons.reply,
               size: 18,
               color: colorScheme.onSurfaceVariant,
             ),
@@ -1419,7 +1418,7 @@ class ReplyItemGrpc extends StatelessWidget {
               return;
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.error_outline, color: errorColor, size: 19),
+            leading: Icon(AppIcons.errorOutline, color: errorColor, size: 19),
             title: Text(
               '屏蔽',
               style: TextStyle(fontSize: 15, color: errorColor),
@@ -1460,7 +1459,7 @@ class ReplyItemGrpc extends StatelessWidget {
               );
             },
             minLeadingWidth: 0,
-            leading: Icon(Icons.error_outline, color: errorColor, size: 19),
+            leading: Icon(AppIcons.errorOutline, color: errorColor, size: 19),
             title: Text(
               '举报',
               style: style.copyWith(color: errorColor),
@@ -1475,7 +1474,7 @@ class ReplyItemGrpc extends StatelessWidget {
               onToggleTop?.call(item);
             },
             minLeadingWidth: 0,
-            leading: const Icon(Icons.vertical_align_top, size: 19),
+            leading: const Icon(AppIcons.verticalAlignTop, size: 19),
             title: Text(
               '${replyItem.replyControl.isUpTop ? '取消' : ''}置顶',
               style: style,
@@ -1489,7 +1488,7 @@ class ReplyItemGrpc extends StatelessWidget {
             Utils.copyText(message);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.copy_all_outlined, size: 19),
+          leading: const Icon(AppIcons.copyAllOutlined, size: 19),
           title: Text(
             '复制全部',
             style: style,
@@ -1517,7 +1516,7 @@ class ReplyItemGrpc extends StatelessWidget {
             SavePanel.toSavePanel(upMid: upMid, item: item);
           },
           minLeadingWidth: 0,
-          leading: const Icon(Icons.save_alt, size: 19),
+          leading: const Icon(AppIcons.saveAlt, size: 19),
           title: Text(
             '保存评论',
             style: style,
@@ -1532,7 +1531,7 @@ class ReplyItemGrpc extends StatelessWidget {
               SavePanel.toSavePanel(upMid: upMid, item: getReplyChain!());
             },
             minLeadingWidth: 0,
-            leading: const Icon(Icons.save_alt, size: 19),
+            leading: const Icon(AppIcons.saveAlt, size: 19),
             title: Text(
               '保存评论链',
               style: style,
@@ -1547,7 +1546,7 @@ class ReplyItemGrpc extends StatelessWidget {
               onCheckReply?.call(item);
             },
             minLeadingWidth: 0,
-            leading: const Icon(CustomIcons.shield_reply, size: 19),
+            leading: const Icon(AppIcons.reply, size: 19),
             title: Text(
               '检查评论',
               style: style,

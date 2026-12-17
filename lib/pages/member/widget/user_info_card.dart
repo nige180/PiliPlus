@@ -299,12 +299,12 @@ class UserInfoCard extends StatelessWidget {
                   ),
                   child: card.officialVerify?.type == 0
                       ? const Icon(
-                          Icons.offline_bolt,
+                          AppIcons.offlineBolt,
                           color: BiliColors.yellow,
                           size: 18,
                         )
                       : const Icon(
-                          Icons.offline_bolt,
+                          AppIcons.offlineBolt,
                           color: Colors.lightBlueAccent,
                           size: 18,
                         ),
@@ -512,7 +512,7 @@ class UserInfoCard extends StatelessWidget {
                   );
                 }
               },
-              icon: const Icon(Icons.mail_outline, size: 21),
+              icon: const Icon(AppIcons.mailOutline, size: 21),
               tooltip: '发消息',
               style: ButtonStyle(
                 side: WidgetStatePropertyAll(
@@ -840,7 +840,7 @@ class UserInfoCard extends StatelessWidget {
           if (prInfo.url?.isNotEmpty ?? false) ...[
             const SizedBox(width: 10),
             Icon(
-              Icons.keyboard_arrow_right,
+              AppIcons.chevron,
               color: textColor,
             ),
           ],
@@ -944,7 +944,7 @@ class UserInfoCard extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.keyboard_arrow_right,
+              AppIcons.chevron,
               size: 20,
               color: colorScheme.onSurfaceVariant,
             ),
@@ -1032,7 +1032,7 @@ class UserInfoCard extends StatelessWidget {
             style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
           ),
           Icon(
-            Icons.keyboard_arrow_right,
+            AppIcons.chevron,
             size: 20,
             color: colorScheme.onSurfaceVariant,
           ),

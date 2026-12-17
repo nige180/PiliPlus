@@ -1,8 +1,10 @@
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/dyn_content.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/module_panel.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
+import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:get/get.dart';
@@ -47,16 +49,6 @@ Widget forwardPanel(
     );
   }
 
-  child = Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-    color: theme.dividerColor.withValues(alpha: 0.08),
-    child: child,
-  );
-
-  if (isNoneMajor) {
-    return child;
-  }
-
   void showMore() {
     String? title, cover, bvid;
     switch (orig.type) {
@@ -94,11 +86,35 @@ Widget forwardPanel(
     }
   }
 
-  return InkWell(
-    onTap: () => PageUtils.pushDynDetail(orig),
-    onLongPress: showMore,
-    onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
-    child: child,
+  // B 站转发动态：卡片内嵌中性浅灰圆角引用块，与主内容形成层级。
+  final quote = Material(
+    color: theme.colorScheme.surfaceContainerHighest,
+    borderRadius: BorderRadius.circular(8),
+    clipBehavior: Clip.antiAlias,
+    child: isNoneMajor
+        ? Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            child: child,
+          )
+        : InkWell(
+            onTap: () => PageUtils.pushDynDetail(orig),
+            onLongPress: showMore,
+            onSecondaryTap: PlatformUtils.isMobile ? null : showMore,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+              child: child,
+            ),
+          ),
+  );
+
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppMetric.dynamicPadH,
+      2,
+      AppMetric.dynamicPadH,
+      8,
+    ),
+    child: quote,
   );
 }
 
@@ -116,7 +132,12 @@ Widget _forwardAuthor({
             : null,
         child: Text(
           '${isNormalAuth ? '@' : ''}${moduleAuthor.name}',
-          style: TextStyle(color: theme.colorScheme.primary),
+          style: TextStyle(
+            fontSize: 14,
+            height: 1.35,
+            fontWeight: FontWeight.w500,
+            color: theme.colorScheme.blue,
+          ),
         ),
       ),
       const SizedBox(width: 6),
@@ -129,7 +150,8 @@ Widget _forwardAuthor({
             : DateFormatUtils.dateFormat(moduleAuthor.pubTs),
         style: TextStyle(
           color: theme.colorScheme.onSurfaceVariant,
-          fontSize: theme.textTheme.labelSmall!.fontSize,
+          fontSize: 12,
+          height: 1.35,
         ),
       ),
     ],

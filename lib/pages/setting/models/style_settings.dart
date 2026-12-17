@@ -100,14 +100,14 @@ List<SettingsModel> get styleSettings => [
   if (PlatformUtils.isDesktop) ...[
     const SwitchModel(
       title: '显示窗口标题栏',
-      leading: Icon(Icons.window),
+      leading: Icon(AppIcons.window),
       setKey: SettingBoxKey.showWindowTitleBar,
       defaultVal: true,
       needReboot: true,
     ),
     const SwitchModel(
       title: '显示托盘图标',
-      leading: Icon(Icons.donut_large_rounded),
+      leading: Icon(AppIcons.donutLargeRounded),
       setKey: SettingBoxKey.showTrayIcon,
       defaultVal: true,
       needReboot: true,
@@ -281,7 +281,7 @@ List<SettingsModel> get styleSettings => [
   ),
   PopupModel(
     title: '动态未读标记',
-    leading: const Icon(Icons.motion_photos_on_outlined),
+    leading: const Icon(AppIcons.motionPhotosOnOutlined),
     value: () => Pref.dynamicBadgeType,
     items: DynamicBadgeMode.values,
     onSelected: _setDynBadge,
@@ -314,7 +314,7 @@ List<SettingsModel> get styleSettings => [
   ),
   NormalModel(
     title: '用户页默认展示TAB',
-    leading: const Icon(Icons.tab),
+    leading: const Icon(AppIcons.tab),
     getSubtitle: () => '当前优先展示「${Pref.memberTab.title}」',
     onTap: _showMemberTabDialog,
   ),
@@ -460,7 +460,7 @@ List<SettingsModel> get styleSettings => [
     NormalModel(
       onTap: (context, setState) => Get.toNamed('/displayModeSetting'),
       title: '屏幕帧率',
-      leading: const Icon(Icons.autofps_select_outlined),
+      leading: const Icon(AppIcons.autofpsSelectOutlined),
     ),
 ];
 
@@ -898,7 +898,7 @@ NormalModel _useSSDModel() {
 
   return NormalModel(
     title: '使用SSD（Server-Side Decoration）',
-    leading: const Icon(Icons.web_asset),
+    leading: const Icon(AppIcons.webAsset),
     onTap: onChanged,
     getTrailing: (theme) => Builder(
       builder: (context) => Transform.scale(

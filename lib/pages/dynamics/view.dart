@@ -39,7 +39,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
         height: 44,
         margin: isRight ? const .only(right: 16) : const .only(left: 16),
         decoration: BoxDecoration(
-          color: colorScheme.primaryContainer,
+          color: colorScheme.primary,
           borderRadius: BorderRadius.circular(AppMetric.controlRadius),
         ),
         child: IconButton(
@@ -47,7 +47,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
           style: IconButton.styleFrom(
             padding: EdgeInsets.zero,
             minimumSize: const Size.square(44),
-            foregroundColor: colorScheme.onPrimaryContainer,
+            foregroundColor: colorScheme.onPrimary,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             shape: const RoundedRectangleBorder(
               borderRadius: Style.controlRadius,
@@ -179,22 +179,27 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: PreferredSize(
         preferredSize: const .fromHeight(56),
-        child: Row(
-          children: [
-            ?leading,
-            Expanded(
-              child: AtlasLibraryFilter(
-                controller: _dynamicsController.tabController,
-                labels: [for (final item in DynamicsTabType.values) item.label],
-                onTap: (index) {
-                  if (!_dynamicsController.tabController.indexIsChanging) {
-                    _dynamicsController.animateToTop();
-                  }
-                },
+        child: ColoredBox(
+          color: Style.cardColor(Theme.of(context)),
+          child: Row(
+            children: [
+              ?leading,
+              Expanded(
+                child: AtlasLibraryFilter(
+                  controller: _dynamicsController.tabController,
+                  labels: [
+                    for (final item in DynamicsTabType.values) item.label,
+                  ],
+                  onTap: (index) {
+                    if (!_dynamicsController.tabController.indexIsChanging) {
+                      _dynamicsController.animateToTop();
+                    }
+                  },
+                ),
               ),
-            ),
-            actions,
-          ],
+              actions,
+            ],
+          ),
         ),
       ),
       drawer: drawer,

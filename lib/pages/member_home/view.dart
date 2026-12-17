@@ -207,7 +207,9 @@ class _MemberHomeState extends State<MemberHome>
                       child: Padding(
                         padding: const .only(left: 10),
                         child: Icon(
-                          visible ? Icons.visibility : Icons.visibility_off,
+                          visible
+                              ? AppIcons.visibility
+                              : AppIcons.visibilityOff,
                           size: 17,
                           color: outline,
                         ),

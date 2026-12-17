@@ -8,7 +8,6 @@ import 'dart:ui';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/extra_hittest_stack.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
@@ -667,7 +666,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         // ),
         PopupMenuButton(
           tooltip: '更多操作',
-          icon: const Icon(Icons.more_vert, size: 20),
+          icon: const Icon(AppIcons.moreVert, size: 20),
           itemBuilder: (BuildContext context) {
             final liveUrl =
                 'https://live.bilibili.com/${liveController.roomId}';
@@ -750,7 +749,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                   spacing: 10,
                   mainAxisSize: .min,
                   children: [
-                    Icon(Icons.open_in_browser, size: 19),
+                    Icon(AppIcons.openInBrowser, size: 19),
                     Text('浏览器打开'),
                   ],
                 ),
@@ -782,7 +781,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.forward_to_inbox, size: 19),
+                      Icon(AppIcons.forwardToInbox, size: 19),
                       Text('分享至消息'),
                     ],
                   ),
@@ -907,12 +906,12 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                         icon: enableShowLiveDanmaku
                             ? const Icon(
                                 size: 22,
-                                CustomIcons.dm_on,
+                                AppIcons.subtitles,
                                 color: baseWhite,
                               )
                             : const Icon(
                                 size: 22,
-                                CustomIcons.dm_off,
+                                AppIcons.subtitlesOffOutlined,
                                 color: baseWhite,
                               ),
                       ),
@@ -952,7 +951,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                               child: Icon(
                                 size: 22,
                                 color: baseWhite,
-                                Icons.thumb_up_off_alt,
+                                AppIcons.like,
                               ),
                             ),
                           ),
@@ -1001,7 +1000,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     icon: const Icon(
                       size: 22,
                       color: baseWhite,
-                      Icons.emoji_emotions_outlined,
+                      AppIcons.emojiEmotions,
                     ),
                   ),
                 ),

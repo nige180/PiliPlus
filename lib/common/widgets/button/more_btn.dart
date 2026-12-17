@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 Widget moreTextButton({
@@ -17,7 +18,7 @@ Widget moreTextButton({
           child: Icon(
             size: 22,
             color: color,
-            Icons.keyboard_arrow_right,
+            AppIcons.chevron,
           ),
         ),
       ],

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
@@ -126,7 +128,7 @@ class _DownloadDetailPageState extends State<DownloadDetailPage>
                       this.enableMultiSelect.value = true;
                     }
                   },
-                  icon: const Icon(Icons.edit_note),
+                  icon: const Icon(AppIcons.editNote),
                 ),
                 const SizedBox(width: 6),
               ],

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/extra_hittest_stack.dart';
@@ -122,7 +123,7 @@ class PendantAvatar extends StatelessWidget {
               Icon(
                 size: fontSize + 3,
                 applyTextScaling: true,
-                Icons.equalizer_rounded,
+                AppIcons.equalizer,
                 color: colorScheme.onSecondaryContainer,
               ),
               Text(
@@ -149,7 +150,7 @@ class PendantAvatar extends StatelessWidget {
         semanticsLabel: badgeType.desc,
       ),
       _ => Icon(
-        Icons.offline_bolt,
+        AppIcons.offlineBolt,
         color: badgeType.color,
         size: badgeSize,
         semanticLabel: badgeType.desc,

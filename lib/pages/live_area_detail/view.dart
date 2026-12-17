@@ -123,7 +123,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                       iconButton(
                         iconSize: 20,
                         tooltip: '显示菜单',
-                        icon: const Icon(Icons.menu),
+                        icon: const Icon(AppIcons.menu),
                         onPressed: () =>
                             _showTags(context, theme, bottom, response),
                       ),

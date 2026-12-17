@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -87,7 +88,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
               overflow: TextOverflow.ellipsis,
             ),
             trailing: Icon(
-              Icons.keyboard_arrow_right,
+              AppIcons.chevron,
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
@@ -169,7 +170,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                         ),
                         trailing: Icon(
                           size: 22,
-                          Icons.keyboard_arrow_right,
+                          AppIcons.chevron,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       );

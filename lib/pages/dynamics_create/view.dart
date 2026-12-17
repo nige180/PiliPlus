@@ -6,7 +6,6 @@ import 'dart:math' show max;
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/button/toolbar_icon_button.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/draggable_sheet/dyn.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/text_field.dart';
@@ -187,7 +186,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(right: 4),
                                     child: Icon(
-                                      CustomIcons.topic_tag,
+                                      AppIcons.topic,
                                       size: 18,
                                       color: hasTopic
                                           ? null
@@ -350,7 +349,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               ),
               onPressed: Get.back,
               icon: Icon(
-                Icons.arrow_back_outlined,
+                AppIcons.back,
                 size: 18,
                 color: theme.colorScheme.onSecondaryContainer,
               ),
@@ -403,7 +402,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             children: [
               Icon(
                 size: 19,
-                index == 0 ? Icons.visibility : Icons.visibility_off,
+                index == 0 ? AppIcons.visibility : AppIcons.visibilityOff,
               ),
               const SizedBox(width: 4),
               Text(index == 0 ? '所有人可见' : '仅自己可见'),
@@ -418,7 +417,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           children: [
             Icon(
               size: 19,
-              _isPrivate.value ? Icons.visibility_off : Icons.visibility,
+              _isPrivate.value ? AppIcons.visibilityOff : AppIcons.visibility,
               color: color,
             ),
             const SizedBox(width: 4),
@@ -432,7 +431,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             ),
             Icon(
               size: 20,
-              Icons.keyboard_arrow_right,
+              AppIcons.chevron,
               color: color,
             ),
           ],
@@ -489,7 +488,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
             ),
             Icon(
               size: 20,
-              Icons.keyboard_arrow_right,
+              AppIcons.chevron,
               color: color,
             ),
           ],
@@ -649,7 +648,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         children: [
           item(
             onTap: _onReserve,
-            icon: Icon(CustomIcons.live_reserve, size: 28, color: color),
+            icon: Icon(AppIcons.eventAvailable, size: 28, color: color),
             title: '直播预约',
           ),
         ],

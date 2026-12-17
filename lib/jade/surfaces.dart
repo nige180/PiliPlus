@@ -23,7 +23,6 @@ class JadeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final c = theme.colorScheme;
-    final dark = c.brightness == Brightness.dark;
     return Material(
       color: Colors.transparent,
       child: Padding(
@@ -35,19 +34,8 @@ class JadeHeader extends StatelessWidget {
             Expanded(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: Style.cardColor(theme),
+                  color: c.surfaceContainerHigh,
                   borderRadius: Style.pillRadius,
-                  border: Border.all(
-                    color: c.outlineVariant,
-                    width: AppMetric.cardBorderWidth,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: dark ? .22 : .04),
-                      blurRadius: 10,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
                 ),
                 child: Material(
                   type: MaterialType.transparency,
@@ -58,27 +46,27 @@ class JadeHeader extends StatelessWidget {
                       onTap: onSearch,
                       borderRadius: Style.pillRadius,
                       child: SizedBox(
-                        height: 40,
+                        height: 38,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: AppMetric.pagePaddingCompact,
+                            horizontal: 12,
                           ),
                           child: Row(
                             children: [
                               Icon(
                                 AppIcons.search,
                                 size: 20,
-                                color: c.primary,
+                                color: c.onSurfaceVariant,
                                 semanticLabel: '搜索',
                               ),
-                              const SizedBox(width: 8),
+                              const SizedBox(width: 6),
                               Expanded(
                                 child: Text(
                                   hint.isEmpty ? '搜索视频、作者或番剧' : hint,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 13.5,
                                     height: 1.35,
                                     letterSpacing: 0,
                                     color: c.onSurfaceVariant,
@@ -103,8 +91,7 @@ class JadeHeader extends StatelessWidget {
   }
 }
 
-/// 悬浮式底部导航坞：略窄于屏幕的圆角卡片，带轻描边与柔和投影，
-/// 选中项使用主色容器胶囊 + 品牌色文字。
+/// B 站官方风底部主导航：通栏白底 + 顶部分隔线，品牌粉选中态。
 class JadeDock extends StatelessWidget {
   const JadeDock({
     super.key,
@@ -124,115 +111,80 @@ class JadeDock extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final c = theme.colorScheme;
-    final dark = c.brightness == Brightness.dark;
-    final safe = MediaQuery.viewPaddingOf(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        AppMetric.dockMarginH + safe.left,
-        0,
-        AppMetric.dockMarginH + safe.right,
-        AppMetric.dockMarginBottom + safe.bottom,
+    final safeBottom = MediaQuery.viewPaddingOf(context).bottom;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Style.cardColor(theme),
+        border: Border(
+          top: BorderSide(
+            color: theme.dividerColor,
+            width: AppMetric.cardBorderWidth,
+          ),
+        ),
       ),
-      child: Center(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppMetric.dockMaxWidth),
-          child: SizedBox(
-            width: double.infinity,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Style.cardColor(theme),
-                borderRadius: Style.dockRadius,
-                border: Border.all(
-                  color: c.outlineVariant,
-                  width: AppMetric.cardBorderWidth,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: dark ? .42 : .10),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: safeBottom),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppMetric.dockMaxWidth),
+            child: SizedBox(
+              height: AppMetric.navBarHeight,
+              width: double.infinity,
               child: Material(
                 type: MaterialType.transparency,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 6,
-                  ),
-                  child: Row(
-                    children: [
-                      for (int i = 0; i < labels.length; i++)
-                        Expanded(
-                          child: Semantics(
-                            selected: i == index,
-                            button: true,
-                            label: labels[i],
-                            child: InkWell(
-                              onTap: () => select(i),
-                              borderRadius: BorderRadius.circular(18),
-                              splashColor: c.primary.withValues(alpha: .08),
-                              highlightColor: c.primary.withValues(alpha: .04),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 4,
-                                ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    AnimatedContainer(
-                                      duration: const Duration(
-                                        milliseconds: 180,
-                                      ),
-                                      curve: Curves.easeOutCubic,
-                                      width: showLabels ? 54 : 58,
-                                      height: showLabels ? 30 : 34,
-                                      decoration: BoxDecoration(
+                child: Row(
+                  children: [
+                    for (int i = 0; i < labels.length; i++)
+                      Expanded(
+                        child: Semantics(
+                          selected: i == index,
+                          button: true,
+                          label: labels[i],
+                          child: InkWell(
+                            onTap: () => select(i),
+                            splashColor: c.primary.withValues(alpha: .06),
+                            highlightColor: c.primary.withValues(alpha: .03),
+                            child: SizedBox(
+                              height: AppMetric.navBarHeight,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  IconTheme(
+                                    data: IconThemeData(
+                                      size: AppMetric.navIconSize,
+                                      color: i == index
+                                          ? c.primary
+                                          : c.onSurfaceVariant,
+                                    ),
+                                    child: icons[i],
+                                  ),
+                                  if (showLabels) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      labels[i],
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 10.5,
+                                        height: 1.1,
+                                        letterSpacing: 0,
+                                        fontWeight: i == index
+                                            ? FontWeight.w600
+                                            : FontWeight.w400,
                                         color: i == index
-                                            ? c.primaryContainer
-                                            : Colors.transparent,
-                                        borderRadius: BorderRadius.circular(15),
-                                      ),
-                                      alignment: Alignment.center,
-                                      child: IconTheme(
-                                        data: IconThemeData(
-                                          size: AppMetric.navIconSize,
-                                          color: i == index
-                                              ? c.onPrimaryContainer
-                                              : c.onSurfaceVariant,
-                                        ),
-                                        child: icons[i],
+                                            ? c.primary
+                                            : c.onSurfaceVariant,
                                       ),
                                     ),
-                                    if (showLabels) ...[
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        labels[i],
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: AppMetric.navLabelSize,
-                                          height: 1.15,
-                                          letterSpacing: 0,
-                                          fontWeight: i == index
-                                              ? FontWeight.w600
-                                              : FontWeight.w500,
-                                          color: i == index
-                                              ? c.primary
-                                              : c.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ],
                                   ],
-                                ),
+                                ],
                               ),
                             ),
                           ),
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 ),
               ),
             ),

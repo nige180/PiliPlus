@@ -39,7 +39,6 @@ import 'package:PiliPlus/utils/share_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:html/parser.dart' as parser;
 import 'package:material_ui/material_ui.dart';
@@ -103,6 +102,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
   Widget build(BuildContext context) {
     return fabAnimWrapper(
       child: SimpleScaffold(
+        backgroundColor: Style.contentColor(Theme.of(context)),
         appBar: _buildAppBar(),
         body: Padding(
           padding: .only(left: padding.left, right: padding.right),
@@ -372,11 +372,11 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
       IconButton(
         tooltip: '浏览器打开',
         onPressed: () => PageUtils.inAppWebview(controller.url),
-        icon: const Icon(Icons.open_in_browser_outlined, size: 19),
+        icon: const Icon(AppIcons.openInBrowser, size: 19),
       ),
       PopupMenuButton(
         tooltip: '文章菜单',
-        icon: const Icon(Icons.more_vert, size: 19),
+        icon: const Icon(AppIcons.moreVert, size: 19),
         itemBuilder: (BuildContext context) => <PopupMenuEntry>[
           PopupMenuItem(
             onTap: () => ShareUtils.shareText(controller.url),
@@ -402,7 +402,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               spacing: 10,
               mainAxisSize: .min,
               children: [
-                Icon(Icons.title_rounded, size: 19),
+                Icon(AppIcons.titleRounded, size: 19),
                 Text('复制标题'),
               ],
             ),
@@ -413,7 +413,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               spacing: 10,
               mainAxisSize: .min,
               children: [
-                Icon(Icons.copy_rounded, size: 19),
+                Icon(AppIcons.copyRounded, size: 19),
                 Text('复制链接'),
               ],
             ),
@@ -452,7 +452,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                 spacing: 10,
                 mainAxisSize: .min,
                 children: [
-                  Icon(Icons.forward_to_inbox, size: 19),
+                  Icon(AppIcons.forwardToInbox, size: 19),
                   Text('分享至消息'),
                 ],
               ),
@@ -545,7 +545,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                         final forward = stats.forward;
                         return textIconButton(
                           text: '转发',
-                          icon: FontAwesomeIcons.shareFromSquare,
+                          icon: AppIcons.share,
                           stat: forward,
                           onPressed: () {
                             if (controller.opusData == null &&
@@ -591,15 +591,15 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                   // Expanded(
                   //   child: textIconButton(
                   //     text: '分享',
-                  //     icon: CustomIcons.share_node,
+                  //     icon: AppIcons.share,
                   //     stat: null,
                   //     onPressed: () => ShareUtils.shareText(controller.url),
                   //   ),
                   // ),
                   Expanded(
                     child: textIconButton(
-                      icon: FontAwesomeIcons.star,
-                      activatedIcon: FontAwesomeIcons.solidStar,
+                      icon: AppIcons.favorite,
+                      activatedIcon: AppIcons.favoriteActive,
                       text: '收藏',
                       stat: stats.favorite,
                       onPressed: controller.onFav,
@@ -607,7 +607,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                   ),
                   Expanded(
                     child: textIconButton(
-                      icon: FontAwesomeIcons.comment,
+                      icon: AppIcons.comment,
                       text: '评论',
                       stat: stats.comment,
                       onPressed: _jumpToComment,
@@ -615,8 +615,8 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                   ),
                   Expanded(
                     child: textIconButton(
-                      icon: FontAwesomeIcons.thumbsUp,
-                      activatedIcon: FontAwesomeIcons.solidThumbsUp,
+                      icon: AppIcons.like,
+                      activatedIcon: AppIcons.likeActive,
                       text: '点赞',
                       stat: stats.like,
                       onPressed: controller.onLike,

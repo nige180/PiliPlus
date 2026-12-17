@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
@@ -38,6 +39,7 @@ class _ReplySearchPageState extends State<ReplySearchPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: AppBar(
         actions: [
           IconButton(

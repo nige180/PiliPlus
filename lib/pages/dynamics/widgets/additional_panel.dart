@@ -1,6 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -21,10 +20,10 @@ Widget? addWidget(
   required DynamicAddModel additional,
 }) {
   final type = additional.type;
-  late final Color bgColor = floor == 1
-      ? theme.dividerColor.withValues(alpha: 0.08)
+  final Color bgColor = floor == 1
+      ? theme.colorScheme.surfaceContainerHighest
       : theme.colorScheme.surface;
-  late final borderRadius = floor == 1 ? null : Style.mdRadius;
+  final borderRadius = BorderRadius.circular(8);
   Widget? child;
   try {
     switch (type) {
@@ -258,7 +257,7 @@ Widget? addWidget(
                                 alignment: PlaceholderAlignment.middle,
                                 child: Icon(
                                   size: 17,
-                                  Icons.card_giftcard,
+                                  AppIcons.giftCard,
                                   color: theme.colorScheme.primary,
                                 ),
                               ),
@@ -299,7 +298,7 @@ Widget? addWidget(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: AppMetric.pagePaddingCompact,
+                        horizontal: 14,
                       ),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
@@ -482,7 +481,7 @@ Widget? addWidget(
                       borderRadius: BorderRadius.all(Radius.circular(6)),
                     ),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppMetric.pagePaddingCompact,
+                      horizontal: 14,
                     ),
                     visualDensity: const VisualDensity(
                       horizontal: -2,
@@ -557,7 +556,7 @@ Widget? addWidget(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: AppMetric.pagePaddingCompact,
+                        horizontal: 14,
                       ),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
@@ -680,7 +679,7 @@ Widget? addWidget(
                         borderRadius: BorderRadius.all(Radius.circular(6)),
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: AppMetric.pagePaddingCompact,
+                        horizontal: 14,
                       ),
                       visualDensity: const VisualDensity(
                         horizontal: -2,
@@ -697,10 +696,11 @@ Widget? addWidget(
     }
     if (child != null) {
       return Padding(
-        padding: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.fromLTRB(14, 2, 14, 8),
         child: Material(
           borderRadius: borderRadius,
           color: bgColor,
+          clipBehavior: Clip.antiAlias,
           child: child,
         ),
       );

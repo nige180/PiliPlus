@@ -1,5 +1,6 @@
 // 定时关闭服务
 
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 
 import 'dart:async' show Timer;
@@ -289,7 +290,7 @@ class ShutdownTimerService {
                         trailing: _durationInMinutes == minutes
                             ? Icon(
                                 size: 20,
-                                Icons.done,
+                                AppIcons.done,
                                 color: theme.colorScheme.primary,
                               )
                             : null,

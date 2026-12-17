@@ -474,8 +474,8 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
         tooltip: isEmoji ? '输入' : '表情',
         onPressed: () => updatePanelType(isEmoji ? .keyboard : .emoji),
         icon: isEmoji
-            ? const Icon(Icons.keyboard, size: 22)
-            : const Icon(Icons.emoji_emotions, size: 22),
+            ? const Icon(AppIcons.keyboard, size: 22)
+            : const Icon(AppIcons.emojiEmotions, size: 22),
         selected: isEmoji,
       );
     },
@@ -483,7 +483,7 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
 
   Widget get atBtn => ToolbarIconButton(
     onPressed: () => onMention(true),
-    icon: const Icon(Icons.alternate_email, size: 22),
+    icon: const Icon(AppIcons.alternateEmailAlias, size: 22),
     tooltip: '@',
     selected: false,
   );
@@ -495,8 +495,8 @@ abstract class CommonRichTextPubPageState<T extends CommonRichTextPubPage>
         tooltip: isMore ? '输入' : '更多',
         onPressed: () => updatePanelType(isMore ? .keyboard : .more),
         icon: isMore
-            ? const Icon(Icons.keyboard, size: 22)
-            : const Icon(Icons.add_circle_outline, size: 22),
+            ? const Icon(AppIcons.keyboard, size: 22)
+            : const Icon(AppIcons.addCircleOutline, size: 22),
         selected: isMore,
       );
     },

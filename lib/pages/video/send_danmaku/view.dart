@@ -348,7 +348,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                 tooltip: '弹幕样式',
                 iconSize: 24,
                 onPressed: () => updatePanelType(isEmoji ? .keyboard : .emoji),
-                icon: const Icon(Icons.text_format),
+                icon: const Icon(AppIcons.textFormat),
                 iconColor: isEmoji
                     ? theme.colorScheme.primary
                     : theme.colorScheme.onSurfaceVariant,
@@ -400,7 +400,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
                   ? theme.colorScheme.primary
                   : theme.colorScheme.outline,
               onPressed: enablePublish.value ? onPublishThrottle : null,
-              icon: const Icon(Icons.send),
+              icon: const Icon(AppIcons.send),
             ),
           ),
         ],

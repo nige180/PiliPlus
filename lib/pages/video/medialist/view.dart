@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math';
@@ -83,7 +84,7 @@ class _MediaListPanelState extends State<MediaListPanel>
   @override
   Widget buildPage() {
     return Material(
-      color: theme.scaffoldBackgroundColor,
+      color: Style.contentColor(theme),
       child: Column(
         children: [
           Container(

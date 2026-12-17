@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -216,7 +217,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
           onPressed: () => PageUtils.inAppWebview(
             '${HttpString.baseUrl}/read/mobile-readlist/rl${_controller.id}',
           ),
-          icon: const Icon(Icons.open_in_browser_outlined, size: 19),
+          icon: const Icon(AppIcons.openInBrowser, size: 19),
         ),
         const SizedBox(width: 10),
       ],

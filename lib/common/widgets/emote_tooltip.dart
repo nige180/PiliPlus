@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/custom_tooltip.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
@@ -49,7 +50,7 @@ Widget emoteTooltipBuilder({
                       ? [
                           WidgetSpan(
                             child: Icon(
-                              Icons.keyboard_arrow_right,
+                              AppIcons.chevron,
                               size: 14,
                               color: colorScheme.onSurfaceVariant,
                             ),

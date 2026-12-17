@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async' show StreamSubscription, Timer;
 import 'dart:math' as math;
 
@@ -415,7 +417,7 @@ mixin BlockMixin on GetxController {
                           ),
                           icon: Icon(
                             item.skipType == SkipType.showOnly
-                                ? Icons.my_location
+                                ? AppIcons.myLocation
                                 : MdiIcons.debugStepOver,
                             size: 18,
                             color: ColorScheme.of(

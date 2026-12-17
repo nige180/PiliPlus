@@ -77,7 +77,8 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
                           text: e.desc,
                           bgColor: selected
                               ? colorScheme.primaryContainer
-                              : colorScheme.surfaceContainerHigh,
+                              : Theme.of(context).cardTheme.color ??
+                                    colorScheme.surface,
                           textColor: selected
                               ? colorScheme.onPrimaryContainer
                               : colorScheme.onSurfaceVariant,
@@ -109,7 +110,8 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
               child: IconButton(
                 tooltip: '筛选',
                 style: IconButton.styleFrom(
-                  backgroundColor: colorScheme.surfaceContainerHigh,
+                  backgroundColor:
+                      Theme.of(context).cardTheme.color ?? colorScheme.surface,
                   minimumSize: const Size.square(44),
                   padding: EdgeInsets.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,

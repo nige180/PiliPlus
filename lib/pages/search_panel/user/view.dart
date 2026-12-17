@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/sliver/sliver_floating_header.dart';
@@ -79,7 +80,7 @@ class _SearchUserPanelState
                 ),
                 onPressed: () => controller.onShowFilterDialog(context),
                 icon: Icon(
-                  Icons.filter_list_outlined,
+                  AppIcons.filter,
                   size: 18,
                   color: colorScheme.primary,
                 ),

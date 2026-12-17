@@ -1,6 +1,6 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
@@ -121,7 +121,7 @@ class SearchArchiveGrpc extends StatelessWidget {
               padding: EdgeInsets.zero,
               tooltip: '功能菜单',
               icon: Icon(
-                Icons.more_vert_outlined,
+                AppIcons.moreVert,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 17,
               ),
@@ -133,7 +133,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                   child: Row(
                     spacing: 6,
                     children: [
-                      const Icon(CustomIcons.identifier_circle, size: 16),
+                      const Icon(AppIcons.badge, size: 16),
                       Text(bvid, style: const TextStyle(fontSize: 14)),
                     ],
                   ),

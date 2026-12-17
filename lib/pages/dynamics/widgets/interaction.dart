@@ -1,7 +1,8 @@
+import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,15 +24,11 @@ Widget dynInteraction({
       child = _item(theme, items.single);
     }
     return Container(
-      padding: const .only(left: 8),
-      margin: const .only(left: 12, right: 12, top: 6),
+      padding: const .symmetric(horizontal: 10, vertical: 8),
+      margin: const .fromLTRB(14, 2, 14, 6),
       decoration: BoxDecoration(
-        border: Border(
-          left: BorderSide(
-            width: 1.5,
-            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
-          ),
-        ),
+        color: theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(8),
       ),
       child: child,
     );
@@ -51,8 +48,8 @@ Widget _item(
   ModuleInteractionItem item,
 ) {
   return Text.rich(
-    style: const TextStyle(fontSize: 14, height: 1.3),
-    strutStyle: const StrutStyle(fontSize: 14, height: 1.3, leading: 0),
+    style: const TextStyle(fontSize: 13, height: 1.4),
+    strutStyle: const StrutStyle(fontSize: 13, height: 1.4, leading: 0),
     TextSpan(
       children: [
         WidgetSpan(
@@ -63,8 +60,8 @@ Widget _item(
               size: 13,
               color: theme.colorScheme.onSurfaceVariant,
               switch (item.type) {
-                1 => FontAwesomeIcons.comment,
-                _ => FontAwesomeIcons.thumbsUp,
+                1 => AppIcons.comment,
+                _ => AppIcons.like,
               },
             ),
           ),
@@ -75,7 +72,7 @@ Widget _item(
             return TextSpan(
               text: e.origText,
               style: isAt
-                  ? null
+                  ? TextStyle(color: theme.colorScheme.blue)
                   : TextStyle(color: theme.colorScheme.onSurfaceVariant),
               recognizer: isAt
                   ? (NoDeadlineTapGestureRecognizer()

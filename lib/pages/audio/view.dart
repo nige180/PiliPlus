@@ -40,7 +40,6 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
@@ -102,6 +101,7 @@ class _AudioPageState extends State<AudioPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: AppBar(
         actions: [
           if (_controller.isUgc && _controller.enableSponsorBlock)
@@ -140,13 +140,13 @@ class _AudioPageState extends State<AudioPage> {
                 context,
                 isFullScreen: false,
               ),
-            icon: const Icon(Icons.schedule, size: 22),
+            icon: const Icon(AppIcons.schedule, size: 22),
           ),
           if (_controller.isUgc)
             IconButton(
               tooltip: '更多',
               onPressed: _showMore,
-              icon: const Icon(Icons.more_vert, size: 22),
+              icon: const Icon(AppIcons.moreVert, size: 22),
             ),
           const SizedBox(width: 5),
         ],
@@ -686,9 +686,9 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.thumbsUp),
+              icon: const Icon(AppIcons.like),
               selectIcon: const Icon(
-                FontAwesomeIcons.solidThumbsUp,
+                AppIcons.likeActive,
               ),
               selectStatus: _controller.hasLike.value,
               semanticsLabel: '点赞',
@@ -700,8 +700,8 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.coins),
-              selectIcon: const Icon(FontAwesomeIcons.coins),
+              icon: const Icon(AppIcons.coin),
+              selectIcon: const Icon(AppIcons.coin),
               toolbarIcon: ToolbarIconType.coin,
               onTap: _controller.actionCoinVideo,
               selectStatus: _controller.hasCoin,
@@ -714,9 +714,9 @@ class _AudioPageState extends State<AudioPage> {
           Obx(
             () => ActionItem(
               animation: _controller.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.star),
+              icon: const Icon(AppIcons.favorite),
               selectIcon: const Icon(
-                FontAwesomeIcons.solidStar,
+                AppIcons.favoriteActive,
               ),
               onTap: () => _controller.showFavBottomSheet(context),
               onLongPress: () => _controller.showFavBottomSheet(
@@ -731,7 +731,7 @@ class _AudioPageState extends State<AudioPage> {
             ),
           ),
           ActionItem(
-            icon: const Icon(FontAwesomeIcons.comment),
+            icon: const Icon(AppIcons.comment),
             onTap: _controller.showReply,
             semanticsLabel: '评论',
             text: NumUtils.numFormat(
@@ -740,7 +740,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
           ActionItem(
             icon: const Icon(
-              FontAwesomeIcons.shareFromSquare,
+              AppIcons.share,
             ),
             onTap: () => _controller.actionShareVideo(context),
             selectStatus: false,
@@ -752,7 +752,7 @@ class _AudioPageState extends State<AudioPage> {
           if (audioItem.associatedItem.hasOid() &&
               audioItem.associatedItem.subId.isNotEmpty)
             ActionItem(
-              icon: const Icon(FontAwesomeIcons.circlePlay),
+              icon: const Icon(AppIcons.circlePlay),
               onTap: () {
                 _controller.onPause();
                 PageUtils.toVideoPage(
@@ -893,7 +893,7 @@ class _AudioPageState extends State<AudioPage> {
           onPressed: _controller.playPrev,
           icon: const Icon(
             size: 40,
-            Icons.skip_previous_rounded,
+            AppIcons.skipPreviousRounded,
           ),
         ),
         IconButton(
@@ -910,7 +910,7 @@ class _AudioPageState extends State<AudioPage> {
           onPressed: _controller.playNext,
           icon: const Icon(
             size: 40,
-            Icons.skip_next_rounded,
+            AppIcons.skipNextRounded,
           ),
         ),
         IconButton(
@@ -918,7 +918,7 @@ class _AudioPageState extends State<AudioPage> {
           onPressed: _showPlaylist,
           icon: const Icon(
             size: 26,
-            Icons.menu_rounded,
+            AppIcons.menu,
           ),
         ),
       ],
@@ -992,7 +992,7 @@ class _AudioPageState extends State<AudioPage> {
                       children: [
                         Icon(
                           size: 14,
-                          Icons.headphones_outlined,
+                          AppIcons.headset,
                           color: colorScheme.onSurfaceVariant,
                         ),
                         Text.rich(
@@ -1042,8 +1042,8 @@ class _AudioPageState extends State<AudioPage> {
 
 extension _PlayReatExt on PlayRepeat {
   IconData get icon => switch (this) {
-    PlayRepeat.pause => Icons.pause_rounded,
-    PlayRepeat.listOrder => Icons.keyboard_double_arrow_right_rounded,
+    PlayRepeat.pause => AppIcons.pause,
+    PlayRepeat.listOrder => AppIcons.keyboardDoubleArrowRightRounded,
     PlayRepeat.singleCycle => AppIcons.playCircle,
     PlayRepeat.listCycle => AppIcons.sync,
     PlayRepeat.autoPlayRelated => AppIcons.recommend,

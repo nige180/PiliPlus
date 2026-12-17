@@ -601,8 +601,8 @@ class _SavePanelState extends State<SavePanel> {
                     tooltip: showBottom ? '隐藏' : '显示',
                     context: context,
                     icon: showBottom
-                        ? const Icon(Icons.visibility_off)
-                        : const Icon(Icons.visibility),
+                        ? const Icon(AppIcons.visibilityOff)
+                        : const Icon(AppIcons.visibility),
                     onPressed: () => setState(() {
                       showBottom = !showBottom;
                     }),
@@ -619,7 +619,7 @@ class _SavePanelState extends State<SavePanel> {
                     size: 42,
                     tooltip: '保存',
                     context: context,
-                    icon: const Icon(Icons.save_alt),
+                    icon: const Icon(AppIcons.saveAlt),
                     onPressed: _onSaveOrSharePic,
                   ),
                 ],

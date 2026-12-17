@@ -246,7 +246,7 @@ class _MainAppState extends PopScopeState<MainApp>
           ),
         );
       } else {
-        // 悬浮式圆角导航坞：背景、描边和投影都由 JadeDock 自己绘制。
+        // B 站风通栏底部导航：背景与顶部分隔线由 JadeDock 绘制。
         bottomNav = Obx(
           () => JadeDock(
             index: _mainController.selectedIndex.value,
@@ -417,11 +417,38 @@ class _MainAppState extends PopScopeState<MainApp>
       padding = .only(top: _padding.top, right: _padding.right);
     }
 
+    final topFill = _mainController.useBottomNav
+        ? Obx(() {
+            final bars = _mainController.navigationBars;
+            final idx = _mainController.selectedIndex.value;
+            final type = idx >= 0 && idx < bars.length ? bars[idx] : null;
+            return ColoredBox(
+              color:
+                  type == NavigationBarType.home ||
+                      type == NavigationBarType.dynamics
+                  ? Style.cardColor(Theme.of(context))
+                  : Theme.of(context).scaffoldBackgroundColor,
+              child: SizedBox(height: _padding.top, width: double.infinity),
+            );
+          })
+        : null;
     child = Material(
-      child: MainLayout(
-        sideBar: sideBar,
-        bottomNav: bottomNav,
-        body: Padding(padding: padding, child: child),
+      color: _colorScheme.surface,
+      child: Stack(
+        children: [
+          MainLayout(
+            sideBar: sideBar,
+            bottomNav: bottomNav,
+            body: Padding(padding: padding, child: child),
+          ),
+          if (topFill != null)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: IgnorePointer(child: topFill),
+            ),
+        ],
       ),
     );
 

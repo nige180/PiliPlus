@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
 import 'dart:async';
@@ -116,7 +117,7 @@ class _WhisperDetailPageState
             ),
             icon: Icon(
               size: 22,
-              Icons.settings,
+              AppIcons.settings,
               color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
             ),
           ),
@@ -288,7 +289,7 @@ class _WhisperDetailPageState
           IconButton(
             onPressed: () =>
                 updatePanelType(panelType.value == .emoji ? .keyboard : .emoji),
-            icon: const Icon(Icons.emoji_emotions),
+            icon: const Icon(AppIcons.emojiEmotions),
             tooltip: '表情',
           ),
           Expanded(
@@ -380,8 +381,8 @@ class _WhisperDetailPageState
                 },
                 icon: Icon(
                   enablePublish
-                      ? Icons.send
-                      : Icons.add_photo_alternate_outlined,
+                      ? AppIcons.send
+                      : AppIcons.addPhotoAlternateOutlined,
                 ),
                 tooltip: enablePublish ? '发送' : '图片',
               );

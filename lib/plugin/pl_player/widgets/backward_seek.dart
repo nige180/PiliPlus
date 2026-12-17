@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -71,7 +73,7 @@ class BackwardSeekIndicatorState extends State<BackwardSeekIndicator> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Icon(
-                Icons.fast_rewind,
+                AppIcons.fastRewind,
                 size: 24.0,
                 color: Colors.white,
               ),

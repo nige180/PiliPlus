@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,7 +51,7 @@ class FeedToolbar extends StatelessWidget {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.search_rounded,
+                            AppIcons.search,
                             size: 20,
                             color: colors.onSurfaceVariant,
                           ),

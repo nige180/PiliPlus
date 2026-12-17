@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:typed_data';
@@ -57,6 +58,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: AppBar(
         title: const Text('我的评论', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
@@ -76,7 +78,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
                   setState(() {});
                 },
               ),
-              icon: const Icon(Icons.clear_all),
+              icon: const Icon(AppIcons.clearAll),
             ),
             IconButton(
               tooltip: 'Refresh',
@@ -87,12 +89,12 @@ class _MyReplyState extends State<MyReply> with DynMixin {
           IconButton(
             tooltip: '导出',
             onPressed: _showExportDialog,
-            icon: const Icon(Icons.file_upload_outlined),
+            icon: const Icon(AppIcons.fileUploadOutlined),
           ),
           IconButton(
             tooltip: '导入',
             onPressed: _showImportDialog,
-            icon: const Icon(Icons.file_download_outlined),
+            icon: const Icon(AppIcons.fileDownloadOutlined),
           ),
           const SizedBox(width: 6),
         ],

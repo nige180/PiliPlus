@@ -272,7 +272,7 @@ List<InlineSpan> _parseSummary(
                     WidgetSpan(
                       alignment: .middle,
                       child: Icon(
-                        Icons.play_circle_outline_outlined,
+                        AppIcons.playCircle,
                         size: 16,
                         color: colorScheme.primary,
                       ),

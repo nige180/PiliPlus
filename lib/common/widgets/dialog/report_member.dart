@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/http/member.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
@@ -88,12 +89,12 @@ Future<void> showMemberReportDialog(
                           checked
                               ? Icon(
                                   size: 22,
-                                  Icons.check_box,
+                                  AppIcons.checkBox,
                                   color: theme.colorScheme.primary,
                                 )
                               : Icon(
                                   size: 22,
-                                  Icons.check_box_outline_blank,
+                                  AppIcons.checkBoxBlank,
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),
                           Expanded(
@@ -136,12 +137,12 @@ Future<void> showMemberReportDialog(
                             checked
                                 ? Icon(
                                     size: 22,
-                                    Icons.radio_button_checked,
+                                    AppIcons.radioButtonChecked,
                                     color: theme.colorScheme.primary,
                                   )
                                 : Icon(
                                     size: 22,
-                                    Icons.radio_button_off,
+                                    AppIcons.radioButtonOff,
                                     color: theme.colorScheme.onSurfaceVariant,
                                   ),
                             Expanded(

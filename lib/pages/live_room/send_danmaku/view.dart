@@ -105,7 +105,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
                 tooltip: '表情',
                 onPressed: () => updatePanelType(isEmoji ? .keyboard : .emoji),
                 iconSize: 22,
-                icon: const Icon(Icons.emoji_emotions_outlined),
+                icon: const Icon(AppIcons.emojiEmotions),
                 iconColor: isEmoji
                     ? theme.colorScheme.primary
                     : theme.colorScheme.onSurfaceVariant,
@@ -154,7 +154,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<LiveSendDmPanel>
                   ? theme.colorScheme.primary
                   : theme.colorScheme.outline,
               onPressed: enablePublish.value ? onPublishThrottle : null,
-              icon: const Icon(Icons.send),
+              icon: const Icon(AppIcons.send),
             ),
           ),
         ],

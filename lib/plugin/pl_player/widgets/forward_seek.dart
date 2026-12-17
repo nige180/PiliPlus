@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -70,7 +72,7 @@ class ForwardSeekIndicatorState extends State<ForwardSeekIndicator> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Icon(
-                Icons.fast_forward,
+                AppIcons.fastForward,
                 size: 24.0,
                 color: Colors.white,
               ),

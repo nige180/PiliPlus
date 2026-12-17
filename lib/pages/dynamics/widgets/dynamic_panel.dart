@@ -88,10 +88,10 @@ class DynamicPanel extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                AppMetric.pagePaddingCompact,
+                AppMetric.dynamicPadH,
                 12,
-                12,
-                8,
+                6,
+                6,
               ),
               child: authorWidget,
             ),
@@ -112,12 +112,12 @@ class DynamicPanel extends StatelessWidget {
               ))
                 if (items != null && items.isNotEmpty)
                   dynInteraction(theme: theme, items: items),
-              ActionPanel(item: item),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
+                child: ActionPanel(item: item),
+              ),
               if (item.modules.moduleFold case final moduleFold?) ...[
-                Divider(
-                  height: 1,
-                  color: theme.dividerColor,
-                ),
+                Divider(height: 1, color: theme.dividerColor),
                 _buildFoldItem(theme, moduleFold),
               ],
             ] else if (!isSave)
@@ -130,17 +130,29 @@ class DynamicPanel extends StatelessWidget {
       return child;
     }
     if (!isDetail) {
+      // B 站动态流：Ga1 浅灰底 + 纯白圆角卡片 + 8dp 卡片间距。
       return Padding(
-        padding: const EdgeInsets.only(bottom: AppMetric.cardGap),
+        padding: const EdgeInsets.fromLTRB(
+          AppMetric.dynamicMarginH,
+          0,
+          AppMetric.dynamicMarginH,
+          AppMetric.dynamicGap,
+        ),
         child: Material(
           color: Style.cardColor(theme),
-          shape: Style.cardShape(theme.colorScheme),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppMetric.dynamicRadius),
+            side: BorderSide(
+              color: Style.cardBorderColor(theme.colorScheme),
+              width: AppMetric.cardBorderWidth,
+            ),
+          ),
           clipBehavior: Clip.antiAlias,
           child: child,
         ),
       );
     }
-    return Padding(padding: const EdgeInsets.only(bottom: 8), child: child);
+    return child;
   }
 
   void _imageSaveDialog(
@@ -208,18 +220,19 @@ class DynamicPanel extends StatelessWidget {
     Widget child = Text.rich(
       textAlign: TextAlign.center,
       style: TextStyle(
-        height: 1,
-        fontSize: 14,
+        height: 1.1,
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
         color: theme.colorScheme.onSurfaceVariant,
       ),
-      strutStyle: const StrutStyle(height: 1, leading: 0, fontSize: 14),
+      strutStyle: const StrutStyle(height: 1.1, leading: 0, fontSize: 13),
       TextSpan(
         children: [
           TextSpan(text: moduleFold.statement ?? '展开'),
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: Icon(
-              size: 19,
+              size: 18,
               AppIcons.keyboardArrowDown,
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -242,7 +255,7 @@ class DynamicPanel extends StatelessWidget {
       onTap: onUnfold,
       child: Container(
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: child,
       ),
     );
@@ -251,7 +264,7 @@ class DynamicPanel extends StatelessWidget {
   Widget _buildDispute(ThemeData theme, ModuleDispute moduleDispute) {
     final jumpUrl = moduleDispute.jumpUrl;
     return Padding(
-      padding: const .fromLTRB(AppMetric.pagePaddingCompact, 2, 12, 6),
+      padding: const .fromLTRB(14, 2, 12, 6),
       child: Material(
         color: theme.colorScheme.secondaryContainer.withValues(
           alpha: theme.isLight ? 0.5 : 0.7,
@@ -279,7 +292,7 @@ class DynamicPanel extends StatelessWidget {
                       padding: const .only(right: 4),
                       child: Icon(
                         size: 15,
-                        Icons.warning_rounded,
+                        AppIcons.warning,
                         color: theme.colorScheme.onSecondaryContainer,
                       ),
                     ),

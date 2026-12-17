@@ -68,6 +68,7 @@ class _MainReplyPageState extends State<MainReplyPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: AppBar(
         title: const Text('查看评论', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
@@ -109,7 +110,7 @@ class _MainReplyPageState extends State<MainReplyPage>
               } catch (_) {}
             },
             tooltip: '评论',
-            child: const Icon(Icons.reply),
+            child: const Icon(AppIcons.reply),
           ),
         ),
       ),
@@ -163,7 +164,7 @@ class _MainReplyPageState extends State<MainReplyPage>
   Widget buildReplyHeader() {
     final secondary = colorScheme.secondary;
     return SliverFloatingHeaderWidget(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Style.contentColor(Theme.of(context)),
       child: Padding(
         padding: const .fromLTRB(AppMetric.pagePaddingCompact, 2.5, 6, 2.5),
         child: Row(
@@ -205,6 +206,7 @@ class _MainReplyPageState extends State<MainReplyPage>
   void replyReply(ReplyInfo replyItem, int? id) {
     Get.to(
       SimpleScaffold(
+        backgroundColor: Style.contentColor(Theme.of(context)),
         appBar: AppBar(
           title: const Text('评论详情'),
           shape: Border(

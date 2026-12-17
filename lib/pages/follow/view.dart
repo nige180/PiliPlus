@@ -78,7 +78,7 @@ class _FollowPageState extends State<FollowPage>
                 ),
                 child: FloatingActionButton.extended(
                   onPressed: _followController.toggleOrderType,
-                  icon: const Icon(Icons.format_list_bulleted, size: 20),
+                  icon: const Icon(AppIcons.formatListBulleted, size: 20),
                   label: Obx(
                     () => Text(_followController.orderType.value.title),
                   ),
@@ -129,7 +129,7 @@ class _FollowPageState extends State<FollowPage>
             ),
             PopupMenuButton(
               tooltip: '更多操作',
-              icon: const Icon(Icons.more_vert),
+              icon: const Icon(AppIcons.moreVert),
               itemBuilder: (context) => [
                 PopupMenuItem(
                   onTap: () => Get.toNamed('/blackListPage'),
@@ -137,7 +137,7 @@ class _FollowPageState extends State<FollowPage>
                     spacing: 10,
                     mainAxisSize: .min,
                     children: [
-                      Icon(Icons.block, size: 19),
+                      Icon(AppIcons.block, size: 19),
                       Text('黑名单管理'),
                     ],
                   ),

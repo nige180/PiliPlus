@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 
@@ -78,7 +79,7 @@ class PostPanel extends CommonSlidePage {
               context: context,
               size: 26,
               tooltip: '设为当前',
-              icon: const Icon(Icons.my_location),
+              icon: const Icon(AppIcons.myLocation),
               onPressed: () {
                 updateSegment(
                   isFirst: isFirst,
@@ -93,8 +94,8 @@ class PostPanel extends CommonSlidePage {
               size: 26,
               tooltip: isFirst ? '视频开头' : '视频结尾',
               icon: isFirst
-                  ? const Icon(Icons.first_page)
-                  : const Icon(Icons.last_page),
+                  ? const Icon(AppIcons.firstPage)
+                  : const Icon(AppIcons.lastPage),
               onPressed: () {
                 updateSegment(
                   isFirst: isFirst,
@@ -258,6 +259,7 @@ class _PostPanelState extends State<PostPanel>
   @override
   Widget buildPage() {
     return SimpleScaffold(
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: SizedBox(
         height: 45,
         child: Row(
@@ -520,7 +522,7 @@ class _PostPanelState extends State<PostPanel>
             context: context,
             size: 26,
             tooltip: '预览',
-            icon: const Icon(Icons.preview_outlined),
+            icon: const Icon(AppIcons.preview),
             onPressed: () async {
               final player = plPlayerController.videoPlayerController;
               if (player != null) {

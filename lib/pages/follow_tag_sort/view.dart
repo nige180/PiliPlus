@@ -107,7 +107,7 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
       textColor: enabled ? null : scheme.outline,
       key: ValueKey(item.tagid),
       leading: enabled
-          ? const Icon(Icons.group_outlined)
+          ? const Icon(AppIcons.group)
           : Icon(
               size: 23,
               AppIcons.lock,

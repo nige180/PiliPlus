@@ -78,13 +78,9 @@ class _SearchResultPageState extends State<SearchResultPage>
           button: true,
           label: '编辑搜索关键词',
           child: Material(
-            color: Style.cardColor(theme),
-            shape: RoundedRectangleBorder(
+            color: theme.colorScheme.surfaceContainerHigh,
+            shape: const RoundedRectangleBorder(
               borderRadius: Style.pillRadius,
-              side: BorderSide(
-                color: theme.colorScheme.outlineVariant,
-                width: AppMetric.cardBorderWidth,
-              ),
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
@@ -109,7 +105,7 @@ class _SearchResultPageState extends State<SearchResultPage>
                       Icon(
                         AppIcons.search,
                         size: 20,
-                        color: theme.colorScheme.primary,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                       const SizedBox(width: 8),
                       Expanded(

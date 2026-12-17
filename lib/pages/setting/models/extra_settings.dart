@@ -1,7 +1,6 @@
 import 'dart:io' show Platform, Directory;
 
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
     show RefreshIndicator, displacement, refreshDragExtent;
@@ -66,7 +65,7 @@ List<SettingsModel> get extraSettings => [
     normalModel: const NormalModel.split(
       title: '空降助手',
       subtitle: '点击配置',
-      leading: Icon(CustomIcons.shield_play_arrow),
+      leading: Icon(AppIcons.security),
     ),
     switchModel: SwitchModel.split(
       defaultVal: false,
@@ -100,11 +99,11 @@ List<SettingsModel> get extraSettings => [
     title: '横向滑动阈值',
     getSubtitle: () => '当前:「${Pref.touchSlopH}」，系统默认值: $deviceTouchSlop',
     onTap: _showTouchSlopDialog,
-    leading: const Icon(Icons.pan_tool_alt_outlined),
+    leading: const Icon(AppIcons.panToolAltOutlined),
   ),
   NormalModel(
     title: '刷新指示器高度',
-    leading: const Icon(Icons.height),
+    leading: const Icon(AppIcons.height),
     getSubtitle: () =>
         '当前指示器高度: ${Pref.refreshDisplacement}, 刷新滑动距离: $refreshDragExtent',
     onTap: _showRefreshDialog,
@@ -139,7 +138,7 @@ List<SettingsModel> get extraSettings => [
   ),
   SwitchModel(
     title: '侧滑关闭二级页面',
-    leading: const Icon(CustomIcons.touch_app_rotate_270),
+    leading: const Icon(AppIcons.touchApp),
     setKey: SettingBoxKey.slideDismissReplyPage,
     defaultVal: Platform.isIOS,
     onChanged: (value) => CommonSlideMixin.slideDismissReplyPage = value,

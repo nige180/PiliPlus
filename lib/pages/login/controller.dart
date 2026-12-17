@@ -756,7 +756,10 @@ class LoginPageController extends GetxController
                   }
                 },
                 iconSize: 18,
-                icon: Icon(Icons.login_outlined, color: colorScheme.secondary),
+                icon: Icon(
+                  AppIcons.loginOutlined,
+                  color: colorScheme.secondary,
+                ),
               ),
             ],
           ),

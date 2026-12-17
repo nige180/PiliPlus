@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 
 import 'dart:io' show Platform;
@@ -5,7 +6,6 @@ import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -75,7 +75,6 @@ import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, clampDouble;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
@@ -498,7 +497,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return Obx(() {
       final isFullScreen = this.isFullScreen;
       return SimpleScaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: Style.contentColor(Theme.of(context)),
         appBar: removeAppBar(isFullScreen)
             ? null
             : Obx(() {
@@ -616,13 +615,13 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     final IconData icon;
     final String playStat;
     if (videoDetailController.playedTime == null) {
-      icon = Icons.play_arrow_rounded;
+      icon = AppIcons.playArrow;
       playStat = '立即';
     } else if (plPlayerController!.isCompleted) {
-      icon = CustomIcons.replay_rounded;
+      icon = AppIcons.replay;
       playStat = '重新';
     } else {
-      icon = Icons.play_arrow_rounded;
+      icon = AppIcons.playArrow;
       playStat = '继续';
     }
     final playBtn = Row(
@@ -636,7 +635,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return Opacity(
       opacity: videoDetailController.scrollRatio.value,
       child: Container(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: Style.contentColor(Theme.of(context)),
         alignment: .topCenter,
         child: SizedBox(
           height: AppMetric.topBarHeight,
@@ -654,7 +653,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       child: IconButton(
                         tooltip: '返回',
                         icon: Icon(
-                          FontAwesomeIcons.arrowLeft,
+                          AppIcons.back,
                           size: 15,
                           color: colorScheme.onSurface,
                         ),
@@ -667,7 +666,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       child: IconButton(
                         tooltip: '返回主页',
                         icon: Icon(
-                          FontAwesomeIcons.house,
+                          AppIcons.home,
                           size: 15,
                           color: colorScheme.onSurface,
                         ),
@@ -696,7 +695,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                                       as HeaderControlState?)
                                   ?.showSettingSheet(),
                           icon: Icon(
-                            Icons.more_vert_outlined,
+                            AppIcons.moreVert,
                             size: 19,
                             color: colorScheme.onSurface,
                           ),
@@ -753,7 +752,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledLandscape => Obx(() {
     final isFullScreen = this.isFullScreen;
     return SimpleScaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(
@@ -969,7 +968,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledAlmostSquare => Obx(() {
     final isFullScreen = this.isFullScreen;
     return SimpleScaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Style.contentColor(Theme.of(context)),
       appBar: removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(
@@ -1072,7 +1071,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   child: IconButton(
                     tooltip: '返回',
                     icon: const Icon(
-                      FontAwesomeIcons.arrowLeft,
+                      AppIcons.back,
                       size: 15,
                       color: Colors.white,
                       shadows: [Shadow(blurRadius: 1.5, color: Colors.black)],
@@ -1086,7 +1085,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   child: IconButton(
                     tooltip: '返回主页',
                     icon: const Icon(
-                      FontAwesomeIcons.house,
+                      AppIcons.home,
                       size: 15,
                       color: Colors.white,
                       shadows: [Shadow(blurRadius: 1.5, color: Colors.black)],
@@ -1112,7 +1111,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
   Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PopupMenuButton(
     tooltip: '更多操作',
-    icon: Icon(size: 22, Icons.more_vert, color: color, shadows: shadows),
+    icon: Icon(size: 22, AppIcons.moreVert, color: color, shadows: shadows),
     itemBuilder: (BuildContext context) => <PopupMenuEntry>[
       PopupMenuItem(
         onTap: introController.viewLater,
@@ -1408,7 +1407,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                   },
                   icon: Icon(
                     size: 22,
-                    enableShowDanmaku ? CustomIcons.dm_on : CustomIcons.dm_off,
+                    enableShowDanmaku ? AppIcons.subtitles : AppIcons.subtitlesOffOutlined,
                     color: enableShowDanmaku
                         ? colorScheme.secondary
                         : colorScheme.outline,
@@ -1674,7 +1673,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 child: Row(
                   spacing: 10,
                   children: [
-                    const Icon(Icons.playlist_play, size: 24),
+                    const Icon(AppIcons.playlistPlay, size: 24),
                     Expanded(
                       child: Text(
                         videoDetailController.watchLaterTitle,
@@ -1685,7 +1684,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                         ),
                       ),
                     ),
-                    const Icon(Icons.keyboard_arrow_up_rounded, size: 26),
+                    const Icon(AppIcons.keyboardArrowUpRounded, size: 26),
                   ],
                 ),
               ),

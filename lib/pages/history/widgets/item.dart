@@ -105,7 +105,7 @@ class HistoryItem extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 tooltip: '功能菜单',
                 icon: Icon(
-                  Icons.more_vert_outlined,
+                  AppIcons.moreVert,
                   color: theme.colorScheme.onSurfaceVariant,
                   size: 18,
                 ),
@@ -152,7 +152,7 @@ class HistoryItem extends StatelessWidget {
                     height: 38,
                     child: const Row(
                       children: [
-                        Icon(Icons.close_outlined, size: 16),
+                        Icon(AppIcons.close, size: 16),
                         SizedBox(width: 6),
                         Text('删除记录', style: TextStyle(fontSize: 14)),
                       ],

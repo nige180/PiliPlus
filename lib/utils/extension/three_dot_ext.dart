@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart'
     show ThreeDotItem, ThreeDotItemType, IMSettingType;
@@ -13,27 +14,27 @@ import 'package:material_ui/material_ui.dart';
 extension ThreeDotItemTypeExt on ThreeDotItemType {
   Icon get icon => switch (this) {
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_MSG_SETTING => const Icon(
-      Icons.settings,
+      AppIcons.settings,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_READ_ALL => const Icon(
-      Icons.cleaning_services,
+      AppIcons.cleaningServices,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_CLEAR_LIST => const Icon(
-      Icons.delete_forever_outlined,
+      AppIcons.deleteForeverOutlined,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_UP_HELPER => const Icon(
-      Icons.live_tv,
+      AppIcons.liveTv,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_CONTACTS => const Icon(
-      Icons.account_box_outlined,
+      AppIcons.accountBoxOutlined,
       size: 20,
     ),
     ThreeDotItemType.THREE_DOT_ITEM_TYPE_FANS_GROUP_HELPER => const Icon(
-      Icons.notifications_none,
+      AppIcons.messages,
       size: 20,
     ),
     _ => const Icon(MdiIcons.circleMedium, size: 20),

@@ -1,6 +1,5 @@
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
 import 'package:PiliPlus/pages/live_room/controller.dart';
 import 'package:PiliPlus/pages/video/widgets/header_mixin.dart';
@@ -70,7 +69,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               tooltip: '屏蔽',
               icon: const Icon(
                 size: 18,
-                Icons.block,
+                AppIcons.block,
                 color: Colors.white,
               ),
               onTap: () {
@@ -98,12 +97,12 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                   icon: enableShowLiveDanmaku
                       ? const Icon(
                           size: 18,
-                          CustomIcons.dm_on,
+                          AppIcons.subtitles,
                           color: Colors.white,
                         )
                       : const Icon(
                           size: 18,
-                          CustomIcons.dm_off,
+                          AppIcons.subtitlesOffOutlined,
                           color: Colors.white,
                         ),
                   onTap: () {
@@ -124,7 +123,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               tooltip: '弹幕设置',
               icon: const Icon(
                 size: 18,
-                CustomIcons.dm_settings,
+                AppIcons.dmSettings,
                 color: Colors.white,
               ),
               onTap: () => showSetDanmaku(isLive: true),

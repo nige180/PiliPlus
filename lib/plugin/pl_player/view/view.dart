@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -7,7 +9,6 @@ import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/cropped_image.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/disabled_icon.dart';
 import 'package:PiliPlus/common/widgets/gesture/immediate_tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/gesture/mouse_interactive_viewer.dart';
@@ -78,7 +79,6 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:flutter_volume_controller/flutter_volume_controller.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -435,7 +435,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
           height: 30,
           tooltip: on ? '关闭弹幕' : '开启弹幕',
           icon: Icon(
-            on ? CustomIcons.dm_on : CustomIcons.dm_off,
+            on ? AppIcons.subtitles : AppIcons.subtitlesOffOutlined,
             size: AppMetric.fsBarIconSize,
             color: Colors.white,
           ),
@@ -455,7 +455,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '弹幕设置',
         icon: const Icon(
-          CustomIcons.dm_settings,
+          AppIcons.dmSettings,
           size: AppMetric.fsBarIconSize,
           color: Colors.white,
         ),
@@ -468,7 +468,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '上一集',
         icon: const Icon(
-          Icons.skip_previous,
+          AppIcons.skipPrevious,
           size: 22,
           color: Colors.white,
         ),
@@ -485,7 +485,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '下一集',
         icon: const Icon(
-          Icons.skip_next,
+          AppIcons.skipNext,
           size: 22,
           color: Colors.white,
         ),
@@ -521,7 +521,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               icon: DisabledIcon(
                 disable: !show,
                 child: const Icon(
-                  Icons.show_chart,
+                  AppIcons.showChartAlias,
                   size: 22,
                   color: Colors.white,
                 ),
@@ -583,7 +583,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               icon: DisabledIcon(
                 disable: !videoDetailController.showVP.value,
                 child: const Icon(
-                  CustomIcons.view_headline_rotate_90,
+                  AppIcons.formatLineSpacing,
                   size: 22,
                   color: Colors.white,
                 ),
@@ -608,7 +608,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: '选集',
         icon: const Icon(
-          Icons.list,
+          AppIcons.list,
           size: 22,
           color: Colors.white,
         ),
@@ -705,7 +705,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 width: widgetWidth,
                 height: 30,
                 child: Icon(
-                  Icons.translate,
+                  AppIcons.translate,
                   size: 18,
                   color: Colors.white,
                 ),
@@ -875,8 +875,8 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         height: 30,
         tooltip: isFullScreen ? '退出全屏' : '全屏',
         icon: isFullScreen
-            ? const Icon(Icons.fullscreen_exit, size: 24, color: Colors.white)
-            : const Icon(Icons.fullscreen, size: 24, color: Colors.white),
+            ? const Icon(AppIcons.fullscreenExit, size: 24, color: Colors.white)
+            : const Icon(AppIcons.fullscreen, size: 24, color: Colors.white),
         onTap: () =>
             plPlayerController.triggerFullScreen(status: !isFullScreen),
         onSecondaryTap: () => plPlayerController.triggerFullScreen(
@@ -1545,10 +1545,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                       children: <Widget>[
                         Icon(
                           volume == 0.0
-                              ? Icons.volume_off
+                              ? AppIcons.volumeOff
                               : volume < 0.5
-                              ? Icons.volume_down
-                              : Icons.volume_up,
+                              ? AppIcons.volumeDown
+                              : AppIcons.volumeUp,
                           color: Colors.white,
                           size: 20.0,
                         ),
@@ -1594,10 +1594,10 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     children: <Widget>[
                       Icon(
                         _brightnessValue.value < 1.0 / 3.0
-                            ? Icons.brightness_low
+                            ? AppIcons.brightnessLow
                             : _brightnessValue.value < 2.0 / 3.0
-                            ? Icons.brightness_medium
-                            : Icons.brightness_high,
+                            ? AppIcons.brightnessMedium
+                            : AppIcons.brightnessHigh,
                         color: Colors.white,
                         size: 18.0,
                       ),
@@ -1849,12 +1849,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                             tooltip: controlsLock ? '解锁' : '锁定',
                             icon: controlsLock
                                 ? const Icon(
-                                    FontAwesomeIcons.lock,
+                                    AppIcons.lock,
                                     size: 15,
                                     color: Colors.white,
                                   )
                                 : const Icon(
-                                    FontAwesomeIcons.lockOpen,
+                                    AppIcons.lockOpen,
                                     size: 15,
                                     color: Colors.white,
                                   ),
@@ -1889,7 +1889,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                         child: ComBtn(
                           tooltip: '截图',
                           icon: const Icon(
-                            Icons.photo_camera,
+                            AppIcons.photoCameraAlias,
                             size: 20,
                             color: Colors.white,
                           ),
@@ -2335,12 +2335,12 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     extra.isLike
                         ? const Icon(
                             size: 20,
-                            CustomIcons.player_dm_tip_like_solid,
+                            AppIcons.likeActive,
                             color: Colors.white,
                           )
                         : const Icon(
                             size: 20,
-                            CustomIcons.player_dm_tip_like,
+                            AppIcons.like,
                             color: Colors.white,
                           ),
                     onTap: () => HeaderControl.likeDanmaku(
@@ -2366,7 +2366,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               _dmActionItem(
                 const Icon(
                   size: 19,
-                  CustomIcons.player_dm_tip_copy,
+                  AppIcons.copy,
                   color: Colors.white,
                 ),
                 onTap: () => Utils.copyText(item.content.text),
@@ -2375,7 +2375,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 _dmActionItem(
                   const Icon(
                     size: 20,
-                    CustomIcons.player_dm_tip_recall,
+                    AppIcons.undo,
                     color: Colors.white,
                   ),
                   onTap: () => HeaderControl.deleteDanmaku(
@@ -2387,7 +2387,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 _dmActionItem(
                   const Icon(
                     size: 20,
-                    CustomIcons.player_dm_tip_back,
+                    AppIcons.undo,
                     color: Colors.white,
                   ),
                   onTap: () => HeaderControl.reportDanmaku(
@@ -2400,7 +2400,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 _dmActionItem(
                   const Icon(
                     size: 18,
-                    Icons.gps_fixed_outlined,
+                    AppIcons.gpsFixedOutlined,
                     color: Colors.white,
                   ),
                   onTap: () =>
@@ -2419,7 +2419,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               _dmActionItem(
                 const Icon(
                   size: 19,
-                  CustomIcons.player_dm_tip_copy,
+                  AppIcons.copy,
                   color: Colors.white,
                 ),
                 onTap: () => Utils.copyText(item.content.text),
@@ -2427,7 +2427,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               _dmActionItem(
                 const Icon(
                   size: 20,
-                  CustomIcons.player_dm_tip_back,
+                  AppIcons.undo,
                   color: Colors.white,
                 ),
                 onTap: () => HeaderControl.reportLiveDanmaku(

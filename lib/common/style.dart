@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart'
         BorderRadius,
         BorderSide,
         BoxConstraints,
+        Brightness,
         BoxDecoration,
         ButtonStyle,
         Color,
@@ -116,6 +117,20 @@ abstract final class Style {
   static Color cardColor(ThemeData theme) =>
       theme.cardTheme.color ?? theme.colorScheme.surface;
 
+  /// 内容详情页（视频详情、评论、文章、动态详情）的正文底色：
+  /// 浅色纯白、夜间卡片墨色，始终比列表页(Ga1)亮一阶。
+  static Color contentColor(ThemeData theme) => theme.colorScheme.surface;
+
+  /// 列表页底色（Ga1）：白卡片浮在浅灰底上，形成 B 站式层次。
+  static Color pageColor(ThemeData theme) => theme.scaffoldBackgroundColor;
+
+  /// 卡片描边：浅色模式降低对比，主要靠灰底衬托白色卡片；
+  /// 夜间保留清晰描边。
+  static Color cardBorderColor(ColorScheme colorScheme) =>
+      colorScheme.brightness == Brightness.light
+      ? colorScheme.outlineVariant.withValues(alpha: .55)
+      : colorScheme.outlineVariant;
+
   /// Every card uses the same thin outline in light and dark themes.
   static RoundedRectangleBorder cardShape(
     ColorScheme colorScheme, {
@@ -123,7 +138,7 @@ abstract final class Style {
   }) => RoundedRectangleBorder(
     borderRadius: radius,
     side: BorderSide(
-      color: colorScheme.outlineVariant,
+      color: cardBorderColor(colorScheme),
       width: AppMetric.cardBorderWidth,
     ),
   );
@@ -137,7 +152,7 @@ abstract final class Style {
     color: color ?? colorScheme.surface,
     borderRadius: radius,
     border: Border.all(
-      color: colorScheme.outlineVariant,
+      color: cardBorderColor(colorScheme),
       width: AppMetric.cardBorderWidth,
     ),
   );

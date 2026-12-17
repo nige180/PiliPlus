@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -58,7 +59,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
           IconButton(
             tooltip: '展示设置',
             onPressed: showMedalSettingDialog,
-            icon: const Icon(Icons.settings),
+            icon: const Icon(AppIcons.settings),
           ),
           const SizedBox(width: 16),
         ],
@@ -317,7 +318,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
                     Icon(
                       size: 20,
                       color: color,
-                      checked ? Icons.check_box : Icons.check_box_outline_blank,
+                      checked ? AppIcons.checkBox : AppIcons.checkBoxBlank,
                     ),
                     Text('已知晓', style: TextStyle(color: color)),
                   ],

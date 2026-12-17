@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -35,6 +36,7 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
   Widget build(BuildContext context) {
     return fabAnimWrapper(
       child: SimpleScaffold(
+        backgroundColor: Style.contentColor(Theme.of(context)),
         appBar: AppBar(
           title: const Text(
             '比赛详情',
@@ -83,6 +85,7 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
   void replyReply(BuildContext context, ReplyInfo replyItem, int? id) {
     Get.to(
       SimpleScaffold(
+        backgroundColor: Style.contentColor(Theme.of(context)),
         appBar: AppBar(
           title: const Text('评论详情'),
           shape: Border(

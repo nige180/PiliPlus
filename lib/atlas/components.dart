@@ -135,9 +135,9 @@ class AtlasResultRow extends StatelessWidget {
         child: Material(
           color: Style.cardColor(theme),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppMetric.cardRadius),
             side: BorderSide(
-              color: c.outlineVariant,
+              color: Style.cardBorderColor(c),
               width: AppMetric.cardBorderWidth,
             ),
           ),
@@ -210,7 +210,7 @@ class AtlasResultRow extends StatelessWidget {
                       )
                     else
                       Icon(
-                        Icons.north_west_rounded,
+                        AppIcons.northWest,
                         size: 16,
                         color: c.onSurfaceVariant.withValues(alpha: .55),
                       ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/atlas/inbox.dart';
 import 'package:PiliPlus/common/skeleton/whisper_item.dart';
@@ -43,7 +44,7 @@ class _WhisperPageState extends State<WhisperPage> {
                     'https://www.bilibili.com/h5/follow/newFans?navhide=1&${ThemeUtils.themeUrl(theme.isDark)}',
               },
             ),
-            icon: const Icon(Icons.account_circle_outlined),
+            icon: const Icon(AppIcons.accountCircleOutlined),
           ),
           Obx(() {
             final outsideItem = _controller.outsideItem.value;

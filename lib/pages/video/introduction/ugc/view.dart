@@ -45,7 +45,6 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -221,7 +220,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
               padding: const .only(right: 2),
               child: Icon(
                 size: 13,
-                Icons.error_outline,
+                AppIcons.errorOutline,
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
@@ -355,12 +354,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                       alignment: Alignment.center,
                       children: [
                         Icon(
-                          Icons.shield_outlined,
+                          AppIcons.shieldOutlined,
                           size: 16,
                           color: colorScheme.onSecondaryContainer,
                         ),
                         Icon(
-                          Icons.play_arrow_rounded,
+                          AppIcons.playArrow,
                           size: 12,
                           color: colorScheme.onSecondaryContainer,
                         ),
@@ -479,8 +478,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.thumbsUp),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+              icon: const Icon(AppIcons.like),
+              selectIcon: const Icon(AppIcons.likeActive),
               toolbarIcon: ToolbarIconType.like,
               selectStatus: introController.hasLike.value,
               semanticsLabel: '点赞',
@@ -492,8 +491,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.coins),
-              selectIcon: const Icon(FontAwesomeIcons.coins),
+              icon: const Icon(AppIcons.coin),
+              selectIcon: const Icon(AppIcons.coin),
               toolbarIcon: ToolbarIconType.coin,
               onTap: introController.actionCoinVideo,
               selectStatus: introController.hasCoin,
@@ -504,8 +503,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.star),
-              selectIcon: const Icon(FontAwesomeIcons.solidStar),
+              icon: const Icon(AppIcons.favorite),
+              selectIcon: const Icon(AppIcons.favoriteActive),
               toolbarIcon: ToolbarIconType.fav,
               onTap: () => introController.showFavBottomSheet(context),
               onLongPress: () => introController.showFavBottomSheet(
@@ -522,8 +521,8 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           // 走后端 x/v2/view/dislike，不需要新写任何网络代码）。
           Obx(
             () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.thumbsUp),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+              icon: const Icon(AppIcons.like),
+              selectIcon: const Icon(AppIcons.likeActive),
               toolbarIcon: ToolbarIconType.like,
               iconQuarterTurns: 2,
               selectStatus: introController.hasDislike.value,
@@ -535,7 +534,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             ),
           ),
           ActionItem(
-            icon: const Icon(FontAwesomeIcons.shareFromSquare),
+            icon: const Icon(AppIcons.share),
             toolbarIcon: ToolbarIconType.share,
             onTap: () => introController.actionShareVideo(context),
             selectStatus: false,
@@ -839,12 +838,12 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                     ),
                     child: item.official?.type == 0
                         ? const Icon(
-                            Icons.offline_bolt,
+                            AppIcons.offlineBolt,
                             color: BiliColors.yellow,
                             size: 14,
                           )
                         : const Icon(
-                            Icons.offline_bolt,
+                            AppIcons.offlineBolt,
                             color: Colors.lightBlueAccent,
                             size: 14,
                           ),

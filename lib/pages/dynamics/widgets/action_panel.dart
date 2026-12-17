@@ -1,9 +1,10 @@
+import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics_repost/view.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/request_utils.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ActionPanel extends StatelessWidget {
@@ -19,123 +20,150 @@ class ActionPanel extends StatelessWidget {
     final forward = moduleStat.forward!;
     final comment = moduleStat.comment!;
     final like = moduleStat.like!;
-    final btnStyle = TextButton.styleFrom(
-      tapTargetSize: .padded,
-      minimumSize: const Size(48, 48),
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      textStyle: theme.textTheme.labelMedium!.copyWith(
-        fontSize: 13,
-        height: 1.35,
-      ),
-      foregroundColor: outline,
+    final labelStyle = TextStyle(
+      fontSize: 13,
+      height: 1.2,
+      letterSpacing: 0,
+      color: outline,
     );
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        Expanded(
-          child: Builder(
-            builder: (context) {
-              return TextButton.icon(
-                onPressed: () => showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  useSafeArea: true,
-                  builder: (_) => RepostPanel(
-                    item: item,
-                    onSuccess: () {
-                      int count = forward.count ?? 0;
-                      forward.count = count + 1;
-                      if (context.mounted) {
-                        (context as Element?)?.markNeedsBuild();
-                      }
-                    },
-                    replyInfo: item.basic?.replyInfo,
-                    mentionItem: item.modules.moduleAuthor?.mentionItem,
-                  ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(
+            color: theme.dividerColor,
+            width: AppMetric.cardBorderWidth,
+          ),
+        ),
+      ),
+      child: SizedBox(
+        height: AppMetric.dynamicActionHeight,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Builder(
+                  builder: (context) {
+                    return _DynAction(
+                      icon: AppIcons.share,
+                      label: forward.count != null
+                          ? NumUtils.numFormat(forward.count)
+                          : '转发',
+                      color: outline,
+                      labelStyle: labelStyle,
+                      semanticLabel: '转发',
+                      onTap: () => showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        useSafeArea: true,
+                        builder: (_) => RepostPanel(
+                          item: item,
+                          onSuccess: () {
+                            int count = forward.count ?? 0;
+                            forward.count = count + 1;
+                            if (context.mounted) {
+                              (context as Element?)?.markNeedsBuild();
+                            }
+                          },
+                          replyInfo: item.basic?.replyInfo,
+                          mentionItem: item.modules.moduleAuthor?.mentionItem,
+                        ),
+                      ),
+                    );
+                  },
                 ),
-                icon: Icon(
-                  FontAwesomeIcons.shareFromSquare,
-                  size: 24,
+              ),
+              Expanded(
+                child: _DynAction(
+                  icon: AppIcons.comment,
+                  label: comment.count != null
+                      ? NumUtils.numFormat(comment.count)
+                      : '评论',
                   color: outline,
-                  semanticLabel: "转发",
-                ),
-                style: btnStyle,
-                label: Text(
-                  forward.count != null
-                      ? NumUtils.numFormat(forward.count)
-                      : '转发',
-                  maxLines: 1,
-                  overflow: .ellipsis,
-                ),
-              );
-            },
-          ),
-        ),
-        Expanded(
-          child: TextButton.icon(
-            onPressed: () =>
-                PageUtils.pushDynDetail(item, isPush: true, viewComment: true),
-            icon: Icon(
-              FontAwesomeIcons.comment,
-              size: 24,
-              color: outline,
-              semanticLabel: "评论",
-            ),
-            style: btnStyle,
-            label: Text(
-              comment.count != null ? NumUtils.numFormat(comment.count) : '评论',
-              maxLines: 1,
-              overflow: .ellipsis,
-            ),
-          ),
-        ),
-        Expanded(
-          child: Builder(
-            builder: (context) {
-              final IconData icon;
-              final Color color;
-              final String label;
-              if (like.status ?? false) {
-                icon = FontAwesomeIcons.solidThumbsUp;
-                color = primary;
-                label = '已赞';
-              } else {
-                icon = FontAwesomeIcons.thumbsUp;
-                color = outline;
-                label = '点赞';
-              }
-              final likeIcon = Icon(
-                icon,
-                size: 24,
-                color: color,
-                semanticLabel: label,
-              );
-              return TextButton.icon(
-                onPressed: () =>
-                    RequestUtils.onLikeDynamic(item, like.status ?? false, () {
-                      if (context.mounted) {
-                        (context as Element?)?.markNeedsBuild();
-                      }
-                    }),
-                icon: likeIcon,
-                style: btnStyle,
-                label: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 400),
-                  transitionBuilder: (child, animation) =>
-                      ScaleTransition(scale: animation, child: child),
-                  child: Text(
-                    like.count != null ? NumUtils.numFormat(like.count) : '点赞',
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                    key: ValueKey<int?>(like.count),
-                    style: TextStyle(color: color),
+                  labelStyle: labelStyle,
+                  semanticLabel: '评论',
+                  onTap: () => PageUtils.pushDynDetail(
+                    item,
+                    isPush: true,
+                    viewComment: true,
                   ),
                 ),
-              );
-            },
+              ),
+              Expanded(
+                child: Builder(
+                  builder: (context) {
+                    final liked = like.status ?? false;
+                    final color = liked ? primary : outline;
+                    return _DynAction(
+                      icon: liked ? AppIcons.likeActive : AppIcons.like,
+                      color: color,
+                      semanticLabel: liked ? '已赞' : '点赞',
+                      labelStyle: labelStyle.copyWith(color: color),
+                      label: like.count != null
+                          ? NumUtils.numFormat(like.count)
+                          : '点赞',
+                      onTap: () => RequestUtils.onLikeDynamic(item, liked, () {
+                        if (context.mounted) {
+                          (context as Element?)?.markNeedsBuild();
+                        }
+                      }),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
+    );
+  }
+}
+
+class _DynAction extends StatelessWidget {
+  const _DynAction({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.labelStyle,
+    required this.semanticLabel,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String label;
+  final Color color;
+  final TextStyle labelStyle;
+  final String semanticLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
+        child: SizedBox(
+          height: AppMetric.dynamicActionHeight,
+          child: Center(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 21, color: color),
+                const SizedBox(width: 5),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: labelStyle,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

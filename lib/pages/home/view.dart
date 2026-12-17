@@ -46,9 +46,9 @@ class _HomePageState extends CommonPageState<HomePage>
     Widget tabBar;
     if (_homeController.tabs.length > 1) {
       tabBar = Material(
-        color: Colors.transparent,
+        color: Style.cardColor(Theme.of(context)),
         child: SizedBox(
-          height: 46,
+          height: 44,
           width: double.infinity,
           child: TabBar(
             controller: _homeController.tabController,
@@ -56,36 +56,33 @@ class _HomePageState extends CommonPageState<HomePage>
             isScrollable: true,
             dividerColor: Colors.transparent,
             dividerHeight: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            splashBorderRadius: Style.pillRadius,
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            splashBorderRadius: BorderRadius.zero,
             overlayColor: WidgetStatePropertyAll(
               _colorScheme.primary.withValues(alpha: .06),
             ),
             tabAlignment: TabAlignment.start,
-            labelColor: _colorScheme.onPrimaryContainer,
+            labelColor: _colorScheme.onSurface,
             unselectedLabelColor: _colorScheme.onSurfaceVariant,
-            indicator: BoxDecoration(
-              color: _colorScheme.primaryContainer,
-              borderRadius: Style.pillRadius,
+            indicator: UnderlineTabIndicator(
+              borderSide: BorderSide(
+                color: _colorScheme.primary,
+                width: 3,
+              ),
+              insets: const EdgeInsets.symmetric(horizontal: 14),
             ),
-            indicatorPadding: const EdgeInsets.symmetric(vertical: 5),
-            indicatorSize: TabBarIndicatorSize.tab,
-            labelPadding: const EdgeInsets.symmetric(
-              horizontal: AppMetric.pagePaddingCompact,
-            ),
-            labelStyle: TextStyle(
-              fontSize: 14,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 12),
+            labelStyle: const TextStyle(
+              fontSize: 15,
               height: 1.3,
               fontWeight: FontWeight.w600,
               letterSpacing: 0,
-              color: _colorScheme.onPrimaryContainer,
             ),
-            unselectedLabelStyle: TextStyle(
-              fontSize: 14,
+            unselectedLabelStyle: const TextStyle(
+              fontSize: 14.5,
               height: 1.3,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
               letterSpacing: 0,
-              color: _colorScheme.onSurfaceVariant,
             ),
             onTap: (_) {
               feedBack();
@@ -96,21 +93,21 @@ class _HomePageState extends CommonPageState<HomePage>
           ),
         ),
       );
-      if (_homeController.hideTopBar &&
-          _mainController.barHideType == .instant) {
-        tabBar = Material(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          child: tabBar,
-        );
-      }
     } else {
       tabBar = const SizedBox(height: 6);
     }
+    final topBg = Style.cardColor(Theme.of(context));
     return Column(
       children: [
         if (!_mainController.useSideBar && MediaQuery.isPortraitOf(context))
-          customAppBar(),
-        tabBar,
+          ColoredBox(
+            color: topBg,
+            child: customAppBar(),
+          ),
+        if (_homeController.tabs.length > 1)
+          ColoredBox(color: topBg, child: tabBar)
+        else
+          tabBar,
         Expanded(
           child: onBuild(
             tabBarView(

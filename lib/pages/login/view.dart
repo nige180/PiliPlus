@@ -92,7 +92,7 @@ class _LoginPageState extends State<LoginPage> {
                     "${Constants.appName}_loginQRCode_${_loginPageCtr.codeInfo.value.data.authCode.hashCode.toUnsigned(32).toRadixString(16)}";
                 ImageUtils.saveByteImg(bytes: pngBytes, fileName: picName);
               },
-              icon: const Icon(Icons.save_alt_rounded, size: 18),
+              icon: const Icon(AppIcons.saveAlt, size: 18),
               label: const Text('保存至相册'),
             ),
             if (kDebugMode || PlatformUtils.isMobile)
@@ -101,7 +101,7 @@ class _LoginPageState extends State<LoginPage> {
                   'bilibili://browser?url=${Uri.encodeComponent(_loginPageCtr.codeInfo.value.data.url)}',
                   mode: LaunchMode.externalNonBrowserApplication,
                 ),
-                icon: const Icon(Icons.open_in_browser_rounded, size: 18),
+                icon: const Icon(AppIcons.openInBrowser, size: 18),
                 label: const Text('其他应用打开'),
               ),
           ],
@@ -205,7 +205,7 @@ class _LoginPageState extends State<LoginPage> {
             controller: _loginPageCtr.cookieTextController,
             inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r"\s"))],
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.cookie_outlined),
+              prefixIcon: const Icon(AppIcons.cookie),
               labelText: 'Cookie',
               suffixIcon: IconButton(
                 tooltip: '清空 Cookie',
@@ -217,7 +217,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         OutlinedButton.icon(
           onPressed: _loginPageCtr.loginByCookie,
-          icon: const Icon(Icons.login),
+          icon: const Icon(AppIcons.login),
           label: const Text('登录'),
         ),
       ],
@@ -246,7 +246,7 @@ class _LoginPageState extends State<LoginPage> {
                     FilteringTextInputFormatter.deny(RegExp(r"\s")),
                   ],
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.account_box_rounded),
+                    prefixIcon: const Icon(AppIcons.accountBoxRounded),
                     labelText: '账号',
                     hintText: '邮箱/手机号',
                     suffixIcon: IconButton(
@@ -265,7 +265,7 @@ class _LoginPageState extends State<LoginPage> {
                   controller: _loginPageCtr.passwordTextController,
                   autofillHints: const [AutofillHints.password],
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.password_rounded),
+                    prefixIcon: const Icon(AppIcons.password),
                     labelText: '密码',
                     suffixIcon: IconButton(
                       tooltip: '清空密码',
@@ -308,7 +308,7 @@ class _LoginPageState extends State<LoginPage> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        leading: const Icon(Icons.smartphone_outlined),
+                        leading: const Icon(AppIcons.smartphoneOutlined),
                         subtitle: const Text(
                           'https://passport.bilibili.com/h5-app/passport/login/findPassword',
                         ),
@@ -330,7 +330,7 @@ class _LoginPageState extends State<LoginPage> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        leading: const Icon(Icons.desktop_windows_outlined),
+                        leading: const Icon(AppIcons.desktopWindowsOutlined),
                         subtitle: const Text(
                           'https://passport.bilibili.com/pc/passport/findPassword',
                         ),
@@ -358,7 +358,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         OutlinedButton.icon(
           onPressed: _loginPageCtr.loginByPassword,
-          icon: const Icon(Icons.login),
+          icon: const Icon(AppIcons.login),
           label: const Text('登录'),
         ),
         const SizedBox(height: 20),
@@ -423,7 +423,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.phone_rounded,
+                            AppIcons.phoneRounded,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 12),
@@ -484,7 +484,7 @@ class _LoginPageState extends State<LoginPage> {
                     controller: _loginPageCtr.smsCodeTextController,
                     decoration: const InputDecoration(
                       filled: false,
-                      prefixIcon: Icon(Icons.sms_outlined),
+                      prefixIcon: Icon(AppIcons.sms),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(
                         horizontal: 4,
@@ -503,7 +503,7 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: _loginPageCtr.smsSendCooldown > 0
                         ? null
                         : _loginPageCtr.sendSmsCode,
-                    icon: const Icon(Icons.send),
+                    icon: const Icon(AppIcons.send),
                     label: Text(
                       _loginPageCtr.smsSendCooldown > 0
                           ? '等待${_loginPageCtr.smsSendCooldown}秒'
@@ -518,7 +518,7 @@ class _LoginPageState extends State<LoginPage> {
         const SizedBox(height: 20),
         OutlinedButton.icon(
           onPressed: _loginPageCtr.loginBySmsCode,
-          icon: const Icon(Icons.login),
+          icon: const Icon(AppIcons.login),
           label: const Text('登录'),
         ),
         const SizedBox(height: 20),
@@ -584,10 +584,10 @@ class _LoginPageState extends State<LoginPage> {
       ),
       labelPadding: compact ? const EdgeInsets.symmetric(horizontal: 10) : null,
       tabs: [
-        tab(Icons.password_rounded, '密码'),
-        tab(Icons.sms_outlined, '短信'),
-        tab(Icons.qr_code_2_rounded, '扫码'),
-        tab(Icons.cookie_outlined, 'Cookie'),
+        tab(AppIcons.password, '密码'),
+        tab(AppIcons.sms, '短信'),
+        tab(AppIcons.qrCode2Rounded, '扫码'),
+        tab(AppIcons.cookie, 'Cookie'),
       ],
     );
   }
@@ -598,7 +598,7 @@ class _LoginPageState extends State<LoginPage> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: '关闭',
-          icon: const Icon(Icons.close_outlined),
+          icon: const Icon(AppIcons.close),
           onPressed: Get.back,
         ),
         title: Row(

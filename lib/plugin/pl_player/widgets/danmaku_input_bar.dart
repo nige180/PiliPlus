@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,7 +45,7 @@ class DanmakuInputBar extends StatelessWidget {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Icon(
-                      enabled ? Icons.edit_outlined : Icons.lock_outline,
+                      enabled ? AppIcons.edit : AppIcons.lockOutline,
                       size: 18,
                       color: enabled ? Colors.white : Colors.white54,
                       semanticLabel: compact

@@ -2,7 +2,6 @@ import 'package:PiliPlus/common/app_icons.dart';
 
 import 'dart:math' show max;
 
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/widgets/setting_style.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
@@ -20,7 +19,7 @@ List<SettingsModel> get dmSettings => [
   const SwitchModel(
     title: '弹幕开关',
     subtitle: '是否展示弹幕',
-    leading: Icon(CustomIcons.dm_settings),
+    leading: Icon(AppIcons.dmSettings),
     setKey: SettingBoxKey.enableShowDanmaku,
     defaultVal: true,
   ),
@@ -35,7 +34,7 @@ List<SettingsModel> get dmSettings => [
   NormalModel(
     title: '弹幕行高',
     subtitle: '默认1.6',
-    leading: const Icon(CustomIcons.dm_settings),
+    leading: const Icon(AppIcons.dmSettings),
     getTrailing: (theme) => Text(
       Pref.danmakuLineHeight.toString(),
       style: SettingStyle.value(theme),
@@ -51,7 +50,7 @@ List<SettingsModel> get dmSettings => [
   const SwitchModel(
     title: '合并弹幕',
     subtitle: '合并一段时间内获取到的相同弹幕',
-    leading: Icon(Icons.merge),
+    leading: Icon(AppIcons.merge),
     setKey: SettingBoxKey.mergeDanmaku,
     defaultVal: false,
   ),

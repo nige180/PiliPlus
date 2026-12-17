@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:io' show File;
 
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
@@ -263,7 +265,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                           ),
                         ),
                       Icon(
-                        Icons.keyboard_arrow_right,
+                        AppIcons.chevron,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ],

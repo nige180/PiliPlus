@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:convert';
 
 import 'package:PiliPlus/common/assets.dart';
@@ -359,7 +361,7 @@ class WhisperSessionItem extends StatelessWidget {
           if (item.isMuted)
             Icon(
               size: 16,
-              Icons.notifications_off,
+              AppIcons.notificationsOff,
               color: theme.colorScheme.onSurfaceVariant,
             )
           else if (item.hasUnread() && item.unread.style != .UNREAD_STYLE_NONE)

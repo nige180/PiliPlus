@@ -1,6 +1,6 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dynamic_sliver_app_bar/dynamic_sliver_app_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -30,7 +30,6 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:PiliPlus/utils/waterfall.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -167,7 +166,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                 SmartDialog.showToast('账号未登录');
               }
             },
-            icon: const Icon(CustomIcons.topic_tag, size: 20),
+            icon: const Icon(AppIcons.topic, size: 20),
             label: const Text('参与话题'),
           ),
         ),
@@ -284,8 +283,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onLike,
                     icon: _controller.isLike.value
-                        ? const Icon(FontAwesomeIcons.solidThumbsUp, size: 13)
-                        : const Icon(FontAwesomeIcons.thumbsUp, size: 13),
+                        ? const Icon(AppIcons.likeActive, size: 13)
+                        : const Icon(AppIcons.like, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.like),
                       style: const TextStyle(fontSize: 14),
@@ -312,8 +311,8 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                     onPressed: _controller.onFav,
                     icon: _controller.isFav.value
-                        ? const Icon(FontAwesomeIcons.solidStar, size: 13)
-                        : const Icon(FontAwesomeIcons.star, size: 13),
+                        ? const Icon(AppIcons.favoriteActive, size: 13)
+                        : const Icon(AppIcons.favorite, size: 13),
                     label: Text(
                       NumUtils.numFormat(response.topicItem!.fav),
                       style: const TextStyle(fontSize: 14),
@@ -433,7 +432,7 @@ class _DynTopicPageState extends State<DynTopicPage>
               mainAxisAlignment: .center,
               children: [
                 Text(item.foldDesc!),
-                const Icon(Icons.keyboard_arrow_right, size: 22),
+                const Icon(AppIcons.chevron, size: 22),
               ],
             ),
           ),

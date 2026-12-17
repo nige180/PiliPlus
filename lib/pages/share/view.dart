@@ -209,7 +209,7 @@ class _SharePanelState extends State<SharePanel> {
                               color: theme.colorScheme.onInverseSurface,
                             ),
                             child: Icon(
-                              Icons.person_add_alt,
+                              AppIcons.personAddAlt,
                               color: theme.colorScheme.onSurfaceVariant,
                             ),
                           ),

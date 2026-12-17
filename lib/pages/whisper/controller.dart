@@ -43,7 +43,7 @@ class WhisperController extends CommonWhisperController<SessionMainReply> {
       ),
       const (
         name: "@我",
-        icon: Icons.alternate_email_outlined,
+        icon: AppIcons.alternateEmailOutlined,
         route: "/atMe",
         enabled: true,
       ),
@@ -55,7 +55,7 @@ class WhisperController extends CommonWhisperController<SessionMainReply> {
       ),
       const (
         name: "系统通知",
-        icon: Icons.notifications_none_outlined,
+        icon: AppIcons.messages,
         route: "/sysMsg",
         enabled: true,
       ),

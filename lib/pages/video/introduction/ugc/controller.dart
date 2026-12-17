@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/app_icons.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:math';
@@ -358,7 +360,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             trailing: playedTimePos.isNotEmpty
                 ? iconButton(
                     tooltip: '精确分享',
-                    icon: const Icon(Icons.timer_outlined),
+                    icon: const Icon(AppIcons.timer),
                     onPressed: () {
                       Get.back();
                       Utils.copyText('$videoUrl$playedTimePos');

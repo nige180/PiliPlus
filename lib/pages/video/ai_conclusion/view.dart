@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models_new/video/video_ai_conclusion/model_result.dart';
@@ -139,7 +140,7 @@ class _AiDetailState extends State<AiConclusionPanel>
   @override
   Widget buildPage() {
     return Material(
-      color: theme.scaffoldBackgroundColor,
+      color: Style.contentColor(theme),
       child: Column(
         children: [
           GestureDetector(

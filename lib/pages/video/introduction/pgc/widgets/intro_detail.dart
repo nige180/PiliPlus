@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
@@ -52,7 +53,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
   @override
   Widget buildPage() {
     return Material(
-      color: theme.scaffoldBackgroundColor,
+      color: Style.contentColor(theme),
       child: Column(
         children: [
           Row(

@@ -30,7 +30,6 @@ import 'package:PiliPlus/utils/parse_string.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -123,7 +122,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.redeem_rounded,
+                    AppIcons.redeem,
                     size: iconSize,
                     color: colorScheme.primary,
                   ),
@@ -141,7 +140,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    FontAwesomeIcons.comment,
+                    AppIcons.comment,
                     color: color,
                     size: 16,
                   ),
@@ -150,7 +149,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.sports_esports_outlined,
+                    AppIcons.sportsEsportsOutlined,
                     color: color,
                     size: 19,
                   ),
@@ -168,7 +167,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.shopping_bag_outlined,
+                    AppIcons.shoppingBag,
                     color: color,
                     size: iconSize,
                   ),
@@ -177,7 +176,7 @@ class OpusContent extends StatelessWidget {
                 icon = WidgetSpan(
                   alignment: .middle,
                   child: Icon(
-                    Icons.newspaper,
+                    AppIcons.newspaper,
                     color: color,
                     size: iconSize,
                   ),
@@ -552,7 +551,7 @@ class OpusContent extends StatelessWidget {
                         WidgetSpan(
                           alignment: .bottom,
                           child: Icon(
-                            Icons.error,
+                            AppIcons.errorOutline,
                             size: 18,
                             color: colorScheme.onSurfaceVariant,
                           ),
@@ -1457,7 +1456,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                             alignment: .middle,
                             child: Icon(
                               size: 18,
-                              Icons.article_outlined,
+                              AppIcons.articleOutlined,
                               color: colorScheme.onSurfaceVariant,
                             ),
                           ),
@@ -1475,7 +1474,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
                 ),
               ),
               Icon(
-                Icons.keyboard_arrow_right,
+                AppIcons.chevron,
                 color: colorScheme.onSurfaceVariant,
               ),
             ],

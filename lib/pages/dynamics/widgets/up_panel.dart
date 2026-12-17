@@ -83,8 +83,8 @@ class _UpPanelState extends State<UpPanel> {
                         alignment: .middle,
                         child: Icon(
                           controller.showLiveUp
-                              ? Icons.keyboard_arrow_right
-                              : Icons.keyboard_arrow_left,
+                              ? AppIcons.chevron
+                              : AppIcons.keyboardArrowLeft,
                           color: theme.colorScheme.primary,
                           size: 14,
                         ),

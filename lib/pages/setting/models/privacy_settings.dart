@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/app_icons.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/stateful_builder.dart';
 import 'package:PiliPlus/models/common/account_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -20,7 +19,7 @@ List<SettingsModel> get privacySettings => [
   ),
   const NormalModel(
     title: 'buvid设置',
-    leading: Icon(CustomIcons.identifier_circle),
+    leading: Icon(AppIcons.badge),
     onTap: _showBuvidDialog,
   ),
   NormalModel(

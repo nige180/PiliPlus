@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/app_icons.dart';
 import 'package:PiliPlus/common/design_tokens.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/flutter/live_list_view.dart';
@@ -221,7 +222,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                             alignment: PlaceholderAlignment.middle,
                             child: Icon(
                               size: 18,
-                              Icons.keyboard_arrow_right,
+                              AppIcons.chevron,
                               color: Colors.white,
                             ),
                           ),
@@ -240,7 +241,7 @@ class LiveRoomChatPanel extends StatelessWidget {
                   bottom: 0,
                   child: ElevatedButton.icon(
                     style: const ButtonStyle(visualDensity: .comfortable),
-                    icon: const Icon(Icons.arrow_downward_rounded, size: 20),
+                    icon: const Icon(AppIcons.arrowDownwardRounded, size: 20),
                     label: const Text('回到底部'),
                     onPressed: liveRoomController.handleJumpToBottom,
                   ),

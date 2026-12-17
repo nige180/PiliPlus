@@ -21,7 +21,6 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:collection/collection.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -120,7 +119,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             ComBtn(
               height: btnHeight,
               tooltip: '返回',
-              icon: const Icon(FontAwesomeIcons.arrowLeft, size: 15),
+              icon: const Icon(AppIcons.back, size: 15),
               onTap: () {
                 if (plPlayerController.isDesktopPip) {
                   plPlayerController.exitDesktopPip();
@@ -141,12 +140,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                 icon: isAlwaysOnTop
                     ? const Icon(
                         size: 18,
-                        Icons.push_pin,
+                        AppIcons.pushPin,
                         color: Colors.white,
                       )
                     : const Icon(
                         size: 18,
-                        Icons.push_pin_outlined,
+                        AppIcons.pushPin,
                         color: Colors.white,
                       ),
                 onTap: () => plPlayerController.setAlwaysOnTop(!isAlwaysOnTop),
@@ -214,7 +213,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                 icon: continuePlayInBackground
                     ? const Icon(
                         size: 18,
-                        Icons.play_circle,
+                        AppIcons.playCircle,
                         color: Colors.white,
                       )
                     : const Icon(
@@ -234,7 +233,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             ),
             icon: const Icon(
               size: 18,
-              Icons.schedule,
+              AppIcons.schedule,
               color: Colors.white,
             ),
           ),
@@ -253,7 +252,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                     child: const Row(
                       spacing: 8,
                       children: [
-                        Icon(Icons.alt_route, size: 17),
+                        Icon(AppIcons.altRoute, size: 17),
                         Text('切换路线', style: TextStyle(fontSize: 15)),
                       ],
                     ),
