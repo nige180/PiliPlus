@@ -1,30 +1,36 @@
-import 'package:PiliPlus/common/app_icons.dart';
+import 'package:PiliPlus/common/widgets/bili_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// 全局统一的详情页三连 / 播放器工具栏图标。
+/// 官方 B 站三连 / 工具栏图标。
 ///
-/// 全部映射到 [AppIcons]（Material 图标体系），不再混用自绘矢量路径，
-/// 保证详情页、评论区、全屏播放器的描边粗细、圆角与选中态一致。
+/// 矢量路径全部取自官方 APK 的 `res/drawable/*.xml`（或官方网页播放页），
+/// 与官方 App 的图标语言完全一致：详情页用实心，播放器未选中时用线条。
+///
+/// 直接走 `BiliIcon`（Path.parse + CustomPaint），不依赖图标字体，
+/// 因此不会出现「字体缺字形显示成字母」「SVG 解析失败画不出来」的问题。
 enum ToolbarIconType {
-  like(AppIcons.likeActive),
-  coin(AppIcons.coinActive),
-  fav(AppIcons.favoriteActive),
-  share(AppIcons.share),
-  more(AppIcons.moreVert),
+  /// 详情页三连行：官方是实心填充
+  like(BiliPath.like, BiliViewBox.like),
+  coin(BiliPath.coin, BiliViewBox.coin),
+  fav(BiliPath.fav, BiliViewBox.fav),
+  share(BiliPath.share, BiliViewBox.share),
+  more(BiliPath.more, BiliViewBox.more),
 
-  likeLine(AppIcons.like),
-  likeFill(AppIcons.likeActive),
-  coinLine(AppIcons.coin),
-  starLine(AppIcons.favorite),
-  starFill(AppIcons.favoriteActive),
-  shareLine(AppIcons.share),
-  commentLine(AppIcons.comment);
+  // ---------- 官方播放器线条版（官方 APK res/drawable，24 网格）----------
+  likeLine(BiliPath.likeLine, BiliViewBox.std24),
+  likeFill(BiliPath.likeFill, BiliViewBox.std24),
+  coinLine(BiliPath.coinLine, BiliViewBox.std24),
+  starLine(BiliPath.starLine, BiliViewBox.std24),
+  starFill(BiliPath.starFill, BiliViewBox.std24),
+  shareLine(BiliPath.shareLine, BiliViewBox.std24),
+  commentLine(BiliPath.commentLine, BiliViewBox.std22);
 
-  const ToolbarIconType(this.iconData);
+  const ToolbarIconType(this.path, this.viewBox);
 
-  final IconData iconData;
+  final String path;
+  final double viewBox;
 
-  /// 选中/未选中两态：未选中走线条，选中走实心
+  /// 选中/未选中两态：官方播放器未选中走线条，选中走实心
   ToolbarIconType resolve(bool selected) {
     return switch (this) {
       .likeLine || .likeFill => selected ? .likeFill : .likeLine,
@@ -50,8 +56,9 @@ class ToolbarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Icon(
-      type.iconData,
+    return BiliIcon(
+      type.path,
+      viewBox: type.viewBox,
       size: size,
       color: color,
       semanticLabel: semanticLabel,
